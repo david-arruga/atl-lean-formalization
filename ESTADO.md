@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** reconstruir en papel las dos direcciones del resultado de localidad de X.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** estudiar la caracterización de G por el mayor punto fijo del predecesor controlable.
 
 ## Acuerdos de alcance
 
@@ -12,12 +12,13 @@ El producto es una biblioteca Lean independiente, de acceso público y licencia 
 |---|---|
 | Clase de modelos | AHK §2.1 exige estados finitos. Goranko y van Drimmelen, observación 2, admiten estados infinitos para el despliegue en árbol y relacionan satisfacibilidad con el caso finito mediante la propiedad de modelo finito. |
 | Lenguaje | En la sintaxis original las modalidades estratégicas gobiernan X, G o U. Para la diferencia de expresividad al añadir release bajo cuantificación estratégica, véase Laroussinie, Markey y Oreiby, teorema 4.3. |
-| Dominio de las estrategias | En AHK §3.1 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
+| Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
+| Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. Pendiente de verificación Lean. |
 | Lean | Existe un prototipo local exploratorio con dos lemas sobre el predecesor controlable. Su compilación está pendiente. Las verificaciones efectuadas en los repositorios de tesis pertenecen exclusivamente a aquellos desarrollos. |
 
 ## Problema abierto para la siguiente sesión
 
-Para cada estado s, demostrar que la existencia de una estrategia de la coalición A que garantiza φ en el instante 1 de todo camino compatible equivale a la existencia de un movimiento inicial de A cuyas extensiones conjuntas llevan todas a estados que satisfacen φ. Precisar cómo se prolonga cada primer paso a un camino infinito y cómo se extiende un movimiento inicial a una estrategia. Contrastar el argumento con AHK §3.1, p. 686. Después situar este resultado en el mapa de dependencias de la semántica. El diseño de módulos continúa abierto durante la revisión.
+Para G, reconstruir la caracterización de los estados desde los que la coalición puede mantener un invariante. Distinguir la ecuación de despliegue de la afirmación de que la región es el mayor punto fijo. Identificar dónde se usa la localidad de X y qué selección de jugadas compatibles requiere la prueba estratégica. Pendiente de inicio.
 
 ## Cómo continuar en un chat nuevo
 
