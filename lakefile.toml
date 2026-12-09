@@ -1,6 +1,6 @@
 name = "atl_formalization"
 version = "0.1.0"
-defaultTargets = ["ATL"]
+defaultTargets = ["ATL", "ATL.Examples.Switch"]
 
 [[lean_lib]]
 name = "ATL"

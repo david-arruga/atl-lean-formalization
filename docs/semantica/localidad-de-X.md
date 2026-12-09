@@ -1,6 +1,6 @@
 # Localidad del operador estratégico X
 
-**Verificado en Lean 4.33.1.** [`ATL.Game.strategic_next_iff_cpre`](../../ATL/Game/Next.lean) demuestra el teorema para cualquier predicado objetivo. `outcome_first` y `extend_first` demuestran las dos inclusiones del lema de primer paso. La instanciación con una sintaxis ATL completa queda pendiente.
+**Verificado en Lean 4.33.1.** [`ATL.Game.strategic_next_iff_cpre`](../../ATL/Game/Next.lean) demuestra el teorema para cualquier predicado objetivo. `outcome_first` y `extend_first` demuestran las dos inclusiones del lema de primer paso. [`ATL.Model.satisfies_next_iff_cpre`](../../ATL/Semantics.lean) instancia el resultado con el conjunto de verdad de cualquier fórmula ATL, incluidas las fórmulas anidadas.
 
 En un juego concurrente clásico, ¿qué tiene que decidir una coalición para garantizar que el siguiente estado pertenece a un conjunto $T$? Basta una jugada conjunta de sus miembros en el estado actual. La semántica de ATL, en cambio, cuantifica sobre estrategias definidas en todos los historiales. La igualdad de conjuntos del lema siguiente conecta ambas descripciones.
 

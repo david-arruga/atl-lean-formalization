@@ -60,6 +60,13 @@ theorem extend_first {C : Agent → Prop} {s t : State} (F : G.Strategy C)
     rw [history_eq]
     exact nextState_spec (trace n).1 (trace n).2
 
+/-- A strategy always admits an infinite outcome from the evaluation state. -/
+theorem outcome_nonempty (C : Agent → Prop) (s : State) (F : G.Strategy C) :
+    ∃ path, G.Outcome C s F path := by
+  obtain ⟨t, ht⟩ := G.moveOutcome_nonempty C s (F [] s)
+  obtain ⟨path, hp, _⟩ := G.extend_first F ht
+  exact ⟨path, hp⟩
+
 /-- A coalition can force a target at time 1 along all compatible paths exactly
 when one local coalition move forces all its joint completions into the target.
 The target can be the truth set of any ATL state formula. -/

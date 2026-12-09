@@ -1,4 +1,5 @@
 import ATL
+import ATL.Examples.Switch
 
 #check ATL.Game.strategic_next_iff_cpre
 #print axioms ATL.Game.exists_completion
@@ -8,3 +9,12 @@ import ATL
 #print axioms ATL.Game.strategic_next_iff_cpre
 #print axioms ATL.Game.cpre_mono
 #print axioms ATL.Game.cpre_congr_successors
+
+#check ATL.Model.Satisfies
+#print axioms ATL.Game.outcome_nonempty
+#print axioms ATL.Model.satisfies_next_iff_cpre
+#print axioms ATL.Model.satisfies_of_always
+#print axioms ATL.Model.satisfies_until_of_right
+#print axioms ATL.Examples.Switch.player_next_on
+#print axioms ATL.Examples.Switch.nobody_cannot_force_until_on
+#print axioms ATL.Examples.Switch.player_always_off
