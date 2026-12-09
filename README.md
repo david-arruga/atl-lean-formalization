@@ -1,6 +1,6 @@
 # ATL Lean Formalization
 
-Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. El paquete define la gramática de ATL y su relación de satisfacción sobre juegos concurrentes con valoración. Están demostradas la localidad de X y la caracterización de G por el mayor punto fijo, incluso cuando sus operandos contienen modalidades estratégicas anidadas.
+Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. El paquete define la gramática de ATL y su relación de satisfacción sobre juegos concurrentes con valoración. Están demostradas la localidad de X, la caracterización de G por el mayor punto fijo y la de U fuerte por el menor punto fijo en los CGS finitos clásicos. Los operandos pueden contener modalidades estratégicas anidadas.
 
 | Tema | Evidencia |
 |---|---|
@@ -9,7 +9,7 @@ Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. E
 | Estrategias, caminos compatibles y localidad de X | [Teorema Lean](ATL/Game/Next.lean) · [Enunciado y correspondencia con AHK §3.2](docs/semantica/localidad-de-X.md) |
 | Fórmulas y satisfacción para átomos, ¬, ∨, X, G y U | [Gramática](ATL/Formula.lean) · [Cláusulas y primeros teoremas](ATL/Semantics.lean) · [AHK, §§3.1–3.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=14) |
 | Ejemplo de dos estados | [Un interruptor controlado por un agente](ATL/Examples/Switch.lean) |
-| Caracterizaciones de G y U | [Mayor punto fijo de G en Lean](ATL/Game/Always.lean) · [Pruebas en papel de G y U](docs/semantica/puntos-fijos-G-U.md) |
+| Caracterizaciones de G y U | [Mayor punto fijo de G](ATL/Game/Always.lean) · [Menor punto fijo de U, estrategia posicional y cota temporal](ATL/Model/FiniteUntil.lean) · [Pruebas en papel de G y U](docs/semantica/puntos-fijos-G-U.md) |
 | Leyes de coalición y corrección deductiva | [Demostración en papel](docs/semantica/leyes-de-coaliciones.md) |
 
 ## Cómo se representa un juego
@@ -25,7 +25,7 @@ Con Lean y Lake en la versión fijada por `lean-toolchain`, ejecutar desde la ra
 ```sh
 lake build
 lake env lean Audit.lean
-lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Model.FiniteCGS ATL.Examples.Switch ATL
+lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Game.Until ATL.Model.FiniteCGS ATL.Model.FiniteUntil ATL.Examples.Switch ATL
 ```
 
 El paquete se importa con `import ATL`. `Audit.lean` muestra la signatura de la relación de satisfacción y las dependencias axiomáticas de los teoremas y del ejemplo.

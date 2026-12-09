@@ -1,2 +1,2 @@
 import ATL.Game.Always
-import ATL.Model.FiniteCGS
+import ATL.Model.FiniteUntil

@@ -1,6 +1,6 @@
 # Seguridad y hasta fuerte en ATL clásica
 
-**Demostración en papel.** Probamos las caracterizaciones de $\langle\!\langle A\rangle\!\rangle G\varphi$ y $\langle\!\langle A\rangle\!\rangle(\varphi\,U\,\psi)$ desde la semántica de estrategias. Deducimos dos procedimientos sobre modelos finitos. [El mayor punto fijo de G está verificado en Lean](../../ATL/Game/Always.lean) por su ecuación de punto fijo y su propiedad de maximalidad. La prueba funciona también en espacios de estados infinitos. Para U y los procedimientos finitos, las demostraciones siguientes siguen en papel.
+**Demostración en papel.** Probamos las caracterizaciones de $\langle\!\langle A\rangle\!\rangle G\varphi$ y $\langle\!\langle A\rangle\!\rangle(\varphi\,U\,\psi)$ desde la semántica de estrategias. Deducimos dos procedimientos sobre modelos finitos. [El mayor punto fijo de G está verificado en Lean](../../ATL/Game/Always.lean) por su ecuación de punto fijo y su propiedad de maximalidad. La prueba funciona también en espacios de estados infinitos. [Lean verifica el menor punto fijo de U en los CGS finitos](../../ATL/Model/FiniteUntil.lean), caracterización que aparece en la traducción de ATL al cálculo µ alternante en la [prueba del teorema 6.1 de AHK](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=31).
 
 ## Hipótesis y operador de un paso
 
@@ -30,6 +30,8 @@ Construimos capas $L_0=T$, $L_{n+1}=K(L_n)$. Son crecientes porque $T\subseteq K
 2. **Desde fuera de $L$ fracasa cada estrategia candidata.** Fijemos $s\notin L$ y un perfil de la coalición $F$, incluso dependiente de toda la historia. Fuera de $L$ tampoco vale $T$. Mientras el estado $u$ esté fuera de $L$ y satisfaga $P$, la igualdad $K(L)=L$ implica $u\notin C(L)$. Por tanto la jugada prescrita por $F$ admite alguna extensión conjunta que deja el sucesor fuera de $L$. Iteramos con el historial acumulado; se puede fijar la primera extensión en el orden de los perfiles numerados. Si se alcanza un estado fuera de $P$, se prolonga legalmente el camino: ya ha fallado la guarda antes de alcanzar $T$. Si la construcción continúa siempre, el camino nunca alcanza $T$. En ambos casos hay un camino compatible con $F$ que incumple hasta fuerte. Esto prueba $W_U\subseteq L$.
 
 La última dirección construye un camino adverso **para cada estrategia fijada**. No requiere que la coalición complementaria disponga de una única estrategia pura que derrote simultáneamente a todas las estrategias de $A$.
+
+En Lean, [`reachUntil_induction` y `untilLayer_positional`](../../ATL/Game/Until.lean) demuestran la inclusión de la región ganadora en todo conjunto prefijo y construyen una estrategia posicional que garantiza la llegada en a lo sumo n pasos desde la capa n. Estos dos argumentos admiten espacios de estados arbitrarios. La finitud interviene en [`untilLayer_stable`](../../ATL/Model/FiniteUntil.lean): con q estados, un crecimiento estricto de la capa aumenta su cardinalidad y una igualdad entre capas consecutivas persiste. De ahí que la capa q ya sea fija. `satisfies_until_least` identifica esa región con la semántica y `satisfies_until_positional` da una misma estrategia para todos sus estados. El instante de llegada sigue dependiendo del camino. La implementación de un evaluador y su análisis de coste quedan abiertos.
 
 ## Cálculo finito y ejemplo reproducible a mano
 

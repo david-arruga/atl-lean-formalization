@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar la caracterización de U fuerte por el menor punto fijo en los CGS finitos clásicos.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar las leyes de un paso para coaliciones y comprobar sus hipótesis con un contraejemplo concurrente.
 
 ## Acuerdos de alcance
 
@@ -16,7 +16,7 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Lenguaje | [La sintaxis Lean](ATL/Formula.lean) recoge las producciones de AHK §3.1. [La satisfacción](ATL/Semantics.lean) interpreta X en el índice 1, G en todos los índices desde 0 y U con un testigo finito por camino y una guarda estrictamente anterior. Los tipos admiten la especialización a los conjuntos finitos de AHK. Para la diferencia de expresividad al añadir release bajo cuantificación estratégica, véase Laroussinie, Markey y Oreiby, teorema 4.3. |
 | Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
 | Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. En Lean, la equivalencia para todo predicado objetivo está verificada en `ATL.Game.strategic_next_iff_cpre`. `ATL.Model.satisfies_next_iff_cpre` aplica el resultado al conjunto de verdad de cualquier subfórmula. |
-| G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. [Lean verifica el mayor punto fijo de G](ATL/Game/Always.lean) mediante la ecuación de despliegue y la inclusión de todo conjunto posfijo. Quedan pendientes el menor punto fijo de U y las consecuencias algorítmicas. |
+| G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. [Lean verifica el mayor punto fijo de G](ATL/Game/Always.lean) mediante la ecuación de despliegue y la inclusión de todo conjunto posfijo. [Lean verifica el menor punto fijo de U en los CGS finitos](ATL/Model/FiniteUntil.lean), la estabilización de las capas a más tardar en la capa q y una estrategia posicional común a toda la región ganadora, con plazo q para q estados. La interpretación de este resultado como algoritmo ejecutable y el análisis de coste quedan pendientes. |
 | Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. [Lean verifica los dos casos extremos de CPre](ATL/Game/Basic.lean), para la coalición vacía y la total. Las demás leyes y la corrección deductiva siguen pendientes. |
 | Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y del [ejemplo del interruptor](ATL/Examples/Switch.lean). Comandos en el [README](README.md). |
 
@@ -24,7 +24,7 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 
 El bloque de sintaxis y satisfacción queda cerrado. Frente a `ATLForm` y `models` de Path1 (revisión `38522f90`), usamos las seis producciones de AHK y definimos X, G y U por estrategias. Las constantes primitivas de Path1 son una ampliación de esa gramática. X recupera la lectura local de Path1 mediante un teorema.
 
-Para U fuerte, demostrar en los modelos finitos de AHK que el conjunto ganador es el menor punto fijo de Y ↦ T ∪ (P ∩ CPre(Y)). Distinguir el testigo temporal por camino de una eventual cota uniforme. Una prueba por etapas debe indicar dónde usa la finitud y cómo el rango disminuye hasta alcanzar T. Las consecuencias algorítmicas vienen después.
+Para las coaliciones, demostrar la monotonía respecto a la inclusión de agentes y la superaditividad para coaliciones disjuntas. Elevar ambas leyes de CPre al lenguaje de fórmulas mediante la localidad de X. Formalizar el ejemplo concurrente que distingue impedir que el adversario garantice un resultado y poder garantizar el opuesto. La nota de leyes de coalición contiene los enunciados de partida.
 
 ## Cómo continuar en un chat nuevo
 

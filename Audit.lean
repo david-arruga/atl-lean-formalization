@@ -24,3 +24,9 @@ import ATL.Examples.Switch
 #print axioms ATL.Game.cpre_all_iff
 #print axioms ATL.Game.outcome_prepend
 #print axioms ATL.Model.satisfies_always_greatest
+
+#print axioms ATL.Game.reachUntil_induction
+#print axioms ATL.Game.untilLayer_positional
+#print axioms ATL.Game.untilLayer_stable
+#print axioms ATL.FiniteCGS.satisfies_until_least
+#print axioms ATL.FiniteCGS.satisfies_until_positional
