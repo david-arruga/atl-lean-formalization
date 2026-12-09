@@ -13,6 +13,9 @@ def imp (φ ψ : Formula Agent Atom) := disj (neg φ) ψ
 def equiv (φ ψ : Formula Agent Atom) := conj (imp φ ψ) (imp ψ φ)
 def truth (p : Atom) : Formula Agent Atom := disj (atom p) (neg (atom p))
 def falsity (p : Atom) : Formula Agent Atom := neg (truth p)
+/-- Eventuality as strong until with a tautological guard (Definition 4). -/
+def eventually (p : Atom) (A : Agent → Prop) (φ : Formula Agent Atom) := Formula.until A (truth p) φ
+
 def everywhere (φ : Formula Agent Atom) := always (fun _ => False) φ
 
 /-- Propositional evaluation treats atoms and whole modal subformulas as

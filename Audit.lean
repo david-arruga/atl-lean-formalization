@@ -53,3 +53,15 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Derivable.regular
 #print axioms ATL.Derivable.next_conj_left
 #print axioms ATL.Examples.MatchingBits.regularity_converse_not_derivable
+
+#print axioms ATL.Derivable.next_coalition_mono
+#print axioms ATL.Derivable.always_mono
+#print axioms ATL.Derivable.until_mono
+#print axioms ATL.Derivable.always_necessitate
+#print axioms ATL.Derivable.always_induction
+#print axioms ATL.Derivable.until_induction
+#print axioms ATL.Derivable.grand_maximality
+#print axioms ATL.Derivable.empty_maximality
+#print axioms ATL.FiniteSatisfiable.consistent
+#print axioms ATL.finiteCompleteness_iff_modelExistence
+#print axioms ATL.Derivable.disjoint_coalition_consistency
