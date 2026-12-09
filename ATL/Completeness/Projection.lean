@@ -6,7 +6,7 @@ propositional case splits suffices to keep it consistent with a full Γ-label. -
 namespace ATL.NormalForm.ExtendedClosure
 variable {n : Nat} {Atom : Type} {x : NormalForm (Fin n) Atom} {p : Atom}
 
-private theorem dual_generator {y : NormalForm (Fin n) Atom} (h : y ∈ x.generators) :
+theorem dual_generator {y : NormalForm (Fin n) Atom} (h : y ∈ x.generators) :
     y.dual ∈ x.generators := by
   apply (mem_generators ..).mpr
   rcases (mem_generators ..).mp h with h | ⟨A, φ, hh, B, b, rfl⟩

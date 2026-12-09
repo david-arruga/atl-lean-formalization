@@ -101,3 +101,17 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.NormalForm.ExtendedClosure.winning_negAlways
 #print axioms ATL.NormalForm.ExtendedClosure.eventuality_realization
 #print axioms ATL.NormalForm.ExtendedClosure.component_exists
+
+#print axioms ATL.FinalTree.empty_agenda_children
+#print axioms ATL.FinalTree.initial_exists
+#print axioms ATL.FinalTree.local_at
+#print axioms ATL.FinalTree.scheduled_on_play
+#print axioms ATL.FinalTree.realizes_until
+#print axioms ATL.FinalTree.realizes_negAlways
+#print axioms ATL.FinalTree.realizes_always
+#print axioms ATL.FinalTree.realizes_negUntil
+#print axioms ATL.FinalTree.enforces_of_wins
+#print axioms ATL.FinalTree.outcome_of_response
+#print axioms ATL.FinalTree.truth
+#print axioms ATL.FinalTree.tree_model_exists
+#print axioms ATL.FinalTree.countermodel_of_not_derivable

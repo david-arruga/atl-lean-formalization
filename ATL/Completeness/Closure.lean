@@ -146,6 +146,27 @@ theorem temporal_operand_mem_closure {x y z : NormalForm Agent Atom} (hy : y ∈
   · rw [dual_operands] at hz
     cases w <;> simp_all [continuation, temporalOperands] <;> cases step <;> contradiction
 
+/-- The immediate Boolean operands of a formula. -/
+def booleanOperands : NormalForm Agent Atom → List (NormalForm Agent Atom)
+  | .disj φ ψ | .conj φ ψ => [φ, ψ]
+  | _ => []
+
+private theorem boolean_sub {y z : NormalForm Agent Atom} (h : z ∈ y.booleanOperands) :
+    z ∈ y.subformulas := by
+  cases y <;> simp_all [booleanOperands, subformulas]
+  all_goals rcases h with rfl | rfl <;> simp [sub_self]
+
+theorem boolean_operand_mem_closure {x y z : NormalForm Agent Atom} (hy : y ∈ x.closure)
+    (hz : z ∈ y.booleanOperands) : z ∈ x.closure := by
+  obtain ⟨w, hw, h⟩ := List.mem_flatMap.mp hy
+  rcases (mem_block ..).mp h with rfl | rfl | step | ⟨v, step, rfl⟩
+  · exact (closure_closed x).sub z (sub_trans x hw (boolean_sub hz))
+  · have eq : w.dual.booleanOperands = w.booleanOperands.map dual := by cases w <;> rfl
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.mp (eq ▸ hz)
+    exact (closure_closed x).neg _ ((closure_closed x).sub _ (sub_trans x hw (boolean_sub hu)))
+  · cases w <;> simp_all [continuation] <;> cases step <;> contradiction
+  · cases w <;> simp_all [continuation] <;> cases step <;> contradiction
+
 theorem closure_length_le (x : NormalForm Agent Atom) : x.closure.length ≤ 4 * x.subformulas.length := by
   unfold closure
   induction x.subformulas with
