@@ -1,0 +1,6 @@
+name = "atl_formalization"
+version = "0.1.0"
+defaultTargets = ["ATL"]
+
+[[lean_lib]]
+name = "ATL"

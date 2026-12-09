@@ -1,11 +1,24 @@
-# atl-lean-formalization
+# ATL Lean Formalization
 
-Biblioteca en preparación para la ATL clásica de Alur, Henzinger y Kupferman. La revisión actual desarrolla la sintaxis, la semántica estratégica y las leyes de la lógica. Las notas siguientes contienen demostraciones en papel, pendientes de verificación Lean.
+Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. El primer resultado verificado establece la equivalencia entre garantizar un objetivo en el siguiente estado mediante una estrategia sobre historias y garantizarlo con una sola jugada inicial. La formulación cuantifica sobre cualquier predicado de estados. La semántica inductiva sobre fórmulas completas sigue pendiente.
 
-- [Localidad de X](docs/semantica/localidad-de-X.md)
-- [Puntos fijos de G y U](docs/semantica/puntos-fijos-G-U.md)
-- [Leyes de las coaliciones y corrección del cálculo deductivo](docs/semantica/leyes-de-coaliciones.md)
+| Tema | Evidencia |
+|---|---|
+| Juegos, jugadas de coalición y sucesores compatibles | [Definiciones y pruebas Lean](ATL/Game/Basic.lean) |
+| Estrategias, caminos compatibles y localidad de X | [Teorema Lean](ATL/Game/Next.lean) · [Enunciado y correspondencia con AHK §3.2](docs/semantica/localidad-de-X.md) |
+| Caracterizaciones de G y U | [Demostración en papel](docs/semantica/puntos-fijos-G-U.md) |
+| Leyes de coalición y corrección deductiva | [Demostración en papel](docs/semantica/leyes-de-coaliciones.md) |
 
-El model checking y la decisión de satisfacibilidad constituyen líneas posteriores de formalización. El ejemplo de cálculo finito ilustra la semántica de los puntos fijos.
+## Reproducir la verificación
+
+Con Lean y Lake en la versión fijada por `lean-toolchain`, ejecutar desde la raíz:
+
+```sh
+lake build
+lake env lean Audit.lean
+lake env leanchecker ATL.Game.Basic ATL.Game.Next
+```
+
+El paquete se importa con `import ATL`. La auditoría muestra la signatura de `ATL.Game.strategic_next_iff_cpre` y sus dependencias axiomáticas. En Lean 4.33.1 son `propext`, `Classical.choice` y `Quot.sound`.
 
 [Estado y punto de reanudación](ESTADO.md)

@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** examinar la completitud deductiva para fórmulas individuales y sus dependencias semánticas.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** conectar una sintaxis ATL y su semántica con el resultado verificado de X.
 
 ## Acuerdos de alcance
 
@@ -15,14 +15,14 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Clase de modelos | AHK §2.1 exige estados finitos. Goranko y van Drimmelen, observación 2, admiten estados infinitos para el despliegue en árbol y relacionan satisfacibilidad con el caso finito mediante la propiedad de modelo finito. |
 | Lenguaje | En la sintaxis original las modalidades estratégicas gobiernan X, G o U. Para la diferencia de expresividad al añadir release bajo cuantificación estratégica, véase Laroussinie, Markey y Oreiby, teorema 4.3. |
 | Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
-| Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. Pendiente de verificación Lean. |
+| Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. En Lean, la equivalencia para todo predicado objetivo está verificada en `ATL.Game.strategic_next_iff_cpre`. Su aplicación a la sintaxis completa queda pendiente. |
 | G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. Verificación Lean pendiente. |
 | Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. Pendiente de verificación Lean. |
-| Lean | Existe un prototipo local exploratorio con dos lemas sobre el predecesor controlable. Su compilación está pendiente. Las verificaciones efectuadas en los repositorios de tesis pertenecen exclusivamente a aquellos desarrollos. |
+| Lean | [Primer módulo](ATL/Game/Basic.lean) y [semántica de X](ATL/Game/Next.lean) compilados desde limpio con Lean 4.33.1. `lake env lean Audit.lean` y `lake env leanchecker ATL.Game.Basic ATL.Game.Next` completados. |
 
 ## Problema abierto para la siguiente sesión
 
-Reconstruir el mapa de la demostración de completitud para fórmulas individuales: consistencia sintáctica, realización de eventualidades, lema de verdad y paso al modelo finito. Precisar las dependencias con la semántica ya revisada. Antes de programar, mantener visible qué pasos están demostrados en el proyecto y cuáles proceden aún de la bibliografía.
+Comparar `ATLForm` y `models` de Path1 con la gramática y las cláusulas de AHK §§3.1–3.2. Usar lo que encaje para incorporar la valoración, la sintaxis y la satisfacción; instanciar el teorema de X con el conjunto de verdad de una subfórmula. Mantener las notas existentes de G, U y metateoría como referencias para su mecanización progresiva. Cada bloque debe enlazar fuente, significado humano y declaración Lean, indicando qué se compiló y con qué hipótesis.
 
 ## Cómo continuar en un chat nuevo
 
