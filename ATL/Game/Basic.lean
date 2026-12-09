@@ -49,6 +49,29 @@ theorem moveOutcome_nonempty (C : Agent → Prop) (s : State) (m : G.CoalitionMo
 def cpre (C : Agent → Prop) (target : State → Prop) (s : State) : Prop :=
   ∃ m : G.CoalitionMove C s, ∀ j, G.Compatible C s m j → target (G.next s j)
 
+/-- With no members, the coalition can guarantee precisely the targets satisfied
+by the successors of every joint action. -/
+theorem cpre_empty_iff (P : State → Prop) (s : State) :
+    G.cpre (fun _ => False) P s ↔ ∀ j, P (G.next s j) := by
+  constructor
+  · rintro ⟨_, hm⟩ j
+    exact hm j (fun _ ha => ha.elim)
+  · intro h
+    exact ⟨fun _ ha => ha.elim, fun j _ => h j⟩
+
+/-- With every agent in the coalition, a joint action suffices to force its
+single successor. -/
+theorem cpre_all_iff (P : State → Prop) (s : State) :
+    G.cpre (fun _ => True) P s ↔ ∃ j, P (G.next s j) := by
+  constructor
+  · rintro ⟨m, hm⟩
+    exact ⟨fun a => m a trivial, hm _ (fun _ _ => rfl)⟩
+  · rintro ⟨j, hj⟩
+    refine ⟨fun a _ => j a, ?_⟩
+    intro k hk
+    have heq : k = j := funext (fun a => hk a trivial)
+    exact heq.symm ▸ hj
+
 /-- Broadening the target preserves a coalition's ability to force it. -/
 theorem cpre_mono (C : Agent → Prop) {P Q : State → Prop}
     (h : ∀ t, P t → Q t) {s : State} (hs : G.cpre C P s) : G.cpre C Q s := by

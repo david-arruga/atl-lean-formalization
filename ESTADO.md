@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar la caracterización de G por el mayor punto fijo del predecesor controlable.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar la caracterización de U fuerte por el menor punto fijo en los CGS finitos clásicos.
 
 ## Acuerdos de alcance
 
@@ -12,19 +12,19 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 
 | Tema | Estado y evidencia |
 |---|---|
-| Clase de modelos | AHK §2.1 exige estados finitos. Goranko y van Drimmelen, observación 2, admiten estados infinitos para el despliegue en árbol y relacionan satisfacibilidad con el caso finito mediante la propiedad de modelo finito. |
+| Clase de modelos | [FiniteCGS](ATL/Model/FiniteCGS.lean) representa la tupla finita de AHK §2.1 mediante índices `Fin` y da su interpretación `toModel`. Goranko y van Drimmelen, observación 2, admiten estados infinitos para el despliegue en árbol y relacionan satisfacibilidad con el caso finito mediante la propiedad de modelo finito. |
 | Lenguaje | [La sintaxis Lean](ATL/Formula.lean) recoge las producciones de AHK §3.1. [La satisfacción](ATL/Semantics.lean) interpreta X en el índice 1, G en todos los índices desde 0 y U con un testigo finito por camino y una guarda estrictamente anterior. Los tipos admiten la especialización a los conjuntos finitos de AHK. Para la diferencia de expresividad al añadir release bajo cuantificación estratégica, véase Laroussinie, Markey y Oreiby, teorema 4.3. |
 | Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
 | Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. En Lean, la equivalencia para todo predicado objetivo está verificada en `ATL.Game.strategic_next_iff_cpre`. `ATL.Model.satisfies_next_iff_cpre` aplica el resultado al conjunto de verdad de cualquier subfórmula. |
-| G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. Las cláusulas semánticas y los casos iniciales están formalizados. La caracterización por puntos fijos y las consecuencias algorítmicas quedan pendientes. |
-| Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. Pendiente de verificación Lean. |
+| G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. [Lean verifica el mayor punto fijo de G](ATL/Game/Always.lean) mediante la ecuación de despliegue y la inclusión de todo conjunto posfijo. Quedan pendientes el menor punto fijo de U y las consecuencias algorítmicas. |
+| Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. [Lean verifica los dos casos extremos de CPre](ATL/Game/Basic.lean), para la coalición vacía y la total. Las demás leyes y la corrección deductiva siguen pendientes. |
 | Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y del [ejemplo del interruptor](ATL/Examples/Switch.lean). Comandos en el [README](README.md). |
 
 ## Problema abierto para la siguiente sesión
 
 El bloque de sintaxis y satisfacción queda cerrado. Frente a `ATLForm` y `models` de Path1 (revisión `38522f90`), usamos las seis producciones de AHK y definimos X, G y U por estrategias. Las constantes primitivas de Path1 son una ampliación de esa gramática. X recupera la lectura local de Path1 mediante un teorema.
 
-El siguiente resultado es la caracterización de G. Para un objetivo P, demostrar que los estados desde los que la coalición puede mantener P forman el mayor punto fijo de Y ↦ P ∩ CPre(Y). Examinar por separado la construcción de una estrategia a partir de un conjunto invariante y la restricción de una estrategia ganadora después del primer paso. La prueba en papel está enlazada arriba.
+Para U fuerte, demostrar en los modelos finitos de AHK que el conjunto ganador es el menor punto fijo de Y ↦ T ∪ (P ∩ CPre(Y)). Distinguir el testigo temporal por camino de una eventual cota uniforme. Una prueba por etapas debe indicar dónde usa la finitud y cómo el rango disminuye hasta alcanzar T. Las consecuencias algorítmicas vienen después.
 
 ## Cómo continuar en un chat nuevo
 

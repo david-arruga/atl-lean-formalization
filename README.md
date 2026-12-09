@@ -1,15 +1,22 @@
 # ATL Lean Formalization
 
-Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. El paquete define la gramática de ATL y su relación de satisfacción sobre juegos concurrentes con valoración. La localidad de X está demostrada para cualquier fórmula, incluidas las que contienen modalidades estratégicas anidadas.
+Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. El paquete define la gramática de ATL y su relación de satisfacción sobre juegos concurrentes con valoración. Están demostradas la localidad de X y la caracterización de G por el mayor punto fijo, incluso cuando sus operandos contienen modalidades estratégicas anidadas.
 
 | Tema | Evidencia |
 |---|---|
+| CGS finito de AHK §2.1 | [Tabla de acciones, transición, valoración y conversión a modelo](ATL/Model/FiniteCGS.lean) |
 | Juegos, jugadas de coalición y sucesores compatibles | [Definiciones y pruebas Lean](ATL/Game/Basic.lean) |
 | Estrategias, caminos compatibles y localidad de X | [Teorema Lean](ATL/Game/Next.lean) · [Enunciado y correspondencia con AHK §3.2](docs/semantica/localidad-de-X.md) |
 | Fórmulas y satisfacción para átomos, ¬, ∨, X, G y U | [Gramática](ATL/Formula.lean) · [Cláusulas y primeros teoremas](ATL/Semantics.lean) · [AHK, §§3.1–3.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=14) |
 | Ejemplo de dos estados | [Un interruptor controlado por un agente](ATL/Examples/Switch.lean) |
-| Caracterizaciones de G y U | [Demostración en papel](docs/semantica/puntos-fijos-G-U.md) |
+| Caracterizaciones de G y U | [Mayor punto fijo de G en Lean](ATL/Game/Always.lean) · [Pruebas en papel de G y U](docs/semantica/puntos-fijos-G-U.md) |
 | Leyes de coalición y corrección deductiva | [Demostración en papel](docs/semantica/leyes-de-coaliciones.md) |
+
+## Cómo se representa un juego
+
+Un jugador es un elemento `a : Agent`. Una coalición es un subconjunto de jugadores, representado por su condición de pertenencia `C : Agent → Prop`. En el estado `s`, el agente elige un elemento de `Action s a`. Una jugada de la coalición proporciona una elección para cada miembro. Un perfil completo proporciona una elección para cada agente y determina un único sucesor por `next`. La valoración `label s p` indica si la proposición atómica `p` es verdadera en `s`.
+
+Para trabajar con la definición finita del artículo se usa `FiniteCGS k q p`, con `k` jugadores, `q` estados y `p` proposiciones. Sus campos exigen al menos un jugador y al menos una acción legal en cada par estado–jugador. `toModel` conserva la tabla de transición y la valoración, de modo que se pueden aplicar directamente la semántica y los teoremas del paquete. [Definición original, §2.1](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=6)
 
 ## Reproducir la verificación
 
@@ -18,7 +25,7 @@ Con Lean y Lake en la versión fijada por `lean-toolchain`, ejecutar desde la ra
 ```sh
 lake build
 lake env lean Audit.lean
-lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Examples.Switch ATL
+lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Model.FiniteCGS ATL.Examples.Switch ATL
 ```
 
 El paquete se importa con `import ATL`. `Audit.lean` muestra la signatura de la relación de satisfacción y las dependencias axiomáticas de los teoremas y del ejemplo.

@@ -18,3 +18,9 @@ import ATL.Examples.Switch
 #print axioms ATL.Examples.Switch.player_next_on
 #print axioms ATL.Examples.Switch.nobody_cannot_force_until_on
 #print axioms ATL.Examples.Switch.player_always_off
+
+#check ATL.FiniteCGS.toModel
+#print axioms ATL.Game.cpre_empty_iff
+#print axioms ATL.Game.cpre_all_iff
+#print axioms ATL.Game.outcome_prepend
+#print axioms ATL.Model.satisfies_always_greatest

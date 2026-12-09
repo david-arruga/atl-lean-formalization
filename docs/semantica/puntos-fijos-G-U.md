@@ -1,6 +1,6 @@
 # Seguridad y hasta fuerte en ATL clásica
 
-**Demostración en papel.** Probamos las caracterizaciones de $\langle\!\langle A\rangle\!\rangle G\varphi$ y $\langle\!\langle A\rangle\!\rangle(\varphi\,U\,\psi)$ desde la semántica de estrategias. Deducimos dos procedimientos sobre modelos finitos. La formalización en Lean queda pendiente.
+**Demostración en papel.** Probamos las caracterizaciones de $\langle\!\langle A\rangle\!\rangle G\varphi$ y $\langle\!\langle A\rangle\!\rangle(\varphi\,U\,\psi)$ desde la semántica de estrategias. Deducimos dos procedimientos sobre modelos finitos. [El mayor punto fijo de G está verificado en Lean](../../ATL/Game/Always.lean) por su ecuación de punto fijo y su propiedad de maximalidad. La prueba funciona también en espacios de estados infinitos. Para U y los procedimientos finitos, las demostraciones siguientes siguen en papel.
 
 ## Hipótesis y operador de un paso
 
