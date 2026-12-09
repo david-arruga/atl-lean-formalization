@@ -88,3 +88,16 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.NormalForm.ExtendedClosure.valuation_of_maximal
 #print axioms ATL.NormalForm.ExtendedClosure.mem_description_iff
 #print axioms ATL.NormalForm.ExtendedClosure.characteristic_formula
+
+#print axioms ATL.LabelledTree.outcome_length_le_height
+#print axioms ATL.LabelledTree.response_step
+#print axioms ATL.LabelledTree.untilOn_iff_prefix
+#print axioms ATL.LabelledTree.blocksUntil_iff
+#print axioms ATL.LabelledTree.realizes_until_fork
+#print axioms ATL.LabelledTree.realizes_negAlways_fork
+#print axioms ATL.NormalForm.ExtendedClosure.successors_with_request
+#print axioms ATL.NormalForm.ExtendedClosure.project_context
+#print axioms ATL.NormalForm.ExtendedClosure.winning_until
+#print axioms ATL.NormalForm.ExtendedClosure.winning_negAlways
+#print axioms ATL.NormalForm.ExtendedClosure.eventuality_realization
+#print axioms ATL.NormalForm.ExtendedClosure.component_exists

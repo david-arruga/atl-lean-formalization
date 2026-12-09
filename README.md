@@ -17,6 +17,7 @@ Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. E
 | Etiquetas del modelo | [Cumplimiento de eventualidades y condiciones de sucesión de un nodo](ATL/Completeness/LocalConditions.lean) |
 | Árbol consistente de un paso | [Existencia a partir de la etiqueta raíz, lema 33](ATL/Completeness/LocalTree.lean) · [Consistencia de las etiquetas hijas](ATL/Completeness/Successors.lean) · [Perfiles y grado de ramificación](ATL/Completeness/MoveTable.lean) |
 | Etiquetas maximales y lema 35 | [Extensión consistente y finitud de Γ](ATL/Completeness/MaximalLabels.lean) · [Fórmula característica de cualquier subconjunto de Γ](ATL/Completeness/Characteristic.lean) |
+| Realización en árboles finitos | [Estrategias, coestrategias y cuatro condiciones de realización, definición 34](ATL/Completeness/Realization.lean) · [Realización de U positivo y G negado y componentes del modelo, §§4.4–4.5](ATL/Completeness/Eventualities.lean) |
 
 ## Cómo se representa un juego
 
@@ -31,7 +32,7 @@ Con Lean y Lake en la versión fijada por `lean-toolchain`, ejecutar desde la ra
 ```sh
 lake build
 lake env lean Audit.lean
-lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Game.Until ATL.Game.Coalition ATL.Game.Reachability ATL.Model.FiniteCGS ATL.Model.FiniteUntil ATL.Deduction.Calculus ATL.Deduction.Soundness ATL.Deduction.Derived ATL.Deduction.Consistency ATL.Completeness.NormalForm ATL.Completeness.Closure ATL.Completeness.ExtendedClosure ATL.Completeness.LocalConditions ATL.Completeness.LocalLabels ATL.Completeness.MoveTable ATL.Completeness.Successors ATL.Completeness.LocalTree ATL.Completeness.MaximalLabels ATL.Completeness.Characteristic ATL.Examples.Switch ATL.Examples.MatchingBits ATL
+lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Game.Until ATL.Game.Coalition ATL.Game.Reachability ATL.Model.FiniteCGS ATL.Model.FiniteUntil ATL.Deduction.Calculus ATL.Deduction.Soundness ATL.Deduction.Derived ATL.Deduction.Consistency ATL.Completeness.NormalForm ATL.Completeness.Closure ATL.Completeness.ExtendedClosure ATL.Completeness.LocalConditions ATL.Completeness.LocalLabels ATL.Completeness.MoveTable ATL.Completeness.Successors ATL.Completeness.LocalTree ATL.Completeness.MaximalLabels ATL.Completeness.Characteristic ATL.Completeness.FiniteTree ATL.Completeness.Realization ATL.Completeness.RealizationTrees ATL.Completeness.LabelledSuccessors ATL.Completeness.Projection ATL.Completeness.Eventualities ATL.Examples.Switch ATL.Examples.MatchingBits ATL
 ```
 
 El paquete se importa con `import ATL`. `Audit.lean` muestra la signatura de la relación de satisfacción y las dependencias axiomáticas de los teoremas y de los ejemplos.

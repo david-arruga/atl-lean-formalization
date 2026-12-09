@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la realización de eventualidades en árboles finitos (definición 34 y lemas 36–37 de Goranko y van Drimmelen).
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** ensamblar el árbol final y demostrar la realización desde sus nodos (definición 40 y lemas 41–42 de Goranko y van Drimmelen).
 
 ## Acuerdos de alcance
 
@@ -23,6 +23,7 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Etiquetas locales | [LocalConditions](ATL/Completeness/LocalConditions.lean) especifica las dos cláusulas de la definición 32 por perfil de movimientos y verifica que las etiquetas dadas por la satisfacción las cumplen. `fulfilment` distingue la meta de U positivo y la guarda negada de G negativo (definición 21). |
 | Árbol de un paso | [Lema 33](ATL/Completeness/LocalTree.lean). De una raíz sintácticamente consistente se obtienen etiquetas consistentes para cada perfil y se demuestran las dos obligaciones de X. Con `n` agentes y `k > 0` acciones por agente, las funciones `childIndex` y `profileOfIndex` identifican los hijos con `Fin (k ^ n)` en ambas direcciones. |
 | Etiquetas maximales y lema 35 | [Γ y extensión de etiquetas](ATL/Completeness/MaximalLabels.lean). La consistencia se expresa en el cálculo de Hilbert y la maximalidad por inclusión dentro de la clausura extendida. [Fórmula característica](ATL/Completeness/Characteristic.lean). La conjunción de una etiqueta maximal la distingue de todas las demás. La disyunción de esas conjunciones para un subconjunto Y de Γ pertenece exactamente a las etiquetas de Y. Los casos vacío y universal están incluidos. |
+| Realización de eventualidades | [Definición 34](ATL/Completeness/Realization.lean) sobre caminos completos hasta una hoja. [Lemas 36–37](ATL/Completeness/Eventualities.lean) para ambas eventualidades, con etiquetas en Γ. El teorema `component_exists` proporciona los componentes finitos de la definición 38 y el lema 39, cada uno con al menos un nivel de sucesores. |
 | Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y de ambos módulos de ejemplos. Comandos en el [README](README.md). |
 
 ## Problema abierto para la siguiente sesión
@@ -33,7 +34,11 @@ El lema 33 admite una lista finita en forma normal. La cota cuenta sus entradas 
 
 La extensión de una etiqueta normal consistente a Γ conserva cada entrada que pertenece a cl⁺ de la fórmula de referencia (`extend_normal_label`). El lema 35 produce una clase de la clausura extendida. La fórmula ATL concreta se obtiene con `ExtendedClosure.formula`. La prueba de `valuation_of_maximal` usa una asignación proposicional para leer la pertenencia a la etiqueta. La interpretación de los operadores estratégicos en un CGS requiere el posterior lema de verdad.
 
-El siguiente bloque comienza por la definición 34. En un árbol finito hay que precisar qué significa realizar U positivo mediante una estrategia y G negado mediante una respuesta a las jugadas de la coalición. Para los lemas 36–37 habrá que relacionar las fórmulas características de Γ con las reglas de inducción del cálculo y componer los árboles locales hasta que se alcance el objetivo. Después quedarán la construcción del modelo, el lema de verdad y la obtención de un CGS finito.
+En los lemas 36–37, la fórmula característica designa las raíces que admiten un árbol donde se realiza efectivamente la eventualidad. En cada hijo seleccionado se puede por tanto obtener un árbol y una estrategia o coestrategia que ya la realizan. La proyección de un antecedente sobre Γ conserva su consistencia conjunta con toda la etiqueta maximal, incluso cuando contiene un X auxiliar externo a la clausura. [Proyección](ATL/Completeness/Projection.lean) · [Sucesores en Γ](ATL/Completeness/LabelledSuccessors.lean) · [Composición de testigos](ATL/Completeness/RealizationTrees.lean)
+
+El número de acciones por agente es uno más que el número de fórmulas sintácticas distintas de cl⁺ con X en la cabeza, contando ambos signos. Todos los componentes del mismo problema usan esta cota. Una etiqueta en Γ contiene clases de la clausura extendida. Para consultar las exigencias temporales y sus operandos se usa `displays`, que comprueba la pertenencia de su clase a la etiqueta para un miembro de cl⁺. La negación normalizada de la guarda de G y los operandos de U que se necesitan en estas consultas pertenecen a la clausura.
+
+El siguiente bloque es la definición 40. Hay que enraizar la construcción en una etiqueta que contenga la fórmula consistente, adjuntar componentes a cada hoja y recorrer las eventualidades por turnos. Si la lista de eventualidades está vacía, `maximal_successors` proporciona una capa ordinaria. `component_exists` garantiza crecimiento incluso cuando la eventualidad ya está cumplida en la raíz y proporciona un árbol simple cuando está ausente. Quedan la realización global de eventualidades e invariantes (lemas 41–42), la correspondencia con la satisfacción en el modelo (lema 43) y la obtención de un CGS finito.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

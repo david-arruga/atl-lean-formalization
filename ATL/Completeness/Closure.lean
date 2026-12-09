@@ -79,6 +79,73 @@ theorem closure_least {root : NormalForm Agent Atom} {S : NormalForm Agent Atom 
   · exact hS.step _ _ start h
   · exact hS.neg _ (hS.step _ _ start h)
 
+private theorem sub_self (x : NormalForm Agent Atom) : x ∈ x.subformulas := by
+  cases x <;> simp [subformulas]
+
+private theorem sub_trans {y z : NormalForm Agent Atom} (x : NormalForm Agent Atom)
+    (hy : y ∈ x.subformulas) (hz : z ∈ y.subformulas) : z ∈ x.subformulas := by
+  induction x with
+  | atom => simp only [subformulas, List.mem_singleton] at hy; subst y; exact hz
+  | next | always =>
+    simp only [subformulas, List.mem_cons] at hy ⊢
+    grind [subformulas]
+  | conj | disj | «until» =>
+    simp only [subformulas, List.mem_cons, List.mem_append] at hy ⊢
+    grind [subformulas]
+
+private theorem next_sub_operand {b A φ} (x : NormalForm Agent Atom)
+    (h : next b A φ ∈ x.subformulas) : φ ∈ x.subformulas :=
+  sub_trans x h (by simp [subformulas, sub_self])
+
+/-- An X-head in the closure brings its operand into the same closure,
+including heads introduced by temporal continuation or normalized negation. -/
+theorem next_operand_mem_closure {x : NormalForm Agent Atom} {b A φ}
+    (h : next b A φ ∈ x.closure) : φ ∈ x.closure := by
+  obtain ⟨w, hw, h⟩ := List.mem_flatMap.mp h
+  have mem := (closure_closed x).sub w hw
+  rcases (mem_block ..).mp h with eq | eq | step | ⟨z, step, eq⟩
+  · exact (closure_closed x).sub φ (next_sub_operand x (eq.symm ▸ hw))
+  · cases w <;> simp_all [dual]
+    case next => exact (closure_closed x).sub _ (next_sub_operand x hw)
+  · cases w with
+    | always c B y | «until» c B y _ =>
+      cases c <;> cases step
+      · exact mem
+      · exact (closure_closed x).neg _ mem
+    | _ => contradiction
+  · cases w with
+    | always c B y | «until» c B y _ =>
+      cases c <;> cases step <;> cases eq
+      · exact mem
+      · exact (closure_closed x).neg _ mem
+    | _ => contradiction
+
+/-- Operands of extended temporal heads. Changing their outer sign leaves
+the operands themselves unchanged. -/
+def temporalOperands : NormalForm Agent Atom → List (NormalForm Agent Atom)
+  | .always _ _ φ => [φ]
+  | .until _ _ φ ψ => [φ, ψ]
+  | _ => []
+
+private theorem temporal_sub {y z : NormalForm Agent Atom} (h : z ∈ y.temporalOperands) :
+    z ∈ y.subformulas := by
+  cases y <;> simp_all [temporalOperands, subformulas, sub_self]
+  rcases h with rfl | rfl <;> simp [sub_self]
+
+private theorem dual_operands (y : NormalForm Agent Atom) : y.dual.temporalOperands = y.temporalOperands := by
+  cases y <;> rfl
+
+theorem temporal_operand_mem_closure {x y z : NormalForm Agent Atom} (hy : y ∈ x.closure)
+    (hz : z ∈ y.temporalOperands) : z ∈ x.closure := by
+  obtain ⟨w, hw, h⟩ := List.mem_flatMap.mp hy
+  rcases (mem_block ..).mp h with rfl | rfl | step | ⟨v, step, rfl⟩
+  · exact (closure_closed x).sub z (sub_trans x hw (temporal_sub hz))
+  · rw [dual_operands] at hz
+    exact (closure_closed x).sub z (sub_trans x hw (temporal_sub hz))
+  · cases w <;> simp_all [continuation, temporalOperands] <;> cases step <;> contradiction
+  · rw [dual_operands] at hz
+    cases w <;> simp_all [continuation, temporalOperands] <;> cases step <;> contradiction
+
 theorem closure_length_le (x : NormalForm Agent Atom) : x.closure.length ≤ 4 * x.subformulas.length := by
   unfold closure
   induction x.subformulas with

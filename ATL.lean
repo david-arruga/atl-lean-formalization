@@ -5,5 +5,4 @@ import ATL.Game.Reachability
 import ATL.Deduction.Soundness
 import ATL.Deduction.Derived
 import ATL.Deduction.Consistency
-import ATL.Completeness.Characteristic
-import ATL.Completeness.LocalTree
+import ATL.Completeness.Eventualities
