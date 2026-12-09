@@ -1,5 +1,4 @@
-import ATL.Game.Coalition
-import ATL.Model.FiniteCGS
+import ATL.Deduction.Soundness
 
 /-!
 The two simultaneous choices from AHK (2002), §3.2, p. 686.
@@ -58,5 +57,12 @@ theorem regularity_converse_fails :
     ¬ ((¬ game.toModel.Satisfies (.next (fun a => ¬ first a) (.neg equalBits)) 0) →
       game.toModel.Satisfies (.next first equalBits) 0) :=
   fun converse => first_cannot_force_match (converse second_cannot_force_mismatch)
+
+/-- Soundness turns the finite countermodel into a syntactic
+non-derivability theorem over the signature with two players and one atom. -/
+theorem regularity_converse_not_derivable :
+    ¬ Derivable 0 (.imp (.neg (.next (fun a => ¬ first a) (.neg equalBits))) (.next first equalBits)) := by
+  intro derivation
+  exact regularity_converse_fails ((game.toModel.satisfies_imp ..).mp (derivation.sound game 0))
 
 end ATL.Examples.MatchingBits

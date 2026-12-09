@@ -47,3 +47,9 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.satisfies_empty_always_iff_reachable
 #print axioms ATL.Game.safe_of_reachable_invariant
 #print axioms ATL.Game.reachUntil_induction_reachable
+
+#check ATL.Derivable.sound
+#print axioms ATL.Derivable.sound
+#print axioms ATL.Derivable.regular
+#print axioms ATL.Derivable.next_conj_left
+#print axioms ATL.Examples.MatchingBits.regularity_converse_not_derivable

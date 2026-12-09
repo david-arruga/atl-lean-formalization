@@ -11,6 +11,7 @@ Biblioteca independiente de Lean 4 para la ATL de Alur, Henzinger y Kupferman. E
 | Ejemplos y contraejemplos | [Interruptor de un agente](ATL/Examples/Switch.lean) · [Dos bits elegidos simultáneamente](ATL/Examples/MatchingBits.lean) |
 | Caracterizaciones de G y U | [Mayor punto fijo de G](ATL/Game/Always.lean) · [Menor punto fijo de U, estrategia posicional y cota temporal](ATL/Model/FiniteUntil.lean) · [Pruebas en papel de G y U](docs/semantica/puntos-fijos-G-U.md) |
 | Leyes de coalición y estados alcanzables | [Leyes de un paso](ATL/Game/Coalition.lean) · [Modalidad universal y principios locales](ATL/Game/Reachability.lean) · [Relación con el cálculo deductivo](docs/semantica/leyes-de-coaliciones.md) |
+| Cálculo de Goranko y van Drimmelen | [Esquemas y reglas](ATL/Deduction/Calculus.lean) · [Corrección sobre CGS finitos](ATL/Deduction/Soundness.lean) · [Derivaciones de leyes de coalición](ATL/Deduction/Derived.lean) |
 
 ## Cómo se representa un juego
 
@@ -25,7 +26,7 @@ Con Lean y Lake en la versión fijada por `lean-toolchain`, ejecutar desde la ra
 ```sh
 lake build
 lake env lean Audit.lean
-lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Game.Until ATL.Game.Coalition ATL.Game.Reachability ATL.Model.FiniteCGS ATL.Model.FiniteUntil ATL.Examples.Switch ATL.Examples.MatchingBits ATL
+lake env leanchecker ATL.Game.Basic ATL.Game.Next ATL.Formula ATL.Semantics ATL.Game.Always ATL.Game.Until ATL.Game.Coalition ATL.Game.Reachability ATL.Model.FiniteCGS ATL.Model.FiniteUntil ATL.Deduction.Calculus ATL.Deduction.Soundness ATL.Deduction.Derived ATL.Examples.Switch ATL.Examples.MatchingBits ATL
 ```
 
 El paquete se importa con `import ATL`. `Audit.lean` muestra la signatura de la relación de satisfacción y las dependencias axiomáticas de los teoremas y de los ejemplos.
