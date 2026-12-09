@@ -81,3 +81,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.MoveTable.reply
 #print axioms ATL.OneStep.child_consistent
 #print axioms ATL.OneStep.locally_consistent_tree
+
+#print axioms ATL.NormalForm.ExtendedClosure.extend
+#print axioms ATL.NormalForm.ExtendedClosure.extend_normal_label
+#print axioms ATL.NormalForm.ExtendedClosure.gamma_finite
+#print axioms ATL.NormalForm.ExtendedClosure.valuation_of_maximal
+#print axioms ATL.NormalForm.ExtendedClosure.mem_description_iff
+#print axioms ATL.NormalForm.ExtendedClosure.characteristic_formula

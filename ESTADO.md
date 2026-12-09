@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar las etiquetas maximales sobre la clausura extendida y el lema de la fórmula característica (lema 35 de Goranko y van Drimmelen).
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la realización de eventualidades en árboles finitos (definición 34 y lemas 36–37 de Goranko y van Drimmelen).
 
 ## Acuerdos de alcance
 
@@ -22,6 +22,7 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Forma normal y clausuras | Verificadas la proposición 30 y las definiciones 23–24. La clausura ordinaria es mínima y su lista tiene a lo sumo cuatro entradas por nodo sintáctico. La extendida agrupa las combinaciones positivas de cl⁺ por equivalencia tautológica de las fórmulas interpretadas. Lean prueba la existencia de una lista finita que cubre las clases mediante elección clásica. |
 | Etiquetas locales | [LocalConditions](ATL/Completeness/LocalConditions.lean) especifica las dos cláusulas de la definición 32 por perfil de movimientos y verifica que las etiquetas dadas por la satisfacción las cumplen. `fulfilment` distingue la meta de U positivo y la guarda negada de G negativo (definición 21). |
 | Árbol de un paso | [Lema 33](ATL/Completeness/LocalTree.lean). De una raíz sintácticamente consistente se obtienen etiquetas consistentes para cada perfil y se demuestran las dos obligaciones de X. Con `n` agentes y `k > 0` acciones por agente, las funciones `childIndex` y `profileOfIndex` identifican los hijos con `Fin (k ^ n)` en ambas direcciones. |
+| Etiquetas maximales y lema 35 | [Γ y extensión de etiquetas](ATL/Completeness/MaximalLabels.lean). La consistencia se expresa en el cálculo de Hilbert y la maximalidad por inclusión dentro de la clausura extendida. [Fórmula característica](ATL/Completeness/Characteristic.lean). La conjunción de una etiqueta maximal la distingue de todas las demás. La disyunción de esas conjunciones para un subconjunto Y de Γ pertenece exactamente a las etiquetas de Y. Los casos vacío y universal están incluidos. |
 | Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y de ambos módulos de ejemplos. Comandos en el [README](README.md). |
 
 ## Problema abierto para la siguiente sesión
@@ -30,7 +31,9 @@ El bloque de sintaxis y satisfacción queda cerrado. Frente a `ATLForm` y `model
 
 El lema 33 admite una lista finita en forma normal. La cota cuenta sus entradas con X como operador principal. Una lista sin repeticiones da la cardinalidad del conjunto de la fuente. Si no hay exigencias de X, basta una acción por agente. La raíz conserva su etiqueta original. Internamente, una exigencia negativa de la coalición total aporta el objetivo dual en todos los hijos. Para las demás exigencias negativas hay un agente externo que puede ajustar la suma modular después de fijar la jugada de la coalición. La acción que codifica el residuo `r` es `m + r`, donde `m` es el número de peticiones positivas tras la normalización.
 
-El siguiente bloque es construir la familia finita Γ de etiquetas maximales consistentes sobre la clausura extendida, respetando la equivalencia tautológica usada en Lean. El lema 35 exige que para cada subconjunto Y de Γ exista una fórmula que pertenezca exactamente a las etiquetas de Y, incluidos Y vacío e Y igual a Γ. Esto prepara la realización en árboles finitos de U positivo y G negado (definición 34 y lemas 36–37). La identificación entre etiquetas y verdad y la obtención de un CGS finito siguen pendientes.
+La extensión de una etiqueta normal consistente a Γ conserva cada entrada que pertenece a cl⁺ de la fórmula de referencia (`extend_normal_label`). El lema 35 produce una clase de la clausura extendida. La fórmula ATL concreta se obtiene con `ExtendedClosure.formula`. La prueba de `valuation_of_maximal` usa una asignación proposicional para leer la pertenencia a la etiqueta. La interpretación de los operadores estratégicos en un CGS requiere el posterior lema de verdad.
+
+El siguiente bloque comienza por la definición 34. En un árbol finito hay que precisar qué significa realizar U positivo mediante una estrategia y G negado mediante una respuesta a las jugadas de la coalición. Para los lemas 36–37 habrá que relacionar las fórmulas características de Γ con las reglas de inducción del cálculo y componer los árboles locales hasta que se alcance el objetivo. Después quedarán la construcción del modelo, el lema de verdad y la obtención de un CGS finito.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 
