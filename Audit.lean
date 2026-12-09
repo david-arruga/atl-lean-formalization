@@ -115,3 +115,14 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.FinalTree.truth
 #print axioms ATL.FinalTree.tree_model_exists
 #print axioms ATL.FinalTree.countermodel_of_not_derivable
+
+#print axioms ATL.Game.reachUntil_unfold
+#print axioms ATL.Derivable.sound_model
+#print axioms ATL.Model.satisfies_of_transition_relation
+#print axioms ATL.FinalTree.Folded.transition_state
+#print axioms ATL.FinalTree.Folded.satisfies_state
+#print axioms ATL.FinalTree.Folded.finite_model_of_satisfies
+#print axioms ATL.finiteSatisfiable_of_satisfies
+#print axioms ATL.finiteSatisfiable_iff_consistent
+#print axioms ATL.finiteValid_iff_derivable
+#print axioms ATL.finite_countermodel_of_not_derivable

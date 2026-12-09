@@ -66,6 +66,62 @@ theorem reachUntil_induction (C : Agent → Prop) (P T Y : State → Prop)
     | succ i ih => exact (steps i).2 (ih (by omega)) (guards i (by omega))
   exact avoid n (Nat.le_refl _) (closed _ (.inl target))
 
+private theorem past_succ_tail (path : Nat → State) (i : Nat) :
+    past path (i+1) = path 0 :: past (fun j => path (j+1)) i := by
+  induction i with
+  | zero => rfl
+  | succ i ih => change past path (i+1) ++ [_] = _; rw [ih]; rfl
+
+private theorem past_first (path : Nat → State) (i : Nat) :
+    (past path i).head?.getD (path i) = path 0 := by
+  cases i with
+  | zero => rfl
+  | succ => rw [past_succ_tail]; rfl
+
+/-- Prefix a winning continuation chosen from the observed first successor.
+The witness time remains path-dependent on an arbitrary state space. -/
+private theorem reachUntil_of_step (C : Agent → Prop) (P T : State → Prop) {s}
+    (h : G.untilStep C P T (G.reachUntil C P T) s) : G.reachUntil C P T s := by
+  classical
+  let defaultMove (v : State) : G.CoalitionMove C v := fun a _ => Classical.choice (G.actionNonempty v a)
+  rcases h with hit | ⟨guard, m, next⟩
+  · exact ⟨fun _ => defaultMove, fun _ out => ⟨0, out.1 ▸ hit, by simp⟩⟩
+  let cont (v : State) : G.Strategy C :=
+    if win : G.reachUntil C P T v then win.choose else fun _ => defaultMove
+  let F : G.Strategy C := fun hist v =>
+    match hist with
+    | [] => if eq : s = v then eq ▸ m else defaultMove v
+    | _ :: xs => cont (xs.head?.getD v) xs v
+  refine ⟨F, fun path out => ?_⟩
+  have first := G.outcome_first out
+  have rootMove : F [] s = m := by simp [F]
+  rw [rootMove] at first
+  obtain ⟨j, hj, eq⟩ := first
+  have win : G.reachUntil C P T (path 1) := eq ▸ next j hj
+  let tail i := path (i+1)
+  have tailOut : G.Outcome C (path 1) (cont (path 1)) tail := by
+    refine ⟨rfl, fun i => ?_⟩
+    have step := out.2 (i+1)
+    rw [past_succ_tail] at step
+    change G.moveOutcome C (tail i) (cont ((past tail i).head?.getD (tail i)) (past tail i) (tail i))
+      (tail (i+1)) at step
+    rwa [past_first] at step
+  obtain ⟨i, hit, earlier⟩ := win.choose_spec tail (by simpa only [cont, dif_pos win] using tailOut)
+  refine ⟨i+1, hit, fun k hk => ?_⟩
+  cases k with
+  | zero => exact out.1 ▸ guard
+  | succ k => exact earlier k (by omega)
+
+/-- Strong until unfolds on arbitrary state spaces. This argument uses
+the predecessor induction principle and does not require finite layers. -/
+theorem reachUntil_unfold (C : Agent → Prop) (P T : State → Prop) (s : State) :
+    G.reachUntil C P T s ↔ G.untilStep C P T (G.reachUntil C P T) s := by
+  refine ⟨G.reachUntil_induction C P T _ ?_, G.reachUntil_of_step C P T⟩
+  intro t h
+  rcases h with hit | ⟨guard, force⟩
+  · exact Or.inl hit
+  · exact Or.inr ⟨guard, G.cpre_mono C (fun _ => G.reachUntil_of_step C P T) force⟩
+
 private theorem first_layer {L : Nat → Prop} (existsLayer : ∃ n, L n) :
     ∃ n, L n ∧ ∀ k, L k → n ≤ k := by
   classical

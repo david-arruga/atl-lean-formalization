@@ -3,7 +3,7 @@ import ATL.Game.Coalition
 import ATL.Game.Reachability
 import ATL.Model.FiniteUntil
 
-/-! Soundness on finite AHK games for the calculus in Definition 27
+/-! Soundness on concurrent games for the calculus in Definition 27
 of Goranko and van Drimmelen (2006). -/
 namespace ATL.Model
 
@@ -45,13 +45,10 @@ namespace ATL
 def FiniteValid {k p : Nat} (φ : Formula (Fin k) (Fin p)) : Prop :=
   ∀ {q : Nat} (S : FiniteCGS k q p) (s : Fin q), S.toModel.Satisfies φ s
 
-/-- Every theorem of the premise-free calculus holds at every state of every
-finite AHK game with the given signature. -/
-theorem Derivable.sound {k p : Nat} {base : Fin p} {φ : Formula (Fin k) (Fin p)}
-    (proof : Derivable base φ) : FiniteValid φ := by
-  intro q S
-  let M := S.toModel
-  change ∀ s, M.Satisfies φ s
+/-- Every derivation in the premise-free calculus is sound for the
+strategy semantics, with no bound on states or legal moves. -/
+theorem Derivable.sound_model {Agent State Atom : Type} {base : Atom} {φ : Formula Agent Atom}
+    (proof : Derivable base φ) (M : Model Agent State Atom) : ∀ s, M.Satisfies φ s := by
   induction proof with
   | taut φ truth =>
     exact fun s => (M.propEval_satisfies φ s).mp (truth _)
@@ -93,7 +90,7 @@ theorem Derivable.sound {k p : Nat} {base : Fin p} {φ : Formula (Fin k) (Fin p)
     apply (M.satisfies_equiv ..).mpr
     change _ ↔ M.Satisfies ψ s ∨ M.Satisfies (.conj φ (.next A (.until A φ ψ))) s
     rw [M.satisfies_conj, M.satisfies_next_iff_cpre]
-    exact (S.satisfies_until_least A φ ψ).1 s
+    exact M.reachUntil_unfold A (M.Satisfies φ) (M.Satisfies ψ) s
   | lfp A φ ψ θ =>
     intro s
     apply (M.satisfies_imp ..).mpr
@@ -113,5 +110,10 @@ theorem Derivable.sound {k p : Nat} {base : Fin p} {φ : Formula (Fin k) (Fin p)
     exact M.cpre_mono A (fun t => (M.satisfies_imp ..).mp (ih t))
   | necessitate _ ih =>
     exact fun s => (M.satisfies_empty_always_iff_reachable _ s).mpr (fun t _ => ih t)
+
+/-- Specialization to finite AHK transition tables. -/
+theorem Derivable.sound {k p : Nat} {base : Fin p} {φ : Formula (Fin k) (Fin p)}
+    (proof : Derivable base φ) : FiniteValid φ :=
+  fun S s => proof.sound_model S.toModel s
 
 end ATL
