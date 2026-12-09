@@ -1,10 +1,12 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** auditar la metateoría deductiva de ATL clásica y precisar los enunciados de validez, completitud y propiedad de modelo finito.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** examinar la completitud deductiva para fórmulas individuales y sus dependencias semánticas.
 
 ## Acuerdos de alcance
 
 El producto es una biblioteca Lean independiente, de acceso público y licencia abierta, con explicaciones, fuentes, ejemplos importables e instrucciones reproducibles dentro del repositorio. La referencia de «ATL clásica» es Alur, Henzinger y Kupferman (JACM, 2002). Las clases de modelos o lenguajes distintos deben identificarse explícitamente. Path1 y Path2 pertenecen a otros proyectos activos. Solo se consultan para responder preguntas concretas, citando la revisión leída.
+
+La prioridad es caracterizar con precisión la sintaxis, la semántica y las leyes de ATL clásica. El model checking y la decisión de satisfacibilidad se abordarán como aplicaciones con justificación y formalización propias. Una demostración de completitud puede usar la existencia de un modelo sin tener que implementar un procedimiento de decisión.
 
 ## Evidencia disponible
 
@@ -15,11 +17,12 @@ El producto es una biblioteca Lean independiente, de acceso público y licencia 
 | Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
 | Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. Pendiente de verificación Lean. |
 | G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. Verificación Lean pendiente. |
+| Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. Pendiente de verificación Lean. |
 | Lean | Existe un prototipo local exploratorio con dos lemas sobre el predecesor controlable. Su compilación está pendiente. Las verificaciones efectuadas en los repositorios de tesis pertenecen exclusivamente a aquellos desarrollos. |
 
 ## Problema abierto para la siguiente sesión
 
-Extraer de Goranko–van Drimmelen la definición del cálculo y los enunciados exactos de corrección, completitud y propiedad de modelo finito. Registrar lenguaje, clase de modelos y dependencias y distinguir derivabilidad, validez, satisfacibilidad y decisión en un modelo dado. El siguiente bloque comienza por las fuentes, antes de fijar la arquitectura Lean.
+Reconstruir el mapa de la demostración de completitud para fórmulas individuales: consistencia sintáctica, realización de eventualidades, lema de verdad y paso al modelo finito. Precisar las dependencias con la semántica ya revisada. Antes de programar, mantener visible qué pasos están demostrados en el proyecto y cuáles proceden aún de la bibliografía.
 
 ## Cómo continuar en un chat nuevo
 
