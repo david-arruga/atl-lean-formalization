@@ -65,3 +65,13 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.FiniteSatisfiable.consistent
 #print axioms ATL.finiteCompleteness_iff_modelExistence
 #print axioms ATL.Derivable.disjoint_coalition_consistency
+
+#print axioms ATL.Derivable.normalize_equiv
+#print axioms ATL.Formula.normalize_toFormula
+#print axioms ATL.NormalForm.closure_closed
+#print axioms ATL.NormalForm.closure_least
+#print axioms ATL.NormalForm.closure_length_le
+#print axioms ATL.NormalForm.mem_generators
+#print axioms ATL.NormalForm.extendedClosure_finite
+#print axioms ATL.NormalForm.localConditions_of_satisfaction
+#print axioms ATL.NormalForm.equiv_of_class_eq
