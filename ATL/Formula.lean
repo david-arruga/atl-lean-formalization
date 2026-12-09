@@ -14,4 +14,8 @@ inductive Formula (Agent Atom : Type) where
   | always (C : Agent → Prop) (φ : Formula Agent Atom)
   | until (C : Agent → Prop) (φ ψ : Formula Agent Atom)
 
+/-- Conjunction as a derived Boolean connective of the AHK grammar. -/
+def Formula.conj {Agent Atom : Type} (φ ψ : Formula Agent Atom) : Formula Agent Atom :=
+  .neg (.disj (.neg φ) (.neg ψ))
+
 end ATL

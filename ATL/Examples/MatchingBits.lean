@@ -1,0 +1,62 @@
+import ATL.Game.Coalition
+import ATL.Model.FiniteCGS
+
+/-!
+The two simultaneous choices from AHK (2002), §3.2, p. 686.
+State 0 is the choice state. States 1 through 4 record the pairs of bits
+00, 01, 10 and 11. We complete the table with self-loops at these states.
+-/
+namespace ATL.Examples.MatchingBits
+
+private def result (x y : Fin 2) : Fin 5 :=
+  if x = 0 then (if y = 0 then 1 else 2) else (if y = 0 then 3 else 4)
+
+/-- The only atom holds precisely at the two outcomes with matching bits. -/
+def game : FiniteCGS 2 5 1 where
+  players_pos := by decide
+  moveCount := fun _ _ => 2
+  moves_pos := fun _ _ => by decide
+  label := fun s _ => s = 1 ∨ s = 4
+  transition := fun s j => if s = 0 then result (j 0) (j 1) else s
+
+abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
+abbrev first : Fin 2 → Prop := fun a => a = 0
+
+private theorem next_matches (j : Fin 2 → Fin 2) :
+    game.toModel.Satisfies equalBits (game.toModel.next 0 j) ↔ j 0 = j 1 := by
+  have table : ∀ x y : Fin 2, (result x y = 1 ∨ result x y = 4) ↔ x = y := by decide
+  exact table _ _
+
+/-- Each proposed bit of the first player has an unequal completion. -/
+theorem first_cannot_force_match : ¬ game.toModel.Satisfies (.next first equalBits) 0 := by
+  rw [game.toModel.satisfies_next_iff_cpre]
+  rintro ⟨m, hm⟩
+  let x : Fin 2 := m 0 rfl
+  let j (a : Fin 2) := if a = 0 then x else x + 1
+  have hj : game.toModel.Compatible first 0 m j := by
+    rintro a rfl
+    simp [j, x]
+  have unequal : ∀ b : Fin 2, b ≠ b + 1 := by decide
+  exact unequal x ((next_matches j).mp (hm j hj))
+
+/-- Each proposed bit of the complementary player has an equal completion. -/
+theorem second_cannot_force_mismatch :
+    ¬ game.toModel.Satisfies (.next (fun a => ¬ first a) (.neg equalBits)) 0 := by
+  rw [game.toModel.satisfies_next_iff_cpre]
+  rintro ⟨m, hm⟩
+  let x : Fin 2 := m 1 (by decide)
+  let j (_ : Fin 2) := x
+  have hj : game.toModel.Compatible (fun a => ¬ first a) 0 m j := by
+    intro a ha
+    have e : a = 1 := by change a ≠ 0 at ha; omega
+    subst a
+    rfl
+  exact hm j hj ((next_matches j).mpr rfl)
+
+/-- The converse of one-step regularity fails at the initial state. -/
+theorem regularity_converse_fails :
+    ¬ ((¬ game.toModel.Satisfies (.next (fun a => ¬ first a) (.neg equalBits)) 0) →
+      game.toModel.Satisfies (.next first equalBits) 0) :=
+  fun converse => first_cannot_force_match (converse second_cannot_force_mismatch)
+
+end ATL.Examples.MatchingBits

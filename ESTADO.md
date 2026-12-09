@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar las leyes de un paso para coaliciones y comprobar sus hipótesis con un contraejemplo concurrente.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar el cálculo deductivo y su teorema de corrección para los CGS finitos clásicos.
 
 ## Acuerdos de alcance
 
@@ -17,14 +17,14 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
 | Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. En Lean, la equivalencia para todo predicado objetivo está verificada en `ATL.Game.strategic_next_iff_cpre`. `ATL.Model.satisfies_next_iff_cpre` aplica el resultado al conjunto de verdad de cualquier subfórmula. |
 | G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. [Lean verifica el mayor punto fijo de G](ATL/Game/Always.lean) mediante la ecuación de despliegue y la inclusión de todo conjunto posfijo. [Lean verifica el menor punto fijo de U en los CGS finitos](ATL/Model/FiniteUntil.lean), la estabilización de las capas a más tardar en la capa q y una estrategia posicional común a toda la región ganadora, con plazo q para q estados. La interpretación de este resultado como algoritmo ejecutable y el análisis de coste quedan pendientes. |
-| Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. [Lean verifica los dos casos extremos de CPre](ATL/Game/Basic.lean), para la coalición vacía y la total. Las demás leyes y la corrección deductiva siguen pendientes. |
-| Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y del [ejemplo del interruptor](ATL/Examples/Switch.lean). Comandos en el [README](README.md). |
+| Coaliciones y deducción | [Leyes de un paso, contraejemplos y corrección](docs/semantica/leyes-de-coaliciones.md). Argumento de corrección por inducción sobre las derivaciones sin premisas, para los CGS finitos de AHK. [Las leyes de un paso](ATL/Game/Coalition.lean), la [necesidad de que las coaliciones sean disjuntas](ATL/Examples/Switch.lean), el [fallo del converso de la regularidad](ATL/Examples/MatchingBits.lean) y los [principios de punto fijo sobre estados alcanzables](ATL/Game/Reachability.lean) están verificados. Queda la formalización del cálculo y de la inducción sobre sus derivaciones. |
+| Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y de ambos módulos de ejemplos. Comandos en el [README](README.md). |
 
 ## Problema abierto para la siguiente sesión
 
 El bloque de sintaxis y satisfacción queda cerrado. Frente a `ATLForm` y `models` de Path1 (revisión `38522f90`), usamos las seis producciones de AHK y definimos X, G y U por estrategias. Las constantes primitivas de Path1 son una ampliación de esa gramática. X recupera la lectura local de Path1 mediante un teorema.
 
-Para las coaliciones, demostrar la monotonía respecto a la inclusión de agentes y la superaditividad para coaliciones disjuntas. Elevar ambas leyes de CPre al lenguaje de fórmulas mediante la localidad de X. Formalizar el ejemplo concurrente que distingue impedir que el adversario garantice un resultado y poder garantizar el opuesto. La nota de leyes de coalición contiene los enunciados de partida.
+Contrastar esquema por esquema la presentación de Goranko y van Drimmelen con la gramática de la biblioteca. Hacer explícita la convención para las constantes proposicionales y los alfabetos vacíos, definir las derivaciones sin premisas y demostrar por inducción su validez en los estados de los CGS finitos. Reutilizar la caracterización de la modalidad universal y los principios de punto fijo locales. La completitud queda para un bloque posterior.
 
 ## Cómo continuar en un chat nuevo
 

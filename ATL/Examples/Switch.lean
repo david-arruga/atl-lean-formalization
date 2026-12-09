@@ -1,4 +1,4 @@
-import ATL.Semantics
+import ATL.Game.Coalition
 
 /-!
 A one-player, two-state switch. At each step the player chooses its next value.
@@ -47,5 +47,23 @@ theorem player_always_off : model.Satisfies (.always player (.neg on)) false := 
       exact hnext.symm.trans (hj () trivial)
   change ¬ path n = true
   simp [hoff]
+
+/-- Separate choices by the same agent witness the two premises, while their
+conjunction is impossible. Disjointness in superadditivity is essential. -/
+theorem overlapping_guarantees (s : Bool) :
+    model.Satisfies (.next player on) s ∧ model.Satisfies (.next player (.neg on)) s ∧
+    ¬ model.Satisfies (.next player (.conj on (.neg on))) s := by
+  refine ⟨player_next_on s, (model.satisfies_next_iff_cpre ..).mpr ?_, ?_⟩
+  · refine ⟨fun _ _ => false, fun j hj => ?_⟩
+    change j () ≠ true
+    rw [hj () trivial]
+    exact Bool.false_ne_true
+  · rw [model.satisfies_next_iff_cpre]
+    intro h
+    apply model.not_cpre_false player s
+    apply model.cpre_mono player _ h
+    intro t ht
+    obtain ⟨hon, hoff⟩ := (model.satisfies_conj ..).mp ht
+    exact hoff hon
 
 end ATL.Examples.Switch

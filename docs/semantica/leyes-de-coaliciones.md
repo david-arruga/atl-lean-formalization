@@ -1,6 +1,6 @@
 # Qué puede garantizar una coalición
 
-**Alcance.** ATL clásica sobre CGS finitos con información perfecta, estrategias puras sobre historias, acciones simultáneas y transición total. Demostraciones en papel. Esta nota conecta la semántica con la corrección del cálculo deductivo de Goranko y van Drimmelen en esa clase de modelos.
+**Alcance.** ATL clásica sobre CGS finitos con información perfecta, estrategias puras sobre historias, acciones simultáneas y transición total. Las leyes de la tabla y los dos contraejemplos están verificados en Lean. La corrección del cálculo completo sigue en papel. Esta nota conecta la semántica con la corrección del cálculo deductivo de Goranko y van Drimmelen en esa clase de modelos.
 
 ## Leyes de un paso
 
@@ -17,11 +17,15 @@ Sean $I$ el conjunto de agentes, $Q$ el de estados y $T\subseteq Q$. Escribimos 
 
 La combinación de coaliciones disjuntas corresponde al axioma (S). La incompatibilidad entre garantías opuestas es la *regularidad*. La prueba es semántica; en el cálculo la regularidad también se obtiene de (S) y de la imposibilidad de forzar el objetivo vacío.
 
+En [Coalition.lean](../../ATL/Game/Coalition.lean) se prueban las leyes para predicados de estados y se transportan la monotonía en los agentes, la superaditividad y la regularidad a fórmulas ATL mediante la localidad de X. La conjunción es una abreviatura en la gramática. `not_cpre_compl_iff_responses` hace explícito el orden de los cuantificadores de la modalidad dual. `enforce_implies_cannot_avoid` de Path1 ya establecía la regularidad para fórmulas; aquí también se deriva como corolario de la superaditividad y de la imposibilidad de forzar el conjunto vacío. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
+
 ## Dos inferencias que fallan
 
 **Testigos incompatibles.** Un solo agente elige entre dos sucesores absorbentes. En el primero solo vale $p$ y en el segundo solo vale $q$. Desde el estado de elección, el agente puede garantizar $X p$ y puede garantizar $X q$, escogiendo acciones distintas. Ninguna de sus acciones garantiza $X(p\land q)$. Esto impide suprimir en general la condición de que las coaliciones sean disjuntas en (S), incluso si las dos coaliciones coinciden.
 
 **La regularidad tiene una sola dirección en juegos concurrentes.** Dos agentes eligen simultáneamente un bit. El sucesor satisface $p$ cuando los bits coinciden y $\neg p$ cuando difieren. Para cualquier bit del primero hay uno del segundo que difiere. Para cualquier bit del segundo hay uno del primero que coincide. Ninguno de los dos puede garantizar por sí solo su respectivo objetivo. En particular, la imposibilidad del segundo de garantizar $\neg p$ no implica que el primero pueda garantizar $p$. Es la diferencia entre disponer de una respuesta para cada jugada ajena y disponer de una sola jugada que funcione frente a todas.
+
+Lean reproduce la primera obstrucción con el [interruptor](../../ATL/Examples/Switch.lean), usando un átomo y su negación como objetivos incompatibles. El [juego de los dos bits](../../ATL/Examples/MatchingBits.lean) reproduce la tabla inicial de cinco estados de AHK §3.2 y completa los cuatro sucesores con bucles. En ambos casos los contraejemplos se enuncian para la satisfacción de fórmulas.
 
 ## De la validez a la corrección del cálculo
 
@@ -35,6 +39,8 @@ La definición 27 del preprint precisa los esquemas y reglas. A continuación ve
 - Para **(GFP)**, supóngase desde $s$ que en todo $R_s$ vale $\theta\to(\varphi\land[A]_X\theta)$. Dentro del juego restringido, la extensión de $\theta$ es postfija para el operador de seguridad con guarda $\varphi$. Está por tanto contenida en su mayor punto fijo. Así, en todo $R_s$ vale $\theta\to\langle\!\langle A\rangle\!\rangle G\varphi$, que da la conclusión bajo $B$.
 - Para **(LFP)**, la premisa exige en todo $R_s$ que $(\psi\lor(\varphi\land[A]_X\theta))\to\theta$. La extensión de $\theta$ es prefija para hasta fuerte. Su menor punto fijo está contenido en ella, luego en todo $R_s$ vale $\langle\!\langle A\rangle\!\rangle(\varphi\,U\,\psi)\to\theta$. Se obtiene de nuevo la conclusión bajo $B$.
 - **Reglas.** Modus ponens preserva la validez por la cláusula de implicación. Dada la validez de $\varphi\to\psi$, la monotonía en el objetivo justifica $[A]_X\varphi\to[A]_X\psi$. Dada la validez de $\varphi$, todos los estados de todos los caminos la satisfacen, lo que justifica la regla de necesitación para $B$. Estas dos últimas reglas se aplican aquí a teoremas.
+
+En [Reachability.lean](../../ATL/Game/Reachability.lean), `satisfies_empty_always_iff_reachable` caracteriza la modalidad universal. Para los dos principios locales se trabaja directamente en el juego original: en G se intersecta el invariante con los estados alcanzables, y en U se usa el predicado «si el estado es alcanzable, pertenece al conjunto prefijo». La clausura de los estados alcanzables bajo cada jugada conjunta justifica ambos argumentos. Queda pendiente codificar los esquemas y reglas como una relación de derivabilidad.
 
 Por inducción sobre una derivación finita, cada línea es válida: es una instancia de esquema válido o se obtiene por una regla que preserva la validez. Esto demuestra la corrección en el alcance finito del proyecto. La completitud, $\models\chi\Rightarrow\vdash\chi$, requiere un argumento distinto. El artículo obtiene un modelo para cada fórmula consistente y establece además la propiedad de modelo finito. Aquí esos dos resultados quedan identificados como dependencias bibliográficas pendientes de reconstrucción.
 

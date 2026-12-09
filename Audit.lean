@@ -1,5 +1,6 @@
 import ATL
 import ATL.Examples.Switch
+import ATL.Examples.MatchingBits
 
 #check ATL.Game.strategic_next_iff_cpre
 #print axioms ATL.Game.exists_completion
@@ -30,3 +31,19 @@ import ATL.Examples.Switch
 #print axioms ATL.Game.untilLayer_stable
 #print axioms ATL.FiniteCGS.satisfies_until_least
 #print axioms ATL.FiniteCGS.satisfies_until_positional
+
+#print axioms ATL.Game.cpre_true
+#print axioms ATL.Game.not_cpre_false
+#print axioms ATL.Game.cpre_coalition_mono
+#print axioms ATL.Game.cpre_superadditive
+#print axioms ATL.Game.cpre_regular
+#print axioms ATL.Game.not_cpre_compl_iff_responses
+#print axioms ATL.Game.cpre_all_iff_not_empty_compl
+#print axioms ATL.Model.satisfies_next_coalition_mono
+#print axioms ATL.Model.satisfies_next_superadditive
+#print axioms ATL.Model.satisfies_next_regular
+#print axioms ATL.Examples.MatchingBits.regularity_converse_fails
+#print axioms ATL.Examples.Switch.overlapping_guarantees
+#print axioms ATL.Model.satisfies_empty_always_iff_reachable
+#print axioms ATL.Game.safe_of_reachable_invariant
+#print axioms ATL.Game.reachUntil_induction_reachable
