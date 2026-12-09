@@ -6,4 +6,4 @@ import ATL.Deduction.Soundness
 import ATL.Deduction.Derived
 import ATL.Deduction.Consistency
 import ATL.Completeness.ExtendedClosure
-import ATL.Completeness.LocalConditions
+import ATL.Completeness.LocalTree

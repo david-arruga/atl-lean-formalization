@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** construir sucesores sintácticamente consistentes para un nodo (lema 33 de Goranko y van Drimmelen).
+**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar las etiquetas maximales sobre la clausura extendida y el lema de la fórmula característica (lema 35 de Goranko y van Drimmelen).
 
 ## Acuerdos de alcance
 
@@ -21,13 +21,16 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Completitud | [Consistency.lean](ATL/Deduction/Consistency.lean) define consistencia sintáctica y satisfacibilidad finita. Demuestra la reducción a existencia de modelos y el lema 31 para familias finitas, incluida la vacía. La construcción del modelo y el lema de verdad siguen pendientes. |
 | Forma normal y clausuras | Verificadas la proposición 30 y las definiciones 23–24. La clausura ordinaria es mínima y su lista tiene a lo sumo cuatro entradas por nodo sintáctico. La extendida agrupa las combinaciones positivas de cl⁺ por equivalencia tautológica de las fórmulas interpretadas. Lean prueba la existencia de una lista finita que cubre las clases mediante elección clásica. |
 | Etiquetas locales | [LocalConditions](ATL/Completeness/LocalConditions.lean) especifica las dos cláusulas de la definición 32 por perfil de movimientos y verifica que las etiquetas dadas por la satisfacción las cumplen. `fulfilment` distingue la meta de U positivo y la guarda negada de G negativo (definición 21). |
+| Árbol de un paso | [Lema 33](ATL/Completeness/LocalTree.lean). De una raíz sintácticamente consistente se obtienen etiquetas consistentes para cada perfil y se demuestran las dos obligaciones de X. Con `n` agentes y `k > 0` acciones por agente, las funciones `childIndex` y `profileOfIndex` identifican los hijos con `Fin (k ^ n)` en ambas direcciones. |
 | Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y de ambos módulos de ejemplos. Comandos en el [README](README.md). |
 
 ## Problema abierto para la siguiente sesión
 
 El bloque de sintaxis y satisfacción queda cerrado. Frente a `ATLForm` y `models` de Path1 (revisión `38522f90`), usamos las seis producciones de AHK y definimos X, G y U por estrategias. Las constantes primitivas de Path1 son una ampliación de esa gramática. X recupera la lectura local de Path1 mediante un teorema.
 
-Para el lema 33, partir de una etiqueta finita sintácticamente consistente y construir los perfiles y sus etiquetas sucesoras. Verificar el caso sin exigencias de X, el tratamiento de la coalición total en una exigencia negativa y la elección de réplica para cada jugada candidata. Aplicar el lema 31 para la consistencia de cada sucesor y comprobar las dos cláusulas de `LocalConditions`. Después quedarán la realización de eventualidades, el lema de verdad y la obtención de un modelo finito.
+El lema 33 admite una lista finita en forma normal. La cota cuenta sus entradas con X como operador principal. Una lista sin repeticiones da la cardinalidad del conjunto de la fuente. Si no hay exigencias de X, basta una acción por agente. La raíz conserva su etiqueta original. Internamente, una exigencia negativa de la coalición total aporta el objetivo dual en todos los hijos. Para las demás exigencias negativas hay un agente externo que puede ajustar la suma modular después de fijar la jugada de la coalición. La acción que codifica el residuo `r` es `m + r`, donde `m` es el número de peticiones positivas tras la normalización.
+
+El siguiente bloque es construir la familia finita Γ de etiquetas maximales consistentes sobre la clausura extendida, respetando la equivalencia tautológica usada en Lean. El lema 35 exige que para cada subconjunto Y de Γ exista una fórmula que pertenezca exactamente a las etiquetas de Y, incluidos Y vacío e Y igual a Γ. Esto prepara la realización en árboles finitos de U positivo y G negado (definición 34 y lemas 36–37). La identificación entre etiquetas y verdad y la obtención de un CGS finito siguen pendientes.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

@@ -75,3 +75,9 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.NormalForm.extendedClosure_finite
 #print axioms ATL.NormalForm.localConditions_of_satisfaction
 #print axioms ATL.NormalForm.equiv_of_class_eq
+
+#print axioms ATL.MoveTable.index_profile
+#print axioms ATL.MoveTable.profile_index
+#print axioms ATL.MoveTable.reply
+#print axioms ATL.OneStep.child_consistent
+#print axioms ATL.OneStep.locally_consistent_tree
