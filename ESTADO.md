@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** estudiar la caracterización de G por el mayor punto fijo del predecesor controlable.
+**Última revisión:** 9 de diciembre de 2026. **Fase:** revisión matemática y bibliográfica. **Siguiente paso:** auditar la metateoría deductiva de ATL clásica y precisar los enunciados de validez, completitud y propiedad de modelo finito.
 
 ## Acuerdos de alcance
 
@@ -14,11 +14,12 @@ El producto es una biblioteca Lean independiente, de acceso público y licencia 
 | Lenguaje | En la sintaxis original las modalidades estratégicas gobiernan X, G o U. Para la diferencia de expresividad al añadir release bajo cuantificación estratégica, véase Laroussinie, Markey y Oreiby, teorema 4.3. |
 | Dominio de las estrategias | En AHK §3.2 una estrategia está definida sobre secuencias de estados no vacías. Restringirla a historias legales preserva sus ejecuciones compatibles. Para extenderla, en cada historia ilegal se asigna a cada agente la acción legal numerada 1 en el último estado. Es una reconstrucción en papel en el modelo de AHK. |
 | Localidad de X | [Demostración en papel](docs/semantica/localidad-de-X.md) contrastada con AHK §3.2, p. 686, y Goranko–van Drimmelen §2.3, defs. 5–8. Pendiente de verificación Lean. |
+| G, U y decisión finita | [Pruebas en papel y ejemplo calculado](docs/semantica/puntos-fijos-G-U.md). Mayor punto fijo para seguridad, menor punto fijo para hasta fuerte, estrategias posicionales testigo y terminación sobre modelos finitos. Contraste exhaustivo adicional en modelos de dos estados. Verificación Lean pendiente. |
 | Lean | Existe un prototipo local exploratorio con dos lemas sobre el predecesor controlable. Su compilación está pendiente. Las verificaciones efectuadas en los repositorios de tesis pertenecen exclusivamente a aquellos desarrollos. |
 
 ## Problema abierto para la siguiente sesión
 
-Para G, reconstruir la caracterización de los estados desde los que la coalición puede mantener un invariante. Distinguir la ecuación de despliegue de la afirmación de que la región es el mayor punto fijo. Identificar dónde se usa la localidad de X y qué selección de jugadas compatibles requiere la prueba estratégica. Pendiente de inicio.
+Extraer de Goranko–van Drimmelen la definición del cálculo y los enunciados exactos de corrección, completitud y propiedad de modelo finito. Registrar lenguaje, clase de modelos y dependencias y distinguir derivabilidad, validez, satisfacibilidad y decisión en un modelo dado. El siguiente bloque comienza por las fuentes, antes de fijar la arquitectura Lean.
 
 ## Cómo continuar en un chat nuevo
 
