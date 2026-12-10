@@ -1,3 +1,5 @@
+import ATL.Model.StrategicDual
+import ATL.Deduction.Substitution
 import ATL.Game.LegalHistory
 import ATL.Game.Always
 import ATL.Model.FiniteUntil

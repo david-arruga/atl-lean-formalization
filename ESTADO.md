@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** contrastar las abreviaturas de cuantificación estratégica de AHK §3 con el catálogo y completar sus leyes semánticas. Después, revisar sustitución uniforme y conservación de la satisfacción al cambiar la valoración.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** revisar los principios de reemplazo de subfórmulas equivalentes y precisar cuándo basta que sus valores coincidan en los estados alcanzables desde la raíz.
 
 ## Acuerdos de alcance
 
@@ -9,6 +9,8 @@ El producto es una biblioteca Lean independiente, de acceso público y licencia 
 La prioridad es caracterizar con precisión la sintaxis, la semántica y las leyes de ATL clásica. El model checking y la decisión de satisfacibilidad se abordarán como aplicaciones con justificación y formalización propias. Una demostración de completitud puede usar la existencia de un modelo sin tener que implementar un procedimiento de decisión.
 
 La cobertura se evaluará respecto a enunciados identificados de ATL clásica sobre CGS síncronos con información perfecta. ATL* es una extensión relacionada y queda fuera del plan de formalización. Si un resultado de frontera exige una comparación, se identificará el enunciado y su dependencia concreta. El testigo de separación de release ya está enunciado sobre ATL clásica y objetivos de caminos. El [catálogo de fundamentos](README.md#fundamentos-y-operadores-derivados) reúne las convenciones y sus declaraciones públicas.
+
+AHK §3.2 (p. 686) motiva el dual estratégico por imposibilidad de evitar un objetivo. La [formalización](ATL/Model/StrategicDual.lean) verifica el orden de cuantificación y sus abreviaturas X, G, F y R. La negación del testigo finito de LMO proporciona una instancia de U bajo el dual sin fórmula equivalente en ATL clásica. La [sustitución semántica](ATL/Model/Substitution.lean) admite átomos de tipos distintos y conserva el juego. La [admisibilidad deductiva](ATL/Deduction/Substitution.lean) reutiliza corrección y completitud para firmas finitas con agente y átomo base.
 
 ## Evidencia disponible
 

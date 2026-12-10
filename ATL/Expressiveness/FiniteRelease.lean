@@ -1,3 +1,4 @@
+import ATL.Model.StrategicDual
 import ATL.Expressiveness.ReleaseAgreement
 import ATL.Model.FiniteCGS
 
@@ -207,5 +208,24 @@ theorem finiteCGS_release_not_definable :
   rintro ⟨f,defines⟩
   obtain ⟨s,t,agree,loses,wins⟩ := finite_separating_pair f
   exact loses ((defines _ _ s).mp (agree.mpr ((defines _ _ t).mpr wins)))
+
+/-- The universal strategic quantifier applied to strong until need not
+have an abbreviation in original ATL. This instance is the path complement
+of the Figure 6 release witness. -/
+theorem finiteCGS_dualUntil_not_definable :
+    ¬ ∃ f : Formula (Fin 2) (Fin 2), ∀ (q : Nat) (H : FiniteCGS 2 q 2) (s : Fin q),
+      H.toModel.Satisfies f s ↔ H.toModel.Unavoidable (· = 0) s (fun path =>
+        ∃ i, ¬ (H.label (path i) 0 ∨ H.label (path i) 1) ∧ ∀ j < i, ¬ H.label (path j) 1) := by
+  classical
+  rintro ⟨f, represents⟩
+  apply finiteCGS_release_not_definable
+  refine ⟨.neg f, fun q H s => ?_⟩
+  change (¬ H.toModel.Satisfies f s) ↔ _
+  rw [represents, H.toModel.unavoidable_iff, Classical.not_not]
+  have law (path : Nat → Fin q) := Game.not_untilOn_iff_releaseOn
+    (fun u => ¬ H.label u 1) (fun u => ¬ (H.label u 0 ∨ H.label u 1)) path
+  simp only [Classical.not_not] at law
+  simp only [law]
+  rfl
 
 end ATL.ReleaseFamily

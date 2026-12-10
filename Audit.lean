@@ -223,3 +223,16 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Game.restrict_extend
 #print axioms ATL.Game.legalOutcome_restrict_iff
 #print axioms ATL.Model.enforces_iff_legalStrategy
+
+#print axioms ATL.Model.unavoidable_iff
+#print axioms ATL.Model.satisfies_dualNext
+#print axioms ATL.Model.satisfies_dualAlways
+#print axioms ATL.Model.satisfies_dualEventually
+#print axioms ATL.Model.satisfies_dualRelease
+#print axioms ATL.Model.unavoidable_grand_iff
+#print axioms ATL.Formula.subst_atom_id
+#print axioms ATL.Formula.subst_comp
+#print axioms ATL.Model.satisfies_subst
+#print axioms ATL.FiniteValid.subst
+#print axioms ATL.Derivable.uniform_subst
+#print axioms ATL.ReleaseFamily.finiteCGS_dualUntil_not_definable
