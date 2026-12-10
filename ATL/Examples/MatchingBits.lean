@@ -1,3 +1,4 @@
+import ATL.Model.FinitePredecessor
 import ATL.Model.StrategicDual
 import ATL.Deduction.Soundness
 import ATL.Model.Positional
@@ -20,6 +21,15 @@ def game : FiniteCGS 2 5 1 where
   moves_pos := fun _ _ => by decide
   label := fun s _ => s = 1 ∨ s = 4
   transition := fun s j => if s = 0 then result (j 0) (j 1) else s
+
+/-- Empty, singleton and grand coalitions on the same initial transition table. -/
+theorem computed_match_regions :
+    let matchTarget := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
+    [game.cpreBool (fun _ => false) matchTarget 0,
+     game.cpreBool (fun a => decide (a = 0)) matchTarget 0,
+     game.cpreBool (fun a => decide (a = 1)) matchTarget 0,
+     game.cpreBool (fun _ => true) matchTarget 0] = [false, false, false, true] := by
+  decide
 
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0

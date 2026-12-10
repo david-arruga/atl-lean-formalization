@@ -1,6 +1,8 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** concretar el predecesor de un paso sobre tablas finitas con pertenencia decidible a la coalición y al objetivo, y verificar su resultado frente a cpre.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** conectar el predecesor booleano con las iteraciones de G y U y la evaluación por regiones, explicitando los datos decidibles de átomos y coaliciones.
+
+El [predecesor ejecutable](ATL/Model/FinitePredecessor.lean) enumera los movimientos legales de cada lado por separado. Fijada una elección de la coalición, se comprueban todas las respuestas del complemento antes de aceptar esa elección. El teorema `FiniteCGS.cpreBool_correct` prueba ambas direcciones para cualquier tabla finita y predicados booleanos de pertenencia y objetivo. En los dos bits, el cálculo para la igualdad desde el estado inicial devuelve falso para la coalición vacía y cada jugador por separado, y verdadero para ambos juntos.
 
 ## Revisión de fundamentos frente a AHK
 
