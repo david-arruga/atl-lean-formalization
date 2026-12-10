@@ -247,3 +247,12 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.restrictClosed_reachable_iff
 #print axioms ATL.Model.generated_reachable
 #print axioms ATL.Model.generated_satisfies_iff
+#print axioms ATL.Game.HistoryNode.legal
+#print axioms ATL.Model.unfolding_next_eq_iff
+#print axioms ATL.Model.unfolding_reachable
+#print axioms ATL.Model.unfolding_no_edge_to_root
+#print axioms ATL.Model.unfolding_unique_parent
+#print axioms ATL.Model.reachable_iff_last
+#print axioms ATL.Model.unfolding_path_lift
+#print axioms ATL.Model.unfolding_bisimulation
+#print axioms ATL.Model.unfolding_satisfies_iff

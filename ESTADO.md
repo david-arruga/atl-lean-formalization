@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** contrastar el despliegue de un CGS apuntado en un árbol de historias legales con la semántica clásica y verificar la conservación de la satisfacción por proyección al último estado.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** relacionar las estrategias de historia desde una raíz con elecciones posicionales en su árbol de historias, y comprobar la correspondencia de las ejecuciones compatibles.
 
 ## Acuerdos de alcance
 
@@ -15,6 +15,8 @@ AHK §3.2 (p. 686) motiva el dual estratégico por imposibilidad de evitar un ob
 El [criterio de reemplazo](ATL/Model/Replacement.lean) caracteriza la intercambiabilidad en todos los contextos con vocabulario original y un marcador. Basta la coincidencia en los estados alcanzables desde la raíz; la necesidad se prueba con la modalidad universal aplicada a una equivalencia. Es una consecuencia de la semántica y la invariancia ya verificadas. La [regla deductiva](ATL/Deduction/Substitution.lean) transporta una equivalencia derivable bajo cualquier contexto en las firmas finitas del cálculo. El [interruptor](ATL/Examples/Switch.lean) muestra por qué la coincidencia exclusivamente en la raíz es insuficiente.
 
 El [submodelo generado](ATL/Model/Generated.lean) restringe el tipo de estados al menor dominio cerrado bajo perfiles legales que contiene la raíz. La inclusión es una bisimulación alternante; también se preserva y refleja la alcanzabilidad entre estados retenidos. La raíz alcanza internamente a todos los estados del submodelo. Los resultados admiten modelos infinitos y estrategias sobre historias.
+
+El [despliegue de un CGS dado](ATL/Model/Unfolding.lean) conserva la información observada en la semántica de AHK §3.2. Todos los nodos son alcanzables, la raíz carece de predecesores y cada hijo tiene un único padre. La proyección cubre exactamente los estados alcanzables del juego original. Cada ejecución legal de estados se levanta de manera única desde un nodo con el último estado apropiado. La prueba de invariancia de fórmulas usa la bisimulación por proyección.
 
 ## Evidencia disponible
 
