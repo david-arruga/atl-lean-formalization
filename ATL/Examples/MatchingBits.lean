@@ -65,7 +65,8 @@ theorem response_order_gap :
   constructor
   · apply (game.toModel.unavoidable_iff_strategy_responses first 0 P).mp
     rw [game.toModel.unavoidable_iff]
-    simpa only [P, Classical.not_not] using first_cannot_force_match
+    simp only [P, Classical.not_not]
+    exact first_cannot_force_match
   · exact fun h => second_cannot_force_mismatch
       ((game.toModel.complement_enforces_iff_uniform_response first 0 P).mpr h)
 
