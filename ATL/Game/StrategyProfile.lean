@@ -36,6 +36,20 @@ theorem profilePlay_outcome (F : G.Strategy A) (H : G.Strategy (fun a => ¬ A a)
     G.Outcome _ s (G.unionStrategy F H) (G.profilePlay F H s) :=
   (G.outcome_nonempty _ s (G.unionStrategy F H)).choose_spec
 
+/-- Prescribe the actions on one observed path and extend off that path. -/
+private theorem strategy_along (C : Agent → Prop) (u : Nat → State)
+    (j : (i : Nat) → (a : Agent) → G.Action (u i) a) :
+    ∃ F : G.Strategy C, ∀ i, G.Compatible C (u i) (F (past u i) (u i)) (j i) := by
+  classical
+  let F : G.Strategy C := fun xs t a _ =>
+    if h : u xs.length = t then h ▸ j xs.length a else Classical.choice (G.actionNonempty t a)
+  refine ⟨F, fun i a _ => ?_⟩
+  have same (n : Nat) (time : n = i) (e : u n = u i) : j i a = e ▸ j n a := by
+    subst n
+    rfl
+  simp [F, past_length]
+  exact same _ (past_length u i) _
+
 /-- Every outcome of F has an opponent strategy realising that very play. -/
 theorem outcome_iff_exists_profilePlay (F : G.Strategy A) (s : State) (u : Nat → State) :
     G.Outcome A s F u ↔ ∃ H : G.Strategy (fun a => ¬ A a), G.profilePlay F H s = u := by
@@ -43,20 +57,29 @@ theorem outcome_iff_exists_profilePlay (F : G.Strategy A) (s : State) (u : Nat �
   constructor
   · intro out
     let j (i : Nat) := (out.2 i).choose
-    have spec (i : Nat) := (out.2 i).choose_spec
-    let H : G.Strategy (fun a => ¬ A a) := fun xs t a _ =>
-      if h : u xs.length = t then h ▸ j xs.length a else Classical.choice (G.actionNonempty t a)
-    refine ⟨H,G.profile_outcome_unique F H (G.profilePlay_outcome F H s) ⟨out.1, fun i => ?_⟩⟩
-    refine ⟨j i, (G.compatible_union_iff F H _ _ (fun a ha hn => (hn ha).elim) _).mpr
-      ⟨(spec i).1, ?_⟩, (spec i).2⟩
-    intro a ha
-    have same (n : Nat) (time : n = i) (e : u n = u i) : j i a = e ▸ j n a := by
-      subst n
-      rfl
-    simp [H, past_length]
-    exact same _ (past_length u i) _
+    obtain ⟨H, agrees⟩ := G.strategy_along (fun a => ¬ A a) u j
+    refine ⟨H, G.profile_outcome_unique F H (G.profilePlay_outcome F H s) ⟨out.1, fun i => ?_⟩⟩
+    have spec := (out.2 i).choose_spec
+    exact ⟨j i, (G.compatible_union_iff F H _ _ (fun _ ha hn => (hn ha).elim) _).mpr
+      ⟨spec.1, agrees i⟩, spec.2⟩
   · rintro ⟨H,rfl⟩
     exact (G.outcome_union_implies F H (fun _ _ a ha hn => (hn ha).elim) (G.profilePlay_outcome F H s)).1
+
+/-- With H fixed, varying F gives exactly the outcomes of H, in the same profile order. -/
+theorem complement_outcome_iff_exists_profilePlay (H : G.Strategy (fun a => ¬ A a))
+    (s : State) (u : Nat → State) :
+    G.Outcome _ s H u ↔ ∃ F : G.Strategy A, G.profilePlay F H s = u := by
+  classical
+  constructor
+  · intro out
+    let j (i : Nat) := (out.2 i).choose
+    obtain ⟨F, agrees⟩ := G.strategy_along A u j
+    refine ⟨F, G.profile_outcome_unique F H (G.profilePlay_outcome F H s) ⟨out.1, fun i => ?_⟩⟩
+    have spec := (out.2 i).choose_spec
+    exact ⟨j i, (G.compatible_union_iff F H _ _ (fun _ ha hn => (hn ha).elim) _).mpr
+      ⟨agrees i, spec.1⟩, spec.2⟩
+  · rintro ⟨F,rfl⟩
+    exact (G.outcome_union_implies F H (fun _ _ a ha hn => (hn ha).elim) (G.profilePlay_outcome F H s)).2
 
 end ATL.Game
 

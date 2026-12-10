@@ -1,3 +1,4 @@
+import ATL.Game.StrategyProfile
 import ATL.Game.Release
 import ATL.CTL.Embedding
 
@@ -20,6 +21,31 @@ variable {Agent State Atom : Type} (M : Model Agent State Atom)
 /-- Every strategy of C admits some compatible play satisfying P. -/
 def Unavoidable (C : Agent → Prop) (s : State) (P : (Nat → State) → Prop) :=
   ∀ F : M.Strategy C, ∃ path, M.Outcome C s F path ∧ P path
+
+/-- Each proposed coalition strategy admits an opponent response for P. -/
+theorem unavoidable_iff_strategy_responses (A : Agent → Prop) (s : State) (P : (Nat → State) → Prop) :
+    M.Unavoidable A s P ↔ ∀ F : M.Strategy A, ∃ H : M.Strategy (fun a => ¬ A a),
+      P (M.profilePlay F H s) := by
+  constructor
+  · intro h F
+    obtain ⟨u, out, good⟩ := h F
+    obtain ⟨H, rfl⟩ := (M.outcome_iff_exists_profilePlay F s u).mp out
+    exact ⟨H, good⟩
+  · intro h F
+    obtain ⟨H, good⟩ := h F
+    exact ⟨_, (M.outcome_iff_exists_profilePlay F s _).mpr ⟨H, rfl⟩, good⟩
+
+/-- One opponent strategy works against every proposal. -/
+theorem complement_enforces_iff_uniform_response (A : Agent → Prop) (s : State) (P : (Nat → State) → Prop) :
+    M.Enforces (fun a => ¬ A a) s P ↔ ∃ H : M.Strategy (fun a => ¬ A a),
+      ∀ F : M.Strategy A, P (M.profilePlay F H s) := by
+  constructor
+  · rintro ⟨H, wins⟩
+    exact ⟨H, fun F => wins _ ((M.complement_outcome_iff_exists_profilePlay H s _).mpr ⟨F, rfl⟩)⟩
+  · rintro ⟨H, wins⟩
+    refine ⟨H, fun u out => ?_⟩
+    obtain ⟨F, rfl⟩ := (M.complement_outcome_iff_exists_profilePlay H s u).mp out
+    exact wins F
 
 theorem unavoidable_iff (C : Agent → Prop) (s : State) (P : (Nat → State) → Prop) :
     M.Unavoidable C s P ↔ ¬ M.Enforces C s (fun path => ¬ P path) := by
