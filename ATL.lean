@@ -1,3 +1,4 @@
+import ATL.Game.StrategyProfile
 import ATL.Game.StrategyUnion
 import ATL.Model.UnfoldingStrategy
 import ATL.Model.Unfolding
