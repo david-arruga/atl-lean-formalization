@@ -200,3 +200,9 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.ReleaseFamily.cpre_first_root
 #print axioms ATL.ReleaseFamily.cpre_second_root
 #print axioms ATL.ReleaseFamily.no_definition_of_top_agreement
+#print axioms ATL.Game.safe_local
+#print axioms ATL.Game.reachUntil_local
+#print axioms ATL.ReleaseFamily.root_pre
+#print axioms ATL.ReleaseFamily.roots_agree
+#print axioms ATL.ReleaseFamily.b_agree
+#print axioms ATL.ReleaseFamily.release_not_definable

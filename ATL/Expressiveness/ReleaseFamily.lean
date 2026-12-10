@@ -166,6 +166,75 @@ theorem cpre_second_root (p : Bool) (i : Fin n) (P : Loc n → Prop) :
   cases p <;> simp only [count, Fin.exists_fin_succ, Fin.forall_fin_succ,
     Fin.exists_fin_zero, Fin.forall_fin_zero, next, joint, Fin.val_zero, Fin.val_succ] <;> grind
 
+/-- The four coalitions on the two players. -/
+inductive Team where | nobody | row | column | both
+
+def Team.members : Team → Bool → Prop
+  | .nobody => fun _ => False
+  | .row => first
+  | .column => (· = true)
+  | .both => fun _ => True
+
+theorem team_exists (C : Bool → Prop) : ∃ t : Team, t.members = C := by
+  classical
+  by_cases a : C false <;> by_cases b : C true
+  · exact ⟨.both, funext fun v => propext (by cases v <;> simp [Team.members, a, b])⟩
+  · exact ⟨.row, funext fun v => propext (by cases v <;> simp [Team.members, first, a, b])⟩
+  · exact ⟨.column, funext fun v => propext (by cases v <;> simp [Team.members, a, b])⟩
+  · exact ⟨.nobody, funext fun v => propext (by cases v <;> simp [Team.members, a, b])⟩
+
+def Team.pre (t : Team) (p : Bool) (L A B S : Prop) : Prop := match t with
+  | .nobody => L ∧ A ∧ B ∧ S
+  | .row => (L ∧ (B ∨ A ∨ S)) ∨ (p = true ∧ B ∧ S ∧ A)
+  | .column => L ∧ (A ∨ (B ∧ S))
+  | .both => L ∨ A ∨ B ∨ S
+
+theorem root_pre (t : Team) (p : Bool) (i : Fin n) (P : Loc n → Prop) :
+    (model n).cpre t.members P (.root p i) ↔
+      t.pre p (P (lower i)) (P (.a i)) (P (.b i)) (P (.root p i)) := by
+  have profiles (j : (a : Bool) → (model n).Action (.root p i) a) :
+      j = joint _ (j false) (j true) := funext fun a => by cases a <;> rfl
+  cases t with
+  | row => exact cpre_first_root .. 
+  | column => exact cpre_second_root ..
+  | nobody =>
+    simp only [Team.members]
+    rw [(model n).cpre_empty_iff]
+    have eq : (∀ j, P ((model n).next (.root p i) j)) ↔ ∀ x y, P (next _ (joint (.root p i) x y)) :=
+      ⟨fun h x y => h _, fun h j => by rw [profiles j]; exact h _ _⟩
+    rw [eq]
+    cases p <;> simp only [Team.pre, count, Fin.forall_fin_succ, Fin.forall_fin_zero,
+      next, joint, Fin.val_zero, Fin.val_succ] <;> grind
+  | both =>
+    simp only [Team.members]
+    rw [(model n).cpre_all_iff]
+    have eq : (∃ j, P ((model n).next (.root p i) j)) ↔ ∃ x y, P (next _ (joint (.root p i) x y)) :=
+      ⟨fun ⟨j,h⟩ => ⟨_, _, profiles j ▸ h⟩, fun ⟨x,y,h⟩ => ⟨_,h⟩⟩
+    rw [eq]
+    cases p <;> simp only [Team.pre, count, Fin.exists_fin_succ, Fin.exists_fin_zero,
+      next, joint, Fin.val_zero, Fin.val_succ] <;> grind
+
+private theorem fixed_succ (C : Bool → Prop) (P : Loc n → Prop) (s u : Loc n)
+    (step : ∀ j, (model n).next s j = u) : (model n).cpre C P s ↔ P u := by
+  constructor
+  · rintro ⟨m, force⟩
+    obtain ⟨j,hj⟩ := (model n).exists_completion C s m
+    exact step j ▸ force j hj
+  · intro h
+    exact ⟨fun a _ => Classical.choice ((model n).actionNonempty s a), fun j _ => step j ▸ h⟩
+
+theorem a_pre (C : Bool → Prop) (P : Loc n → Prop) (i : Fin n) :
+    (model n).cpre C P (.a i) ↔ P (.a i) := fixed_succ C P _ _ (fun _ => rfl)
+
+theorem b_pre (C : Bool → Prop) (P : Loc n → Prop) (i : Fin n) :
+    (model n).cpre C P (.b i) ↔ P (lower i) := fixed_succ C P _ _ (fun _ => rfl)
+
+theorem lower_ne_root (p : Bool) (i : Fin n) : lower i ≠ .root p i := by
+  unfold lower
+  split
+  · simp
+  · intro eq; cases Loc.root.inj eq with | intro _ e => have := congrArg Fin.val e; simp at this; omega
+
 /-- The outstanding bounded-agreement statement of Lemma 4.5 on the
 top pair of every positive-height prefix suffices for non-definability. -/
 theorem no_definition_of_top_agreement

@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar las equivalencias de fórmulas pequeñas de los lemas 4.4 y 4.5 en los prefijos de la figura 6 de Laroussinie, Markey y Oreiby.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** conectar el testigo de separación con la representación indexada de los CGS finitos de AHK.
 
 ## Acuerdos de alcance
 
@@ -61,7 +61,7 @@ El [objetivo de release](ATL/Game/Release.lean) exige la obligación en el insta
 
 La [familia de la figura 6](ATL/Expressiveness/ReleaseFamily.lean) usa un tipo de estados con un sumidero y cuatro constructores por nivel contando las dos variantes de la raíz. El índice Lean de valor cero representa el nivel positivo 1 del artículo. En `s₀` se totaliza el sumidero con un único perfil y un bucle. En cada nivel, `aᵢ` es absorbente y `bᵢ` conduce a la raíz ordinaria inferior. El cuarto movimiento en la raíz primada conduce, según la columna, a `bᵢ`, a la raíz primada o a `aᵢ`. Lean verifica el objetivo de release en cada raíz primada y su imposibilidad en cada raíz ordinaria, para toda altura. La prueba negativa usa una respuesta por fila; no exige una misma respuesta para todas las filas. También están probadas las caracterizaciones exactas del predecesor de cada jugador para cualquier conjunto objetivo en las raíces.
 
-El siguiente bloque abordará el lema 4.4 (comparaciones de niveles contiguos) y el lema 4.5 (comparación ordinaria/primada) con la medida `Formula.nodeCount`. Conviene controlar tanto G como U fuerte con estrategias sobre historias y los casos de ambas coaliciones individuales. `no_definition_of_top_agreement` ya formaliza el argumento final por elección de una altura mayor que el tamaño de la fórmula candidata; su hipótesis de acuerdo en las raíces está pendiente. [Fuente primaria, §§4.2.1, lemas 4.4–4.5](https://lmcs.episciences.org/826/pdf#page=22)
+Los lemas 4.4–4.5 y la separación del teorema 4.3 están verificados en los prefijos finitos de la figura 6. Para una fórmula con m nodos, todas las raíces situadas en niveles de número al menos m coinciden en su valor de verdad. Lo mismo vale entre los estados b de esos niveles. La inducción cubre toda la gramática, con cualquier coalición en cada modalidad. Para G y U fuerte, la dependencia del nivel inferior se reduce a una función monótona de un único valor de verdad, que se estabiliza tras una aplicación. Dada cualquier candidata a definir el objetivo, basta elegir un par de raíces por encima de su tamaño. Ambas coinciden en la candidata y difieren en el objetivo. [Demostración Lean](ATL/Expressiveness/ReleaseAgreement.lean) · [Fuente primaria, §4.2.1](https://lmcs.episciences.org/826/pdf#page=22)
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 
