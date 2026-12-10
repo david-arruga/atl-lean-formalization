@@ -6,3 +6,4 @@ import ATL.Deduction.Soundness
 import ATL.Deduction.Derived
 import ATL.Deduction.Consistency
 import ATL.Completeness.FiniteModel
+import ATL.Completeness.Branching

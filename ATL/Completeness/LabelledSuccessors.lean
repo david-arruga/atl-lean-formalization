@@ -21,6 +21,21 @@ noncomputable def nextHeads (x : NormalForm (Fin n) Atom) := by
 
 noncomputable def moveBound (x : NormalForm (Fin n) Atom) := (nextHeads x).length + 1
 
+private theorem length_eraseDups_le {α : Type} [BEq α] (xs : List α) :
+    xs.eraseDups.length ≤ xs.length := by
+  cases xs with
+  | nil => exact Nat.le_refl _
+  | cons a xs =>
+    rw [List.eraseDups_cons]
+    exact Nat.succ_le_succ (Nat.le_trans (length_eraseDups_le _) (List.length_filter_le _ _))
+termination_by xs.length
+decreasing_by exact Nat.lt_succ_of_le (List.length_filter_le _ _)
+
+theorem moveBound_le_generators (x : NormalForm (Fin n) Atom) :
+    moveBound x ≤ x.generators.length + 1 := by
+  classical
+  exact Nat.succ_le_succ (Nat.le_trans (length_eraseDups_le _) (List.length_filter_le _ _))
+
 private noncomputable def requests (g : Gamma p x) := by
   classical exact (nextHeads x).filter fun y => decide (displays g y)
 

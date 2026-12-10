@@ -29,6 +29,35 @@ private def variants : NormalForm (Fin k) Atom → List (NormalForm (Fin k) Atom
 /-- The cl⁺ list includes both signs for every coalition on a positive X operand. -/
 def generators (x : NormalForm (Fin k) Atom) := x.closure ++ x.closure.flatMap variants
 
+private theorem length_pairs {α β : Type} (xs : List α) (f g : α → β) :
+    (xs.flatMap fun a => [f a, g a]).length = xs.length * 2 := by
+  induction xs with
+  | nil => rfl
+  | cons a xs ih => simp [ih, Nat.succ_mul]
+
+private theorem length_rows (n : Nat) : (rows n).length = 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [rows, length_pairs, ih, Nat.pow_succ]
+
+/-- At most two signed X variants for each of the 2^k coalitions per
+ordinary closure entry, in addition to the ordinary entries themselves. -/
+theorem generators_length_le (x : NormalForm (Fin k) Atom) :
+    x.generators.length ≤ x.closure.length * (1 + 2 ^ k * 2) := by
+  have variants_le (y : NormalForm (Fin k) Atom) : (variants y).length ≤ 2 ^ k * 2 := by
+    cases y with
+    | next b A f =>
+      cases b
+      · simp only [variants, length_pairs, length_rows, Nat.le_refl]
+      · exact Nat.zero_le _
+    | _ => exact Nat.zero_le _
+  have bound (ys : List (NormalForm (Fin k) Atom)) :
+      (ys.flatMap variants).length ≤ ys.length * (2 ^ k * 2) := by
+    induction ys with
+    | nil => simp
+    | cons y ys ih => simpa [Nat.succ_mul, Nat.add_comm] using Nat.add_le_add (variants_le y) ih
+  simpa [generators, Nat.mul_add] using Nat.add_le_add_left (bound x.closure) x.closure.length
+
 theorem mem_generators (x y : NormalForm (Fin k) Atom) :
     y ∈ x.generators ↔ y ∈ x.closure ∨ ∃ A φ, next false A φ ∈ x.closure ∧
       ∃ (B : Fin k → Prop) (b : Bool), y = next b B φ := by

@@ -126,3 +126,11 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.finiteSatisfiable_iff_consistent
 #print axioms ATL.finiteValid_iff_derivable
 #print axioms ATL.finite_countermodel_of_not_derivable
+
+#print axioms ATL.NormalForm.generators_length_le
+#print axioms ATL.Formula.normalized_length_le
+#print axioms ATL.FinalTree.moveBound_le_uniform
+#print axioms ATL.Model.satisfies_action_copies
+#print axioms ATL.FinalTree.regularTree_successor_iff
+#print axioms ATL.FinalTree.regularTree_of_root
+#print axioms ATL.FinalTree.bounded_branching_model

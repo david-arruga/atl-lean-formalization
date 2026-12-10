@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 9 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar el corolario 45 de Goranko y van Drimmelen con una aridad común para fórmulas de igual longitud y firma de agentes fija.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** reunir los resultados de X, G y U en una equivalencia semántica entre estrategias con memoria y estrategias posicionales para toda fórmula de ATL clásica sobre CGS finitos.
 
 ## Acuerdos de alcance
 
@@ -43,7 +43,9 @@ La dirección de un nodo guarda los perfiles completos recorridos, con el más r
 
 En el modelo finito del teorema 46 cada estado codifica la fase de la agenda y el subárbol que queda por recorrer. Al salir de una hoja, su etiqueta determina el componente siguiente. Una agenda vacía tiene periodo uno. La enumeración puede contener estados inalcanzables y repeticiones. [La transición conmuta con la proyección](ATL/Completeness/FiniteComponents.lean) y la valoración coincide en los estados relacionados. Si dos perfiles dan el mismo sucesor observado, la [prueba de transferencia](ATL/Model/Transfer.lean) escoge un perfil compatible con la estrategia para reconstruir una historia. La elección depende solo de los estados que ha observado la coalición. Así se preserva la verdad de cualquier fórmula ATL en cada nodo proyectado. La construcción usa elección clásica.
 
-El corolario 45 queda pendiente. El árbol tiene exactamente `moveBound x ^ n` hijos por nodo para la fórmula normalizada `x` y los `n` agentes. El siguiente paso es acotar el número de acciones por la longitud sintáctica para una firma fija y demostrar que se puede usar un mismo grado a igual longitud, incluso cuando las fórmulas dan números distintos de exigencias X.
+El [corolario 45](ATL/Completeness/Branching.lean) fija la aridad mediante la longitud sintáctica original. Cada nodo normalizado aporta hasta cuatro entradas de clausura y cada entrada hasta dos variantes de X por coalición. La acción de reserva da un menú uniforme de `K = 4 * L * (1 + 2 * 2^n) + 1`. Al ampliar un menú, se conservan todas las elecciones originales y cada elección añadida se proyecta en una original. La prueba conserva la verdad incluso si las estrategias dependen de la historia completa. Los perfiles ampliados distinguen exactamente los `K^n` hijos de cada nodo. Las valoraciones pueden variar aun para fórmulas de la misma longitud.
+
+El siguiente bloque vuelve a la semántica de estrategias de AHK §3.2. Para CGS finitos con información perfecta, el objetivo es expresar la satisfacción cuando cada modalidad cuantifica sobre estrategias posicionales y demostrar su equivalencia con la semántica del paquete para toda fórmula de la gramática, con anidamiento. En X ya se dispone del predecesor controlable, en G de la elección posicional en un invariante y en U de una estrategia por capas común a la región ganadora. [Semántica](ATL/Semantics.lean) · [Invariantes](ATL/Game/Always.lean) · [Capas finitas](ATL/Model/FiniteUntil.lean)
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 
