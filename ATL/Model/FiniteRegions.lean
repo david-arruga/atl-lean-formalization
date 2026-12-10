@@ -44,7 +44,7 @@ theorem safe_iff_layer (C : Agent → Prop) (P : Fin q → Prop) (s : Fin q) :
     exact containsSafe q s
   · apply G.safe_of_invariant C P (G.safeLayer C P q)
     intro v hv
-    exact (congrFun (G.safeLayer_stable C P) v) ▸ hv
+    exact Eq.mp (congrFun (G.safeLayer_stable C P) v) hv
 
 end ATL.Game
 
