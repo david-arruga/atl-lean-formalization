@@ -206,3 +206,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.ReleaseFamily.roots_agree
 #print axioms ATL.ReleaseFamily.b_agree
 #print axioms ATL.ReleaseFamily.release_not_definable
+
+#print axioms ATL.ReleaseFamily.location_number
+#print axioms ATL.ReleaseFamily.number_location
+#print axioms ATL.ReleaseFamily.indexed_satisfies
+#print axioms ATL.ReleaseFamily.indexed_wins
+#print axioms ATL.ReleaseFamily.finite_separating_pair
+#print axioms ATL.ReleaseFamily.finiteCGS_release_not_definable

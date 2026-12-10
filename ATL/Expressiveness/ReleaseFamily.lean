@@ -21,7 +21,7 @@ variable {n : Nat}
 def lower (i : Fin n) : Loc n :=
   if h : i.val = 0 then .zero else .root false ⟨i.val - 1, by have := i.isLt; omega⟩
 
-private def count : Loc n → Bool → Nat
+def count : Loc n → Bool → Nat
   | .root true _, false => 4
   | .root .., _ => 3
   | _, _ => 1
