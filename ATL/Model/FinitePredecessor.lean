@@ -6,7 +6,7 @@ namespace ATL.FiniteCGS
 
 private def profiles : {n : Nat} → (d : Fin n → Nat) →
     ((a : Fin n) → List (Fin (d a))) → List ((a : Fin n) → Fin (d a))
-  | 0, _, _ => [Fin.elim0]
+  | 0, _, _ => [fun a => Fin.elim0 a]
   | n+1, d, choices =>
     let tails := profiles (fun i : Fin n => d i.succ) (fun i => choices i.succ)
     (choices 0).flatMap fun head => tails.map fun tail => Fin.cases head tail
@@ -15,9 +15,10 @@ private theorem mem_profiles {n : Nat} (d : Fin n → Nat) (choices : (a : Fin n
     (j : (a : Fin n) → Fin (d a)) (legal : ∀ a, j a ∈ choices a) : j ∈ profiles d choices := by
   induction n with
   | zero =>
-    have eq : j = Fin.elim0 := funext Fin.elim0
+    have eq : j = (fun a => Fin.elim0 a) := funext fun a => Fin.elim0 a
     simp [profiles, eq]
   | succ n ih =>
+    rw [profiles]
     apply List.mem_flatMap.mpr
     refine ⟨j 0, legal 0, List.mem_map.mpr ⟨fun i => j i.succ, ?_, ?_⟩⟩
     · exact ih _ _ _ (fun i => legal i.succ)
@@ -58,14 +59,19 @@ theorem cpreBool_correct (C : Fin k → Bool) (target : Fin q → Bool) (s : Fin
       funext a
       cases e : C a with
       | false => simpa [e] using covers a (by simp [e])
-      | true => simpa [e] using (agree a e).symm
-    simpa only [same] using wins r hr
+      | true =>
+        simp [e]
+        exact (agree a e).symm
+    have hit := wins r hr
+    rw [same] at hit
+    exact hit
   · rintro ⟨m, wins⟩
     obtain ⟨j, ok⟩ := S.toModel.exists_completion _ s m
     obtain ⟨h, hh, covers⟩ := S.side_covers C s j
     refine ⟨h, hh, fun r _ => wins _ ?_⟩
     intro a ha
     change C a = true at ha
-    simpa [ha] using (covers a ha).trans (ok a ha)
+    simp [ha]
+    exact (covers a ha).trans (ok a ha)
 
 end ATL.FiniteCGS
