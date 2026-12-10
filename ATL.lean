@@ -13,3 +13,4 @@ import ATL.Model.HennessyMilner
 import ATL.Model.BisimulationDepth
 import ATL.CTL.Expressiveness
 import ATL.Model.FiniteTurnBased
+import ATL.Game.Release

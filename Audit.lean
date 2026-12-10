@@ -1,3 +1,4 @@
+import ATL.Examples.Release
 import ATL.Examples.Railway
 import ATL.Examples.Countdown
 import ATL
@@ -181,3 +182,14 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Examples.MatchingBits.no_controller_at_choice
 #print axioms ATL.Examples.Railway.turnBased
 #print axioms ATL.Examples.Railway.train_cannot_force_eventual_grant
+
+#print axioms ATL.Game.releaseOn_iff_through_first
+#print axioms ATL.Game.releaseOn_iff_always_of_never
+#print axioms ATL.Game.not_untilOn_iff_releaseOn
+#print axioms ATL.Game.release_positional_of_postfixed
+#print axioms ATL.Game.release_unfold
+#print axioms ATL.Game.not_until_of_complement_release
+#print axioms ATL.Game.TurnBased.not_until_iff_release_complement
+#print axioms ATL.Model.turnBased_release_iff_satisfies
+#print axioms ATL.Examples.MatchingBits.until_release_gap
+#print axioms ATL.Examples.Release.mixed_outcomes

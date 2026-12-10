@@ -1,6 +1,6 @@
 import ATL.Deduction.Soundness
 import ATL.Model.Positional
-import ATL.Game.TurnBased
+import ATL.Game.Release
 
 /-!
 The two simultaneous choices from AHK (2002), §3.2, p. 686.
@@ -90,5 +90,30 @@ theorem match_then_always_positional :
   apply game.toModel.safe_of_invariant _ _ (fun s => s = 1) _ _ rfl
   rintro _ rfl
   exact ⟨Or.inl rfl, ⟨fun _ h => False.elim h, fun _ _ => rfl⟩⟩
+
+/-- Strong until with a guard true only at the choice state reproduces
+the one-step conflict. Neither side can enforce its objective. -/
+theorem until_release_gap :
+    (¬ game.toModel.reachUntil first (· = 0) (game.toModel.Satisfies equalBits) 0) ∧
+    ¬ game.toModel.release (fun a => ¬ first a) (· ≠ 0)
+      (fun s => ¬ game.toModel.Satisfies equalBits s) 0 := by
+  have miss : ¬ game.toModel.Satisfies equalBits 0 := by
+    exact (by decide : ¬ ((0 : Fin 5) = 1 ∨ (0 : Fin 5) = 4))
+  have leaves (j : Fin 2 → Fin 2) : game.toModel.next 0 j ≠ 0 := by
+    have nonzero : ∀ x y, result x y ≠ 0 := by decide
+    exact nonzero _ _
+  constructor
+  · intro win
+    apply first_cannot_force_match
+    apply (game.toModel.satisfies_next_iff_cpre ..).mpr
+    obtain ⟨_, m, keep⟩ := ((game.toModel.reachUntil_unfold ..).mp win).resolve_left miss
+    refine ⟨m, fun j agree => ?_⟩
+    exact ((game.toModel.reachUntil_unfold ..).mp (keep j agree)).elim id
+      (fun cont => (leaves j cont.1).elim)
+  · intro block
+    apply second_cannot_force_mismatch
+    apply (game.toModel.satisfies_next_iff_cpre ..).mpr
+    have step := (game.toModel.release_postfixed block).2.resolve_left (fun h => h rfl)
+    exact game.toModel.cpre_mono _ (fun _ next => (game.toModel.release_postfixed next).1) step
 
 end ATL.Examples.MatchingBits

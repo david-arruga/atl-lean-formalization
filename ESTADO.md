@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** estudiar la dualidad de U fuerte frente a release en los juegos por turnos, con su semántica de caminos explícita.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** iniciar la separación de expresividad de release frente a ATL original sobre CGS concurrentes (Laroussinie, Markey y Oreiby, teorema 4.3).
 
 ## Acuerdos de alcance
 
@@ -57,7 +57,9 @@ La [semántica de CTL](ATL/CTL/Embedding.lean) usa caminos infinitos y un grafo 
 
 El [criterio de AHK](ATL/Model/FiniteTurnBased.lean) sobre los recuentos de acciones equivale a la definición de juego por turnos del paquete. La [dualidad de X](ATL/Game/TurnBased.lean) se demuestra localmente a partir de que la acción de un agente determina el sucesor. En juegos por turnos, las propiedades de punto fijo de U y G dan también la dualidad entre forzar alcanzabilidad y evitar el objetivo para siempre. En el [cruce ferroviario](ATL/Examples/Railway.lean) se verifica la tabla del ejemplo 2.2 de AHK y se demuestra que el controlador puede mantener pendiente una petición. En el [juego simultáneo de los bits](ATL/Examples/MatchingBits.lean) las dos imposibilidades estratégicas en el estado inicial descartan que haya un controlador individual.
 
-El siguiente bloque extenderá el análisis a un objetivo de U fuerte con guarda arbitraria y a su objetivo dual de caminos (release). Se debe comprobar expresamente qué ocurre en el instante en que termina la obligación y en el camino donde nunca termina, y delimitar qué equivalencias dependen del supuesto por turnos. La gramática clásica de ATL conserva sus operadores originales.
+El [objetivo de release](ATL/Game/Release.lean) exige la obligación en el instante de liberación y para siempre cuando nunca hay liberación. La región ganadora es el mayor punto fijo de `Y ↦ Q ∩ (P ∪ CPre(Y))` y admite un testigo posicional común en juegos concurrentes arbitrarios. En la clase por turnos se demuestra la dualidad de U fuerte con la coalición complementaria y se expresa release estratégico mediante una fórmula de ATL original. Los [dos bits](ATL/Examples/MatchingBits.lean) refutan esa dualidad generalizada a todos los CGS. Un [segundo ejemplo](ATL/Examples/Release.lean) refuta la distribución de la elección estratégica sobre las dos formas de satisfacer release en un camino.
+
+El siguiente bloque empezará la demostración de no expresabilidad de Laroussinie, Markey y Oreiby, teorema 4.3. El primer objetivo es reconstruir las dos familias de estados de la fuente y comprobar el objetivo de release en ambas. Después se necesitará la indistinguibilidad por fórmulas originales de tamaño acotado: refutar dos traducciones candidatas todavía deja abierta la posibilidad de otras. [Fuente primaria, §4](https://lmcs.episciences.org/826/pdf)
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 
