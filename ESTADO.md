@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** reunir los resultados de X, G y U en una equivalencia semántica entre estrategias con memoria y estrategias posicionales para toda fórmula de ATL clásica sobre CGS finitos.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la invariancia de ATL por bisimulación alternante entre juegos concurrentes con distintos menús de acciones.
 
 ## Acuerdos de alcance
 
@@ -45,7 +45,9 @@ En el modelo finito del teorema 46 cada estado codifica la fase de la agenda y e
 
 El [corolario 45](ATL/Completeness/Branching.lean) fija la aridad mediante la longitud sintáctica original. Cada nodo normalizado aporta hasta cuatro entradas de clausura y cada entrada hasta dos variantes de X por coalición. La acción de reserva da un menú uniforme de `K = 4 * L * (1 + 2 * 2^n) + 1`. Al ampliar un menú, se conservan todas las elecciones originales y cada elección añadida se proyecta en una original. La prueba conserva la verdad incluso si las estrategias dependen de la historia completa. Los perfiles ampliados distinguen exactamente los `K^n` hijos de cada nodo. Las valoraciones pueden variar aun para fórmulas de la misma longitud.
 
-El siguiente bloque vuelve a la semántica de estrategias de AHK §3.2. Para CGS finitos con información perfecta, el objetivo es expresar la satisfacción cuando cada modalidad cuantifica sobre estrategias posicionales y demostrar su equivalencia con la semántica del paquete para toda fórmula de la gramática, con anidamiento. En X ya se dispone del predecesor controlable, en G de la elección posicional en un invariante y en U de una estrategia por capas común a la región ganadora. [Semántica](ATL/Semantics.lean) · [Invariantes](ATL/Game/Always.lean) · [Capas finitas](ATL/Model/FiniteUntil.lean)
+La [equivalencia posicional](ATL/Model/Positional.lean) demuestra la igualdad de los conjuntos de verdad para cualquier fórmula sobre estados `Fin q`. Para X se elige un movimiento ganador en cada estado del predecesor; para G, un movimiento que conserva el invariante ganador. Estas dos pruebas admiten estados arbitrarios. Para U fuerte se usa la estrategia por capas con plazo finito. La inducción sobre la fórmula aplica estas equivalencias también en los operandos anidados. El [juego de los dos bits](ATL/Examples/MatchingBits.lean) comprueba una X de la gran coalición que contiene una G de la coalición vacía.
+
+El siguiente bloque es la invariancia por bisimulación alternante. El lema de transferencia actual compara juegos que comparten un alfabeto e identifica los perfiles movimiento a movimiento. El objetivo es comparar juegos con acciones distintas y transiciones dependientes del estado. Habrá que precisar, en ambos sentidos, cómo se corresponde cada elección de la coalición y cómo se emparejan las respuestas de sus oponentes, y deducir preservación de la verdad para toda fórmula. [Transferencia disponible](ATL/Model/Transfer.lean) · [Alur, Henzinger, Kupferman y Vardi, Alternating Refinement Relations](https://research-explorer.ista.ac.at/record/4603)
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

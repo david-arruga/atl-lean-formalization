@@ -134,3 +134,11 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.FinalTree.regularTree_successor_iff
 #print axioms ATL.FinalTree.regularTree_of_root
 #print axioms ATL.FinalTree.bounded_branching_model
+
+#print axioms ATL.Game.next_positional
+#print axioms ATL.Game.invariant_positional
+#print axioms ATL.Model.positional_next_iff
+#print axioms ATL.Model.positional_always_iff
+#print axioms ATL.Model.positional_until_iff
+#print axioms ATL.Model.satisfiesPositional_eq
+#print axioms ATL.Examples.MatchingBits.match_then_always_positional

@@ -50,8 +50,10 @@ theorem safe_postfixed {C : Agent → Prop} {P : State → Prop} {s : State}
 
 /-- An invariant contained in P yields a single positional choice of moves
 that wins from each state in the invariant. -/
-theorem safe_of_invariant (C : Agent → Prop) (P I : State → Prop)
-    (hI : ∀ s, I s → P s ∧ G.cpre C I s) : ∀ s, I s → G.safe C P s := by
+theorem invariant_positional (C : Agent → Prop) (P I : State → Prop)
+    (hI : ∀ s, I s → P s ∧ G.cpre C I s) :
+    ∃ move : G.PositionalStrategy C, ∀ s, I s →
+      ∀ path, G.Outcome C s (fun _ => move) path → ∀ n, P (path n) := by
   classical
   let move (v : State) : G.CoalitionMove C v :=
     if h : I v then Classical.choose (hI v h).2
@@ -60,13 +62,17 @@ theorem safe_of_invariant (C : Agent → Prop) (P I : State → Prop)
     obtain ⟨j, hj, rfl⟩ := ht
     apply Classical.choose_spec (hI v hv).2 j
     simpa only [move, dif_pos hv] using hj
-  intro s hs
-  refine ⟨fun _ => move, ?_⟩
-  intro path hp n
+  refine ⟨move, ?_⟩
+  intro s hs path hp n
   apply (hI (path n) _).1
   induction n with
   | zero => exact hp.1.symm ▸ hs
   | succ n ih => exact closed (path n) ih _ (hp.2 n)
+
+theorem safe_of_invariant (C : Agent → Prop) (P I : State → Prop)
+    (hI : ∀ s, I s → P s ∧ G.cpre C I s) : ∀ s, I s → G.safe C P s := by
+  obtain ⟨move, wins⟩ := G.invariant_positional C P I hI
+  exact fun s hs => ⟨fun _ => move, wins s hs⟩
 
 /-- Safety is a fixed point of Y ↦ P ∩ CPre(Y). -/
 theorem safe_unfold (C : Agent → Prop) (P : State → Prop) (s : State) :

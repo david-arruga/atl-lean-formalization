@@ -1,4 +1,5 @@
 import ATL.Deduction.Soundness
+import ATL.Model.Positional
 
 /-!
 The two simultaneous choices from AHK (2002), §3.2, p. 686.
@@ -64,5 +65,21 @@ theorem regularity_converse_not_derivable :
     ¬ Derivable 0 (.imp (.neg (.next (fun a => ¬ first a) (.neg equalBits))) (.next first equalBits)) := by
   intro derivation
   exact regularity_converse_fails ((game.toModel.satisfies_imp ..).mp (derivation.sound game 0))
+
+/-- The players can choose matching zeroes. In the resulting absorbing
+state even the empty coalition can maintain the match forever. -/
+theorem match_then_always_positional :
+    game.toModel.SatisfiesPositional
+      (.next (fun _ => True) (.always (fun _ => False) equalBits)) 0 := by
+  rw [game.toModel.satisfiesPositional_eq, game.toModel.satisfies_next_iff_cpre]
+  refine ⟨fun _ _ => (0 : Fin 2), fun j agree => ?_⟩
+  have atOne : game.toModel.next 0 j = 1 := by
+    change result (j 0) (j 1) = 1
+    rw [agree 0 trivial, agree 1 trivial]
+    rfl
+  rw [atOne]
+  apply game.toModel.safe_of_invariant _ _ (fun s => s = 1) _ _ rfl
+  rintro _ rfl
+  exact ⟨Or.inl rfl, ⟨fun _ h => False.elim h, fun _ _ => rfl⟩⟩
 
 end ATL.Examples.MatchingBits

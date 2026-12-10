@@ -22,6 +22,9 @@ def past (path : Nat → State) : Nat → List State
 def Outcome (C : Agent → Prop) (s : State) (F : G.Strategy C) (path : Nat → State) : Prop :=
   path 0 = s ∧ ∀ n, G.moveOutcome C (path n) (F (past path n) (path n)) (path (n + 1))
 
+/-- A positional coalition strategy selects its joint move from the current state. -/
+abbrev PositionalStrategy (C : Agent → Prop) := (s : State) → G.CoalitionMove C s
+
 /-- The first step follows the strategy's move on the singleton history. -/
 theorem outcome_first {C : Agent → Prop} {s : State} {F : G.Strategy C}
     {path : Nat → State} (h : G.Outcome C s F path) :
@@ -67,6 +70,18 @@ theorem outcome_nonempty (C : Agent → Prop) (s : State) (F : G.Strategy C) :
   obtain ⟨path, hp, _⟩ := G.extend_first F ht
   exact ⟨path, hp⟩
 
+/-- One positional strategy wins next-time from every state in the
+controllable predecessor of the target. -/
+theorem next_positional (C : Agent → Prop) (T : State → Prop) :
+    ∃ move : G.PositionalStrategy C, ∀ s, G.cpre C T s →
+      ∀ path, G.Outcome C s (fun _ => move) path → T (path 1) := by
+  classical
+  let move (s : State) : G.CoalitionMove C s := if h : G.cpre C T s then h.choose
+    else fun a _ => Classical.choice (G.actionNonempty s a)
+  refine ⟨move, fun s hs path out => ?_⟩
+  obtain ⟨j, hj, step⟩ := G.outcome_first out
+  exact step ▸ hs.choose_spec j (by simpa only [move, dif_pos hs] using hj)
+
 /-- A coalition can force a target at time 1 along all compatible paths exactly
 when one local coalition move forces all its joint completions into the target.
 The target can be the truth set of any ATL state formula. -/
@@ -78,16 +93,8 @@ theorem strategic_next_iff_cpre (C : Agent → Prop) (s : State) (T : State → 
     intro j hj
     obtain ⟨path, hp, h1⟩ := G.extend_first F (t := G.next s j) ⟨j, hj, rfl⟩
     exact h1 ▸ hF path hp
-  · classical
-    rintro ⟨m, hm⟩
-    let F : G.Strategy C := fun _ v =>
-      if e : s = v then e ▸ m else fun a _ => Classical.choice (G.actionNonempty v a)
-    have hstart : F [] s = m := by simp [F]
-    refine ⟨F, ?_⟩
-    intro path hp
-    have hfirst := G.outcome_first hp
-    rw [hstart] at hfirst
-    obtain ⟨j, hj, h1⟩ := hfirst
-    exact h1 ▸ hm j hj
+  · intro hs
+    obtain ⟨move, wins⟩ := G.next_positional C T
+    exact ⟨fun _ => move, wins s hs⟩
 
 end ATL.Game
