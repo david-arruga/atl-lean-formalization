@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** caracterizar las ejecuciones de un perfil estratégico completo y la garantía de una coalición al cuantificar sobre las estrategias de su complemento.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** contrastar la caracterización del dual estratégico mediante respuestas dependientes de la estrategia propuesta con la existencia de una estrategia uniforme del complemento.
 
 ## Acuerdos de alcance
 
@@ -21,6 +21,8 @@ El [despliegue de un CGS dado](ATL/Model/Unfolding.lean) conserva la informació
 La [correspondencia de estrategias](ATL/Model/UnfoldingStrategy.lean) identifica desde la raíz los resultados de cada estrategia con las proyecciones de los resultados de su versión posicional en el árbol. La extensión inversa usa acciones legales arbitrarias fuera de las historias legales de esa raíz y recupera exactamente la estrategia del árbol al volver a desplegarla. El teorema para objetivos de caminos admite juegos infinitos. El [interruptor](ATL/Examples/Switch.lean) separa las estrategias posicionales del juego original de las posicionales en el árbol para un objetivo con dos plazos distintos.
 
 La [composición de estrategias](ATL/Game/StrategyUnion.lean) extiende la superaditividad de un paso a dos objetivos arbitrarios de caminos. El teorema sobre estrategias concretas admite coaliciones con miembros compartidos si las elecciones de estos coinciden en cada historia. La inclusión de ejecuciones puede ser estricta, como prueba el [juego con sucesores compartidos](ATL/Examples/MergedOutcomes.lean). La unicidad del perfil en cada transición del camino basta para recuperar la equivalencia.
+
+El [perfil estratégico completo](ATL/Game/StrategyProfile.lean) produce una única ejecución desde cada raíz. Para una estrategia F fija y cada camino compatible, se elige por paso un perfil que respeta F y produce el sucesor observado. La estrategia rival usa el número de estados ya visitados y el estado actual para repetir sus componentes. Así, cuantificar sobre caminos compatibles equivale a cuantificar sobre estrategias del complemento, incluso cuando varios perfiles producen el mismo sucesor.
 
 ## Evidencia disponible
 

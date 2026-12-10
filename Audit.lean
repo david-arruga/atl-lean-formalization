@@ -269,3 +269,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.enforces_superadditive
 #print axioms ATL.Model.enforces_incompatible
 #print axioms ATL.Examples.MergedOutcomes.separate_but_not_joint
+
+#print axioms ATL.Game.profile_outcome_unique
+#print axioms ATL.Game.profilePlay_outcome
+#print axioms ATL.Game.outcome_iff_exists_profilePlay
+#print axioms ATL.Model.enforces_iff_all_opponent_strategies
