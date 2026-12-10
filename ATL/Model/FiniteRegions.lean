@@ -10,7 +10,7 @@ variable {Agent : Type} {q : Nat} (G : Game Agent (Fin q))
 /-- Start at the full state space and remove states unable to preserve safety. -/
 def safeLayer (C : Agent → Prop) (P : Fin q → Prop) : Nat → Fin q → Prop
   | 0 => fun _ => True
-  | n+1 => fun s => P s ∧ G.cpre C (G.safeLayer C P n) s
+  | n+1 => fun s => P s ∧ G.cpre C (safeLayer C P n) s
 
 theorem safeLayer_stable (C : Agent → Prop) (P : Fin q → Prop) :
     G.safeLayer C P q = G.safeLayer C P (q+1) := by
@@ -35,13 +35,13 @@ theorem safeLayer_stable (C : Agent → Prop) (P : Fin q → Prop) :
 theorem safe_iff_layer (C : Agent → Prop) (P : Fin q → Prop) (s : Fin q) :
     G.safe C P s ↔ G.safeLayer C P q s := by
   constructor
-  · have include (n : Nat) (v : Fin q) (h : G.safe C P v) : G.safeLayer C P n v := by
+  · have containsSafe (n : Nat) (v : Fin q) (h : G.safe C P v) : G.safeLayer C P n v := by
       induction n generalizing v with
       | zero => trivial
       | succ n ih =>
         have step := G.safe_postfixed h
         exact ⟨step.1, G.cpre_mono C ih step.2⟩
-    exact include q s
+    exact containsSafe q s
   · apply G.safe_of_invariant C P (G.safeLayer C P q)
     intro v hv
     exact (congrFun (G.safeLayer_stable C P) v) ▸ hv
@@ -54,11 +54,11 @@ variable {Agent Atom : Type} {q : Nat} (M : Model Agent (Fin q) Atom)
 /-- Interpret all six constructors using state regions and bounded iterations. -/
 def region : Formula Agent Atom → Fin q → Prop
   | .atom p => fun s => M.label s p
-  | .neg f => fun s => ¬ M.region f s
-  | .disj f g => fun s => M.region f s ∨ M.region g s
-  | .next C f => M.cpre C (M.region f)
-  | .always C f => M.safeLayer C (M.region f) q
-  | .until C f g => M.untilLayer C (M.region f) (M.region g) q
+  | .neg f => fun s => ¬ region f s
+  | .disj f g => fun s => region f s ∨ region g s
+  | .next C f => M.cpre C (region f)
+  | .always C f => M.safeLayer C (region f) q
+  | .until C f g => M.untilLayer C (region f) (region g) q
 
 /-- Region evaluation agrees with the strategy-and-path semantics, including nesting. -/
 theorem region_eq_satisfies (f : Formula Agent Atom) : M.region f = M.Satisfies f := by
