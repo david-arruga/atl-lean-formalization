@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** verificar la composición de estrategias de coaliciones disjuntas sobre historias y la garantía conjunta para objetivos de caminos, extendiendo la ley de un paso.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** caracterizar las ejecuciones de un perfil estratégico completo y la garantía de una coalición al cuantificar sobre las estrategias de su complemento.
 
 ## Acuerdos de alcance
 
@@ -19,6 +19,8 @@ El [submodelo generado](ATL/Model/Generated.lean) restringe el tipo de estados a
 El [despliegue de un CGS dado](ATL/Model/Unfolding.lean) conserva la información observada en la semántica de AHK §3.2. Todos los nodos son alcanzables, la raíz carece de predecesores y cada hijo tiene un único padre. La proyección cubre exactamente los estados alcanzables del juego original. Cada ejecución legal de estados se levanta de manera única desde un nodo con el último estado apropiado. La prueba de invariancia de fórmulas usa la bisimulación por proyección.
 
 La [correspondencia de estrategias](ATL/Model/UnfoldingStrategy.lean) identifica desde la raíz los resultados de cada estrategia con las proyecciones de los resultados de su versión posicional en el árbol. La extensión inversa usa acciones legales arbitrarias fuera de las historias legales de esa raíz y recupera exactamente la estrategia del árbol al volver a desplegarla. El teorema para objetivos de caminos admite juegos infinitos. El [interruptor](ATL/Examples/Switch.lean) separa las estrategias posicionales del juego original de las posicionales en el árbol para un objetivo con dos plazos distintos.
+
+La [composición de estrategias](ATL/Game/StrategyUnion.lean) extiende la superaditividad de un paso a dos objetivos arbitrarios de caminos. El teorema sobre estrategias concretas admite coaliciones con miembros compartidos si las elecciones de estos coinciden en cada historia. La inclusión de ejecuciones puede ser estricta, como prueba el [juego con sucesores compartidos](ATL/Examples/MergedOutcomes.lean). La unicidad del perfil en cada transición del camino basta para recuperar la equivalencia.
 
 ## Evidencia disponible
 

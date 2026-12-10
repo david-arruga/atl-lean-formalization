@@ -1,3 +1,4 @@
+import ATL.Examples.MergedOutcomes
 import ATL.Examples.Release
 import ATL.Examples.Railway
 import ATL.Examples.Countdown
@@ -261,3 +262,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.outcome_iff_exists_unfolding
 #print axioms ATL.Model.enforces_iff_positional_unfolding
 #print axioms ATL.Examples.Switch.delayed_switch_memory
+
+#print axioms ATL.Game.compatible_union_iff
+#print axioms ATL.Game.outcome_union_implies
+#print axioms ATL.Game.outcome_union_iff_of_unique_profiles
+#print axioms ATL.Model.enforces_superadditive
+#print axioms ATL.Model.enforces_incompatible
+#print axioms ATL.Examples.MergedOutcomes.separate_but_not_joint
