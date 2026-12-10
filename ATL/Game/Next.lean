@@ -18,6 +18,11 @@ def past (path : Nat → State) : Nat → List State
   | 0 => []
   | n + 1 => past path n ++ [path n]
 
+theorem past_length {S : Type} (path : Nat → S) (i : Nat) : (past path i).length = i := by
+  induction i with
+  | zero => rfl
+  | succ i ih => simp [past, ih]
+
 /-- Every step of the infinite path can be produced while respecting F. -/
 def Outcome (C : Agent → Prop) (s : State) (F : G.Strategy C) (path : Nat → State) : Prop :=
   path 0 = s ∧ ∀ n, G.moveOutcome C (path n) (F (past path n) (path n)) (path (n + 1))

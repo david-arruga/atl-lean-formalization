@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la relación de ATL con CTL sobre la estructura de sucesores de un juego concurrente.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** caracterizar la dualidad entre una coalición y su complemento en el siguiente paso de los juegos por turnos.
 
 ## Acuerdos de alcance
 
@@ -53,7 +53,9 @@ La [caracterización de Hennessy–Milner](ATL/Model/HennessyMilner.lean) demues
 
 La [comparación por rondas](ATL/Model/BisimulationDepth.lean) caracteriza la coincidencia lógica hasta cada profundidad de X en juegos de imagen finita. La ronda cero compara átomos. Sobre estados `Fin q` y `Fin r`, la relación en la ronda `q*r` es estable, constituye una bisimulación y coincide con la equivalencia para todo ATL. Cada par distinguible admite una fórmula orientada de profundidad a lo sumo `q*r`. En el [ejemplo de cuenta atrás](ATL/Examples/Countdown.lean), la primera profundidad que distingue los estados iniciales es exactamente la distancia al átomo. La prueba establece una cota suficiente y deja abierta su optimización.
 
-El siguiente bloque volverá a la relación entre lenguajes. En el grafo de sucesores subyacente al CGS, se definirán caminos y cuantificadores de CTL. Habrá que probar que la coalición vacía recorre universalmente los caminos y que la gran coalición puede realizar cualquiera de ellos, y usar ambas equivalencias para justificar una traducción composicional de CTL a ATL. Referencia: Alur, Henzinger y Kupferman (2002), §3.
+La [semántica de CTL](ATL/CTL/Embedding.lean) usa caminos infinitos y un grafo de transición independiente de los operadores de ATL. La estrategia de la gran coalición que fuerza un camino dado puede elegir en función del número de estados ya visitados, por lo que admite visitas repetidas con sucesores diferentes. La igualdad de conjuntos de verdad cubre AX, EX, AG, EG, AU y EU, con anidamiento. En sentido inverso, un único jugador permite clasificar cada coalición según contenga o no al jugador, y así traducir toda ATL a CTL. Dos juegos de dos jugadores con el mismo grafo y valoración demuestran la separación para coaliciones propias. [Modelos y expresividad](ATL/CTL/Expressiveness.lean)
+
+El siguiente bloque estudiará la semántica por turnos. En un estado donde un agente controla el sucesor, hay que demostrar la alternativa entre forzar un objetivo en el siguiente paso y que la coalición complementaria fuerce su negación. El ejemplo simultáneo de los dos bits permite contrastar en qué juegos vale la dualidad. [Leyes verificadas](ATL/Game/Coalition.lean) · [Dos bits](ATL/Examples/MatchingBits.lean)
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

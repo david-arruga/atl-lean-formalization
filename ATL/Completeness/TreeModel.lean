@@ -25,11 +25,6 @@ private theorem prefix_snoc {J : Type} (play : Nat → J) (i : Nat) :
   | zero => rfl
   | succ i ih => exact congrArg (play 0 :: ·) (ih (fun t => play (t+1)))
 
-private theorem past_length {S : Type} (path : Nat → S) (i : Nat) : (Game.past path i).length = i := by
-  induction i with
-  | zero => rfl
-  | succ i ih => simp [Game.past, ih]
-
 private theorem recover (a : Address x) (play : Nat → Joint x) (i : Nat) :
     ((node a play i).take i).reverse = prefixOf play i := by
   have eq : (prefixOf play i).reverse.length = i := by simp [prefix_length]
@@ -56,7 +51,7 @@ theorem enforces_of_wins (initial : Gamma p x) (A : Fin n → Prop) (a : Address
     have h := (out.2 i).choose_spec.1
     change ∀ b hb, play i b = F (((path i).take (Game.past path i).length).reverse) b hb at h
     change ∀ b hb, play i b = F (prefixOf play i) b hb
-    simpa only [past_length, eq, recover] using h
+    simpa only [Game.past_length, eq, recover] using h
   exact (funext eq) ▸ wins play allowed
 
 /-- A co-strategy enforcing P can answer every state-history strategy of

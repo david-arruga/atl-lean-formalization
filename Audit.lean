@@ -164,3 +164,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.bisimRound_iff_logicallyEquivalent
 #print axioms ATL.Model.exists_bounded_separator
 #print axioms ATL.Examples.Countdown.agree_up_to_iff
+
+#print axioms ATL.Game.grand_strategy_for_path
+#print axioms ATL.Model.enforces_iff_pathQuantifier
+#print axioms ATL.Model.satisfies_toATL
+#print axioms ATL.CTL.onePlayer_satisfies
+#print axioms ATL.CTL.ofOnePlayerATL_satisfies
+#print axioms ATL.CTL.Control.no_ctl_definition
