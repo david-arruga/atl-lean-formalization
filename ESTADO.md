@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** caracterizar la dualidad entre una coalición y su complemento en el siguiente paso de los juegos por turnos.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** estudiar la dualidad de U fuerte frente a release en los juegos por turnos, con su semántica de caminos explícita.
 
 ## Acuerdos de alcance
 
@@ -55,7 +55,9 @@ La [comparación por rondas](ATL/Model/BisimulationDepth.lean) caracteriza la co
 
 La [semántica de CTL](ATL/CTL/Embedding.lean) usa caminos infinitos y un grafo de transición independiente de los operadores de ATL. La estrategia de la gran coalición que fuerza un camino dado puede elegir en función del número de estados ya visitados, por lo que admite visitas repetidas con sucesores diferentes. La igualdad de conjuntos de verdad cubre AX, EX, AG, EG, AU y EU, con anidamiento. En sentido inverso, un único jugador permite clasificar cada coalición según contenga o no al jugador, y así traducir toda ATL a CTL. Dos juegos de dos jugadores con el mismo grafo y valoración demuestran la separación para coaliciones propias. [Modelos y expresividad](ATL/CTL/Expressiveness.lean)
 
-El siguiente bloque estudiará la semántica por turnos. En un estado donde un agente controla el sucesor, hay que demostrar la alternativa entre forzar un objetivo en el siguiente paso y que la coalición complementaria fuerce su negación. El ejemplo simultáneo de los dos bits permite contrastar en qué juegos vale la dualidad. [Leyes verificadas](ATL/Game/Coalition.lean) · [Dos bits](ATL/Examples/MatchingBits.lean)
+El [criterio de AHK](ATL/Model/FiniteTurnBased.lean) sobre los recuentos de acciones equivale a la definición de juego por turnos del paquete. La [dualidad de X](ATL/Game/TurnBased.lean) se demuestra localmente a partir de que la acción de un agente determina el sucesor. En juegos por turnos, las propiedades de punto fijo de U y G dan también la dualidad entre forzar alcanzabilidad y evitar el objetivo para siempre. En el [cruce ferroviario](ATL/Examples/Railway.lean) se verifica la tabla del ejemplo 2.2 de AHK y se demuestra que el controlador puede mantener pendiente una petición. En el [juego simultáneo de los bits](ATL/Examples/MatchingBits.lean) las dos imposibilidades estratégicas en el estado inicial descartan que haya un controlador individual.
+
+El siguiente bloque extenderá el análisis a un objetivo de U fuerte con guarda arbitraria y a su objetivo dual de caminos (release). Se debe comprobar expresamente qué ocurre en el instante en que termina la obligación y en el camino donde nunca termina, y delimitar qué equivalencias dependen del supuesto por turnos. La gramática clásica de ATL conserva sus operadores originales.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

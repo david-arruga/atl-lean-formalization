@@ -1,5 +1,6 @@
 import ATL.Deduction.Soundness
 import ATL.Model.Positional
+import ATL.Game.TurnBased
 
 /-!
 The two simultaneous choices from AHK (2002), §3.2, p. 686.
@@ -58,6 +59,14 @@ theorem regularity_converse_fails :
     ¬ ((¬ game.toModel.Satisfies (.next (fun a => ¬ first a) (.neg equalBits)) 0) →
       game.toModel.Satisfies (.next first equalBits) 0) :=
   fun converse => first_cannot_force_match (converse second_cannot_force_mismatch)
+
+/-- Even allowing redundant actions, no single player controls state 0. -/
+theorem no_controller_at_choice : ¬ ∃ a, game.toModel.Controls 0 a := by
+  rintro ⟨_, control⟩
+  apply second_cannot_force_mismatch
+  rw [game.toModel.satisfies_next_iff_cpre]
+  apply (control.cpre_duality first (game.toModel.Satisfies equalBits)).mp
+  exact fun force => first_cannot_force_match ((game.toModel.satisfies_next_iff_cpre ..).mpr force)
 
 /-- Soundness turns the finite countermodel into a syntactic
 non-derivability theorem over the signature with two players and one atom. -/

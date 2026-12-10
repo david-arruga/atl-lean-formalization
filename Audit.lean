@@ -1,3 +1,4 @@
+import ATL.Examples.Railway
 import ATL.Examples.Countdown
 import ATL
 import ATL.Examples.Switch
@@ -171,3 +172,12 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.CTL.onePlayer_satisfies
 #print axioms ATL.CTL.ofOnePlayerATL_satisfies
 #print axioms ATL.CTL.Control.no_ctl_definition
+
+#print axioms ATL.FiniteCGS.turnBased_iff_moveCount
+#print axioms ATL.Game.Controls.cpre_of_member
+#print axioms ATL.Game.Controls.cpre_of_nonmember
+#print axioms ATL.Model.turnBased_next_duality
+#print axioms ATL.Game.TurnBased.not_reach_iff_safe_complement
+#print axioms ATL.Examples.MatchingBits.no_controller_at_choice
+#print axioms ATL.Examples.Railway.turnBased
+#print axioms ATL.Examples.Railway.train_cannot_force_eventual_grant
