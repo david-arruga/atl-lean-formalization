@@ -77,13 +77,6 @@ namespace ATL.Model
 
 variable {Agent State Atom : Type} (M : ATL.Model Agent State Atom)
 
-/-- The derived connective has the usual truth condition. -/
-@[simp] theorem satisfies_conj (φ ψ : ATL.Formula Agent Atom) (s : State) :
-    M.Satisfies (.conj φ ψ) s ↔ M.Satisfies φ s ∧ M.Satisfies ψ s := by
-  classical
-  change ¬ (¬ _ ∨ ¬ _) ↔ _
-  simp
-
 /-- Inclusion of coalitions preserves a next-step guarantee. -/
 theorem satisfies_next_coalition_mono {A B : Agent → Prop} (subset : ∀ a, A a → B a)
     {φ : ATL.Formula Agent Atom} {s : State} (h : M.Satisfies (.next A φ) s) :

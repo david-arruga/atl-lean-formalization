@@ -30,6 +30,62 @@ def Satisfies : Formula Agent Atom → State → Prop
   | .until C φ ψ, s => M.Enforces C s fun path =>
       ∃ n, Satisfies ψ (path n) ∧ ∀ j < n, Satisfies φ (path j)
 
+open Formula
+
+/-- The derived connective has the usual truth condition. -/
+@[simp] theorem satisfies_conj (φ ψ : ATL.Formula Agent Atom) (s : State) :
+    M.Satisfies (.conj φ ψ) s ↔ M.Satisfies φ s ∧ M.Satisfies ψ s := by
+  classical
+  change ¬ (¬ _ ∨ ¬ _) ↔ _
+  simp
+
+@[simp] theorem satisfies_imp (φ ψ : ATL.Formula Agent Atom) (s : State) :
+    M.Satisfies (imp φ ψ) s ↔ (M.Satisfies φ s → M.Satisfies ψ s) := by
+  classical
+  change (¬ _ ∨ _) ↔ _
+  constructor
+  · intro h hp
+    exact h.resolve_left (fun hn => hn hp)
+  · intro h
+    by_cases hp : M.Satisfies φ s
+    · exact Or.inr (h hp)
+    · exact Or.inl hp
+
+@[simp] theorem satisfies_equiv (φ ψ : ATL.Formula Agent Atom) (s : State) :
+    M.Satisfies (equiv φ ψ) s ↔ (M.Satisfies φ s ↔ M.Satisfies ψ s) := by
+  simp only [equiv, M.satisfies_conj, M.satisfies_imp, iff_iff_implies_and_implies]
+
+@[simp] theorem satisfies_truth (p : Atom) (s : State) : M.Satisfies (truth p) s :=
+  Classical.em _
+
+@[simp] theorem not_satisfies_falsity (p : Atom) (s : State) : ¬ M.Satisfies (falsity p) s :=
+  fun h => h (M.satisfies_truth p s)
+
+/-- One strategy reaches the goal on each of its outcomes, possibly at different times. -/
+theorem satisfies_eventually_iff (p : Atom) (A : Agent → Prop) (φ : Formula Agent Atom) (s : State) :
+    M.Satisfies (eventually p A φ) s ↔ M.Enforces A s (fun path => ∃ i, M.Satisfies φ (path i)) := by
+  constructor
+  · rintro ⟨F, wins⟩
+    refine ⟨F, fun path out => ?_⟩
+    obtain ⟨i, hit, _⟩ := wins path out
+    exact ⟨i, hit⟩
+  · rintro ⟨F, wins⟩
+    refine ⟨F, fun path out => ?_⟩
+    obtain ⟨i, hit⟩ := wins path out
+    exact ⟨i, hit, fun j _ => M.satisfies_truth p (path j)⟩
+
+/-- Enlarging the coalition can only restrict the outcomes of a winning strategy. -/
+theorem enforces_coalition_mono {A B : Agent → Prop} (subset : ∀ a, A a → B a)
+    {s : State} {objective : (Nat → State) → Prop} (win : M.Enforces A s objective) :
+    M.Enforces B s objective := by
+  classical
+  obtain ⟨F, wins⟩ := win
+  let ext : M.Strategy B := fun xs v a _ =>
+    if h : A a then F xs v a h else Classical.choice (M.actionNonempty v a)
+  refine ⟨ext, fun path out => wins path ⟨out.1, fun i => ?_⟩⟩
+  obtain ⟨j, compatible, step⟩ := out.2 i
+  exact ⟨j, fun a ha => by simpa [ext, ha] using compatible a (subset a ha), step⟩
+
 /-- Formula-level locality of next, including for nested strategic formulas. -/
 theorem satisfies_next_iff_cpre (C : Agent → Prop) (φ : Formula Agent Atom) (s : State) :
     M.Satisfies (.next C φ) s ↔ M.cpre C (M.Satisfies φ) s :=

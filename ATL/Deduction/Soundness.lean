@@ -10,25 +10,6 @@ namespace ATL.Model
 variable {Agent State Atom : Type} (M : ATL.Model Agent State Atom)
 open ATL.Formula
 
-@[simp] theorem satisfies_imp (φ ψ : ATL.Formula Agent Atom) (s : State) :
-    M.Satisfies (imp φ ψ) s ↔ (M.Satisfies φ s → M.Satisfies ψ s) := by
-  classical
-  change (¬ _ ∨ _) ↔ _
-  constructor
-  · intro h hp
-    exact h.resolve_left (fun hn => hn hp)
-  · intro h
-    by_cases hp : M.Satisfies φ s
-    · exact Or.inr (h hp)
-    · exact Or.inl hp
-
-@[simp] theorem satisfies_equiv (φ ψ : ATL.Formula Agent Atom) (s : State) :
-    M.Satisfies (equiv φ ψ) s ↔ (M.Satisfies φ s ↔ M.Satisfies ψ s) := by
-  simp only [equiv, M.satisfies_conj, M.satisfies_imp, iff_iff_implies_and_implies]
-
-@[simp] theorem satisfies_truth (p : Atom) (s : State) : M.Satisfies (truth p) s :=
-  Classical.em _
-
 /-- Interpreting each propositional variable by its truth at s recovers ATL truth. -/
 theorem propEval_satisfies (φ : ATL.Formula Agent Atom) (s : State) :
     propEval (fun χ => M.Satisfies χ s) φ ↔ M.Satisfies φ s := by

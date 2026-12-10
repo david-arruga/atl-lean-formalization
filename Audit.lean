@@ -213,3 +213,13 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.ReleaseFamily.indexed_wins
 #print axioms ATL.ReleaseFamily.finite_separating_pair
 #print axioms ATL.ReleaseFamily.finiteCGS_release_not_definable
+#print axioms ATL.Model.satisfies_conj
+#print axioms ATL.Model.satisfies_imp
+#print axioms ATL.Model.satisfies_equiv
+#print axioms ATL.Model.satisfies_truth
+#print axioms ATL.Model.not_satisfies_falsity
+#print axioms ATL.Model.satisfies_eventually_iff
+#print axioms ATL.Model.enforces_coalition_mono
+#print axioms ATL.Game.restrict_extend
+#print axioms ATL.Game.legalOutcome_restrict_iff
+#print axioms ATL.Model.enforces_iff_legalStrategy
