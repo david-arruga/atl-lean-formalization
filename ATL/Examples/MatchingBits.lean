@@ -1,3 +1,4 @@
+import ATL.Model.StrategicDual
 import ATL.Deduction.Soundness
 import ATL.Model.Positional
 import ATL.Game.Release
@@ -53,6 +54,20 @@ theorem second_cannot_force_mismatch :
     subst a
     rfl
   exact hm j hj ((next_matches j).mpr rfl)
+
+/-- A mismatch can answer each proposal, but no fixed opponent strategy guarantees it. -/
+theorem response_order_gap :
+    (∀ F : game.toModel.Strategy first, ∃ H : game.toModel.Strategy (fun a => ¬ first a),
+      ¬ game.toModel.Satisfies equalBits (game.toModel.profilePlay F H 0 1)) ∧
+    ¬ (∃ H : game.toModel.Strategy (fun a => ¬ first a), ∀ F : game.toModel.Strategy first,
+      ¬ game.toModel.Satisfies equalBits (game.toModel.profilePlay F H 0 1)) := by
+  let P (u : Nat → Fin 5) := ¬ game.toModel.Satisfies equalBits (u 1)
+  constructor
+  · apply (game.toModel.unavoidable_iff_strategy_responses first 0 P).mp
+    rw [game.toModel.unavoidable_iff]
+    simpa only [P, Classical.not_not] using first_cannot_force_match
+  · exact fun h => second_cannot_force_mismatch
+      ((game.toModel.complement_enforces_iff_uniform_response first 0 P).mpr h)
 
 /-- The converse of one-step regularity fails at the initial state. -/
 theorem regularity_converse_fails :
