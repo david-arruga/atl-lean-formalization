@@ -1,6 +1,17 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** revisar el catálogo de fundamentos frente a las fuentes y priorizar el siguiente enunciado de ATL clásica pendiente.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** concretar el predecesor de un paso sobre tablas finitas con pertenencia decidible a la coalición y al objetivo, y verificar su resultado frente a cpre.
+
+## Revisión de fundamentos frente a AHK
+
+| Pasaje | Declaraciones contrastadas | Cobertura |
+|---|---|---|
+| §§3.1–3.2, gramática y semántica | `Formula`, `Model.Satisfies`, `Game.outcome_iff_exists_profilePlay` | Las seis construcciones y la cuantificación sobre caminos inducidos por estrategias. |
+| §4.1, figura 3, X | `Model.satisfies_next_iff_cpre` | Predecesor estratégico sobre perfiles legales. |
+| §4.1, figura 3, G y U | `Game.safe_iff_layer`, `Game.reachUntil_iff_layer`, `Model.region_eq_satisfies` | En estados enumerados, la evaluación por regiones con q rondas por modalidad coincide con la satisfacción para toda fórmula. La implementación usa predicados en Prop. |
+| §6.1, prueba del teorema 6.1 | `Game.safe_unfold`, `Game.safe_of_invariant`, `Game.reachUntil_unfold`, `Game.reachUntil_induction` | Ecuaciones y extremalidad de los puntos fijos. La traducción sintáctica a AMC y la separación expresiva del teorema son resultados distintos. |
+
+La prueba de estabilización cuenta estados eliminados para G y añadidos para U. La cota limita las rondas, independientemente del coste de representar una región o examinar perfiles. [AHK, figura 3](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=20) · [Evaluación Lean](ATL/Model/FiniteRegions.lean)
 
 ## Acuerdos de alcance
 

@@ -279,3 +279,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.unavoidable_iff_strategy_responses
 #print axioms ATL.Model.complement_enforces_iff_uniform_response
 #print axioms ATL.Examples.MatchingBits.response_order_gap
+
+#print axioms ATL.finiteLayer_stable
+#print axioms ATL.Game.safeLayer_stable
+#print axioms ATL.Game.safe_iff_layer
+#print axioms ATL.Model.region_eq_satisfies
