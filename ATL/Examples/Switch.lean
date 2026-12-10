@@ -1,3 +1,4 @@
+import ATL.Model.UnfoldingStrategy
 import ATL.Game.Coalition
 import ATL.Model.Bisimulation
 
@@ -122,5 +123,30 @@ theorem switch_bisimulation : Model.AlternatingBisimulation model switchWithHist
 theorem switchWithHistory_agrees (f : Formula Unit Unit) (current previous : Bool) :
     model.Satisfies f current ↔ switchWithHistory.Satisfies f (current, previous) :=
   switch_bisimulation.satisfies_iff f rfl
+
+/-- Starting off, stay off for one step and switch on at the second step.
+The two decisions occur at the same original state but different history nodes. -/
+theorem delayed_switch_memory :
+    let P := fun path : Nat → Bool => path 1 = false ∧ path 2 = true
+    (model.unfolding false).EnforcesPositional player (.root _ false)
+      (fun v => P (fun i => (v i).last)) ∧ ¬ model.EnforcesPositional player false P := by
+  dsimp only
+  constructor
+  · apply (model.enforces_iff_positional_unfolding player false (fun v => v 1 = false ∧ v 2 = true)).mp
+    let path := fun i : Nat => decide (i = 2)
+    have legal : CTL.PathFrom model.Edge false path := ⟨rfl, fun i => ⟨fun _ => path (i+1), rfl⟩⟩
+    obtain ⟨F,unique⟩ := model.grand_strategy_for_path legal
+    exact ⟨F, fun v out => (unique v).mp out ▸ And.intro rfl rfl⟩
+  · rintro ⟨move,wins⟩
+    obtain ⟨v,out⟩ := model.outcome_nonempty player false (fun _ => move)
+    obtain ⟨off,onAtTwo⟩ := wins v out
+    have next (i : Nat) : v (i+1) = move (v i) () trivial := by
+      obtain ⟨j,agree,step⟩ := out.2 i
+      exact step.symm.trans (agree () trivial)
+    have first := next 0
+    have second := next 1
+    rw [out.1, off] at first
+    rw [off, onAtTwo] at second
+    exact Bool.false_ne_true (first.trans second.symm)
 
 end ATL.Examples.Switch

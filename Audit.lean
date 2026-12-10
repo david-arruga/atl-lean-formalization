@@ -256,3 +256,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.unfolding_path_lift
 #print axioms ATL.Model.unfolding_bisimulation
 #print axioms ATL.Model.unfolding_satisfies_iff
+#print axioms ATL.Model.unfold_foldStrategy
+#print axioms ATL.Model.unfolding_outcome_iff
+#print axioms ATL.Model.outcome_iff_exists_unfolding
+#print axioms ATL.Model.enforces_iff_positional_unfolding
+#print axioms ATL.Examples.Switch.delayed_switch_memory
