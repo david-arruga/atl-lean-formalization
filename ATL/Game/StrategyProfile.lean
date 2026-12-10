@@ -50,7 +50,11 @@ theorem outcome_iff_exists_profilePlay (F : G.Strategy A) (s : State) (u : Nat �
     refine ⟨j i, (G.compatible_union_iff F H _ _ (fun a ha hn => (hn ha).elim) _).mpr
       ⟨(spec i).1, ?_⟩, (spec i).2⟩
     intro a ha
+    have same (n : Nat) (time : n = i) (e : u n = u i) : j i a = e ▸ j n a := by
+      subst n
+      rfl
     simp [H, past_length]
+    exact same _ (past_length u i) _
   · rintro ⟨H,rfl⟩
     exact (G.outcome_union_implies F H (fun _ _ a ha hn => (hn ha).elim) (G.profilePlay_outcome F H s)).1
 
