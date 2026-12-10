@@ -274,3 +274,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Game.profilePlay_outcome
 #print axioms ATL.Game.outcome_iff_exists_profilePlay
 #print axioms ATL.Model.enforces_iff_all_opponent_strategies
+
+#print axioms ATL.Game.complement_outcome_iff_exists_profilePlay
+#print axioms ATL.Model.unavoidable_iff_strategy_responses
+#print axioms ATL.Model.complement_enforces_iff_uniform_response
+#print axioms ATL.Examples.MatchingBits.response_order_gap
