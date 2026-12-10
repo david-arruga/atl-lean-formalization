@@ -142,3 +142,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.positional_until_iff
 #print axioms ATL.Model.satisfiesPositional_eq
 #print axioms ATL.Examples.MatchingBits.match_then_always_positional
+
+#print axioms ATL.Game.MatchesMoves.cpre
+#print axioms ATL.Game.MatchesMoves.safe
+#print axioms ATL.Game.MatchesMoves.reachUntil
+#print axioms ATL.Model.AlternatingBisimulation.satisfies_iff
+#print axioms ATL.Examples.Switch.switch_bisimulation
+#print axioms ATL.Examples.Switch.switchWithHistory_agrees

@@ -8,3 +8,4 @@ import ATL.Deduction.Consistency
 import ATL.Completeness.FiniteModel
 import ATL.Completeness.Branching
 import ATL.Model.Positional
+import ATL.Model.Bisimulation

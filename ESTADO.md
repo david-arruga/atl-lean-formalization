@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la invariancia de ATL por bisimulación alternante entre juegos concurrentes con distintos menús de acciones.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** estudiar y demostrar el converso de la invariancia sobre CGS finitos: construir una bisimulación a partir de la equivalencia lógica de dos estados.
 
 ## Acuerdos de alcance
 
@@ -47,7 +47,9 @@ El [corolario 45](ATL/Completeness/Branching.lean) fija la aridad mediante la lo
 
 La [equivalencia posicional](ATL/Model/Positional.lean) demuestra la igualdad de los conjuntos de verdad para cualquier fórmula sobre estados `Fin q`. Para X se elige un movimiento ganador en cada estado del predecesor; para G, un movimiento que conserva el invariante ganador. Estas dos pruebas admiten estados arbitrarios. Para U fuerte se usa la estrategia por capas con plazo finito. La inducción sobre la fórmula aplica estas equivalencias también en los operandos anidados. El [juego de los dos bits](ATL/Examples/MatchingBits.lean) comprueba una X de la gran coalición que contiene una G de la coalición vacía.
 
-El siguiente bloque es la invariancia por bisimulación alternante. El lema de transferencia actual compara juegos que comparten un alfabeto e identifica los perfiles movimiento a movimiento. El objetivo es comparar juegos con acciones distintas y transiciones dependientes del estado. Habrá que precisar, en ambos sentidos, cómo se corresponde cada elección de la coalición y cómo se emparejan las respuestas de sus oponentes, y deducir preservación de la verdad para toda fórmula. [Transferencia disponible](ATL/Model/Transfer.lean) · [Alur, Henzinger, Kupferman y Vardi, Alternating Refinement Relations](https://research-explorer.ista.ac.at/record/4603)
+La [bisimulación alternante](ATL/Model/Bisimulation.lean) usa las cláusulas de correspondencia para cada coalición en ambos sentidos, como en Laroussinie, Markey y Oreiby, FoSSaCS 2007, antes del teorema 10. Se comparan estados concretos, con tipos de estados y familias de acciones posiblemente distintos. El transporte del predecesor controlable prueba el caso X. La imagen de la región de seguridad es un invariante para G. En U, la inducción sobre la región ganadora exige que todos los estados relacionados satisfagan el objetivo temporal de destino. El teorema vale para juegos de cardinalidad arbitraria y estrategias de historia. [Ejemplo del interruptor con memoria y botón redundante](ATL/Examples/Switch.lean)
+
+El siguiente bloque aborda el converso en la clase finita. La relación candidata empareja estados que satisfacen exactamente las mismas fórmulas. Si una jugada careciese de correspondencia, habría que construir una fórmula separadora combinando distinciones entre sus sucesores. Conviene precisar el papel de la finitud y de las combinaciones booleanas vacías en la gramática de AHK.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

@@ -1,4 +1,5 @@
 import ATL.Game.Coalition
+import ATL.Model.Bisimulation
 
 /-!
 A one-player, two-state switch. At each step the player chooses its next value.
@@ -65,5 +66,50 @@ theorem overlapping_guarantees (s : Bool) :
     intro t ht
     obtain ⟨hon, hoff⟩ := (model.satisfies_conj ..).mp ht
     exact hoff hon
+
+/-- The extra bit records the preceding value. An illuminated switch offers
+a third button, which has the same effect as the second one. -/
+private def buttons (s : Bool × Bool) := if s.1 then 3 else 2
+
+private def press {s : Bool × Bool} (k : Fin (buttons s)) : Bool := k.val != 0
+
+private def button (s : Bool × Bool) (v : Bool) : Fin (buttons s) :=
+  ⟨if v then 1 else 0, by cases s with | mk a b => cases a <;> cases v <;> decide +revert⟩
+
+private theorem press_button (s : Bool × Bool) (v : Bool) : press (button s v) = v := by
+  cases v <;> rfl
+
+def switchWithHistory : Model Unit (Bool × Bool) Unit where
+  Action s _ := Fin (buttons s)
+  actionNonempty s _ := ⟨button s false⟩
+  next s j := (press (j ()), s.1)
+  label s _ := s.1 = true
+
+/-- Forgetting the preceding value relates the original switch to the one
+with redundant controls, even though its action menu varies by state. -/
+theorem switch_bisimulation : Model.AlternatingBisimulation model switchWithHistory
+    (fun s t => s = t.1) := by
+  classical
+  constructor
+  · intro s t h p; exact h ▸ Iff.rfl
+  · intro s t _ C m
+    refine ⟨fun a ha => button t (m a ha), ?_⟩
+    rintro _ ⟨j, agree, rfl⟩
+    refine ⟨_, ⟨fun a => press (j a), ?_, rfl⟩, rfl⟩
+    intro a ha
+    exact (congrArg press (agree a ha)).trans (press_button t _)
+  · intro t s _ C m
+    refine ⟨fun a ha => press (m a ha), ?_⟩
+    rintro _ ⟨j, agree, rfl⟩
+    let k (a : Unit) : Fin (buttons t) := if ha : C a then m a ha else button t (j a)
+    refine ⟨_, ⟨k, fun a ha => by simp [k, ha], rfl⟩, ?_⟩
+    change j () = press (k ())
+    by_cases h : C ()
+    · simp [k, h]; exact agree () h
+    · simp [k, h]; exact (press_button t _).symm
+
+theorem switchWithHistory_agrees (f : Formula Unit Unit) (current previous : Bool) :
+    model.Satisfies f current ↔ switchWithHistory.Satisfies f (current, previous) :=
+  switch_bisimulation.satisfies_iff f rfl
 
 end ATL.Examples.Switch
