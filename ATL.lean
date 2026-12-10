@@ -1,3 +1,4 @@
+import ATL.Model.Replacement
 import ATL.Model.StrategicDual
 import ATL.Deduction.Substitution
 import ATL.Game.LegalHistory

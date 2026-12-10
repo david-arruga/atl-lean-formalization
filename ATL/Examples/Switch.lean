@@ -23,6 +23,17 @@ theorem player_next_on (s : Bool) : model.Satisfies (.next player on) s := by
   apply (model.satisfies_next_iff_cpre player on s).mpr
   exact ⟨fun _ _ => true, fun _ hj => hj () trivial⟩
 
+/-- At the off state the atom agrees with falsity, but strategic next
+distinguishes the two formulas there. -/
+theorem root_agreement_insufficient :
+    (model.Satisfies on false ↔ model.Satisfies (.falsity ()) false) ∧
+    model.Satisfies (.next player on) false ∧
+    ¬ model.Satisfies (.next player (.falsity ())) false := by
+  refine ⟨iff_of_false Bool.false_ne_true (model.not_satisfies_falsity () false), player_next_on _, ?_⟩
+  rw [model.satisfies_next_iff_cpre]
+  exact fun force => model.not_cpre_false player _ (model.cpre_mono player
+    (fun t hit => model.not_satisfies_falsity () t hit) force)
+
 /-- Even under an arbitrary empty-coalition strategy, the switch may stay off. -/
 theorem off_outcome (F : model.toGame.Strategy nobody) :
     model.Outcome nobody false F (fun _ => false) := by

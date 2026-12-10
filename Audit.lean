@@ -236,3 +236,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.FiniteValid.subst
 #print axioms ATL.Derivable.uniform_subst
 #print axioms ATL.ReleaseFamily.finiteCGS_dualUntil_not_definable
+#print axioms ATL.Model.satisfies_revalue_of_reachable
+#print axioms ATL.Model.satisfies_subst_congr_reachable
+#print axioms ATL.Model.replacement_iff_reachable
+#print axioms ATL.Derivable.replace_equiv
+#print axioms ATL.Examples.Switch.root_agreement_insufficient

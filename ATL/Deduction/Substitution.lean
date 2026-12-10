@@ -1,3 +1,4 @@
+import ATL.Model.Replacement
 import ATL.Model.Substitution
 import ATL.Completeness.FiniteModel
 
@@ -18,5 +19,15 @@ theorem Derivable.uniform_subst {k a b : Nat} (players : 0 < k) {p : Fin a} (bas
     {f : Formula (Fin k) (Fin a)} (h : Derivable p f) (σ : Fin a → Formula (Fin k) (Fin b)) :
     Derivable base (f.subst σ) :=
   (finiteValid_iff_derivable players base _).mp (FiniteValid.subst (f := f) h.sound σ)
+
+/-- A provable equivalence can be replaced inside any classical ATL context. -/
+theorem Derivable.replace_equiv {k a : Nat} (players : 0 < k) {p : Fin a}
+    {f g : Formula (Fin k) (Fin a)} (h : Derivable p (f.equiv g))
+    (K : Formula (Fin k) (Option (Fin a))) : Derivable p ((K.plug f).equiv (K.plug g)) := by
+  apply (finiteValid_iff_derivable players p _).mp
+  intro q G s
+  apply (G.toModel.satisfies_equiv ..).mpr
+  exact (G.toModel.replacement_iff_reachable s f g).mpr
+    (fun t _ => (G.toModel.satisfies_equiv ..).mp (h.sound G t)) K
 
 end ATL
