@@ -241,3 +241,9 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.replacement_iff_reachable
 #print axioms ATL.Derivable.replace_equiv
 #print axioms ATL.Examples.Switch.root_agreement_insufficient
+#print axioms ATL.Game.reachable_le_of_closed
+#print axioms ATL.Game.reachable_closed
+#print axioms ATL.Model.restrictClosed_bisimulation
+#print axioms ATL.Model.restrictClosed_reachable_iff
+#print axioms ATL.Model.generated_reachable
+#print axioms ATL.Model.generated_satisfies_iff
