@@ -284,3 +284,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Game.safeLayer_stable
 #print axioms ATL.Game.safe_iff_layer
 #print axioms ATL.Model.region_eq_satisfies
+
+#print axioms ATL.FiniteCGS.cpreBool_correct
+#print axioms ATL.Examples.MatchingBits.computed_match_regions
