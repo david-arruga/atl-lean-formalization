@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** iniciar la separación de expresividad de release frente a ATL original sobre CGS concurrentes (Laroussinie, Markey y Oreiby, teorema 4.3).
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar las equivalencias de fórmulas pequeñas de los lemas 4.4 y 4.5 en los prefijos de la figura 6 de Laroussinie, Markey y Oreiby.
 
 ## Acuerdos de alcance
 
@@ -59,7 +59,9 @@ El [criterio de AHK](ATL/Model/FiniteTurnBased.lean) sobre los recuentos de acci
 
 El [objetivo de release](ATL/Game/Release.lean) exige la obligación en el instante de liberación y para siempre cuando nunca hay liberación. La región ganadora es el mayor punto fijo de `Y ↦ Q ∩ (P ∪ CPre(Y))` y admite un testigo posicional común en juegos concurrentes arbitrarios. En la clase por turnos se demuestra la dualidad de U fuerte con la coalición complementaria y se expresa release estratégico mediante una fórmula de ATL original. Los [dos bits](ATL/Examples/MatchingBits.lean) refutan esa dualidad generalizada a todos los CGS. Un [segundo ejemplo](ATL/Examples/Release.lean) refuta la distribución de la elección estratégica sobre las dos formas de satisfacer release en un camino.
 
-El siguiente bloque empezará la demostración de no expresabilidad de Laroussinie, Markey y Oreiby, teorema 4.3. El primer objetivo es reconstruir las dos familias de estados de la fuente y comprobar el objetivo de release en ambas. Después se necesitará la indistinguibilidad por fórmulas originales de tamaño acotado: refutar dos traducciones candidatas todavía deja abierta la posibilidad de otras. [Fuente primaria, §4](https://lmcs.episciences.org/826/pdf)
+La [familia de la figura 6](ATL/Expressiveness/ReleaseFamily.lean) usa un tipo de estados con un sumidero y cuatro constructores por nivel contando las dos variantes de la raíz. El índice Lean de valor cero representa el nivel positivo 1 del artículo. En `s₀` se totaliza el sumidero con un único perfil y un bucle. En cada nivel, `aᵢ` es absorbente y `bᵢ` conduce a la raíz ordinaria inferior. El cuarto movimiento en la raíz primada conduce, según la columna, a `bᵢ`, a la raíz primada o a `aᵢ`. Lean verifica el objetivo de release en cada raíz primada y su imposibilidad en cada raíz ordinaria, para toda altura. La prueba negativa usa una respuesta por fila; no exige una misma respuesta para todas las filas. También están probadas las caracterizaciones exactas del predecesor de cada jugador para cualquier conjunto objetivo en las raíces.
+
+El siguiente bloque abordará el lema 4.4 (comparaciones de niveles contiguos) y el lema 4.5 (comparación ordinaria/primada) con la medida `Formula.nodeCount`. Conviene controlar tanto G como U fuerte con estrategias sobre historias y los casos de ambas coaliciones individuales. `no_definition_of_top_agreement` ya formaliza el argumento final por elección de una altura mayor que el tamaño de la fórmula candidata; su hipótesis de acuerdo en las raíces está pendiente. [Fuente primaria, §§4.2.1, lemas 4.4–4.5](https://lmcs.episciences.org/826/pdf#page=22)
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

@@ -193,3 +193,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.turnBased_release_iff_satisfies
 #print axioms ATL.Examples.MatchingBits.until_release_gap
 #print axioms ATL.Examples.Release.mixed_outcomes
+
+#print axioms ATL.ReleaseFamily.zero_loses
+#print axioms ATL.ReleaseFamily.primed_wins
+#print axioms ATL.ReleaseFamily.unprimed_loses
+#print axioms ATL.ReleaseFamily.cpre_first_root
+#print axioms ATL.ReleaseFamily.cpre_second_root
+#print axioms ATL.ReleaseFamily.no_definition_of_top_agreement
