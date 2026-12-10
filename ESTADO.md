@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** estudiar la profundidad estratégica necesaria para distinguir estados de dos CGS finitos mediante aproximaciones de la bisimulación.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la relación de ATL con CTL sobre la estructura de sucesores de un juego concurrente.
 
 ## Acuerdos de alcance
 
@@ -25,7 +25,7 @@ La prioridad es caracterizar con precisión la sintaxis, la semántica y las ley
 | Etiquetas maximales y lema 35 | [Γ y extensión de etiquetas](ATL/Completeness/MaximalLabels.lean). La consistencia se expresa en el cálculo de Hilbert y la maximalidad por inclusión dentro de la clausura extendida. [Fórmula característica](ATL/Completeness/Characteristic.lean). La conjunción de una etiqueta maximal la distingue de todas las demás. La disyunción de esas conjunciones para un subconjunto Y de Γ pertenece exactamente a las etiquetas de Y. Los casos vacío y universal están incluidos. |
 | Realización de eventualidades | [Definición 34](ATL/Completeness/Realization.lean) sobre caminos completos hasta una hoja. [Lemas 36–37](ATL/Completeness/Eventualities.lean) para ambas eventualidades, con etiquetas en Γ. El teorema `component_exists` proporciona los componentes finitos de la definición 38 y el lema 39, cada uno con al menos un nivel de sucesores. |
 | Árbol final y completitud | [Agenda y etiquetas](ATL/Completeness/FinalTree.lean), [realización desde cada dirección](ATL/Completeness/GlobalRealization.lean), [estrategias sobre historias de estados](ATL/Completeness/TreeModel.lean) y [verdad en toda la clausura extendida](ATL/Completeness/Truth.lean). `tree_model_exists` y `countermodel_of_not_derivable` se enuncian para la sintaxis original. |
-| Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y de ambos módulos de ejemplos. Comandos en el [README](README.md). |
+| Lean | Compilación limpia con Lean 4.33.1, auditoría de axiomas y comprobación con `leanchecker` de los módulos del paquete y de los módulos de ejemplos. Comandos en el [README](README.md). |
 
 ## Problema abierto para la siguiente sesión
 
@@ -51,7 +51,9 @@ La [bisimulación alternante](ATL/Model/Bisimulation.lean) usa las cláusulas de
 
 La [caracterización de Hennessy–Milner](ATL/Model/HennessyMilner.lean) demuestra el converso en juegos de imagen finita. Para cada jugada de una coalición se toma la lista de sucesores compatibles con ella. Por cada uno de esos sucesores, una conjunción finita excluye los sucesores del segundo juego con teoría de X distinta. La disyunción de estas conjunciones describe las clases que la coalición puede garantizar con la jugada. Aplicar X a esa disyunción proporciona la jugada correspondiente en el segundo juego. La demostración cubre asimismo la firma sin átomos: su gramática carece de fórmulas y la relación universal cumple las dos cláusulas de movimientos porque los juegos tienen acciones legales. La prueba adopta la semántica clásica de información perfecta y admite tipos de estados distintos. Como antecedente, Alur et al. estudian la caracterización lógica de la simulación para una coalición fija en ATS. [Alternating Refinement Relations, §4](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf)
 
-El siguiente bloque estudiará el caso cuantitativo sobre dos CGS finitos. El objetivo es relacionar las rondas finitas de emparejamiento con la profundidad de X, demostrar cuándo se estabilizan y obtener una cota para una fórmula separadora. El resultado actual proporciona existencia clásica para cada par.
+La [comparación por rondas](ATL/Model/BisimulationDepth.lean) caracteriza la coincidencia lógica hasta cada profundidad de X en juegos de imagen finita. La ronda cero compara átomos. Sobre estados `Fin q` y `Fin r`, la relación en la ronda `q*r` es estable, constituye una bisimulación y coincide con la equivalencia para todo ATL. Cada par distinguible admite una fórmula orientada de profundidad a lo sumo `q*r`. En el [ejemplo de cuenta atrás](ATL/Examples/Countdown.lean), la primera profundidad que distingue los estados iniciales es exactamente la distancia al átomo. La prueba establece una cota suficiente y deja abierta su optimización.
+
+El siguiente bloque volverá a la relación entre lenguajes. En el grafo de sucesores subyacente al CGS, se definirán caminos y cuantificadores de CTL. Habrá que probar que la coalición vacía recorre universalmente los caminos y que la gran coalición puede realizar cualquiera de ellos, y usar ambas equivalencias para justificar una traducción composicional de CTL a ATL. Referencia: Alur, Henzinger y Kupferman (2002), §3.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 

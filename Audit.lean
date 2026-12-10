@@ -1,3 +1,4 @@
+import ATL.Examples.Countdown
 import ATL
 import ATL.Examples.Switch
 import ATL.Examples.MatchingBits
@@ -156,3 +157,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.logicallyEquivalent_bisimulation
 #print axioms ATL.Model.logicallyEquivalent_iff_bisimilar
 #print axioms ATL.Model.exists_next_separator_of_not_bisimilar
+
+#print axioms ATL.Model.bisimRound_iff_agreeOn
+#print axioms ATL.Model.bisimRound_stable
+#print axioms ATL.Model.bisimRound_bisimulation
+#print axioms ATL.Model.bisimRound_iff_logicallyEquivalent
+#print axioms ATL.Model.exists_bounded_separator
+#print axioms ATL.Examples.Countdown.agree_up_to_iff

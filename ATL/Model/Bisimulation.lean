@@ -10,9 +10,12 @@ variable {Agent S T : Type}
 
 /-- Each coalition move is matched before seeing the opponent's response.
 Every successor allowed by the matching move must have a related witness. -/
-def MatchesMoves (G : Game Agent S) (H : Game Agent T) (R : S → T → Prop) : Prop :=
-  ∀ ⦃s t⦄, R s t → ∀ C (m : G.CoalitionMove C s), ∃ k : H.CoalitionMove C t,
+def MatchesMovesAt (G : Game Agent S) (H : Game Agent T) (R : S → T → Prop) (s : S) (t : T) : Prop :=
+  ∀ C (m : G.CoalitionMove C s), ∃ k : H.CoalitionMove C t,
     ∀ t', H.moveOutcome C t k t' → ∃ s', G.moveOutcome C s m s' ∧ R s' t'
+
+def MatchesMoves (G : Game Agent S) (H : Game Agent T) (R : S → T → Prop) : Prop :=
+  ∀ ⦃s t⦄, R s t → G.MatchesMovesAt H R s t
 
 namespace MatchesMoves
 variable {G : Game Agent S} {H : Game Agent T} {R : S → T → Prop}

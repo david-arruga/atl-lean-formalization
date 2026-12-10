@@ -10,3 +10,4 @@ import ATL.Completeness.Branching
 import ATL.Model.Positional
 import ATL.Model.Bisimulation
 import ATL.Model.HennessyMilner
+import ATL.Model.BisimulationDepth
