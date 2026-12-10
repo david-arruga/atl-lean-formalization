@@ -1,0 +1,17 @@
+name: Verify strategy profiles
+on:
+  push:
+    branches: [verify/strategy-profile]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake build
+      - run: lake env lean Audit.lean
+      - run: bash -e -c "$(grep '^lake env leanchecker ' README.md)"
