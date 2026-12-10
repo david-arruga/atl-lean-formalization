@@ -149,3 +149,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.AlternatingBisimulation.satisfies_iff
 #print axioms ATL.Examples.Switch.switch_bisimulation
 #print axioms ATL.Examples.Switch.switchWithHistory_agrees
+
+#print axioms ATL.Game.imageFinite_fin
+#print axioms ATL.Model.nextEquivalent_bisimulation
+#print axioms ATL.Model.nextEquivalent_iff_logicallyEquivalent
+#print axioms ATL.Model.logicallyEquivalent_bisimulation
+#print axioms ATL.Model.logicallyEquivalent_iff_bisimilar
+#print axioms ATL.Model.exists_next_separator_of_not_bisimilar

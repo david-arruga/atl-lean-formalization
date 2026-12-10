@@ -1,6 +1,6 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** estudiar y demostrar el converso de la invariancia sobre CGS finitos: construir una bisimulación a partir de la equivalencia lógica de dos estados.
+**Última revisión:** 10 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** estudiar la profundidad estratégica necesaria para distinguir estados de dos CGS finitos mediante aproximaciones de la bisimulación.
 
 ## Acuerdos de alcance
 
@@ -49,7 +49,9 @@ La [equivalencia posicional](ATL/Model/Positional.lean) demuestra la igualdad de
 
 La [bisimulación alternante](ATL/Model/Bisimulation.lean) usa las cláusulas de correspondencia para cada coalición en ambos sentidos, como en Laroussinie, Markey y Oreiby, FoSSaCS 2007, antes del teorema 10. Se comparan estados concretos, con tipos de estados y familias de acciones posiblemente distintos. El transporte del predecesor controlable prueba el caso X. La imagen de la región de seguridad es un invariante para G. En U, la inducción sobre la región ganadora exige que todos los estados relacionados satisfagan el objetivo temporal de destino. El teorema vale para juegos de cardinalidad arbitraria y estrategias de historia. [Ejemplo del interruptor con memoria y botón redundante](ATL/Examples/Switch.lean)
 
-El siguiente bloque aborda el converso en la clase finita. La relación candidata empareja estados que satisfacen exactamente las mismas fórmulas. Si una jugada careciese de correspondencia, habría que construir una fórmula separadora combinando distinciones entre sus sucesores. Conviene precisar el papel de la finitud y de las combinaciones booleanas vacías en la gramática de AHK.
+La [caracterización de Hennessy–Milner](ATL/Model/HennessyMilner.lean) demuestra el converso en juegos de imagen finita. Para cada jugada de una coalición se toma la lista de sucesores compatibles con ella. Por cada uno de esos sucesores, una conjunción finita excluye los sucesores del segundo juego con teoría de X distinta. La disyunción de estas conjunciones describe las clases que la coalición puede garantizar con la jugada. Aplicar X a esa disyunción proporciona la jugada correspondiente en el segundo juego. La demostración cubre asimismo la firma sin átomos: su gramática carece de fórmulas y la relación universal cumple las dos cláusulas de movimientos porque los juegos tienen acciones legales. La prueba adopta la semántica clásica de información perfecta y admite tipos de estados distintos. Como antecedente, Alur et al. estudian la caracterización lógica de la simulación para una coalición fija en ATS. [Alternating Refinement Relations, §4](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf)
+
+El siguiente bloque estudiará el caso cuantitativo sobre dos CGS finitos. El objetivo es relacionar las rondas finitas de emparejamiento con la profundidad de X, demostrar cuándo se estabilizan y obtener una cota para una fórmula separadora. El resultado actual proporciona existencia clásica para cada par.
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 
