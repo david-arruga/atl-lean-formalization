@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Input
 import ATL.Model.NumberedArena
 import ATL.Model.NumberedUntil
 import ATL.Game.IndexedWorklist
