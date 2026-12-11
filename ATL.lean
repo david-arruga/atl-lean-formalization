@@ -1,3 +1,4 @@
+import ATL.Satisfiability.MatchingSearch
 import ATL.Satisfiability.Voting
 import ATL.Satisfiability.SuccessorType
 import ATL.Satisfiability.LocalType
