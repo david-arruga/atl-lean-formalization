@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Input
 import ATL.Model.NumberedUntil
 import ATL.Game.Attractor
 import ATL.Model.FiniteCheck
@@ -103,6 +104,20 @@ theorem permanentMatchAnswers_expected :
     permanentMatchAnswers (fun _ => True) = [true, true, false, false, true] ∧
     permanentMatchAnswers (fun a => a = 0) = [false, true, false, false, true] := by
   decide
+
+/-- Check the nested reachability/safety objective directly from membership bits.
+Both players can reach permanent equality. Player zero alone cannot. -/
+def explicitMatchAnswers : List Bool :=
+  let atom : InputFormula 2 1 := .atom 0
+  let taut := InputFormula.disj atom (.neg atom)
+  let permanent := InputFormula.always #v[false, false] atom
+  let labels (s : Fin 5) (_ : Fin 1) : Decidable (s = 1 ∨ s = 4) := inferInstance
+  [#v[true, true], #v[true, false]].map fun v =>
+    (InputFormula.until v taut permanent).check game labels 0
+
+/-- info: [true, false] -/
+#guard_msgs in
+#eval explicitMatchAnswers
 
 private theorem next_matches (j : Fin 2 → Fin 2) :
     game.toModel.Satisfies equalBits (game.toModel.next 0 j) ↔ j 0 = j 1 := by
