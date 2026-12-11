@@ -24,6 +24,7 @@ English is the official language of the project. Earlier documentation is being 
 | Size of the turn-based game | [At most 2m distinct vertices and 2m distinct edges for a table of m entries](ATL/Model/FiniteMoveArena.lean) |
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Finite satisfiability | [Terminating decision, model and refutation certificates](ATL/Satisfiability/Decision.lean) |
+| Satisfiability by type elimination | [Executable rejection test](ATL/Satisfiability/Elimination.lean) and [truth in the finite scheduled model](ATL/Satisfiability/EliminationTruth.lean) |
 | Executable model checking for finite ATL | [`FiniteCGS.check_correct` for all six constructors](ATL/Model/FiniteCheck.lean) |
 | Evaluation by regions | [Correctness for nested formulas and the q-round bound on q states](ATL/Model/FiniteRegions.lean) · [AHK Figure 3](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=20) |
 | Perfect-recall and positional strategies | [Equality of truth sets for all ATL formulas on finite states](ATL/Model/Positional.lean) · [Nested X and G example](ATL/Examples/MatchingBits.lean) |

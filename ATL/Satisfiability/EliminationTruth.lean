@@ -46,7 +46,10 @@ theorem survives_iff_satisfied (root : InputFormula n p) :
   · rintro ⟨row, mem, hit⟩
     obtain ⟨ix, bound, eq⟩ := List.getElem_of_mem mem
     let s : State root := (⟨ix,bound⟩, ⟨0,period_pos root⟩)
-    exact ⟨s, (truth root root (root_mem_closure root) s).mp (eq.symm ▸ hit)⟩
+    refine ⟨s, (truth root root (root_mem_closure root) s).mp ?_⟩
+    change root ∈ (survivors root)[ix]
+    rw [eq]
+    exact hit
   · rintro ⟨s, yes⟩
     exact satisfied_has_survivor (model root) s root yes
 
