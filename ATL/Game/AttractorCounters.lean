@@ -6,7 +6,7 @@ namespace ATL.Attractor
 namespace Indexed
 variable {n : Nat}
 
-private def read (a : Vector α n) (i : Fin n) := a[i.val]
+def read (a : Vector α n) (i : Fin n) := a[i.val]
 private def write (a : Vector α n) (i : Fin n) (v : α) := a.set i.val v
 
 private theorem read_write (a : Vector α n) (i j : Fin n) (v : α) :
@@ -177,6 +177,56 @@ theorem universal_eligible (g : Graph n) (c : Counters n) (hc : Exact g c)
     eligible g.succ owner target todo x = true ↔ target x = true ∨ c.left x = 0 := by
   simp only [eligible, h, Bool.false_eq_true, if_false, Bool.or_eq_true, List.all_eq_true,
     decide_eq_true_eq, zero_iff g c hc x, agrees]
+
+/-- The existential condition can also be decided from the pending count. -/
+theorem some_iff (g : Graph n) (c : Counters n) (hc : Exact g c) (x : Fin n) :
+    c.left x < (g.succ x).length ↔ ∃ y ∈ g.succ x, c.seen y = true := by
+  rw [hc x]
+  have bounded (xs : List (Fin n)) : missing c.seen xs ≤ xs.length := by
+    induction xs with
+    | nil => exact Nat.zero_le _
+    | cons a xs ih => cases e : c.seen a <;> simp [missing, e] <;> omega
+  generalize g.succ x = xs
+  induction xs with
+  | nil => simp [missing]
+  | cons a xs ih =>
+    have bound := bounded xs
+    have split : (∃ y ∈ a :: xs, c.seen y = true) ↔ c.seen a = true ∨ ∃ y ∈ xs, c.seen y = true := by
+      constructor
+      · rintro ⟨y, mem, hit⟩
+        rcases List.mem_cons.mp mem with rfl | tail
+        · exact Or.inl hit
+        · exact Or.inr ⟨y,tail,hit⟩
+      · rintro (hit | ⟨y,mem,hit⟩)
+        · exact ⟨a,by simp,hit⟩
+        · exact ⟨y,List.mem_cons_of_mem _ mem,hit⟩
+    rw [propext split, ← propext ih]
+    cases e : c.seen a <;> simp [missing, e] <;> omega
+
+/-- Decrement and schedule each incoming occurrence in the same traversal. -/
+private def deliver (xs : List (Fin n)) (a : Vector Nat n) (tail : List (Fin n)) :
+    Vector Nat n × List (Fin n) :=
+  match xs with
+  | [] => (a,tail)
+  | x :: rest =>
+    let (b, next) := deliver rest (write a x (read a x - 1)) tail
+    (b, x :: next)
+
+private theorem deliver_eq (xs : List (Fin n)) (a : Vector Nat n) (tail : List (Fin n)) :
+    deliver xs a tail = (notify xs a, xs ++ tail) := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons x xs ih => simp [deliver, notify, ih]
+
+def propagate (g : Graph n) (c : Counters n) (v : Fin n) (tail : List (Fin n)) :
+    Counters n × List (Fin n) :=
+  let (p, next) := deliver (g.pred v) c.pending tail
+  (⟨write c.marked v true, p⟩, next)
+
+theorem propagate_eq (g : Graph n) (c : Counters n) (v : Fin n) (tail : List (Fin n))
+    (fresh : c.seen v = false) :
+    propagate g c v tail = (mark g c v, g.pred v ++ tail) := by
+  simp [propagate, deliver_eq, mark, fresh]
 
 /-- Two parallel edges from 0 to 1 and one loop at 0. -/
 example :
