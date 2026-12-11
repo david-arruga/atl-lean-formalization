@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Implement the remaining Hilbert axiom schemata and inference rules on explicit proof certificates, then enumerate finite Hilbert refutations over a finite signature with a player and a designated atom. Finite completeness then supplies the mathematical basis for interleaving refutation search with witness search. The refutation checker, its exhaustive enumeration, and the total decision procedure remain open.
+**Next mathematical checkpoint.** Prove that every semantic-syntax Hilbert derivation over a finite signature has an accepted explicit proof tree. Then enumerate certificates fairly and interleave refutation search with finite-model search.
+
+[Hilbert certificates](ATL/Satisfiability/Certificate.lean) check all axiom schemata and inference rules. Acceptance of a proof with conclusion ¬f implies that f has no finite model.
 
 [Propositional tautology checking](ATL/Satisfiability/Tautology.lean) decides the exact TAUT side condition on explicit formulas. Each distinct atom or entire modal subformula receives one Boolean value in a row of the truth table.
 

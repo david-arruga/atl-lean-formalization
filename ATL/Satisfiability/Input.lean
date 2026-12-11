@@ -16,7 +16,7 @@ inductive InputFormula (k p : Nat) where
 namespace InputFormula
 variable {k p : Nat}
 
-private def members (v : Vector Bool k) (a : Fin k) : Prop := v[a.val] = true
+def members (v : Vector Bool k) (a : Fin k) : Prop := v[a.val] = true
 
 /-- Interpret the explicit membership bits in the original ATL grammar. -/
 def decode : InputFormula k p → Formula (Fin k) (Fin p)

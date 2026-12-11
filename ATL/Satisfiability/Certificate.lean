@@ -1,0 +1,115 @@
+import ATL.Satisfiability.Tautology
+
+namespace ATL
+
+/-- Finite proof trees for the Hilbert calculus. Rule parameters specify
+the formulas whose proofs must be supplied by the children. -/
+inductive Certificate (k p : Nat) where
+  | taut (f : InputFormula k p)
+  | bottom (c : Vector Bool k)
+  | top (c : Vector Bool k)
+  | grand (f : InputFormula k p)
+  | superadd (c d : Vector Bool k) (f g : InputFormula k p)
+  | fpAlways (c : Vector Bool k) (f : InputFormula k p)
+  | gfp (c : Vector Bool k) (f t : InputFormula k p)
+  | fpUntil (c : Vector Bool k) (f g : InputFormula k p)
+  | lfp (c : Vector Bool k) (f g t : InputFormula k p)
+  | mp (a b : InputFormula k p) (premise implication : Certificate k p)
+  | nextMono (c : Vector Bool k) (a b : InputFormula k p) (premise : Certificate k p)
+  | necessitate (premise : Certificate k p)
+
+namespace Certificate
+open InputFormula
+variable {k p : Nat}
+
+private def imp (a b : InputFormula k p) : InputFormula k p := .disj (.neg a) b
+private def conj (a b : InputFormula k p) : InputFormula k p := .neg (.disj (.neg a) (.neg b))
+private def equiv (a b : InputFormula k p) : InputFormula k p := conj (imp a b) (imp b a)
+private def topF (base : Fin p) : InputFormula k p := .disj (.atom base) (.neg (.atom base))
+private def empty : Vector Bool k := Vector.replicate k false
+private def full : Vector Bool k := Vector.replicate k true
+private def union (c d : Vector Bool k) := Vector.ofFn fun i : Fin k => c[i.val] || d[i.val]
+private def allStates (a : InputFormula k p) := InputFormula.always empty a
+
+private theorem empty_eq : members (empty : Vector Bool k) = fun _ => False := by
+  funext a
+  simp [members, empty]
+private theorem full_eq : members (full : Vector Bool k) = fun _ => True := by
+  funext a
+  simp [members, full]
+private theorem union_eq (c d : Vector Bool k) :
+    members (union c d) = fun a => members c a ∨ members d a := by
+  funext a
+  simp [members, union]
+
+/-- Every successful return carries its derivation. The proof component is erased
+during execution. Failure means that this tree cannot justify its claimed steps. -/
+def check (base : Fin p) : Certificate k p →
+    Option { f : InputFormula k p // Derivable base f.decode }
+  | .taut f =>
+    if h : f.isTautology = true then some ⟨f, f.derivable_of_isTautology base h⟩ else none
+  | .bottom c => some ⟨.neg (.next c (.neg (topF base))), .bottom (members c)⟩
+  | .top c => some ⟨.next c (topF base), .top (members c)⟩
+  | .grand f => some ⟨imp (.neg (.next empty (.neg f))) (.next full f), by
+      simpa only [imp, decode, empty_eq, full_eq, Formula.imp] using Derivable.grand (p := base) f.decode⟩
+  | .superadd c d f g =>
+    if h : ∀ i : Fin k, c[i.val] = true → d[i.val] = true → False then
+      some ⟨imp (conj (.next c f) (.next d g)) (.next (union c d) (conj f g)), by
+        simpa only [imp, conj, decode, union_eq, Formula.imp, Formula.conj] using
+          Derivable.superadd (p := base) (members c) (members d) f.decode g.decode h⟩
+    else none
+  | .fpAlways c f => some ⟨equiv (.always c f) (conj f (.next c (.always c f))),
+      .fpAlways (members c) f.decode⟩
+  | .gfp c f t => some ⟨imp (allStates (imp t (conj f (.next c t))))
+        (allStates (imp t (.always c f))), by
+      simpa only [imp, conj, allStates, decode, empty_eq, Formula.imp, Formula.conj, Formula.everywhere]
+        using Derivable.gfp (p := base) (members c) f.decode t.decode⟩
+  | .fpUntil c f g => some ⟨equiv (.until c f g) (.disj g (conj f (.next c (.until c f g)))),
+      .fpUntil (members c) f.decode g.decode⟩
+  | .lfp c f g t => some ⟨imp (allStates (imp (.disj g (conj f (.next c t))) t))
+        (allStates (imp (.until c f g) t)), by
+      simpa only [imp, conj, allStates, decode, empty_eq, Formula.imp, Formula.conj, Formula.everywhere]
+        using Derivable.lfp (p := base) (members c) f.decode g.decode t.decode⟩
+  | .mp a b first second => do
+    let x ← check base first
+    let y ← check base second
+    if h : x.val = a ∧ y.val = imp a b then
+      have hx := x.property
+      have hy := y.property
+      rw [h.1] at hx
+      rw [h.2] at hy
+      return ⟨b, .mp hx hy⟩
+    else none
+  | .nextMono c a b child => do
+    let x ← check base child
+    if h : x.val = imp a b then
+      have hx := x.property
+      rw [h] at hx
+      return ⟨imp (.next c a) (.next c b), .nextMono (members c) hx⟩
+    else none
+  | .necessitate child => do
+    let x ← check base child
+    return ⟨allStates x.val, by
+      simpa only [allStates, decode, empty_eq, Formula.everywhere] using
+        Derivable.necessitate x.property⟩
+
+/-- Accept a certificate only when its computed conclusion equals the requested formula. -/
+def proves (cert : Certificate k p) (base : Fin p) (goal : InputFormula k p) : Bool :=
+  match cert.check base with
+  | none => false
+  | some x => decide (x.val = goal)
+
+theorem proves_sound (cert : Certificate k p) (base : Fin p) (goal : InputFormula k p)
+    (accepted : cert.proves base goal = true) : Derivable base goal.decode := by
+  cases h : cert.check base with
+  | none => simp [proves, h] at accepted
+  | some x =>
+    have eq : x.val = goal := by simpa [proves, h] using accepted
+    exact eq ▸ x.property
+
+theorem refutation_sound (cert : Certificate k p) (base : Fin p) (f : InputFormula k p)
+    (accepted : cert.proves base (.neg f) = true) : ¬ FiniteSatisfiable f.decode :=
+  fun sat => sat.consistent base (cert.proves_sound base _ accepted)
+
+end Certificate
+end ATL
