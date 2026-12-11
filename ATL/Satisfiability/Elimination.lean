@@ -95,6 +95,12 @@ private theorem iterate_spec (root : InputFormula n p) (fuel : Nat) (rows)
 theorem survivors_fixed (root : InputFormula n p) : prune root (survivors root) = survivors root :=
   (iterate_spec root _ _ (Nat.le_refl _)).2
 
+theorem survivor_obligations (root : InputFormula n p) (i : Fin (survivors root).length) :
+    survivesNext root (survivors root)[i.val] (survivors root) = true ∧
+    ∀ e : Eventuality n p, e.claim ∈ (survivors root)[i.val] →
+      Eventuality.hasWitness root e (survivors root) i = true :=
+  (passes_iff ..).mp ((prune_fixed_iff ..).mp (survivors_fixed root) i)
+
 theorem survivor_isType (root : InputFormula n p) {row} (h : row ∈ survivors root) :
     IsType root (· ∈ row) :=
   isType_of_mem ((iterate_spec root _ _ (Nat.le_refl _)).1.subset h)
@@ -127,10 +133,9 @@ private theorem covers_iterate (M : Model (Fin n) State (Fin p)) (root : InputFo
   induction fuel generalizing rows with
   | zero => exact cover
   | succ k ih =>
-    unfold iterate
-    split
-    · exact cover
-    · exact ih _ (covers_prune M root rows cover)
+    by_cases fixed : prune root rows = rows
+    · simpa only [iterate, if_pos fixed] using cover
+    · simpa only [iterate, if_neg fixed] using ih _ (covers_prune M root rows cover)
 
 theorem represented_in_survivors (M : Model (Fin n) State (Fin p)) (root : InputFormula n p) (s : State) :
     ∃ row ∈ survivors root, Represents M s root row :=
@@ -141,5 +146,26 @@ theorem satisfied_has_survivor (M : Model (Fin n) State (Fin p)) (s : State) (ro
     (truth : M.Satisfies root.decode s) : ∃ row ∈ survivors root, root ∈ row := by
   obtain ⟨row, mem, rep⟩ := represented_in_survivors M root s
   exact ⟨row, mem, (rep root).mpr ⟨root_mem_closure root, truth⟩⟩
+
+/-- An executable rejection test for the input formula. -/
+def rejects (root : InputFormula n p) : Bool :=
+  !(survivors root).any fun row => decide (root ∈ row)
+
+theorem rejects_sound (root : InputFormula n p) (rejected : rejects root = true)
+    (M : Model (Fin n) State (Fin p)) (s : State) : ¬ M.Satisfies root.decode s := by
+  intro truth
+  obtain ⟨row, mem, hit⟩ := satisfied_has_survivor M s root truth
+  have yes : (survivors root).any (fun row => decide (root ∈ row)) = true :=
+    List.any_eq_true.mpr ⟨row, mem, decide_eq_true hit⟩
+  simp [rejects, yes] at rejected
+
+/-- The combined round removes a locally consistent until loop whose only
+successor keeps deferring the goal. -/
+example :
+    let a : InputFormula 1 2 := .atom 0
+    let b : InputFormula 1 2 := .atom 1
+    let u := InputFormula.until #v[true] a b
+    let row := (closure u).filter fun x => decide (x ∈ [a, .neg b, u, .next #v[true] u])
+    survivesNext u row [row] = true ∧ prune u [row] = [] := by decide
 
 end ATL.TypeElimination
