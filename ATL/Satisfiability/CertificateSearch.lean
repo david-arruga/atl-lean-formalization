@@ -31,7 +31,7 @@ private theorem formulas_cover (x : InputFormula k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [formulas, List.mem_append]
+      simp only [formulas, List.mem_append, or_assoc]
       left; exact (List.mem_map.mpr ⟨x0, (List.mem_finRange x0), rfl⟩)
   | neg x0 ih0 =>
     obtain ⟨b0, h0⟩ := ih0
@@ -40,7 +40,7 @@ private theorem formulas_cover (x : InputFormula k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [formulas, List.mem_append]
+      simp only [formulas, List.mem_append, or_assoc]
       right; left; exact (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩)
   | disj x0 x1 ih0 ih1 =>
     obtain ⟨b0, h0⟩ := ih0
@@ -50,7 +50,7 @@ private theorem formulas_cover (x : InputFormula k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [formulas, List.mem_append]
+      simp only [formulas, List.mem_append, or_assoc]
       right; right; left; exact (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega)))
   | next x0 x1 ih1 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -60,7 +60,7 @@ private theorem formulas_cover (x : InputFormula k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [formulas, List.mem_append]
+      simp only [formulas, List.mem_append, or_assoc]
       right; right; right; left; exact (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega)))
   | always x0 x1 ih1 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -70,7 +70,7 @@ private theorem formulas_cover (x : InputFormula k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [formulas, List.mem_append]
+      simp only [formulas, List.mem_append, or_assoc]
       right; right; right; right; left; exact (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega)))
   | «until» x0 x1 x2 ih1 ih2 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -81,7 +81,7 @@ private theorem formulas_cover (x : InputFormula k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [formulas, List.mem_append]
+      simp only [formulas, List.mem_append, or_assoc]
       right; right; right; right; right; exact (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega)))
 
 private def trees (k p : Nat) : Nat → List (Certificate k p)
@@ -113,7 +113,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       left; exact (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩)
   | bottom x0 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -122,7 +122,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; left; exact (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩)
   | top x0 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -131,7 +131,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; left; exact (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩)
   | grand x0 =>
     obtain ⟨b0, h0⟩ := formulas_cover x0
@@ -140,7 +140,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; left; exact (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩)
   | superadd x0 x1 x2 x3 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -152,7 +152,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; left; exact (mem_applyAll (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega))) (h3 n (by omega)))
   | fpAlways x0 x1 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -162,7 +162,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; left; exact (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega)))
   | gfp x0 x1 x2 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -173,7 +173,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; right; left; exact (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega)))
   | fpUntil x0 x1 x2 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -184,7 +184,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; right; right; left; exact (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega)))
   | lfp x0 x1 x2 x3 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -196,7 +196,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; right; right; right; left; exact (mem_applyAll (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega))) (h3 n (by omega)))
   | mp x0 x1 x2 x3 ih2 ih3 =>
     obtain ⟨b0, h0⟩ := formulas_cover x0
@@ -208,7 +208,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; right; right; right; right; left; exact (mem_applyAll (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega))) (h3 n (by omega)))
   | nextMono x0 x1 x2 x3 ih3 =>
     obtain ⟨b0, h0⟩ := CandidateSearch.coalitionVectors_cover x0
@@ -220,7 +220,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; right; right; right; right; right; left; exact (mem_applyAll (mem_applyAll (mem_applyAll (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩) (h1 n (by omega))) (h2 n (by omega))) (h3 n (by omega)))
   | necessitate x0 ih0 =>
     obtain ⟨b0, h0⟩ := ih0
@@ -229,7 +229,7 @@ private theorem trees_cover (x : Certificate k p) :
     cases n with
     | zero => omega
     | succ n =>
-      simp only [trees, List.mem_append]
+      simp only [trees, List.mem_append, or_assoc]
       right; right; right; right; right; right; right; right; right; right; right; exact (List.mem_map.mpr ⟨x0, (h0 n (by omega)), rfl⟩)
 
 
@@ -240,7 +240,8 @@ def search (base : Fin p) (f : InputFormula k p) (n : Nat) : Option (Certificate
 theorem search_sound {base : Fin p} {f : InputFormula k p} {n} {c : Certificate k p}
     (found : search base f n = some c) : c.proves base (.neg f) = true := by
   unfold search at found
-  exact List.find?_some found
+  have accepted := List.find?_some found
+  exact accepted
 
 theorem search_complete (players : 0 < k) (base : Fin p) (f : InputFormula k p)
     (unsat : ¬ FiniteSatisfiable f.decode) :

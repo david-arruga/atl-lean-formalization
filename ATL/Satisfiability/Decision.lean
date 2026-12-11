@@ -47,7 +47,9 @@ decreasing_by
 
 /-- Decide finite satisfiability and return a model or a Hilbert refutation. -/
 def solve (players : 0 < k) (base : Fin p) (f : InputFormula k p) : Answer base f :=
-  loop players base f 0
+  let direct := Certificate.taut (.neg f)
+  if h : direct.proves base (.neg f) = true then .refutation direct h
+  else loop players base f 0
 
 def check (players : 0 < k) (base : Fin p) (f : InputFormula k p) : Bool :=
   match solve players base f with
@@ -61,5 +63,12 @@ theorem check_correct (players : 0 < k) (base : Fin p) (f : InputFormula k p) :
   | model w valid => exact ⟨fun _ => ⟨_,w.2.game,w.2.root,(w.2.accepts_iff f).mp valid⟩, fun _ => rfl⟩
   | refutation c valid =>
     exact ⟨fun h => by contradiction, fun sat => False.elim (c.refutation_sound base f valid sat)⟩
+
+/-- info: (true, false) -/
+#guard_msgs in
+#eval
+  let atom : InputFormula 1 1 := .atom 0
+  let contradiction := InputFormula.neg (.disj atom (.neg atom))
+  (check (by decide) 0 atom, check (by decide) 0 contradiction)
 
 end ATL.Satisfiability
