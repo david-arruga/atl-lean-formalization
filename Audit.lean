@@ -368,3 +368,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.matching_successor
 #print axioms ATL.TypeElimination.Voting.stateType_survivesNext
 #print axioms ATL.TypeElimination.Voting.represented_after_nextRounds
+#print axioms ATL.TypeElimination.Voting.Eventuality.layer_correct
+#print axioms ATL.TypeElimination.Voting.Eventuality.hasWitness_iff

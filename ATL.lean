@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Witness
 import ATL.Satisfiability.Preservation
 import ATL.Satisfiability.OneStepGame
 import ATL.Satisfiability.MatchingSearch
