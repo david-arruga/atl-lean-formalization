@@ -1,6 +1,8 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** contrastar el coste de esta implementación sobre tablas explícitas con las hipótesis de representación de AHK §4.1 antes de atribuirle una cota de complejidad.
+**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la reducción de alcanzabilidad y seguridad a un juego por turnos para una coalición fija (AHK, proposición 5.1), conservando el significado de los estados intermedios.
+
+El [análisis de coste](docs/semantica/coste-evaluador.md) vincula el número de consultas de una búsqueda con el producto de acciones legales. `cpreStats_spec` prueba el acuerdo con `cpreBool` y la cota local. El presupuesto global de consultas se deriva en la documentación por composición de rondas. La cota temporal de AHK, teorema 5.2, usa la reducción de la proposición 5.1 y algoritmos lineales para los juegos resultantes.
 
 El [evaluador booleano](ATL/Model/FiniteCheck.lean) utiliza la gramática original y recibe decisiones de pertenencia para las coaliciones presentes en la fórmula y de verdad para la valoración atómica. `FiniteCGS.check_correct` identifica cada respuesta con la semántica clásica de estrategias y caminos, también bajo anidamiento. En el [juego de los bits](ATL/Examples/MatchingBits.lean) se calculan las cinco respuestas para U con un objetivo G, tanto con la gran coalición como con un solo jugador.
 

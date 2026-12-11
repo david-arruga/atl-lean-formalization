@@ -290,3 +290,6 @@ import ATL.Examples.MatchingBits
 
 #print axioms ATL.FiniteCGS.check_correct
 #print axioms ATL.Examples.MatchingBits.permanentMatchAnswers_expected
+
+#print axioms ATL.FiniteCGS.cpreStats_spec
+#print axioms ATL.Examples.MatchingBits.match_visit_counts

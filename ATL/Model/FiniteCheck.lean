@@ -43,8 +43,13 @@ private def reach (C : Fin k → Prop) (d : DecidablePred C) (r t : Fin q → Bo
 def check (labels : ∀ s, DecidablePred (S.label s)) :
     (f : Formula (Fin k) (Fin p)) → f.CoalitionDecisions → Fin q → Bool
   | .atom a, _ => fun s => @decide (S.label s a) (labels s a)
-  | .neg f, d => fun s => !(check labels f d s)
-  | .disj f g, d => fun s => check labels f d.1 s || check labels g d.2 s
+  | .neg f, d =>
+    let child := check labels f d
+    tabulate fun s => !(child s)
+  | .disj f g, d =>
+    let left := check labels f d.1
+    let right := check labels g d.2
+    tabulate fun s => left s || right s
   | .next C f, d => tabulate (S.pre C d.1 (check labels f d.2))
   | .always C f, d => S.safety C d.1 (check labels f d.2) q
   | .until C f g, d => S.reach C d.1 (check labels f d.2.1) (check labels g d.2.2) q

@@ -32,6 +32,13 @@ theorem computed_match_regions :
      game.cpreBool (fun _ => true) matchTarget 0] = [false, false, false, true] := by
   decide
 
+/-- The order 00, 01, 10, 11 makes early exits visible in the search. -/
+theorem match_visit_counts :
+    let target := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
+    game.cpreStats (fun a => decide (a = 0)) target 0 = (false, 3) ∧
+    game.cpreStats (fun _ => true) target 0 = (true, 1) := by
+  decide
+
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
 
