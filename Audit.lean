@@ -312,3 +312,4 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Attractor.Indexed.seen_marks
 #print axioms ATL.Attractor.Indexed.exact_marks
 #print axioms ATL.Attractor.Indexed.universal_eligible
+#print axioms ATL.Attractor.Indexed.solve_spec
