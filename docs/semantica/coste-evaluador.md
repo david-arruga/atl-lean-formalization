@@ -22,6 +22,24 @@ Each round visits the states. A Boolean guard can skip a predecessor search. Sum
 
 The counter measures direct calls to the transition function. Total running time also depends on building the profile lists, accessing individual actions, deciding coalition membership and atomic labels, executing the transition function, and allocating Boolean tables. The Lean interface accepts a user-supplied transition function with its own evaluation cost. The local search bound is mechanized. The whole-formula budget above is derived from the implementation. [Evaluator](../../ATL/Model/FiniteCheck.lean)
 
+## Indexed reachability worklist
+
+For the reachability solver `Indexed.solve`, let $V$ be the number of vertex identifiers and $E$ the length of the input edge list. Both parallel edges and self-loops count with their input multiplicity. A **pop** removes the head of the worklist, including an entry skipped because its vertex was already seen or was ineligible. A **visit** processes one incoming edge occurrence during expansion. These units are specific to the indexed reachability algorithm.
+
+The initial queue has $V$ entries. Each fresh expansion enqueues one predecessor for each incoming occurrence it visits. All enqueued entries are eventually popped. Thus the exact balance for a completed run is $\mathrm{pops}=V+\mathrm{visits}$. The expansion trace is duplicate-free, so an input occurrence can be visited only in the incoming list of its target and at most once. Lean proves $\mathrm{visits}\le E$ and $\mathrm{pops}\le V+E$, including empty graphs. [Worklist and proof](../../ATL/Game/IndexedWorklist.lean)
+
+For the numbered move arena, the two edges contributed by each original table entry remain in the edge list even when the pair occurs elsewhere. Consequently $E=2m$ and $V\le 2m$. Lean proves at most $2m$ incoming visits and $4m$ pops for one reachability run on this arena. [Arena-specific bounds](../../ATL/Model/NumberedArena.lean)
+
+### Representation costs outside the worklist count
+
+| Operation | Representation used by the current implementation |
+|---|---|
+| Enumerating vertices | Take the sources of the arena edge list and remove duplicates with list equality tests. |
+| Encoding and decoding | Encoding searches for a node with `List.idxOf`. Decoding indexes a linked list by position. Pending-node equality may compare actions of coalition members. |
+| Preparing adjacency and counters | Build outgoing and incoming vectors from the numbered edge list, then compute outdegrees and initialize the pending counts. |
+
+A bound on worklist events does not assign unit cost to these operations, to vector updates, or to the caller's ownership and target tests. In particular, the reference vertex numbering uses linear list searches. End-to-end time for an ATL formula requires bounds for preprocessing, objective evaluation, and the operations of the chosen cost model.
+
 ## Relation to AHK Theorem 5.2
 
 For an explicit table with $m$ transitions and a formula of length $\ell$, AHK prove that model checking admits an $O(m\ell)$-time implementation. Proposition 5.1 constructs a turn-based game for each relevant coalition, using intermediate states for its moves. The proof of Theorem 5.2 applies linear-time reachability and invariance algorithms to games of size $O(m)$. The verified round-based evaluator uses the fixed-point equations of Figure 3. Establishing the paper's time bound for a Lean implementation additionally requires a cost model for the representation and a proof of linear work for each objective. [AHK §5.1, Proposition 5.1 and Theorem 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24)
