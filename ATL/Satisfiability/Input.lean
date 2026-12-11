@@ -78,6 +78,9 @@ private theorem bits_members (v : Vector Bool k) (d : DecidablePred (members v))
   apply Vector.ext
   intro i hi
   simp [bits, members]
+  have same (b : Bool) (inst : Decidable (b = true)) : @decide _ inst = b := by
+    cases b <;> cases inst <;> simp_all
+  exact same _ _
 
 @[simp] theorem encode_decode (f : InputFormula k p) (d : f.decode.CoalitionDecisions) :
     encode f.decode d = f := by
