@@ -336,3 +336,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.InputFormula.derivable_of_isTautology
 #print axioms ATL.Certificate.proves_sound
 #print axioms ATL.Certificate.refutation_sound
+#print axioms ATL.Certificate.derivable_iff_certificate
+#print axioms ATL.Certificate.unsatisfiable_iff_refutation
