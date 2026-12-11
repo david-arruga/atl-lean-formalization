@@ -334,3 +334,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.InputFormula.decode_inj
 #print axioms ATL.InputFormula.isTautology_correct
 #print axioms ATL.InputFormula.derivable_of_isTautology
+#print axioms ATL.Certificate.proves_sound
+#print axioms ATL.Certificate.refutation_sound
