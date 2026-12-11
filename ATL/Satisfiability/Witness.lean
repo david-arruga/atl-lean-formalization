@@ -43,7 +43,7 @@ private theorem assignments_length (xs : List α) (k : Nat) :
   | zero => simp [assignments]
   | succ k ih =>
     have count (ys : List α) :
-        (ys.flatMap fun x => (assignments xs k).map fun tail => Fin.cases x tail).length =
+        (ys.flatMap fun x => (assignments xs k).map fun tail => (Fin.cases x tail : Fin (k+1) → α)).length =
           ys.length * xs.length ^ k := by
       induction ys with
       | nil => simp

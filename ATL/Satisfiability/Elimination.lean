@@ -87,6 +87,13 @@ private theorem kept_spec (root : InputFormula n p) (rows) :
 def prune (root : InputFormula n p) (rows : List (List (InputFormula n p))) :=
   (kept root rows).map fun i => rows[i.val]
 
+/-- The shared tables keep exactly the indices selected by checking each
+candidate separately, with equality of the resulting ordered lists. -/
+theorem prune_eq_individual (root : InputFormula n p) (rows) :
+    prune root rows = ((List.finRange rows.length).filter (passes root rows)).map
+      (fun i => rows[i.val]) := by
+  simp only [prune, kept_spec]
+
 private theorem restore (rows : List α) :
     (List.finRange rows.length).map (fun i => rows[i.val]) = rows := by
   apply List.ext_getElem <;> simp
