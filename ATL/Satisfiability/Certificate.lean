@@ -1,4 +1,5 @@
 import ATL.Satisfiability.Tautology
+import ATL.Completeness.FiniteModel
 
 namespace ATL
 
@@ -112,6 +113,111 @@ theorem proves_sound (cert : Certificate k p) (base : Fin p) (goal : InputFormul
 theorem refutation_sound (cert : Certificate k p) (base : Fin p) (f : InputFormula k p)
     (accepted : cert.proves base (.neg f) = true) : ¬ FiniteSatisfiable f.decode :=
   fun sat => sat.consistent base (cert.proves_sound base _ accepted)
+
+private theorem representsCoalition (A : Fin k → Prop) :
+    ∃ c : Vector Bool k, members c = A := by
+  classical
+  refine ⟨Vector.ofFn (fun a => decide (A a)), ?_⟩
+  funext a
+  simp [members]
+
+private def Realizes (base : Fin p) (φ : Formula (Fin k) (Fin p)) (c : Certificate k p) : Prop :=
+  match c.check base with
+  | none => False
+  | some x => x.val.decode = φ
+
+private theorem read_result {base : Fin p} {φ : Formula (Fin k) (Fin p)} {c : Certificate k p}
+    (h : Realizes base φ c) : ∃ x, c.check base = some x ∧ x.val.decode = φ := by
+  cases eq : c.check base with
+  | none => simp [Realizes, eq] at h
+  | some x => exact ⟨x, rfl, by simpa [Realizes, eq] using h⟩
+
+private theorem represents_derivation {base : Fin p} {φ : Formula (Fin k) (Fin p)}
+    (d : Derivable base φ) : ∃ c, Realizes base φ c := by
+  induction d with
+  | taut f valid =>
+    obtain ⟨a,rfl⟩ := exists_input f
+    exact ⟨.taut a, by simp [Realizes, check, (isTautology_correct a).mpr valid]⟩
+  | bottom A =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    exact ⟨.bottom c, rfl⟩
+  | top A =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    exact ⟨.top c, rfl⟩
+  | grand f =>
+    obtain ⟨a,rfl⟩ := exists_input f
+    exact ⟨.grand a, by simp [Realizes, check, imp, decode, empty_eq, full_eq, Formula.imp]⟩
+  | superadd A B f g disj =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    obtain ⟨d,rfl⟩ := representsCoalition B
+    obtain ⟨a,rfl⟩ := exists_input f
+    obtain ⟨b,rfl⟩ := exists_input g
+    have ok : ∀ i : Fin k, c[i.val] = true → d[i.val] = true → False := disj
+    exact ⟨.superadd c d a b, by
+      simp only [Realizes, check, dif_pos ok, imp, conj, decode, union_eq, Formula.imp, Formula.conj]⟩
+  | fpAlways A f =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    obtain ⟨a,rfl⟩ := exists_input f
+    exact ⟨.fpAlways c a, rfl⟩
+  | gfp A f t =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    obtain ⟨a,rfl⟩ := exists_input f
+    obtain ⟨b,rfl⟩ := exists_input t
+    exact ⟨.gfp c a b, by
+      simp [Realizes, check, allStates, empty_eq, imp, conj, decode,
+        Formula.everywhere, Formula.imp, Formula.conj]⟩
+  | fpUntil A f g =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    obtain ⟨a,rfl⟩ := exists_input f
+    obtain ⟨b,rfl⟩ := exists_input g
+    exact ⟨.fpUntil c a b, rfl⟩
+  | lfp A f g t =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    obtain ⟨a,rfl⟩ := exists_input f
+    obtain ⟨b,rfl⟩ := exists_input g
+    obtain ⟨u,rfl⟩ := exists_input t
+    exact ⟨.lfp c a b u, by
+      simp [Realizes, check, allStates, empty_eq, imp, conj, decode,
+        Formula.everywhere, Formula.imp, Formula.conj]⟩
+  | @mp f g _ _ ih jh =>
+    obtain ⟨c,hc⟩ := ih
+    obtain ⟨d,hd⟩ := jh
+    obtain ⟨x,hx,ex⟩ := read_result hc
+    obtain ⟨y,hy,ey⟩ := read_result hd
+    obtain ⟨b,rfl⟩ := exists_input g
+    have matchImp : y.val = imp x.val b := decode_inj (by simpa only [ex, imp, decode, Formula.imp] using ey)
+    exact ⟨.mp x.val b c d, by simp [Realizes, check, hx, hy, matchImp]⟩
+  | @nextMono A f g _ ih =>
+    obtain ⟨c,rfl⟩ := representsCoalition A
+    obtain ⟨a,rfl⟩ := exists_input f
+    obtain ⟨b,rfl⟩ := exists_input g
+    obtain ⟨d,hd⟩ := ih
+    obtain ⟨x,hx,ex⟩ := read_result hd
+    have matchImp : x.val = imp a b := decode_inj ex
+    exact ⟨.nextMono c a b d, by simp [Realizes, check, hx, matchImp, imp, decode, Formula.imp]⟩
+  | necessitate _ ih =>
+    obtain ⟨c,hc⟩ := ih
+    obtain ⟨x,hx,ex⟩ := read_result hc
+    exact ⟨.necessitate c, by simp [Realizes, check, hx, allStates, decode, empty_eq, ex, Formula.everywhere]⟩
+
+/-- On explicit finite-signature formulas the checker recognizes exactly the Hilbert theorems
+when quantified over finite proof trees. -/
+theorem derivable_iff_certificate (base : Fin p) (f : InputFormula k p) :
+    Derivable base f.decode ↔ ∃ c : Certificate k p, c.proves base f = true := by
+  constructor
+  · intro d
+    obtain ⟨c,hc⟩ := represents_derivation d
+    obtain ⟨x,hx,ex⟩ := read_result hc
+    exact ⟨c, by simp [proves, hx, decode_inj ex]⟩
+  · rintro ⟨c,hc⟩
+    exact c.proves_sound base f hc
+
+/-- Finite completeness converts absence of a finite model to an accepted refutation. -/
+theorem unsatisfiable_iff_refutation (players : 0 < k) (base : Fin p) (f : InputFormula k p) :
+    (¬ FiniteSatisfiable f.decode) ↔ ∃ c : Certificate k p, c.proves base (.neg f) = true := by
+  classical
+  rw [finiteSatisfiable_iff_consistent players base, ← derivable_iff_certificate]
+  exact Classical.not_not
 
 /-- The second premise of modus ponens must prove the indicated implication.
 Here the accepted tree refutes the contradiction obtained by negating truth. -/
