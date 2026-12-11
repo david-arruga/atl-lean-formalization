@@ -396,3 +396,7 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.Eventuality.witnessTable_cell_count
 #print axioms ATL.TypeElimination.Voting.Eventuality.directions_length_le
 #print axioms ATL.TypeElimination.prune_eq_individual
+#print axioms ATL.TypeElimination.MatchingCost.cell_spec
+#print axioms ATL.TypeElimination.MatchingCost.cell_profile_bound
+#print axioms ATL.TypeElimination.MatchingCost.next_spec
+#print axioms ATL.TypeElimination.MatchingCost.table_spec
