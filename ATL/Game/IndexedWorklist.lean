@@ -79,8 +79,8 @@ private theorem simulate (edges : List (Fin n × Fin n)) (owner target : Fin n �
             rcases List.mem_cons.mp hx with eq | hm
             · exact eq ▸ mem
             · exact List.mem_filter.mp (sub x hm) |>.1
-          · simp only [List.length_append] at cost
-            simp only [List.length_cons, visits]
+          · simp only [g, List.length_append] at cost
+            simp only [g, List.length_cons, visits]
             omega
       · have no : ready (degrees g) owner target c v = false := by
           cases h : ready (degrees g) owner target c v <;> simp_all
@@ -116,7 +116,7 @@ theorem solve_work (edges : List (Fin n × Fin n)) (owner target : Fin n → Boo
   have h := simulate edges owner target n (start g) (List.finRange n) (List.finRange n) 0
     (by simp) (exact_start g) init
   have balance : (solve edges owner target).pops = n + visits g (solve edges owner target).expanded := by
-    simpa only [List.length_finRange, Nat.zero_add] using h.2.2.2
+    simpa only [solve, g, List.length_finRange, Nat.zero_add] using h.2.2.2
   have bound := visits_le_edges edges (solve edges owner target).expanded h.1
   exact ⟨balance, bound, by rw [balance]; exact Nat.add_le_add_left bound n⟩
 
