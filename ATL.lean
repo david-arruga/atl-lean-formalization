@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Search
 import ATL.Satisfiability.Candidate
 import ATL.Model.NumberedArena
 import ATL.Model.NumberedUntil
