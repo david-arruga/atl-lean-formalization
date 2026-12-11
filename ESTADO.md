@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Specify an effective finite-signature input for satisfiability and relate its interpretation to the existing finite satisfiability predicate. The end-to-end model-checking cost bound remains a separate open obligation.
+**Next mathematical checkpoint.** Give finite candidate models an explicit data representation and prove that every finite satisfiability witness can be represented. Termination of a search that decides negative instances remains open.
+
+The [finite formula input](ATL/Satisfiability/Input.lean) represents each coalition by a vector of membership bits. Decoding after encoding recovers the original formula. An explicit formula is finitely satisfiable exactly when some pointed finite CGS passes its Boolean candidate check.
 
 [Guarded strong until](ATL/Model/NumberedUntil.lean) now uses one indexed reachability run on a CGS whose transitions loop wherever the guard fails. The target still wins immediately. The reduction preserves the number of transition-table entries.
 

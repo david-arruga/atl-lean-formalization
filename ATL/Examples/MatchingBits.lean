@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Input
 import ATL.Model.NumberedUntil
 import ATL.Game.Attractor
 import ATL.Model.FiniteCheck
@@ -102,6 +103,18 @@ def permanentMatchAnswers (C : Fin 2 → Prop) [DecidablePred C] : List Bool :=
 theorem permanentMatchAnswers_expected :
     permanentMatchAnswers (fun _ => True) = [true, true, false, false, true] ∧
     permanentMatchAnswers (fun a => a = 0) = [false, true, false, false, true] := by
+  decide
+
+/-- Check the nested reachability/safety objective directly from membership bits.
+Both players can reach permanent equality. Player zero alone cannot. -/
+private def explicitMatch (coalition : Vector Bool 2) : InputFormula 2 1 :=
+  let atom : InputFormula 2 1 := .atom 0
+  .until coalition (.disj atom (.neg atom)) (.always #v[false, false] atom)
+
+theorem explicitMatch_expected :
+    let labels (s : Fin 5) (_ : Fin 1) : Decidable (s = 1 ∨ s = 4) := inferInstance
+    (explicitMatch #v[true, true]).check game labels 0 = true ∧
+      (explicitMatch #v[true, false]).check game labels 0 = false := by
   decide
 
 private theorem next_matches (j : Fin 2 → Fin 2) :
