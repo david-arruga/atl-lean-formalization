@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Voting
 import ATL.Satisfiability.SuccessorType
 import ATL.Satisfiability.LocalType
 import ATL.Satisfiability.TypeClosure

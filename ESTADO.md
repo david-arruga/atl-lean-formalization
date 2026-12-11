@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Construct the voting-profile assignment for signed next obligations, including the partial refutation function for proper coalitions (Walther et al., Definition 4.3) and the separate grand-coalition case.
+**Next mathematical checkpoint.** Index the signed next slots by the actual formula closure and construct successor labels from the surviving types. Prove that the resulting choices realize the CGS one-step obligations.
+
+[Voting profiles](ATL/Satisfiability/Voting.lean) implement the partial refutation function for proper coalitions and the matching conditions M1–M2 for an indexed family of next formulas. Every assignment of positive votes within a proper coalition extends to the requested negative slot. Grand-coalition negative obligations constrain every matching successor.
 
 [Signed next obligations](ATL/Satisfiability/SuccessorType.lean) check a proposed finite transition table and successor labels. Genuine state types satisfy the conditions on arbitrary state spaces. For locally consistent parent labels, compatibility determines the truth value of every next formula in the closure. Constructing a suitable table from a family of candidate types remains open.
 
