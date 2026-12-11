@@ -73,6 +73,40 @@ theorem reaches_block (root : InputFormula n p) (t : Clock root) (e : Eventualit
     simp only [remaining, off, Nat.sub_zero]
     omega
 
+/-- Before the end of a block the active request stays fixed and the
+remaining budget decreases by exactly one. -/
+theorem inside_block (root : InputFormula n p) (t : Clock root) (room : 0 < remaining root t) :
+    active root (advance root t 1) = active root t ∧
+      remaining root (advance root t 1) + 1 = remaining root t := by
+  let w := width root
+  let k := t.val / w
+  let off := t.val % w
+  have hw : 0 < w := width_pos root
+  have inc : off + 1 < w := by change 0 < w - 1 - off at room; omega
+  have limit : k < max 1 (agenda root).length := (Nat.div_lt_iff_lt_mul hw).mpr t.isLt
+  have bound := Nat.mul_le_mul_right w limit
+  have decomp : t.val + 1 = off + 1 + w * k := by
+    have := Nat.mod_add_div t.val w
+    change t.val + 1 = t.val % w + 1 + w * (t.val / w)
+    omega
+  have within : t.val + 1 < period root := by
+    change (k+1)*w ≤ period root at bound
+    rw [Nat.succ_mul, Nat.mul_comm k w] at bound
+    omega
+  have nextVal : (advance root t 1).val = off + 1 + w * k := by
+    change (t.val + 1) % period root = _
+    rw [Nat.mod_eq_of_lt within, decomp]
+  have nextK : (advance root t 1).val / w = k := by
+    simp [nextVal, Nat.add_mul_div_left _ _ hw, Nat.div_eq_of_lt inc]
+  have nextOff : (advance root t 1).val % w = off + 1 := by
+    simp [nextVal, Nat.mod_eq_of_lt inc]
+  constructor
+  · unfold active
+    rw [show (advance root t 1).val / width root = t.val / width root from nextK]
+  · change (w - 1 - (advance root t 1).val % w) + 1 = w - 1 - off
+    rw [nextOff]
+    omega
+
 def model (root : InputFormula n p) : Model (Fin n) (State root) (Fin p) where
   Action _ _ := Fin ((slots root).length + (slots root).length + 1)
   actionNonempty _ _ := ⟨0⟩
@@ -87,5 +121,16 @@ theorem nextCompatible (root : InputFormula n p) (s : State root) :
     s.1 (remaining root s.2) (fun k => survivor_isType root (List.getElem_mem ..))
     (survivor_obligations root s.1).1).1
   exact ⟨fun c a h => localStep.positive c a h, fun c a h m => localStep.negative c a h m⟩
+
+theorem witness_progress (root : InputFormula n p) (s : State root)
+    (w : Eventuality.Witness root (active root s.2) (survivors root) (remaining root s.2 + 1) s.1)
+    (hm : 0 < (slots root).length) (j : RootDigits root)
+    (pending : (active root s.2).goal ∉ (survivors root)[s.1.val])
+    (required : signedVotes (ownerOf root) hm j ∈ Eventuality.directions root (active root s.2)) :
+    Eventuality.Witness root (active root s.2) (survivors root)
+      (remaining root s.2) ((model root).next s j).1 :=
+  (Eventuality.witnessStep_spec root (active root s.2) (survivors root)
+    s.1 (remaining root s.2) (fun k => survivor_isType root (List.getElem_mem ..))
+    (survivor_obligations root s.1).1).2 w hm j pending required
 
 end ATL.TypeElimination.ScheduledModel

@@ -384,3 +384,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.Eventuality.witnessStep_spec
 #print axioms ATL.TypeElimination.ScheduledModel.reaches_block
 #print axioms ATL.TypeElimination.ScheduledModel.nextCompatible
+#print axioms ATL.TypeElimination.ScheduledModel.inside_block
+#print axioms ATL.TypeElimination.ScheduledModel.witness_progress
