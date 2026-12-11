@@ -6,7 +6,7 @@
 
 **Next mathematical checkpoint.** Prove preservation of genuine state types by one-step elimination, by finding matching successor labels in a model containing the parent. Eventuality fulfillment and iteration remain open.
 
-[One-step CGS realization](ATL/Satisfiability/OneStepGame.lean) gives each player two digits per next slot and one additional legal digit. A modular reply works against arbitrary legal moves of a proper coalition. When each profile selects a child from the candidate local types, the root realizes all signed next obligations. With zero slots each player has one action and the search takes the first candidate.
+[One-step CGS realization](ATL/Satisfiability/OneStepGame.lean) gives each player two digits per next slot and one additional legal digit. A modular reply works against arbitrary legal moves of a proper coalition. The executable test survivesNext enumerates every legal profile. If it accepts a parent type, the selected candidate types realize all signed next obligations at the root. With zero slots each player has one action and the search takes the first candidate.
 
 [Matching successor search](ATL/Satisfiability/MatchingSearch.lean) indexes exactly the signed next pairs in the closure. For each supplied profile the finite search succeeds precisely when a matching child exists among the candidates. Searching the full local type enumeration covers all locally consistent labels up to membership.
 

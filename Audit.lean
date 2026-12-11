@@ -363,3 +363,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.local_successor_iff
 #print axioms ATL.TypeElimination.Voting.blocking_reply
 #print axioms ATL.TypeElimination.Voting.selected_nextCompatible
+#print axioms ATL.TypeElimination.Voting.survivesNext_iff
+#print axioms ATL.TypeElimination.Voting.survivesNext_realizes

@@ -99,7 +99,8 @@ theorem selected_nextCompatible (root : InputFormula n p) (parent : List (InputF
         signedVotes (ownerOf root) hm j b = .inl i := by
       exact positive_digit _ hm j b i (congrArg Fin.val (compat b (by simpa [hi, InputFormula.members] using hb)))
     have h := (matching hm j).positive i (by simpa [hi] using pos) voted
-    simpa [hi, arena, MoveTable.game] using h
+    change a ∈ child j
+    simpa [hi] using h
   · intro c a neg move
     obtain ⟨i, hi⟩ := slotIndex ((mem_slots_negative root c a).mpr (parentType.subset _ neg))
     have hm : 0 < m := Nat.zero_lt_of_lt i.isLt
@@ -112,5 +113,37 @@ theorem selected_nextCompatible (root : InputFormula n p) (parent : List (InputF
     have inside : .next c a ∈ closure root := (mem_slots root c a).mp ((mem_slots_negative root c a).mpr (parentType.subset _ neg))
     have body := closure_closed root _ inside a (by simp [obligations])
     exact (opposite_label hc body).mp (by simpa [hi] using target)
+
+/-- Test one parent against a finite family by enumerating the legal profiles. -/
+def survivesNext (root : InputFormula n p) (parent : List (InputFormula n p))
+    (rows : List (List (InputFormula n p))) : Bool :=
+  let k := (slots root).length + (slots root).length + 1
+  (List.finRange (k ^ n)).all fun i =>
+    (selectChild root parent rows (MoveTable.profileOfIndex (k := k) (by omega) i)).isSome
+
+theorem survivesNext_iff (root : InputFormula n p) (parent : List (InputFormula n p)) (rows) :
+    survivesNext root parent rows = true ↔ ∀ j, (selectChild root parent rows j).isSome = true := by
+  simp only [survivesNext, List.all_eq_true, List.mem_finRange, forall_const]
+  constructor
+  · intro h j
+    simpa only [MoveTable.profile_index] using h (MoveTable.childIndex j)
+  · intro h i
+    exact h _
+
+theorem survivesNext_realizes (root : InputFormula n p) (parent : List (InputFormula n p))
+    (rows : List (List (InputFormula n p))) (parentType : IsType root (· ∈ parent))
+    (typed : ∀ row ∈ rows, IsType root (· ∈ row)) (h : survivesNext root parent rows = true) :
+    ∃ child : RootDigits root → List (InputFormula n p), (∀ j, child j ∈ rows) ∧
+      NextCompatible (arena root) none (· ∈ parent) (fun s a => a ∈ s.elim parent child) := by
+  let child (j : RootDigits root) := (selectChild root parent rows j).getD []
+  have found (j) : selectChild root parent rows j = some (child j) := by
+    have ok := (survivesNext_iff ..).mp h j
+    cases e : selectChild root parent rows j <;> simp_all [child]
+  exact ⟨child, fun j => selectChild_mem (found j),
+    selected_nextCompatible root parent rows child parentType typed found⟩
+
+example :
+    let a : InputFormula 2 1 := .atom 0
+    survivesNext a [a] [[a]] = true ∧ survivesNext a [a] [] = false := by decide
 
 end ATL.TypeElimination.Voting
