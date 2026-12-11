@@ -74,18 +74,20 @@ def check (base : Fin p) : Certificate k p →
     let x ← check base first
     let y ← check base second
     if h : x.val = a ∧ y.val = imp a b then
-      have hx := x.property
-      have hy := y.property
-      rw [h.1] at hx
-      rw [h.2] at hy
-      return ⟨b, .mp hx hy⟩
+      return ⟨b, by
+        have hx := x.property
+        have hy := y.property
+        rw [h.1] at hx
+        rw [h.2] at hy
+        exact .mp hx hy⟩
     else none
   | .nextMono c a b child => do
     let x ← check base child
     if h : x.val = imp a b then
-      have hx := x.property
-      rw [h] at hx
-      return ⟨imp (.next c a) (.next c b), .nextMono (members c) hx⟩
+      return ⟨imp (.next c a) (.next c b), by
+        have hx := x.property
+        rw [h] at hx
+        exact .nextMono (members c) hx⟩
     else none
   | .necessitate child => do
     let x ← check base child
@@ -110,6 +112,21 @@ theorem proves_sound (cert : Certificate k p) (base : Fin p) (goal : InputFormul
 theorem refutation_sound (cert : Certificate k p) (base : Fin p) (f : InputFormula k p)
     (accepted : cert.proves base (.neg f) = true) : ¬ FiniteSatisfiable f.decode :=
   fun sat => sat.consistent base (cert.proves_sound base _ accepted)
+
+/-- The second premise of modus ponens must prove the indicated implication.
+Here the accepted tree refutes the contradiction obtained by negating truth. -/
+example :
+    let a : InputFormula 1 1 := topF 0
+    let goal := InputFormula.neg (.neg a)
+    let good := Certificate.mp a goal (.taut a) (.taut (imp a goal))
+    let bad := Certificate.mp a goal (.taut a) (.taut a)
+    good.proves 0 goal = true ∧ bad.proves 0 goal = false := by decide
+
+/-- The same nonempty coalition cannot be used on both sides of superadditivity. -/
+example :
+    let a : InputFormula 1 1 := .atom 0
+    ((Certificate.superadd #v[true] #v[false] a a).check 0).isSome = true ∧
+      ((Certificate.superadd #v[true] #v[true] a a).check 0).isSome = false := by decide
 
 end Certificate
 end ATL
