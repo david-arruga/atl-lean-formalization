@@ -5,9 +5,9 @@ scheduled repeatedly; only a newly marked vertex schedules its predecessors. -/
 namespace ATL.Attractor
 variable {V : Type} [DecidableEq V]
 
-private def remove (v : V) (xs : List V) := xs.filter fun u => decide (u ≠ v)
+def remove (v : V) (xs : List V) := xs.filter fun u => decide (u ≠ v)
 
-private theorem remove_lt (v : V) (xs : List V) (h : v ∈ xs) :
+theorem remove_lt (v : V) (xs : List V) (h : v ∈ xs) :
     (remove v xs).length < xs.length := by
   induction xs with
   | nil => simp at h
@@ -24,7 +24,7 @@ def eligible (succ : V → List V) (owner target : V → Bool) (todo : List V) (
   target v || (if owner v then (succ v).any fun w => decide (w ∉ todo)
                else (succ v).all fun w => decide (w ∉ todo))
 
-private def run (succ pred : V → List V) (owner target : V → Bool)
+def run (succ pred : V → List V) (owner target : V → Bool)
     (todo queue : List V) : List V :=
   match queue with
   | [] => todo
