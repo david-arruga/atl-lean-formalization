@@ -1,6 +1,12 @@
-# Formalizar ATL en Lean · Punto de reanudación
+# ATL Lean Formalization · Project checkpoint
 
-**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** integrar los índices y contadores en la lista de trabajo, conectando los identificadores finitos con los nodos de la arena y verificando que cada lista entrante se procesa una sola vez.
+**Updated 11 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
+
+**Next mathematical checkpoint.** Bound the total number of queue pops and incoming edge occurrences visited by the indexed worklist. Account separately for the cost of constructing vertex identifiers.
+
+The [indexed worklist](ATL/Game/IndexedWorklist.lean) uses counters for both existential and universal vertices. Each expansion updates counters and queues incoming occurrences in one traversal. The expansion trace is duplicate-free, and the final marks agree with the reference attractor. The [numbered move arena](ATL/Model/NumberedArena.lean) assigns finite identifiers to original states and pending proposals and transports the computed answer to strategic reachability in the concurrent game. The overall running-time theorem remains open.
+
+**Translation progress.** The README introduction, overview table, runnable example instructions, and [finite evaluator cost note](docs/semantica/coste-evaluador.md) are in English. The remaining README sections, earlier checkpoint entries, and other Spanish notes will be translated in subsequent blocks.
 
 Sobre vértices `Fin n`, los [índices y contadores](ATL/Game/AttractorCounters.lean) conservan la multiplicidad de la lista de aristas de entrada. Tras cualquier secuencia de marcas, el contador de cada origen es el número de aristas salientes cuyo destino sigue sin marcar. Una marca repetida deja intacto el estado. `universal_eligible` enlaza el test de cero con la regla universal de la implementación de referencia. El coste total del solucionador indexado sigue pendiente.
 
