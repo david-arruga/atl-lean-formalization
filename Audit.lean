@@ -342,3 +342,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Satisfiability.check_correct
 #print axioms ATL.CTL.Formula.finiteSatisfiable_toInput
 #print axioms ATL.CTL.Formula.toInput_payloadBits
+#print axioms ATL.TypeElimination.mem_closure_iff
+#print axioms ATL.TypeElimination.closure_size
