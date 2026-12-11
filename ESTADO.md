@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Index the signed next slots by the actual formula closure and construct successor labels from the surviving types. Prove that the resulting choices realize the CGS one-step obligations.
+**Next mathematical checkpoint.** Construct a legal CGS move table and prove the one-step realization theorem for parents surviving elimination. Account for the case with no next slots.
+
+[Matching successor search](ATL/Satisfiability/MatchingSearch.lean) indexes exactly the signed next pairs in the closure. For each supplied profile the finite search succeeds precisely when a matching child exists among the candidates. Searching the full local type enumeration covers all locally consistent labels up to membership.
 
 [Voting profiles](ATL/Satisfiability/Voting.lean) implement the partial refutation function for proper coalitions and the matching conditions M1–M2 for an indexed family of next formulas. Every assignment of positive votes within a proper coalition extends to the requested negative slot. Grand-coalition negative obligations constrain every matching successor.
 
