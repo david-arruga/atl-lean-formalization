@@ -119,7 +119,8 @@ theorem safe_iff (P : State → Prop) (s : State) :
   let V := B.safe protagonist PG
   let W := G.safe A P
   constructor
-  · apply B.safe_of_invariant protagonist PG (extend G A W)
+  · intro hs
+    refine B.safe_of_invariant protagonist PG (extend G A W) ?_ (.original s) hs
     intro x h
     cases x with
     | original t =>
