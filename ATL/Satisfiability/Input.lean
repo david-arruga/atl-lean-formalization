@@ -1,0 +1,84 @@
+import ATL.Model.FiniteCheck
+import ATL.Deduction.Consistency
+
+namespace ATL
+
+/-- Finite input syntax on k players and p atoms. Bit i records membership of player i. -/
+inductive InputFormula (k p : Nat) where
+  | atom (a : Fin p)
+  | neg (f : InputFormula k p)
+  | disj (f g : InputFormula k p)
+  | next (members : Vector Bool k) (f : InputFormula k p)
+  | always (members : Vector Bool k) (f : InputFormula k p)
+  | until (members : Vector Bool k) (f g : InputFormula k p)
+  deriving DecidableEq
+
+namespace InputFormula
+variable {k p : Nat}
+
+private def members (v : Vector Bool k) (a : Fin k) : Prop := v[a.val] = true
+
+/-- Interpret the explicit membership bits in the original ATL grammar. -/
+def decode : InputFormula k p → Formula (Fin k) (Fin p)
+  | .atom a => .atom a
+  | .neg f => .neg f.decode
+  | .disj f g => .disj f.decode g.decode
+  | .next v f => .next (members v) f.decode
+  | .always v f => .always (members v) f.decode
+  | .until v f g => .until (members v) f.decode g.decode
+
+private def bits (C : Fin k → Prop) (d : DecidablePred C) : Vector Bool k :=
+  Vector.ofFn fun a => @decide (C a) (d a)
+
+@[simp] private theorem members_bits (C : Fin k → Prop) (d : DecidablePred C) :
+    members (bits C d) = C := by
+  letI : DecidablePred C := d
+  funext a
+  simp [members, bits]
+
+/-- Reuse the coalition decisions consumed by the finite model checker. -/
+def encode : (f : Formula (Fin k) (Fin p)) → f.CoalitionDecisions → InputFormula k p
+  | .atom a, _ => .atom a
+  | .neg f, d => .neg (encode f d)
+  | .disj f g, d => .disj (encode f d.1) (encode g d.2)
+  | .next C f, d => .next (bits C d.1) (encode f d.2)
+  | .always C f, d => .always (bits C d.1) (encode f d.2)
+  | .until C f g, d => .until (bits C d.1) (encode f d.2.1) (encode g d.2.2)
+
+@[simp] theorem decode_encode (f : Formula (Fin k) (Fin p)) (d : f.CoalitionDecisions) :
+    (encode f d).decode = f := by
+  induction f <;> simp_all [encode, decode]
+
+def decisions : (f : InputFormula k p) → f.decode.CoalitionDecisions
+  | .atom _ => ()
+  | .neg f => f.decisions
+  | .disj f g => (f.decisions, g.decisions)
+  | .next v f => (fun a => inferInstanceAs (Decidable (v[a.val] = true)), f.decisions)
+  | .always v f => (fun a => inferInstanceAs (Decidable (v[a.val] = true)), f.decisions)
+  | .until v f g =>
+    (fun a => inferInstanceAs (Decidable (v[a.val] = true)), f.decisions, g.decisions)
+
+/-- Test a proposed finite pointed model using only its atomic label decisions. -/
+def check (f : InputFormula k p) {q : Nat} (S : FiniteCGS k q p)
+    (labels : ∀ s, DecidablePred (S.label s)) (s : Fin q) : Bool :=
+  S.check labels f.decode f.decisions s
+
+theorem check_correct (f : InputFormula k p) {q : Nat} (S : FiniteCGS k q p)
+    (labels : ∀ s, DecidablePred (S.label s)) (s : Fin q) :
+    f.check S labels s = true ↔ S.toModel.Satisfies f.decode s :=
+  S.check_correct labels f.decode f.decisions s
+
+/-- Existence of an accepted candidate is exactly finite satisfiability. -/
+theorem finiteSatisfiable_iff (f : InputFormula k p) :
+    FiniteSatisfiable f.decode ↔
+      ∃ q, ∃ S : FiniteCGS k q p, ∃ labels : ∀ s, DecidablePred (S.label s),
+        ∃ s, f.check S labels s = true := by
+  classical
+  constructor
+  · rintro ⟨q, S, s, h⟩
+    exact ⟨q, S, fun _ _ => inferInstance, s, (f.check_correct S _ s).mpr h⟩
+  · rintro ⟨q, S, labels, s, h⟩
+    exact ⟨q, S, s, (f.check_correct S labels s).mp h⟩
+
+end InputFormula
+end ATL
