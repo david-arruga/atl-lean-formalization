@@ -10,13 +10,15 @@ private def nextSlot : InputFormula n p → Option (Slot n p)
   | .next c a => some (c, a)
   | _ => none
 
+private def distinct [DecidableEq α] (xs : List α) := xs.eraseDups
+
 /-- Positive and negative votes share the index of the underlying next formula. -/
 def slots (root : InputFormula n p) : List (Slot n p) :=
-  ((closure root).filterMap nextSlot).eraseDups
+  distinct ((closure root).filterMap nextSlot)
 
 theorem mem_slots (root : InputFormula n p) (c : Vector Bool n) (a : InputFormula n p) :
     (c, a) ∈ slots root ↔ .next c a ∈ closure root := by
-  simp only [slots, List.mem_eraseDups, List.mem_filterMap]
+  simp only [slots, distinct, List.mem_eraseDups, List.mem_filterMap]
   constructor
   · rintro ⟨x, hx, e⟩
     cases x <;> simp [nextSlot] at e
@@ -51,7 +53,6 @@ private instance (root : InputFormula n p) (parent child : List (InputFormula n 
   unfold Matches
   apply decidable_of_iff _ (Iff.intro (fun h => Matching.mk h.1 h.2)
     (fun h => And.intro h.positive h.negative))
-  infer_instance
 
 /-- Select the first matching row in the supplied candidate family. -/
 def chooseSuccessor (root : InputFormula n p) (parent : List (InputFormula n p))
@@ -62,7 +63,8 @@ theorem chooseSuccessor_sound {root : InputFormula n p} {parent child : List (In
     {v : RootProfile root} {rows} (h : chooseSuccessor root parent v rows = some child) :
     child ∈ rows ∧ Matches root parent child v := by
   unfold chooseSuccessor at h
-  exact ⟨List.mem_of_find?_eq_some h, of_decide_eq_true (List.find?_some h)⟩
+  have ok := List.find?_some h
+  exact ⟨List.mem_of_find?_eq_some h, of_decide_eq_true ok⟩
 
 theorem chooseSuccessor_none (root : InputFormula n p) (parent : List (InputFormula n p))
     (v : RootProfile root) (rows) :
@@ -89,5 +91,16 @@ theorem local_successor_iff (root : InputFormula n p) (parent : List (InputFormu
       unfold Matches at hm ⊢
       rw [eq]
       exact hm
+
+/-- A grand-coalition positive vote skips a candidate missing its target.
+With the negative parent label the same profile accepts that candidate
+when its label contains the opposite. -/
+example :
+    let a : InputFormula 1 1 := .atom 0
+    let x := InputFormula.next #v[true] a
+    let v : RootProfile x := fun _ => .inl ⟨0, by decide⟩
+    chooseSuccessor x [x] v [[.neg a], [a]] = some [a] ∧
+      chooseSuccessor x [.neg x] v [[a]] = none ∧
+      chooseSuccessor x [.neg x] v [[.neg a]] = some [.neg a] := by decide
 
 end ATL.TypeElimination.Voting
