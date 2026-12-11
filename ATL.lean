@@ -1,3 +1,4 @@
+import ATL.Satisfiability.LocalType
 import ATL.Satisfiability.TypeClosure
 import ATL.Satisfiability.CTLReduction
 import ATL.Satisfiability.Decision
