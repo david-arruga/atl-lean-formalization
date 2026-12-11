@@ -1,0 +1,146 @@
+import ATL.Game.IndexedWorklist
+
+namespace ATL.FiniteCGS
+open Game.MoveArena Attractor.Indexed
+variable {k q p : Nat} (S : FiniteCGS k q p) (A : Fin k → Prop)
+private abbrev V := Node S.toModel.toGame A
+
+variable [DecidableEq (Node S.toModel.toGame A)]
+
+def arenaVertices := ((S.arenaEdgeList A).map Prod.fst).eraseDups
+
+private theorem covers (x : S.V A) : x ∈ S.arenaVertices A := by
+  let B := arena S.toModel.toGame A
+  let j (a : Bool) := Classical.choice (B.actionNonempty x a)
+  exact List.mem_eraseDups.mpr (List.mem_map.mpr
+    ⟨(x,B.next x j), (S.mem_arenaEdgeList A x _).mpr ⟨j,rfl⟩, rfl⟩)
+
+private theorem distinct [DecidableEq α] (xs : List α) : xs.eraseDups.Nodup := by
+  match xs with
+  | [] => exact .nil
+  | a :: tail =>
+    rw [List.eraseDups_cons, List.nodup_cons]
+    refine ⟨?_, distinct _⟩
+    intro mem
+    have := (List.mem_filter.mp (List.mem_eraseDups.mp mem)).2
+    simpa using this
+termination_by xs.length
+decreasing_by exact Nat.lt_succ_of_le (List.length_filter_le ..)
+
+abbrev ArenaId := Fin (S.arenaVertices A).length
+
+def arenaId (x : S.V A) : S.ArenaId A :=
+  ⟨(S.arenaVertices A).idxOf x, List.idxOf_lt_length_of_mem (S.covers A x)⟩
+
+def arenaNode (i : S.ArenaId A) : S.V A := (S.arenaVertices A)[i.val]
+
+@[simp] theorem node_id (x : S.V A) : S.arenaNode A (S.arenaId A x) = x := List.getElem_idxOf ..
+@[simp] theorem id_node (i : S.ArenaId A) : S.arenaId A (S.arenaNode A i) = i :=
+  Fin.ext ((distinct _).idxOf_getElem i.val i.isLt)
+
+def numberedEdges : List (S.ArenaId A × S.ArenaId A) :=
+  (S.arenaEdgeList A).map fun (x,y) => (S.arenaId A x, S.arenaId A y)
+
+private theorem adjacent (i j : S.ArenaId A) :
+    j ∈ (build (S.numberedEdges A)).succ i ↔
+      (arena S.toModel.toGame A).Edge (S.arenaNode A i) (S.arenaNode A j) := by
+  rw [← List.count_pos_iff, (build_counts _ i j).1, List.count_pos_iff, ← S.mem_arenaEdgeList]
+  constructor
+  · intro h
+    obtain ⟨⟨x,y⟩,mem,eq⟩ := List.mem_map.mp h
+    have hx : S.arenaId A x = i := congrArg Prod.fst eq
+    have hy : S.arenaId A y = j := congrArg Prod.snd eq
+    simpa only [← hx, ← hy, node_id] using mem
+  · intro h
+    exact List.mem_map.mpr ⟨_,h,by simp⟩
+
+private def owns {G : Game (Fin k) (Fin q)} {C} : Node G C → Bool
+  | .original _ => true
+  | .pending _ _ => false
+private def goal {G : Game (Fin k) (Fin q)} {C} (T : Fin q → Bool) : Node G C → Bool
+  | .original s => T s
+  | .pending _ _ => false
+
+def numberedReach (T : Fin q → Bool) (s : Fin q) : Bool :=
+  let r := solve (S.numberedEdges A) (fun i => owns (S.arenaNode A i)) (fun i => goal T (S.arenaNode A i))
+  r.counters.seen (S.arenaId A (.original s))
+
+private theorem predecessor (P : S.V A → Prop) (x : S.V A) :
+    (arena S.toModel.toGame A).cpre protagonist P x ↔
+      if owns x then ∃ y, (arena S.toModel.toGame A).Edge x y ∧ P y
+      else ∀ y, (arena S.toModel.toGame A).Edge x y → P y := by
+  let B := arena S.toModel.toGame A
+  cases x with
+  | original t =>
+    have ctrl : B.Controls (.original t) false := fun _ _ h => congrArg (Node.pending t) h
+    rw [ctrl.cpre_of_member (C := protagonist) rfl]
+    exact ⟨fun ⟨j,h⟩ => ⟨_,⟨j,rfl⟩,h⟩, fun ⟨_,⟨j,eq⟩,h⟩ => ⟨j,eq ▸ h⟩⟩
+  | pending t m =>
+    have ctrl : B.Controls (.pending t m) true := fun _ _ h =>
+      congrArg (fun r : {u // S.toModel.moveOutcome A t m u} => Node.original r.val) h
+    rw [ctrl.cpre_of_nonmember (C := protagonist) (by decide : ¬ protagonist true)]
+    exact ⟨fun all _ ⟨j,eq⟩ => eq ▸ all j, fun all j => all _ ⟨j,rfl⟩⟩
+
+/-- On the numbered arena, the counter worklist decides reachability in the original CGS. -/
+theorem numberedReach_correct (T : Fin q → Bool) (s : Fin q) :
+    S.numberedReach A T s = true ↔ S.toModel.reachUntil A (fun _ => True) (fun t => T t = true) s := by
+  let es := S.numberedEdges A
+  let g := build es
+  let B := arena S.toModel.toGame A
+  let TG := liftRegion S.toModel.toGame A (fun t => T t = true) False
+  let W := B.reachUntil protagonist (fun _ => True) TG
+  let owner (i : S.ArenaId A) := owns (S.arenaNode A i)
+  let target (i : S.ArenaId A) := goal T (S.arenaNode A i)
+  have label (i : S.ArenaId A) : target i = true ↔ TG (S.arenaNode A i) := by
+    unfold target TG
+    cases S.arenaNode A i <;> simp [goal, liftRegion]
+  have rule (todo : List (S.ArenaId A)) (i : S.ArenaId A) :
+      Attractor.eligible g.succ owner target todo i = true ↔
+      TG (S.arenaNode A i) ∨ B.cpre protagonist (fun x => S.arenaId A x ∉ todo) (S.arenaNode A i) := by
+    rw [S.predecessor]
+    unfold Attractor.eligible owner
+    cases h : owns (S.arenaNode A i) <;>
+      simp only [h, Bool.false_eq_true, if_false, if_true, Bool.or_eq_true, label,
+        List.any_eq_true, List.all_eq_true, decide_eq_true_eq]
+    · apply or_congr_right
+      intro _
+      constructor
+      · intro all x edge
+        apply all
+        apply (S.adjacent A _ _).mpr
+        simpa using edge
+      · intro all j mem
+        simpa using all _ ((S.adjacent A i j).mp mem)
+    · apply or_congr_right
+      intro _
+      constructor
+      · rintro ⟨j,mem,good⟩
+        exact ⟨_,(S.adjacent A i j).mp mem,by simpa using good⟩
+      · rintro ⟨x,edge,good⟩
+        exact ⟨_, (S.adjacent A i (S.arenaId A x)).mpr (by simpa using edge),good⟩
+  have reverse (i j : S.ArenaId A) (mem : j ∈ g.succ i) : i ∈ g.pred j := by
+    have counts := build_counts es i j
+    exact List.count_pos_iff.mp (counts.2.symm ▸ counts.1 ▸ List.count_pos_iff.mpr mem)
+  let vertices := List.finRange (S.arenaVertices A).length
+  let rest := Attractor.remaining vertices g.succ g.pred owner target
+  have addMark (todo : List (S.ArenaId A)) (marked : ∀ i, i ∉ todo → W (S.arenaNode A i))
+      (i : S.ArenaId A) (hit : Attractor.eligible g.succ owner target todo i = true) : W (S.arenaNode A i) := by
+    apply (B.reachUntil_unfold protagonist (fun _ => True) TG _).mpr
+    rcases (rule todo i).mp hit with h | pre
+    · exact Or.inl h
+    · exact Or.inr ⟨trivial, B.cpre_mono protagonist (fun x hx => by simpa using marked _ hx) pre⟩
+  obtain ⟨sound,closed⟩ := Attractor.run_spec g.succ g.pred owner target reverse _ addMark vertices vertices
+    (fun i no => (no (List.mem_finRange i)).elim) (fun _ h _ => h)
+  have complete (x : S.V A) : W x → S.arenaId A x ∉ rest := by
+    apply B.reachUntil_induction protagonist (fun _ => True) TG (fun t => S.arenaId A t ∉ rest)
+    intro t step mem
+    apply closed _ mem
+    apply (rule rest _).mpr
+    rw [node_id]
+    exact step.elim Or.inl (fun h => Or.inr h.2)
+  rw [eventually_iff S.toModel.toGame A]
+  refine ((solve_spec es owner target).2 _).trans ⟨?_, complete _⟩
+  intro hit
+  simpa using sound _ hit
+
+end ATL.FiniteCGS

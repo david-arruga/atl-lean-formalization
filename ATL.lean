@@ -1,3 +1,4 @@
+import ATL.Model.NumberedArena
 import ATL.Game.IndexedWorklist
 import ATL.Game.AttractorCounters
 import ATL.Game.Attractor

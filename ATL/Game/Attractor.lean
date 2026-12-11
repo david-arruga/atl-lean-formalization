@@ -66,7 +66,7 @@ private theorem local_change (succ : V → List V) (owner target : V → Bool)
 
 /-- Every mark is justified and the final region is closed. The scheduling
 invariant says that every eligible unmarked vertex is waiting to be tested. -/
-private theorem run_spec (succ pred : V → List V) (owner target : V → Bool)
+theorem run_spec (succ pred : V → List V) (owner target : V → Bool)
     (reverse : ∀ x y, y ∈ succ x → x ∈ pred y)
     (W : V → Prop)
     (sound : ∀ todo, (∀ x, x ∉ todo → W x) → ∀ x, eligible succ owner target todo x = true → W x)

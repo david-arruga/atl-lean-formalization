@@ -47,12 +47,14 @@ private theorem simulate (edges : List (Fin n × Fin n)) (owner target : Fin n �
     let rest := Attractor.run g.succ g.pred owner target todo queue
     r.expanded.Nodup ∧ (∀ x ∈ r.expanded, x ∈ todo) ∧
       (∀ x, r.counters.seen x = true ↔ x ∉ rest) := by
+  dsimp only
   let g := build edges
+  fold g
   cases queue with
   | nil => simpa [walk, Attractor.run] using agree
   | cons v tail =>
     have law := ready_eq g owner target c hc todo agree v
-    rw [walk, Attractor.run]
+    rw [walk.eq_def g (degrees g) owner target k c (v :: tail), Attractor.run]
     by_cases mem : v ∈ todo
     · have fresh : c.seen v = false := by cases h : c.seen v <;> simp_all
       by_cases yes : Attractor.eligible g.succ owner target todo v = true
