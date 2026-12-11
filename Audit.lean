@@ -300,3 +300,7 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Game.MoveArena.until_iff
 #print axioms ATL.Game.MoveArena.safe_iff
 #print axioms ATL.Game.MoveArena.eventually_iff
+
+#print axioms ATL.FiniteCGS.arenaEdgeList_length
+#print axioms ATL.FiniteCGS.mem_arenaEdgeList
+#print axioms ATL.FiniteCGS.moveArena_size

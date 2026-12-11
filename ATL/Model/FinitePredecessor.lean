@@ -97,6 +97,16 @@ private theorem profiles_length {n} (d : Fin n → Nat) (choices : (a : Fin n) �
     rw [List.length_map]
     exact ih _ _
 
+/-- All legal full action profiles at one state of the explicit table. -/
+def jointProfiles (s : Fin q) := profiles (S.moveCount s) fun a => List.finRange (S.moveCount s a)
+
+theorem mem_jointProfiles (s : Fin q) (j : (a : Fin k) → Fin (S.moveCount s a)) :
+    j ∈ S.jointProfiles s := mem_profiles _ _ _ (fun a => List.mem_finRange (j a))
+
+theorem length_jointProfiles (s : Fin q) :
+    (S.jointProfiles s).length = actionProduct (S.moveCount s) := by
+  simp [jointProfiles, profiles_length]
+
 private theorem product_split {n} (d : Fin n → Nat) (C : Fin n → Bool) :
     actionProduct (fun a => if C a then d a else 1) *
       actionProduct (fun a => if !(C a) then d a else 1) = actionProduct d := by
