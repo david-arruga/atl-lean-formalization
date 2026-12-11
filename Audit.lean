@@ -350,3 +350,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.stateType_nextCompatible
 #print axioms ATL.TypeElimination.next_mem_iff
 #print axioms ATL.TypeElimination.checkNext_correct
+
+#print axioms ATL.TypeElimination.Voting.unique_coalition
+#print axioms ATL.TypeElimination.Voting.refutation_complete
+#print axioms ATL.TypeElimination.Voting.grand_negative
+#print axioms ATL.TypeElimination.Voting.opposite_label
