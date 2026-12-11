@@ -6,12 +6,16 @@ permissions:
   contents: read
 jobs:
   verify:
+    timeout-minutes: 8
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: |
           curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: timeout 120 lake --version
+      - run: timeout 180 lake build ATL.Satisfiability.Input
+      - run: timeout 120 lake build ATL.Examples.MatchingBits
       - run: lake build
       - run: lake env lean Audit.lean
       - run: bash -e -c "$(grep '^lake env leanchecker ' README.md)"
