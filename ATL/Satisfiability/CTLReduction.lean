@@ -1,6 +1,6 @@
 import ATL.CTL.Embedding
 import ATL.Satisfiability.Input
-import ATL.Completeness.FiniteModel
+import ATL.Deduction.Consistency
 
 namespace ATL
 
@@ -24,7 +24,8 @@ private theorem members_bit (q : Quantifier) :
   funext a
   have eq : a = 0 := Subsingleton.elim _ _
   subst a
-  cases q <;> decide
+  apply propext
+  cases q <;> change (_ = true ↔ _) <;> decide
 
 /-- Translate each CTL path quantifier into one coalition-membership bit. -/
 def Formula.toInput {p : Nat} : Formula (Fin p) → InputFormula 1 p
@@ -77,7 +78,11 @@ private theorem table_edge {q p : Nat} (edge : Fin q → Fin q → Prop)
   constructor
   · rintro ⟨j,rfl⟩
     change edge s (if edge s (j 0) then j 0 else (serial s).choose)
-    split <;> first | assumption | exact (serial s).choose_spec
+    by_cases h : edge s (j 0)
+    · rw [if_pos h]
+      exact h
+    · rw [if_neg h]
+      exact (serial s).choose_spec
   · intro step
     refine ⟨fun _ => t, ?_⟩
     change (if edge s t then t else (serial s).choose) = t
