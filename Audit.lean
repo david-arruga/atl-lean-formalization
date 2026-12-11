@@ -380,3 +380,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.satisfied_has_survivor
 #print axioms ATL.TypeElimination.survivor_obligations
 #print axioms ATL.TypeElimination.rejects_sound
+#print axioms ATL.TypeElimination.Voting.matching_nextCompatible
+#print axioms ATL.TypeElimination.Voting.Eventuality.witnessStep_spec
