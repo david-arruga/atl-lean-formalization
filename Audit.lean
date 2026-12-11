@@ -287,3 +287,6 @@ import ATL.Examples.MatchingBits
 
 #print axioms ATL.FiniteCGS.cpreBool_correct
 #print axioms ATL.Examples.MatchingBits.computed_match_regions
+
+#print axioms ATL.FiniteCGS.check_correct
+#print axioms ATL.Examples.MatchingBits.permanentMatchAnswers_expected
