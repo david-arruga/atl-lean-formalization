@@ -41,8 +41,18 @@ private theorem agrees (row : List (InputFormula k p)) (v : Formula (Fin k) (Fin
     have l := ih (fun x hx => h x (List.mem_append_left _ hx))
     have r := jh (fun x hx => h x (List.mem_append_right _ hx))
     simpa only [evalRow, decode, Formula.propEval, Bool.or_eq_true] using or_congr l r
-  | atom | next | always | «until» =>
-    simpa [evalRow, decode, Formula.propEval] using h _ (by simp [letters])
+  | atom a =>
+    have leaf := h (.atom a) (by simp [letters])
+    simpa [evalRow, decode, Formula.propEval] using leaf
+  | next c a _ =>
+    have leaf := h (.next c a) (by simp [letters])
+    simpa [evalRow, decode, Formula.propEval] using leaf
+  | always c a _ =>
+    have leaf := h (.always c a) (by simp [letters])
+    simpa [evalRow, decode, Formula.propEval] using leaf
+  | «until» c a b _ _ =>
+    have leaf := h (.until c a b) (by simp [letters])
+    simpa [evalRow, decode, Formula.propEval] using leaf
 
 theorem isTautology_correct (f : InputFormula k p) :
     f.isTautology = true ↔ ∀ v, Formula.propEval v f.decode := by
