@@ -365,3 +365,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.selected_nextCompatible
 #print axioms ATL.TypeElimination.Voting.survivesNext_iff
 #print axioms ATL.TypeElimination.Voting.survivesNext_realizes
+#print axioms ATL.TypeElimination.Voting.matching_successor
+#print axioms ATL.TypeElimination.Voting.stateType_survivesNext
+#print axioms ATL.TypeElimination.Voting.represented_after_nextRounds
