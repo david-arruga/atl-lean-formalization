@@ -59,6 +59,18 @@ def numberedMatchAnswers : Bool × Bool :=
 #guard_msgs in
 #eval numberedMatchAnswers
 
+/-- At the choice state the grand coalition can avoid mismatches forever. Neither
+singleton can force its side of the safety/reachability dual in the simultaneous game. -/
+def numberedSafetyAnswers : Bool × Bool × Bool :=
+  let safe := fun s : Fin 5 => decide (s ≠ 2 ∧ s ≠ 3)
+  (game.numberedSafe (fun _ => True) safe 0,
+   game.numberedSafe (fun a => a = 0) safe 0,
+   game.numberedReach (fun a => a = 1) (fun s => !safe s) 0)
+
+/-- info: (true, false, false) -/
+#guard_msgs in
+#eval numberedSafetyAnswers
+
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
 
