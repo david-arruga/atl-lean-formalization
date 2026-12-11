@@ -22,7 +22,7 @@ def goal : Eventuality n p → InputFormula n p
   | .reach _ _ b => b
   | .escape _ a => opposite a
 
-private def pending (e : Eventuality n p) (row : List (InputFormula n p)) : Bool :=
+def pending (e : Eventuality n p) (row : List (InputFormula n p)) : Bool :=
   match e with
   | .reach c a b => decide (a ∈ row ∧ .next c (.until c a b) ∈ row)
   | .escape c a => decide (.neg (.next c (.always c a)) ∈ row)
@@ -42,7 +42,7 @@ private theorem covers_assignments (xs : List α) (all : ∀ x, x ∈ xs)
 private def alphabet (m : Nat) : List (Sum (Fin m) (Fin m)) :=
   (List.finRange m).map Sum.inl ++ (List.finRange m).map Sum.inr
 
-private def triggers (root : InputFormula n p) (e : Eventuality n p) (v : RootProfile root) : Bool :=
+def triggers (root : InputFormula n p) (e : Eventuality n p) (v : RootProfile root) : Bool :=
   let table := slots root
   (List.finRange table.length).any fun i =>
     match e with
@@ -51,7 +51,7 @@ private def triggers (root : InputFormula n p) (e : Eventuality n p) (v : RootPr
     | .escape c a => decide (table[i.val] = (c, .always c a) ∧
         negativeMatch (fun j => table[j.val].1) v i)
 
-private def directions (root : InputFormula n p) (e : Eventuality n p) :=
+def directions (root : InputFormula n p) (e : Eventuality n p) :=
   (assignments (alphabet (slots root).length) n).filter (triggers root e)
 
 theorem mem_directions (root : InputFormula n p) (e : Eventuality n p) (v : RootProfile root) :
@@ -68,8 +68,9 @@ inductive Witness : Nat → Fin rows.length → Prop where
   | leaf {h i} : e.claim ∈ rows[i.val] → e.goal ∈ rows[i.val] → Witness (h+1) i
   | branch {h i} : e.claim ∈ rows[i.val] → pending e rows[i.val] = true →
       (directions root e).isEmpty = false →
-      (∀ v ∈ directions root e, ∃ j : Fin rows.length,
-        Matches root rows[i.val] rows[j.val] v ∧ Witness h j) → Witness (h+1) i
+      (child : (v : RootProfile root) → v ∈ directions root e → Fin rows.length) →
+      (∀ v hv, Matches root rows[i.val] rows[(child v hv).val] v) →
+      (∀ v hv, Witness h (child v hv)) → Witness (h+1) i
 
 private def grow (prev : Fin rows.length → Bool) (i : Fin rows.length) : Bool :=
   let ds := directions root e
@@ -91,11 +92,13 @@ theorem layer_correct (h : Nat) (i : Fin rows.length) :
     constructor
     · rintro ⟨hc, hg | ⟨⟨hp, hd⟩, kids⟩⟩
       · exact .leaf hc hg
-      · exact .branch hc hp hd kids
+      · exact .branch hc hp hd (fun v hv => (kids v hv).choose)
+          (fun v hv => (kids v hv).choose_spec.1) (fun v hv => (kids v hv).choose_spec.2)
     · intro w
       cases w with
       | leaf hc hg => exact ⟨hc, Or.inl hg⟩
-      | branch hc hp hd kids => exact ⟨hc, Or.inr ⟨⟨hp,hd⟩,kids⟩⟩
+      | branch hc hp hd child hm kids =>
+        exact ⟨hc, Or.inr ⟨⟨hp,hd⟩, fun v hv => ⟨child v hv, hm v hv, kids v hv⟩⟩⟩
 
 private theorem liftWitness {h i} (w : Witness root e rows h i) :
     Witness root e rows (h+1) i := by
@@ -104,11 +107,8 @@ private theorem liftWitness {h i} (w : Witness root e rows h i) :
   | succ h ih =>
     cases w with
     | leaf hc hg => exact .leaf hc hg
-    | branch hc hp hd kids =>
-      refine .branch hc hp hd ?_
-      intro v hv
-      obtain ⟨j, hm, wj⟩ := kids v hv
-      exact ⟨j, hm, ih wj⟩
+    | branch hc hp hd child hm kids =>
+      exact .branch hc hp hd child hm (fun v hv => ih (kids v hv))
 
 /-- Decide finite witness existence after one layer per candidate index. -/
 def hasWitness := layer root e rows rows.length
@@ -141,12 +141,30 @@ theorem hasWitness_iff (i : Fin rows.length) :
         apply (layer_correct ..).mpr
         cases w with
         | leaf hc hg => exact .leaf hc hg
-        | branch hc hp hd kids =>
-          refine .branch hc hp hd ?_
-          intro v hv
-          obtain ⟨t, hm, wt⟩ := kids v hv
-          exact ⟨t, hm, ih t wt⟩
+        | branch hc hp hd child hm kids =>
+          exact .branch hc hp hd child hm (fun v hv => ih _ (kids v hv))
     exact (layer_correct ..).mpr (cap h i wh)
+
+/-- The locally admissible until loop from Preservation has no witness in
+isolation. Adding a child that meets the goal admits a two-node branch. -/
+example :
+    let a : InputFormula 1 2 := .atom 0
+    let b : InputFormula 1 2 := .atom 1
+    let e := Eventuality.reach #v[true] a b
+    let u := e.claim
+    let row := (closure u).filter fun x => decide (x ∈ [a, .neg b, u, .next #v[true] u])
+    survivesNext u row [row] = true ∧
+      hasWitness u e [row] 0 = false ∧ hasWitness u e [row, [u,b]] 0 = true := by decide
+
+/-- A grand-coalition negative always requires a failure of the invariant
+on every relevant branch. -/
+example :
+    let a : InputFormula 1 1 := .atom 0
+    let c := #v[true]
+    let e := Eventuality.escape c a
+    let row := [e.claim, a, .neg (.next c (.always c a))]
+    hasWitness e.claim e [row] 0 = false ∧
+      hasWitness e.claim e [row, [e.claim, .neg a]] 0 = true := by decide
 
 end Eventuality
 end ATL.TypeElimination.Voting
