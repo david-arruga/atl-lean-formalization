@@ -49,6 +49,46 @@ theorem build_counts (edges : List (Fin n × Fin n)) (x y : Fin n) :
       simp_all [build, succ_insert, pred_insert, Prod.ext_iff, eq_comm] <;>
       exact ih.2.symm.trans ih.1
 
+/-- Each expansion scans the incoming edge list of its vertex once. -/
+def visits (g : Graph n) : List (Fin n) → Nat
+  | [] => 0
+  | v :: vs => (g.pred v).length + visits g vs
+
+private theorem visits_insert (g : Graph n) (u v : Fin n) (xs : List (Fin n)) :
+    visits (insert g u v) xs = visits g xs + xs.count v := by
+  induction xs with
+  | nil => simp [visits]
+  | cons x xs ih =>
+    by_cases h : x = v
+    · subst x
+      simp [visits, pred_insert, ih, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+    · simp [visits, pred_insert, h, ih, List.count_cons_of_ne h, Nat.add_assoc]
+
+/-- Every input edge occurrence can be charged only to an expansion of
+its target. The input may contain loops and repeated pairs. -/
+theorem visits_le_edges (edges : List (Fin n × Fin n)) (xs : List (Fin n)) (distinct : xs.Nodup) :
+    visits (build edges) xs ≤ edges.length := by
+  have once (v : Fin n) : xs.count v ≤ 1 := by
+    induction xs with
+    | nil => simp
+    | cons x xs ih =>
+      have nd := List.nodup_cons.mp distinct
+      by_cases h : x = v
+      · subst x
+        simp [List.count_eq_zero_of_not_mem nd.1]
+      · simpa [List.count_cons_of_ne h] using ih nd.2
+  induction edges with
+  | nil =>
+    have zero (ys : List (Fin n)) : visits (build []) ys = 0 := by
+      induction ys with
+      | nil => rfl
+      | cons y ys ih => simp [visits, build, Graph.pred, read] at *
+    simp [zero]
+  | cons e edges ih =>
+    obtain ⟨u,v⟩ := e
+    rw [build, visits_insert]
+    exact Nat.add_le_add ih (once v)
+
 structure Counters (n : Nat) where
   marked : Vector Bool n
   pending : Vector Nat n
