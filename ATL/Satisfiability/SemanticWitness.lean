@@ -16,7 +16,7 @@ private theorem slot_body_mem (root : InputFormula n p) (i : Fin (slots root).le
   have pair : (owner root i, body root i) ∈ slots root := List.getElem_mem ..
   exact closure_closed root _ ((mem_slots ..).mp pair) _ (by simp [obligations])
 
-private theorem reach_direction (root : InputFormula n p) (c : Vector Bool n) (a b : InputFormula n p)
+theorem reach_direction (root : InputFormula n p) (c : Vector Bool n) (a b : InputFormula n p)
     (v : RootProfile root) :
     v ∈ directions root (.reach c a b) ↔ ∃ i : Fin (slots root).length,
       (slots root)[i.val] = (c, .until c a b) ∧ ∀ x : Fin n, c[x.val] = true → v x = .inl i := by
@@ -96,7 +96,7 @@ theorem reach_hasWitness (M : Model (Fin n) State (Fin p)) (root : InputFormula 
       (fun v hv => (kids v hv).choose) (fun v hv => (kids v hv).choose_spec.1)
       (fun v hv => (kids v hv).choose_spec.2)⟩
 
-private theorem escape_direction (root : InputFormula n p) (c : Vector Bool n) (a : InputFormula n p)
+theorem escape_direction (root : InputFormula n p) (c : Vector Bool n) (a : InputFormula n p)
     (v : RootProfile root) :
     v ∈ directions root (.escape c a) ↔ ∃ i : Fin (slots root).length,
       (slots root)[i.val] = (c, .always c a) ∧ negativeMatch (owner root) v i := by
