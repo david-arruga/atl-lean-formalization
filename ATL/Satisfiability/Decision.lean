@@ -23,12 +23,21 @@ private theorem eventually_answers (players : 0 < k) (base : Fin p) (f : InputFo
   · obtain ⟨b,hb⟩ := CandidateSearch.search_complete f sat
     refine ⟨b, fun n hn => ?_⟩
     have hit := hb n hn
-    cases h : CandidateSearch.search f n <;> simp_all [step]
+    unfold step
+    split
+    · rfl
+    · rename_i miss
+      simp [miss] at hit
   · obtain ⟨b,hb⟩ := CertificateSearch.search_complete players base f sat
     refine ⟨b, fun n hn => ?_⟩
     have hit := hb n hn
-    cases hm : CandidateSearch.search f n <;> cases hc : CertificateSearch.search base f n <;>
-      simp_all [step]
+    unfold step
+    split
+    · rfl
+    · split
+      · rfl
+      · rename_i miss
+        simp [miss] at hit
 
 /-- Search successive finite stages. The classical existence bound appears only in
 the termination proof. Execution inspects successive stages starting at n. -/
