@@ -1,6 +1,8 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** representar las adyacencias mediante índices y mantener un contador de sucesores pendientes por vértice universal, con una prueba de su invariante para el análisis lineal.
+**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** integrar los índices y contadores en la lista de trabajo, conectando los identificadores finitos con los nodos de la arena y verificando que cada lista entrante se procesa una sola vez.
+
+Sobre vértices `Fin n`, los [índices y contadores](ATL/Game/AttractorCounters.lean) conservan la multiplicidad de la lista de aristas de entrada. Tras cualquier secuencia de marcas, el contador de cada origen es el número de aristas salientes cuyo destino sigue sin marcar. Una marca repetida deja intacto el estado. `universal_eligible` enlaza el test de cero con la regla universal de la implementación de referencia. El coste total del solucionador indexado sigue pendiente.
 
 El [atractor por propagación](ATL/Game/Attractor.lean) tiene un conjunto de vértices aún sin marcar y una lista de trabajo. Cada marca nueva vuelve a poner en la lista los predecesores del vértice marcado. La prueba conserva dos invariantes: toda marca se justifica por alcanzabilidad y todo vértice elegible sin marcar está programado. Cuando se vacía la lista, la inducción de U identifica las marcas con la región ganadora. En la arena de propuestas y respuestas, `attractorCheck_correct` transporta el resultado al CGS original. La implementación de referencia usa listas, igualdad decidible de nodos y búsquedas por filtrado de aristas. La cota temporal lineal requiere un análisis adicional.
 
