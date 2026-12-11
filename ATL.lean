@@ -1,3 +1,4 @@
+import ATL.Game.Attractor
 import ATL.Model.FiniteMoveArena
 import ATL.Game.MoveArena
 import ATL.Model.FiniteCheck
