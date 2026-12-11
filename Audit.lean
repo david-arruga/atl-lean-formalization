@@ -392,3 +392,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.ScheduledModel.truth
 #print axioms ATL.TypeElimination.ScheduledModel.survives_iff_satisfied
 #print axioms ATL.TypeElimination.ScheduledModel.accepts_iff_satisfiable
+#print axioms ATL.TypeElimination.Voting.Eventuality.witnessTable_correct
+#print axioms ATL.TypeElimination.Voting.Eventuality.witnessTable_cell_count
+#print axioms ATL.TypeElimination.Voting.Eventuality.directions_length_le

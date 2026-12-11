@@ -36,8 +36,52 @@ theorem passes_iff (root : InputFormula n p) (rows : List (List (InputFormula n 
       | _ => rfl
     | _ => rfl
 
+/-- Each distinct requested formula contributes one table, even when it
+occurs in multiple rows. This works for arbitrary lists of candidate rows. -/
+private def requests (rows : List (List (InputFormula n p))) :=
+  rows.flatten.eraseDups.filterMap Eventuality.ofFormula
+
+private theorem requested (rows : List (List (InputFormula n p))) (i : Fin rows.length)
+    (e : Eventuality n p) (inside : e.claim ∈ rows[i.val]) : e ∈ requests rows := by
+  exact List.mem_filterMap.mpr ⟨e.claim, List.mem_eraseDups.mpr
+    (List.mem_flatten.mpr ⟨_, List.getElem_mem .., inside⟩), by cases e <;> rfl⟩
+
+private def tables (root : InputFormula n p) (rows : List (List (InputFormula n p))) :=
+  (requests rows).map fun e => (e, Eventuality.witnessTable root e rows rows.length)
+
+private def consult (row : List (InputFormula n p)) (i : Fin k)
+    (entry : Eventuality n p × Vector Bool k) :=
+  !decide (entry.1.claim ∈ row) || entry.2[i.val]
+
+private theorem consult_correct (root : InputFormula n p) (rows : List (List (InputFormula n p)))
+    (i : Fin rows.length) :
+    (tables root rows).all (consult rows[i.val] i) = true ↔
+      ∀ e : Eventuality n p, e.claim ∈ rows[i.val] → Eventuality.hasWitness root e rows i = true := by
+  rw [List.all_eq_true]
+  constructor
+  · intro h e he
+    have ok := h _ (List.mem_map.mpr ⟨e, requested rows i e he, rfl⟩)
+    simpa [consult, he, Eventuality.witnessTable_correct, Eventuality.hasWitness] using ok
+  · intro h entry mem
+    obtain ⟨e, _, rfl⟩ := List.mem_map.mp mem
+    by_cases he : e.claim ∈ rows[i.val]
+    · simpa [consult, he, Eventuality.witnessTable_correct, Eventuality.hasWitness] using h e he
+    · simp [consult, he]
+
 private def kept (root : InputFormula n p) (rows : List (List (InputFormula n p))) :=
-  (List.finRange rows.length).filter (passes root rows)
+  let cache := tables root rows
+  (List.finRange rows.length).filter fun i =>
+    survivesNext root rows[i.val] rows && cache.all (consult rows[i.val] i)
+
+private theorem kept_spec (root : InputFormula n p) (rows) :
+    kept root rows = (List.finRange rows.length).filter (passes root rows) := by
+  apply List.filter_congr
+  intro i _
+  have eq : ((survivesNext root rows[i.val] rows && (tables root rows).all (consult rows[i.val] i)) = true) ↔
+      passes root rows i = true := by
+    rw [Bool.and_eq_true, consult_correct, passes_iff]
+  cases hx : (survivesNext root rows[i.val] rows && (tables root rows).all (consult rows[i.val] i)) <;>
+    cases hy : passes root rows i <;> simp_all
 
 /-- Keep passing indices in their original order, including repeated labels. -/
 def prune (root : InputFormula n p) (rows : List (List (InputFormula n p))) :=
@@ -49,6 +93,8 @@ private theorem restore (rows : List α) :
 
 theorem prune_sublist (root : InputFormula n p) (rows) : (prune root rows).Sublist rows := by
   conv => rhs; rw [← restore rows]
+  unfold prune
+  rw [kept_spec]
   exact List.filter_sublist.map _
 
 theorem prune_fixed_iff (root : InputFormula n p) (rows) :
@@ -59,10 +105,11 @@ theorem prune_fixed_iff (root : InputFormula n p) (rows) :
     have len : (kept root rows).length = (List.finRange rows.length).length := by
       simpa only [prune, List.length_map, List.length_finRange] using congrArg List.length fixed
     have hi : i ∈ kept root rows := (sub.length_eq.mp len).symm ▸ List.mem_finRange i
+    rw [kept_spec] at hi
     exact (List.mem_filter.mp hi).2
   · intro all
     have eq : kept root rows = List.finRange rows.length := by
-      simp [kept, List.filter_eq_self, all]
+      simp [kept_spec, List.filter_eq_self, all]
     simpa only [prune, eq] using restore rows
 
 /-- Iterate until the first fixed point, with one unit of fuel per possible deletion. -/
@@ -126,7 +173,10 @@ private theorem covers_prune (M : Model (Fin n) State (Fin p)) (root : InputForm
     cases e with
     | reach c a b => exact Eventuality.reach_hasWitness M root c a b rows indexed s i rep mem
     | escape c a => exact Eventuality.escape_hasWitness M root c a rows indexed s i rep mem
-  exact ⟨_, List.mem_map.mpr ⟨i, List.mem_filter.mpr ⟨List.mem_finRange _,pass⟩, rfl⟩, rep⟩
+  have keep : i ∈ kept root rows := by
+    rw [kept_spec]
+    exact List.mem_filter.mpr ⟨List.mem_finRange _, pass⟩
+  exact ⟨_, List.mem_map.mpr ⟨i, keep, rfl⟩, rep⟩
 
 private theorem covers_iterate (M : Model (Fin n) State (Fin p)) (root : InputFormula n p)
     (fuel : Nat) (rows) (cover : Covers M root rows) : Covers M root (iterate root fuel rows) := by
