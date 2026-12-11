@@ -80,6 +80,12 @@ private def indices (q : Nat) : Enumeration (Fin q) :=
 private def booleans : Enumeration Bool :=
   ⟨fun _ => [false,true], fun x => ⟨0, fun _ _ => by cases x <;> simp⟩⟩
 
+/-- The membership vectors used by formula and certificate enumeration. -/
+def coalitionVectors (k n : Nat) := ((vectors booleans k).stage n)
+
+theorem coalitionVectors_cover (c : Vector Bool k) :
+    ∃ b, ∀ n, b ≤ n → c ∈ coalitionVectors k n := (vectors booleans k).covers c
+
 private def candidates (k q p : Nat) (hp : 0 < k) : Enumeration (Candidate k q p) :=
   let labels := vectors (vectors booleans p) q
   let menus := vectors (vectors naturals k) q
