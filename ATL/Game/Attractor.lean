@@ -182,17 +182,18 @@ instance nodeDecidableEq [DecidablePred A] : DecidableEq (Node S.toModel.toGame 
     | pending t n =>
       if h : s = t then
         subst t
-        let same (a : Fin k) := if ha : A a then (show Fin (S.moveCount s a) from m a ha) = n a ha else True
-        letI : DecidablePred same := fun a => by unfold same; split <;> infer_instance
-        apply decidable_of_iff (∀ a, same a)
+        let code (r : S.toModel.CoalitionMove A s) (a : Fin k) : Nat :=
+          if ha : A a then (show Fin (S.moveCount s a) from r a ha).val else 0
+        apply decidable_of_iff (∀ a, code m a = code n a)
         constructor
         · intro agree
-          have eq : m = n := funext fun a => funext fun ha => by simpa [same, ha] using agree a
+          have eq : m = n := funext fun a => funext fun ha => by
+            apply Fin.ext
+            simpa only [code, dif_pos ha] using agree a
           rw [eq]
         · intro eq
           cases eq
-          intro a
-          simp [same]
+          exact fun _ => rfl
       else
         exact isFalse (fun eq => h (by cases eq; rfl))
 
