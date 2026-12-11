@@ -191,7 +191,17 @@ theorem some_iff (g : Graph n) (c : Counters n) (hc : Exact g c) (x : Fin n) :
   | nil => simp [missing]
   | cons a xs ih =>
     have bound := bounded xs
-    cases e : c.seen a <;> simp [missing, e, Nat.add_comm, ih] <;> omega
+    have split : (∃ y ∈ a :: xs, c.seen y = true) ↔ c.seen a = true ∨ ∃ y ∈ xs, c.seen y = true := by
+      constructor
+      · rintro ⟨y, mem, hit⟩
+        rcases List.mem_cons.mp mem with rfl | tail
+        · exact Or.inl hit
+        · exact Or.inr ⟨y,tail,hit⟩
+      · rintro (hit | ⟨y,mem,hit⟩)
+        · exact ⟨a,by simp,hit⟩
+        · exact ⟨y,List.mem_cons_of_mem _ mem,hit⟩
+    rw [split, ← ih]
+    cases e : c.seen a <;> simp [missing, e] <;> omega
 
 /-- Decrement and schedule each incoming occurrence in the same traversal. -/
 private def deliver (xs : List (Fin n)) (a : Vector Nat n) (tail : List (Fin n)) :
