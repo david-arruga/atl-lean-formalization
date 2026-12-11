@@ -1,4 +1,4 @@
-import ATL.Model.NumberedArena
+import ATL.Model.NumberedUntil
 import ATL.Game.Attractor
 import ATL.Model.FiniteCheck
 import ATL.Model.FinitePredecessor
@@ -70,6 +70,21 @@ def numberedSafetyAnswers : Bool × Bool × Bool :=
 /-- info: (true, false, false) -/
 #guard_msgs in
 #eval numberedSafetyAnswers
+
+/-- Immediate success, blocked continuation, a winning proposal, an adverse reply,
+and an infinite guarded loop without a target. -/
+def numberedUntilAnswers : List Bool :=
+  let T := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
+  let P := fun s : Fin 5 => decide (s = 0)
+  [game.numberedUntil (fun _ => False) P T 1,
+   game.numberedUntil (fun _ => True) (fun _ => false) T 0,
+   game.numberedUntil (fun _ => True) P T 0,
+   game.numberedUntil (fun a => a = 0) P T 0,
+   game.numberedUntil (fun _ => True) (fun _ => true) T 2]
+
+/-- info: [true, false, true, false, false] -/
+#guard_msgs in
+#eval numberedUntilAnswers
 
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
