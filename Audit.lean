@@ -355,3 +355,9 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.refutation_complete
 #print axioms ATL.TypeElimination.Voting.grand_negative
 #print axioms ATL.TypeElimination.Voting.opposite_label
+#print axioms ATL.TypeElimination.Voting.mem_slots
+#print axioms ATL.TypeElimination.Voting.mem_slots_negative
+#print axioms ATL.TypeElimination.Voting.slots_size
+#print axioms ATL.TypeElimination.Voting.chooseSuccessor_sound
+#print axioms ATL.TypeElimination.Voting.chooseSuccessor_none
+#print axioms ATL.TypeElimination.Voting.local_successor_iff
