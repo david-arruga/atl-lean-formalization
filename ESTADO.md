@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Formalize the local type conditions T1–T4 of Walther et al., Definition 4.2, over the explicit closure. Prove that the truth set of a state satisfies these conditions.
+**Next mathematical checkpoint.** Formalize the one-step compatibility conditions between a type and its proposed successors. Track positive and negative strategic next obligations separately before treating eventuality fulfillment.
+
+[Local types](ATL/Satisfiability/LocalType.lean) enumerate exactly the subsets satisfying T1–T4 of Definition 4.2, up to membership. The truth set of any state restricted to the closure is a type. The initial enumeration has at most two to the power of four times the formula node count entries.
 
 [Type-elimination closure](ATL/Satisfiability/TypeClosure.lean) enumerates the least closed set on raw input syntax. Its duplicate-free list has at most four entries per original syntax node.
 

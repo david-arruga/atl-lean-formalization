@@ -344,3 +344,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.CTL.Formula.toInput_payloadBits
 #print axioms ATL.TypeElimination.mem_closure_iff
 #print axioms ATL.TypeElimination.closure_size
+#print axioms ATL.TypeElimination.stateType_isType
+#print axioms ATL.TypeElimination.isType_iff_enumerated
+#print axioms ATL.TypeElimination.types_length_le
