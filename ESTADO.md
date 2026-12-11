@@ -4,7 +4,11 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Construct a global model from the stable family and a surviving label containing the input. Schedule all eventuality witnesses and prove the truth lemma.
+**Next mathematical checkpoint.** Prove fulfillment in the scheduled model along strategic outcomes, then the truth lemma and the converse for elimination.
+
+[Scheduled model](ATL/Satisfiability/ScheduledModel.lean) pairs a surviving label with a finite cyclic clock. Every closure eventuality starts a full witness block within one cycle from any clock value. All states meet their signed next obligations against the same global transition table.
+
+[Witness-guided transitions](ATL/Satisfiability/WitnessStep.lean) complete one witness node to a total CGS move table. At a live typed parent all next obligations hold. For a pending goal, every required signed profile reaches a matching index whose witness height decreases.
 
 [Combined elimination](ATL/Satisfiability/Elimination.lean) checks every candidate against the same family for one-step compatibility and for every until and negated-always request it contains. The executable iteration yields a fixed sublist of local types after at most one strict deletion round per initial candidate. Every model state remains represented. Absence of the root from all survivors certifies unsatisfiability.
 
