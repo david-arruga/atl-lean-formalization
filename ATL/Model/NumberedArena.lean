@@ -102,8 +102,7 @@ theorem numberedReach_correct (T : Fin q → Bool) (s : Fin q) :
     cases h : owns (S.arenaNode A i) <;>
       simp only [h, Bool.false_eq_true, if_false, if_true, Bool.or_eq_true, label,
         List.any_eq_true, List.all_eq_true, decide_eq_true_eq]
-    · apply or_congr_right
-      intro _
+    · apply or_congr Iff.rfl
       constructor
       · intro all x edge
         apply all
@@ -111,8 +110,7 @@ theorem numberedReach_correct (T : Fin q → Bool) (s : Fin q) :
         simpa using edge
       · intro all j mem
         simpa using all _ ((S.adjacent A i j).mp mem)
-    · apply or_congr_right
-      intro _
+    · apply or_congr Iff.rfl
       constructor
       · rintro ⟨j,mem,good⟩
         exact ⟨_,(S.adjacent A i j).mp mem,by simpa using good⟩
@@ -120,7 +118,7 @@ theorem numberedReach_correct (T : Fin q → Bool) (s : Fin q) :
         exact ⟨_, (S.adjacent A i (S.arenaId A x)).mpr (by simpa using edge),good⟩
   have reverse (i j : S.ArenaId A) (mem : j ∈ g.succ i) : i ∈ g.pred j := by
     have counts := build_counts es i j
-    exact List.count_pos_iff.mp (counts.2.symm ▸ counts.1 ▸ List.count_pos_iff.mpr mem)
+    exact List.count_pos_iff.mp (by rw [counts.2, ← counts.1]; exact List.count_pos_iff.mpr mem)
   let vertices := List.finRange (S.arenaVertices A).length
   let rest := Attractor.remaining vertices g.succ g.pred owner target
   have addMark (todo : List (S.ArenaId A)) (marked : ∀ i, i ∉ todo → W (S.arenaNode A i))

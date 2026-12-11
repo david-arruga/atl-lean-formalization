@@ -49,7 +49,7 @@ private theorem simulate (edges : List (Fin n × Fin n)) (owner target : Fin n �
       (∀ x, r.counters.seen x = true ↔ x ∉ rest) := by
   dsimp only
   let g := build edges
-  fold g
+  rw [show build edges = g from rfl]
   cases queue with
   | nil => simpa [walk, Attractor.run] using agree
   | cons v tail =>
