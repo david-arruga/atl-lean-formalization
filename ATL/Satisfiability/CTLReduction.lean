@@ -25,7 +25,9 @@ private theorem members_bit (q : Quantifier) :
   have eq : a = 0 := Subsingleton.elim _ _
   subst a
   apply propext
-  cases q <;> change (_ = true ↔ _) <;> decide
+  cases q with
+  | all => change (false = true ↔ False); decide
+  | somePath => change (true = true ↔ True); decide
 
 /-- Translate each CTL path quantifier into one coalition-membership bit. -/
 def Formula.toInput {p : Nat} : Formula (Fin p) → InputFormula 1 p
@@ -77,6 +79,7 @@ private theorem table_edge {q p : Nat} (edge : Fin q → Fin q → Prop)
   apply propext
   constructor
   · rintro ⟨j,rfl⟩
+    change Fin 1 → Fin q at j
     change edge s (if edge s (j 0) then j 0 else (serial s).choose)
     by_cases h : edge s (j 0)
     · rw [if_pos h]
