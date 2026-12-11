@@ -32,6 +32,8 @@ For the numbered move arena, the two edges contributed by each original table en
 
 For safety, `numberedSafe` runs the same solver once with the responder as the reachability player. An unsafe original state is a target, and a pending proposal is never a target. The complement of the resulting region at original states is the safety region of the coalition that made the proposals. The same bounds of $2m$ visits and $4m$ pops apply because `numberedReach_work` quantifies over both ownership and target labels. [Correctness and bounds](../../ATL/Model/NumberedArena.lean)
 
+For strong until, `stopOutside` makes every state outside the guard absorbing and keeps the original target. A target therefore wins at time zero even when its guard fails. Least-fixed-point induction proves `stoppedReach_iff` for arbitrary target predicates. The stopped CGS retains every action profile, so `numberedUntil_work` bounds one indexed run by $2m$ visits and $4m$ pops in terms of the original table. Its successors depend on the guard, which must be accounted for when constructing the numbered arena. [Reduction and proof](../../ATL/Model/NumberedUntil.lean)
+
 ### Representation costs outside the worklist count
 
 | Operation | Representation used by the current implementation |

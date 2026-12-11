@@ -315,5 +315,8 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Attractor.Indexed.solve_spec
 #print axioms ATL.FiniteCGS.numberedReach_correct
 #print axioms ATL.FiniteCGS.numberedSafe_correct
+#print axioms ATL.FiniteCGS.stoppedReach_iff
+#print axioms ATL.FiniteCGS.numberedUntil_correct
+#print axioms ATL.FiniteCGS.numberedUntil_work
 #print axioms ATL.Attractor.Indexed.solve_work
 #print axioms ATL.FiniteCGS.numberedReach_work
