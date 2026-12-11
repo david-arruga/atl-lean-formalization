@@ -331,3 +331,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.CandidateSearch.search_sound
 #print axioms ATL.CandidateSearch.search_complete
 #print axioms ATL.CandidateSearch.finiteSatisfiable_iff_found
+#print axioms ATL.InputFormula.decode_inj
+#print axioms ATL.InputFormula.isTautology_correct
+#print axioms ATL.InputFormula.derivable_of_isTautology

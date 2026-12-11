@@ -73,6 +73,27 @@ def decisions : (f : InputFormula k p) → f.decode.CoalitionDecisions
   | .until v f g =>
     (fun a => inferInstanceAs (Decidable (v[a.val] = true)), f.decisions, g.decisions)
 
+private theorem bits_members (v : Vector Bool k) (d : DecidablePred (members v)) :
+    bits (members v) d = v := by
+  apply Vector.ext
+  intro i hi
+  simp [bits, members]
+  have same (b : Bool) (inst : Decidable (b = true)) : @decide _ inst = b := by
+    cases b <;> cases inst <;> simp_all
+  exact same _ _
+
+@[simp] theorem encode_decode (f : InputFormula k p) (d : f.decode.CoalitionDecisions) :
+    encode f.decode d = f := by
+  induction f <;> simp_all [encode, decode, bits_members]
+  case neg _ ih => exact ih d
+
+theorem decode_inj {f g : InputFormula k p} (h : f.decode = g.decode) : f = g := by
+  have rep (x : Formula (Fin k) (Fin p)) (d : x.CoalitionDecisions) (a : InputFormula k p)
+      (eq : x = a.decode) : encode x d = a := by
+    subst x
+    exact encode_decode a _
+  exact (encode_decode f f.decisions).symm.trans (rep _ f.decisions g h)
+
 /-- Test a proposed finite pointed model using only its atomic label decisions. -/
 def check (f : InputFormula k p) {q : Nat} (S : FiniteCGS k q p)
     (labels : ∀ s, DecidablePred (S.label s)) (s : Fin q) : Bool :=
