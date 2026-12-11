@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Establish the encoded running-time bound for type elimination. Account for repeated evaluation of witness layers in the current executable before deriving any EXPTIME upper bound.
+**Next mathematical checkpoint.** Bound the work inside a witness cell and the next-step test, including profile enumeration, matching, row access and encoded input sizes.
+
+[Tabulated witness layers](ATL/Satisfiability/Witness.lean) compute all candidate answers for one eventuality bottom up. [Elimination](ATL/Satisfiability/Elimination.lean) builds a table once per distinct request in each round. Each vector agrees pointwise with the witness semantics. For R candidates, R layers perform R² logical cell updates per request.
 
 [Elimination truth lemma](ATL/Satisfiability/EliminationTruth.lean) equates every closure formula with its label in every scheduled state. A surviving occurrence of the root yields a satisfying state in the finite scheduled model. The Boolean test accepts exactly the satisfiable inputs on the supplied finite signatures. [Scheduled fulfillment](ATL/Satisfiability/ScheduledFulfillment.lean) proves both temporal clauses across the waiting and active phases.
 
