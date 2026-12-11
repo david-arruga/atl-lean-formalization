@@ -399,3 +399,4 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.MatchingCost.cell_spec
 #print axioms ATL.TypeElimination.MatchingCost.cell_profile_bound
 #print axioms ATL.TypeElimination.MatchingCost.next_spec
+#print axioms ATL.TypeElimination.MatchingCost.table_spec

@@ -91,6 +91,55 @@ theorem cell_profile_bound (prev : Fin rows.length → Bool) (i : Fin rows.lengt
       (2 * (slots root).length) ^ n * rows.length :=
   Nat.le_trans (cell_spec ..).2 (Nat.mul_le_mul_right _ (Eventuality.directions_length_le ..))
 
+private theorem sum_bound (xs : List α) (charge : α → Nat) (cap : Nat)
+    (bound : ∀ x, charge x ≤ cap) : (xs.map charge).sum ≤ xs.length * cap := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have := bound x
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.succ_mul]
+    omega
+
+/-- Mirror the bottom-up sweep. Materialize the counted cells once per layer
+and accumulate their matching calls. -/
+private def sweepCells (ds : List (RootProfile root)) : Nat → Vector Bool rows.length × Nat
+  | 0 => (Vector.replicate rows.length false, 0)
+  | h+1 =>
+    let previous := sweepCells ds h
+    let updates := Vector.ofFn (cell root e rows ds (fun j => previous.1[j.val]))
+    (updates.map Prod.fst, previous.2 + ((List.finRange rows.length).map (fun i => updates[i.val].2)).sum)
+
+def table (h : Nat) := sweepCells root e rows (Eventuality.directions root e) h
+
+/-- The instrumented vector agrees entry by entry with the production table.
+Its accumulated cost includes every short-circuited scan in all h layers. -/
+theorem table_spec (h : Nat) :
+    (∀ i : Fin rows.length, (table root e rows h).1[i.val] =
+      (Eventuality.witnessTable root e rows h)[i.val]) ∧
+    (table root e rows h).2 ≤ h * (rows.length * ((Eventuality.directions root e).length * rows.length)) := by
+  induction h with
+  | zero => simp [table, sweepCells, Eventuality.witnessTable_correct, Eventuality.layer]
+  | succ h ih =>
+    let ds := Eventuality.directions root e
+    let read (j : Fin rows.length) := (table root e rows h).1[j.val]
+    have same : read = Eventuality.layer root e rows h :=
+      funext fun j => (ih.1 j).trans (Eventuality.witnessTable_correct ..)
+    constructor
+    · intro i
+      rw [Eventuality.witnessTable_correct]
+      change ((Vector.ofFn (cell root e rows ds read)).map Prod.fst)[i.val] = _
+      simp only [Vector.getElem_map, Vector.getElem_ofFn]
+      exact (cell_spec root e rows ds read i).1.trans
+        (congrArg (fun prev => Eventuality.growWith root e rows ds prev i) same)
+    · let updates := Vector.ofFn (cell root e rows ds read)
+      have bound (i : Fin rows.length) : updates[i.val].2 ≤ ds.length * rows.length := by
+        simpa [updates] using (cell_spec root e rows ds read i).2
+      have total := sum_bound (List.finRange rows.length) (fun i => updates[i.val].2) _ bound
+      rw [List.length_finRange] at total
+      change (table root e rows h).2 + _ ≤ _
+      rw [Nat.succ_mul]
+      exact Nat.add_le_add ih.2 total
+
 private def scanNext (parent : List (InputFormula n p)) (j : RootDigits root) : Bool × Nat :=
   if hm : 0 < (slots root).length then
     let v := signedVotes (ownerOf root) hm j
@@ -127,5 +176,13 @@ theorem next_spec (parent : List (InputFormula n p)) :
   · unfold next
     apply Nat.le_trans (every_bound _ _ _ (fun i => scanNext_bound root rows parent _))
     simp [Nat.two_mul]
+
+/-- The order of matching candidates affects the count. If the first
+profile fails, the remaining two profiles are never inspected. -/
+example :
+    let a : InputFormula 1 1 := .atom 0
+    let x := InputFormula.next #v[true] a
+    next x [[a], []] [x] = (true, 3) ∧ next x [[], [a]] [x] = (true, 6) ∧
+      next x [[], []] [x] = (false, 2) := by decide
 
 end ATL.TypeElimination.MatchingCost
