@@ -1,6 +1,8 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** formalizar la reducción de alcanzabilidad y seguridad a un juego por turnos para una coalición fija (AHK, proposición 5.1), conservando el significado de los estados intermedios.
+**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar en la representación finita las cotas del número de estados y aristas del juego de la proposición 5.1 en función de las entradas de la tabla original.
+
+La [proposición 5.1 de AHK](ATL/Game/MoveArena.lean) se demuestra directamente con las nociones de alcanzabilidad y seguridad del paquete. En el juego de dos jugadores, uno elige una jugada legal de la coalición A y el otro elige un sucesor compatible. El nodo intermedio contiene el estado de origen y la jugada. Para F, el objetivo solo se cumple en estados originales. Para G, la propiedad se admite también en todo nodo intermedio. El teorema para U fuerte extiende la guarda a esos nodos y reserva el objetivo para los estados originales. Las pruebas comparan regiones ganadoras desde estados originales y admiten objetivos arbitrarios de estados. [Fuente primaria, §5.1](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24)
 
 El [análisis de coste](docs/semantica/coste-evaluador.md) vincula el número de consultas de una búsqueda con el producto de acciones legales. `cpreStats_spec` prueba el acuerdo con `cpreBool` y la cota local. El presupuesto global de consultas se deriva en la documentación por composición de rondas. La cota temporal de AHK, teorema 5.2, usa la reducción de la proposición 5.1 y algoritmos lineales para los juegos resultantes.
 

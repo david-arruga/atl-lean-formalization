@@ -293,3 +293,10 @@ import ATL.Examples.MatchingBits
 
 #print axioms ATL.FiniteCGS.cpreStats_spec
 #print axioms ATL.Examples.MatchingBits.match_visit_counts
+
+#print axioms ATL.Game.MoveArena.turnBased
+#print axioms ATL.Game.MoveArena.cpre_original
+#print axioms ATL.Game.MoveArena.cpre_pending
+#print axioms ATL.Game.MoveArena.until_iff
+#print axioms ATL.Game.MoveArena.safe_iff
+#print axioms ATL.Game.MoveArena.eventually_iff
