@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Enumerate finite candidates fairly or by explicit size bounds, and prove that every satisfiable input eventually yields an accepted witness. A terminating decision for negative instances still requires a separate argument.
+**Next mathematical checkpoint.** Establish an effective termination argument for negative instances of finite-signature ATL satisfiability. Check which bounds in the finite-model construction can be computed from the input formula.
+
+[Finite-stage witness search](ATL/Satisfiability/Search.lean) enumerates candidate data and returns a pointed model on success. Every sufficiently large stage succeeds on a satisfiable input. A failed stage only exhausts its own finite search space.
 
 [Explicit candidates](ATL/Satisfiability/Candidate.lean) store a root, Boolean labels, action menus and finite transition rows. Every pointed finite CGS admits such a representation with the same states, action indices and transition function. Candidate acceptance characterizes finite satisfiability.
 
