@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Construct a legal CGS move table and prove the one-step realization theorem for parents surviving elimination. Account for the case with no next slots.
+**Next mathematical checkpoint.** Prove preservation of genuine state types by one-step elimination, by finding matching successor labels in a model containing the parent. Eventuality fulfillment and iteration remain open.
+
+[One-step CGS realization](ATL/Satisfiability/OneStepGame.lean) gives each player two digits per next slot and one additional legal digit. A modular reply works against arbitrary legal moves of a proper coalition. When each profile selects a child from the candidate local types, the root realizes all signed next obligations. With zero slots each player has one action and the search takes the first candidate.
 
 [Matching successor search](ATL/Satisfiability/MatchingSearch.lean) indexes exactly the signed next pairs in the closure. For each supplied profile the finite search succeeds precisely when a matching child exists among the candidates. Searching the full local type enumeration covers all locally consistent labels up to membership.
 
