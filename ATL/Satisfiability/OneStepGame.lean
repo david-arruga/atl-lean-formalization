@@ -51,7 +51,7 @@ abbrev RootDigits (root : InputFormula n p) := Digits n (slots root).length
 def arena (root : InputFormula n p) :=
   MoveTable.game n ((slots root).length + (slots root).length + 1) (by omega)
 
-private def ownerOf (root : InputFormula n p) (i : Fin (slots root).length) :=
+def ownerOf (root : InputFormula n p) (i : Fin (slots root).length) :=
   ((slots root)[i.val]).1
 
 /-- With no next slots each player has one digit, and any candidate child
@@ -75,20 +75,17 @@ private theorem slotIndex {root : InputFormula n p} {c : Vector Bool n} {a : Inp
   obtain ⟨i, hi, e⟩ := List.getElem_of_mem h
   exact ⟨⟨i, hi⟩, e⟩
 
-/-- If every legal profile selects a child from local types, the legal moves
-at the root realize every signed next obligation of the parent type. -/
-theorem selected_nextCompatible (root : InputFormula n p) (parent : List (InputFormula n p))
-    (rows : List (List (InputFormula n p))) (child : RootDigits root → List (InputFormula n p))
+/-- The semantics of the move arena depends only on signed matching.
+Any choice among matching typed children realizes the same next obligations. -/
+theorem matching_nextCompatible (root : InputFormula n p) (parent : List (InputFormula n p))
+    (child : RootDigits root → List (InputFormula n p))
     (parentType : IsType root (· ∈ parent))
-    (typed : ∀ row ∈ rows, IsType root (· ∈ row))
-    (selected : ∀ j, selectChild root parent rows j = some (child j)) :
+    (typed : ∀ j, IsType root (· ∈ child j))
+    (matching : ∀ (hm : 0 < (slots root).length) (j : RootDigits root),
+      Matches root parent (child j) (signedVotes (ownerOf root) hm j)) :
     NextCompatible (arena root) none (· ∈ parent)
       (fun s a => a ∈ s.elim parent child) := by
   let m := (slots root).length
-  have matching (hm : 0 < m) (j : RootDigits root) :
-      Matches root parent (child j) (signedVotes (ownerOf root) hm j) :=
-    (chooseSuccessor_sound (by simpa [selectChild, hm, m] using selected j :
-      chooseSuccessor root parent (signedVotes (ownerOf root) hm j) rows = some (child j))).2
   constructor
   · intro c a pos
     obtain ⟨i, hi⟩ := slotIndex ((mem_slots root c a).mpr (parentType.subset _ pos))
@@ -109,10 +106,25 @@ theorem selected_nextCompatible (root : InputFormula n p) (parent : List (InputF
       (fun b hb => move b (owner ▸ hb))
     refine ⟨j, fun b hb => compat b (owner.symm ▸ hb), ?_⟩
     have target := (matching hm j).negative i (by simpa [hi] using neg) block
-    have hc := typed (child j) (selectChild_mem (selected j))
+    have hc := typed j
     have inside : .next c a ∈ closure root := (mem_slots root c a).mp ((mem_slots_negative root c a).mpr (parentType.subset _ neg))
     have body := closure_closed root _ inside a (by simp [obligations])
     exact (opposite_label hc body).mp (by simpa [hi] using target)
+
+/-- If every legal profile selects a child from local types, the legal moves
+at the root realize every signed next obligation of the parent type. -/
+theorem selected_nextCompatible (root : InputFormula n p) (parent : List (InputFormula n p))
+    (rows : List (List (InputFormula n p))) (child : RootDigits root → List (InputFormula n p))
+    (parentType : IsType root (· ∈ parent))
+    (typed : ∀ row ∈ rows, IsType root (· ∈ row))
+    (selected : ∀ j, selectChild root parent rows j = some (child j)) :
+    NextCompatible (arena root) none (· ∈ parent)
+      (fun s a => a ∈ s.elim parent child) := by
+  apply matching_nextCompatible root parent child parentType
+    (fun j => typed _ (selectChild_mem (selected j)))
+  intro hm j
+  exact (chooseSuccessor_sound (by simpa [selectChild, hm] using selected j :
+    chooseSuccessor root parent (signedVotes (ownerOf root) hm j) rows = some (child j))).2
 
 /-- Test one parent against a finite family by enumerating the legal profiles. -/
 def survivesNext (root : InputFormula n p) (parent : List (InputFormula n p))
