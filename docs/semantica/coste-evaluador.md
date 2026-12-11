@@ -30,6 +30,8 @@ The initial queue has $V$ entries. Each fresh expansion enqueues one predecessor
 
 For the numbered move arena, the two edges contributed by each original table entry remain in the edge list even when the pair occurs elsewhere. Consequently $E=2m$ and $V\le 2m$. Lean proves at most $2m$ incoming visits and $4m$ pops for one reachability run on this arena. [Arena-specific bounds](../../ATL/Model/NumberedArena.lean)
 
+For safety, `numberedSafe` runs the same solver once with the responder as the reachability player. An unsafe original state is a target, and a pending proposal is never a target. The complement of the resulting region at original states is the safety region of the coalition that made the proposals. The same bounds of $2m$ visits and $4m$ pops apply because `numberedReach_work` quantifies over both ownership and target labels. [Correctness and bounds](../../ATL/Model/NumberedArena.lean)
+
 ### Representation costs outside the worklist count
 
 | Operation | Representation used by the current implementation |

@@ -2,7 +2,9 @@
 
 **Updated 11 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
 
-**Next mathematical checkpoint.** Reconcile the indexed reachability results with the remaining obligations for AHK Theorem 5.2, including safety, strong until, and the cost of translating the input CGS.
+**Next mathematical checkpoint.** Extend the indexed solver to guarded strong until. The cost of translating the input CGS and the end-to-end running time in AHK Theorem 5.2 remain open.
+
+`numberedSafe_correct` identifies safety in the original CGS with exclusion from the responder’s attractor to unsafe original states. The proof uses determinacy in the turn-based arena for the original coalition. One indexed run suffices, with the same event bounds as reachability.
 
 For a numbered graph with V vertices and E edge occurrences, `solve_work` proves that queue pops equal V plus incoming visits, and that visits are at most E. For the coalition move arena, `numberedReach_work` gives at most 2m visits and 4m pops, counting m full profiles across original states. The [cost note](docs/semantica/coste-evaluador.md) describes the list searches in vertex numbering separately from these verified event counts.
 
