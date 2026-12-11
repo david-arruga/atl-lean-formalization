@@ -184,7 +184,10 @@ theorem escape_hasWitness (M : Model (Fin n) State (Fin p)) (root : InputFormula
           ∃ j, M.Compatible (members (owner root d)) t move j ∧ U d (M.next t j) := by
         by_cases eq : d = l
         · subst d
-          simpa [U, own] using replies
+          have replyOwner : ∀ move : M.CoalitionMove (members (owner root l)) t,
+              ∃ j, M.Compatible (members (owner root l)) t move j ∧ Y (M.next t j) :=
+            own.symm ▸ replies
+          simpa only [U, if_pos rfl] using replyOwner
         · simpa [U, eq] using hc.negative _ _ req
       obtain ⟨move, yes, no⟩ := matching_targets M.toGame t (owner root)
         (fun d => stateType M t root (.next (owner root d) (body root d))) _
