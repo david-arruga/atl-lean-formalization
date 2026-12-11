@@ -1,3 +1,4 @@
+import ATL.Satisfiability.MatchingCost
 import ATL.Satisfiability.EliminationTruth
 import ATL.Satisfiability.ScheduledFulfillment
 import ATL.Satisfiability.ScheduledModel
