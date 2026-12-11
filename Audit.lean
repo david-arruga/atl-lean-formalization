@@ -304,3 +304,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.FiniteCGS.arenaEdgeList_length
 #print axioms ATL.FiniteCGS.mem_arenaEdgeList
 #print axioms ATL.FiniteCGS.moveArena_size
+
+#print axioms ATL.Attractor.remaining_correct
