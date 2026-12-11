@@ -1,3 +1,4 @@
+import ATL.Satisfiability.SuccessorType
 import ATL.Satisfiability.Input
 import ATL.Model.NumberedUntil
 import ATL.Game.Attractor
@@ -116,6 +117,17 @@ theorem explicitMatch_expected :
     (explicitMatch #v[true, true]).check game labels 0 = true ∧
       (explicitMatch #v[true, false]).check game labels 0 = false := by
   decide
+
+/-- A mismatch response exists for each proposal by player zero, although player
+one cannot force a mismatch uniformly. The grand coalition can force equality. -/
+theorem signedNextAnswers :
+    let a : InputFormula 2 1 := .atom 0
+    let labels (s : Fin 5) := if s = 1 ∨ s = 4 then [a] else [.neg a]
+    let positive := InputFormula.next #v[true, true] a
+    let blocked := InputFormula.neg (.next #v[true, false] a)
+    let uniform := InputFormula.next #v[false, true] (.neg a)
+    TypeElimination.checkNext game 0 [positive, blocked] labels = true ∧
+      TypeElimination.checkNext game 0 [positive, uniform] labels = false := by decide
 
 private theorem next_matches (j : Fin 2 → Fin 2) :
     game.toModel.Satisfies equalBits (game.toModel.next 0 j) ↔ j 0 = j 1 := by

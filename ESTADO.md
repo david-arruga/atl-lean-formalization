@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Formalize the one-step compatibility conditions between a type and its proposed successors. Track positive and negative strategic next obligations separately before treating eventuality fulfillment.
+**Next mathematical checkpoint.** Construct the voting-profile assignment for signed next obligations, including the partial refutation function for proper coalitions (Walther et al., Definition 4.3) and the separate grand-coalition case.
+
+[Signed next obligations](ATL/Satisfiability/SuccessorType.lean) check a proposed finite transition table and successor labels. Genuine state types satisfy the conditions on arbitrary state spaces. For locally consistent parent labels, compatibility determines the truth value of every next formula in the closure. Constructing a suitable table from a family of candidate types remains open.
 
 [Local types](ATL/Satisfiability/LocalType.lean) enumerate exactly the subsets satisfying T1–T4 of Definition 4.2, up to membership. The truth set of any state restricted to the closure is a type. The initial enumeration has at most two to the power of four times the formula node count entries.
 
