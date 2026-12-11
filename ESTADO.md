@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Prove fulfillment in the scheduled model along strategic outcomes, then the truth lemma and the converse for elimination.
+**Next mathematical checkpoint.** Prove fulfillment for negated always, then the structural truth lemma and the converse for elimination.
+
+[Scheduled fulfillment](ATL/Satisfiability/ScheduledFulfillment.lean) connects the wait and active phases to strategic play. Membership of an until formula in the closure equals strong strategic until on the labelled operands, at every state and clock value.
 
 [Scheduled model](ATL/Satisfiability/ScheduledModel.lean) pairs a surviving label with a finite cyclic clock. Every closure eventuality starts a full witness block within one cycle from any clock value. All states meet their signed next obligations against the same global transition table.
 

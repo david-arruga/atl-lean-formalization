@@ -20,7 +20,7 @@ def signedVotes (owner : Fin m → Vector Bool n) (hm : 0 < m) (j : Digits n m) 
   fun a => if (j a).val < m ∨ (owner (residue hm j))[a.val] = true then
     .inl (lowIndex hm j a) else .inr (residue hm j)
 
-private theorem positive_digit (owner : Fin m → Vector Bool n) (hm : 0 < m)
+theorem positive_digit (owner : Fin m → Vector Bool n) (hm : 0 < m)
     (j : Digits n m) (a : Fin n) (i : Fin m) (h : (j a).val = i.val) :
     signedVotes owner hm j a = .inl i := by
   have lt : (j a).val < m := h ▸ i.isLt
