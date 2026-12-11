@@ -22,15 +22,20 @@ theorem stoppedReach_iff (A : Fin k → Prop) (P : Fin q → Bool) (T : Fin q �
     · exact (S.toModel.reachUntil_unfold ..).mpr (.inl hit)
     · by_cases keep : P t = true
       · apply (S.toModel.reachUntil_unfold ..).mpr
-        exact .inr ⟨keep, m, fun j hj => by simpa only [next, keep, if_true] using all j hj⟩
+        refine .inr ⟨keep, m, fun j hj => ?_⟩
+        have eq : B.next t j = S.toModel.next t j := (next t j).trans (if_pos keep)
+        exact eq ▸ all j hj
       · obtain ⟨j, hj⟩ := B.exists_completion A t m
-        simpa only [next, if_neg keep] using all j hj
+        have eq : B.next t j = t := (next t j).trans (if_neg keep)
+        exact eq ▸ all j hj
   · apply S.toModel.reachUntil_induction A (fun t => P t = true) T
       (B.reachUntil A (fun _ => True) T)
     rintro t (hit | ⟨keep, m, all⟩)
     · exact (B.reachUntil_unfold ..).mpr (.inl hit)
     · apply (B.reachUntil_unfold ..).mpr
-      exact .inr ⟨trivial, m, fun j hj => by simpa only [next, keep, if_true] using all j hj⟩
+      refine .inr ⟨trivial, m, fun j hj => ?_⟩
+      have eq : B.next t j = S.toModel.next t j := (next t j).trans (if_pos keep)
+      exact eq.symm ▸ all j hj
 
 @[simp] theorem stopOutside_transitionCount (P : Fin q → Bool) :
     (S.stopOutside P).transitionCount = S.transitionCount := rfl
