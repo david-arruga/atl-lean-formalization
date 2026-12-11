@@ -43,7 +43,11 @@ theorem matching_successor (M : Model (Fin n) State (Fin p)) (s : State)
     intro a ha
     have vote := voted a ha
     rw [agrees a (by simp [lowMask, vote])]
-    simp [base, vote, act, win, show P (.next (owner i) (body i)) from pos, show C i a from ha]
+    change (v a).elim (act a) (fun _ => defaultMove a) = win i pos a ha
+    rw [vote]
+    change act a i = win i pos a ha
+    unfold act
+    rw [dif_pos (And.intro pos ha : P (.next (owner i) (body i)) ∧ C i a)]
   · intro i neg matched
     apply (opposite_label (stateType_isType M _ root) (inside i)).mpr
     rcases matched with grand | ref
@@ -100,5 +104,17 @@ theorem represented_after_nextRounds (M : Model (Fin n) State (Fin p))
     obtain ⟨row, mem, rep⟩ := ih s
     exact ⟨row, List.mem_filter.mpr ⟨mem, stateType_survivesNext M s root row _
       rep (fun j => ih (M.next s j))⟩, rep⟩
+
+/-- A pending until can support itself through the next test. In the
+singleton family the goal never appears. Eventuality fulfillment must
+therefore impose a further condition on the surviving labels. -/
+example :
+    let a : InputFormula 1 2 := .atom 0
+    let b : InputFormula 1 2 := .atom 1
+    let u := InputFormula.until #v[true] a b
+    let row := (closure u).filter fun x => decide (x ∈ [a, .neg b, u, .next #v[true] u])
+    IsType u (· ∈ row) ∧ u ∈ row ∧ survivesNext u row [row] = true ∧ b ∉ row := by
+  dsimp only
+  exact ⟨isType_of_mem (by decide), by decide⟩
 
 end ATL.TypeElimination.Voting
