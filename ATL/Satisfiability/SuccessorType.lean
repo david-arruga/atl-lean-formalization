@@ -30,7 +30,7 @@ theorem stateType_nextCompatible (M : Model (Fin k) State (Fin p)) (s : State)
     exact M.cpre_mono (members c) (fun _ yes => ⟨inside,yes⟩)
       ((M.satisfies_next_iff_cpre (members c) a.decode s).mp win)
   · intro c a h
-    apply (blocking_iff ..).mp
+    apply (blocking_iff M.toGame s c (fun t => stateType M t root a)).mp
     intro pre
     apply h.2
     exact (M.satisfies_next_iff_cpre (members c) a.decode s).mpr
@@ -69,7 +69,8 @@ theorem checkNext_correct {q : Nat} (S : FiniteCGS k q p) (s : Fin q)
   have force (c : Vector Bool k) (a : InputFormula k p) :
       S.cpreBool (fun i => c[i.val]) (fun t => decide (a ∈ labels t)) s = true ↔
         S.toModel.cpre (members c) (fun t => a ∈ labels t) s := by
-    simpa only [members, decide_eq_true_eq] using
+    change _ ↔ S.toModel.cpre (fun i => c[i.val] = true) (fun t => a ∈ labels t) s
+    simpa only [decide_eq_true_eq] using
       S.cpreBool_correct (fun i => c[i.val]) (fun t => decide (a ∈ labels t)) s
   have block (c : Vector Bool k) (a : InputFormula k p) :
       (!(S.cpreBool (fun i => c[i.val]) (fun t => decide (a ∈ labels t)) s)) = true ↔
