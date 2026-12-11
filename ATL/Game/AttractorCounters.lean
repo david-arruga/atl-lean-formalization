@@ -46,8 +46,8 @@ theorem build_counts (edges : List (Fin n × Fin n)) (x y : Fin n) :
   | cons e edges ih =>
     obtain ⟨u,v⟩ := e
     by_cases hx : x = u <;> by_cases hy : y = v <;> subst_vars <;>
-      simp_all [build, succ_insert, pred_insert, List.count_cons, beq_iff_eq,
-        Prod.ext_iff, eq_comm]
+      simp_all [build, succ_insert, pred_insert, Prod.ext_iff, eq_comm] <;>
+      exact ih.2.symm.trans ih.1
 
 structure Counters (n : Nat) where
   marked : Vector Bool n
@@ -120,13 +120,13 @@ theorem exact_mark (edges : List (Fin n × Fin n)) (c : Counters n) (v : Fin n)
     have bal : (g.pred v).count x = (g.succ x).count v := counts.2.trans counts.1.symm
     have seen : (mark g c v).seen = fun y => if y = v then true else c.seen y := by
       funext y
-      simp only [mark, fresh, Bool.false_eq_true, if_false, Counters.seen, read_write]
+      rw [mark, if_neg (by simp [fresh])]
+      exact read_write c.marked v y true
     change (mark g c v).left x = missing (mark g c v).seen (g.succ x)
     rw [seen]
     simp only [mark, fresh, Bool.false_eq_true, if_false, Counters.left, notify_count, bal]
     change c.left x - (g.succ x).count v = _
-    rw [h x]
-    omega
+    rw [show c.left x = missing c.seen (g.succ x) from h x, eq, Nat.add_sub_cancel]
 
 /-- Arbitrary mark sequences, including repetitions, preserve exact counters. -/
 theorem exact_marks (edges : List (Fin n × Fin n)) (vs : List (Fin n)) :
@@ -144,7 +144,7 @@ theorem zero_iff (g : Graph n) (c : Counters n) (hc : Exact g c) (x : Fin n) :
   generalize g.succ x = vs
   induction vs with
   | nil => simp [missing]
-  | cons v vs ih => cases e : c.seen v <;> simp [missing, e, ih, List.mem_cons, Nat.add_comm]
+  | cons v vs ih => cases e : c.seen v <;> simp [missing, e, ih, List.mem_cons]
 
 /-- At a universal vertex, zero pending is the successor test in the verified attractor. -/
 theorem universal_eligible (g : Graph n) (c : Counters n) (hc : Exact g c)
