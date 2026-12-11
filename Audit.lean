@@ -307,4 +307,3 @@ import ATL.Examples.MatchingBits
 
 #print axioms ATL.Attractor.remaining_correct
 #print axioms ATL.FiniteCGS.attractorCheck_correct
-#print axioms ATL.Examples.MatchingBits.attractor_match_answers

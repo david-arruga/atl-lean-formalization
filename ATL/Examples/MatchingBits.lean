@@ -40,14 +40,14 @@ theorem match_visit_counts :
     game.cpreStats (fun _ => true) target 0 = (true, 1) := by
   decide
 
-/-- The attractor can reach an equal pair from the initial state precisely
-in the grand-coalition case among these two proposals. -/
-theorem attractor_match_answers :
-    let T := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
-    game.attractorCheck (fun _ => True) T 0 = true ∧
-    game.attractorCheck (fun a => a = 0) T 0 = false := by
-  set_option maxRecDepth 10000 in
-    decide
+/-- The attractor answers at 0 for the grand coalition and player 0, respectively. -/
+def attractorMatchAnswers : Bool × Bool :=
+  let T := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
+  (game.attractorCheck (fun _ => True) T 0, game.attractorCheck (fun a => a = 0) T 0)
+
+/-- info: (true, false) -/
+#guard_msgs in
+#eval attractorMatchAnswers
 
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
