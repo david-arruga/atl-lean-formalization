@@ -98,7 +98,7 @@ inductive Witness : Nat → Fin rows.length → Prop where
       (∀ v hv, Matches root rows[i.val] rows[(child v hv).val] v) →
       (∀ v hv, Witness h (child v hv)) → Witness (h+1) i
 
-private def growWith (ds : List (RootProfile root)) (prev : Fin rows.length → Bool) (i : Fin rows.length) : Bool :=
+def growWith (ds : List (RootProfile root)) (prev : Fin rows.length → Bool) (i : Fin rows.length) : Bool :=
   decide (e.claim ∈ rows[i.val]) && (decide (e.goal ∈ rows[i.val]) ||
     (pending e rows[i.val] && !ds.isEmpty && ds.all fun v =>
       (List.finRange rows.length).any fun j => decide (Matches root rows[i.val] rows[j.val] v) && prev j))

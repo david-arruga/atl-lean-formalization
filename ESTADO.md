@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Bound the work inside a witness cell and the next-step test, including profile enumeration, matching, row access and encoded input sizes.
+**Next mathematical checkpoint.** Bound one signed matching decision, profile construction, and list access in terms of encoded sizes. Combine those costs with the round and iteration counts.
+
+[Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 
 [Tabulated witness layers](ATL/Satisfiability/Witness.lean) compute all candidate answers for one eventuality bottom up. [Elimination](ATL/Satisfiability/Elimination.lean) builds a table once per distinct request in each round. Each vector agrees pointwise with the witness semantics. For R candidates, R layers perform R² logical cell updates per request.
 
