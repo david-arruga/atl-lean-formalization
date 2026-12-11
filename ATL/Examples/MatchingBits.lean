@@ -107,17 +107,15 @@ theorem permanentMatchAnswers_expected :
 
 /-- Check the nested reachability/safety objective directly from membership bits.
 Both players can reach permanent equality. Player zero alone cannot. -/
-def explicitMatchAnswers : List Bool :=
+private def explicitMatch (coalition : Vector Bool 2) : InputFormula 2 1 :=
   let atom : InputFormula 2 1 := .atom 0
-  let taut := InputFormula.disj atom (.neg atom)
-  let permanent := InputFormula.always #v[false, false] atom
-  let labels (s : Fin 5) (_ : Fin 1) : Decidable (s = 1 ∨ s = 4) := inferInstance
-  [#v[true, true], #v[true, false]].map fun v =>
-    (InputFormula.until v taut permanent).check game labels 0
+  .until coalition (.disj atom (.neg atom)) (.always #v[false, false] atom)
 
-/-- info: [true, false] -/
-#guard_msgs in
-#eval explicitMatchAnswers
+theorem explicitMatch_expected :
+    let labels (s : Fin 5) (_ : Fin 1) : Decidable (s = 1 ∨ s = 4) := inferInstance
+    (explicitMatch #v[true, true]).check game labels 0 = true ∧
+      (explicitMatch #v[true, false]).check game labels 0 = false := by
+  decide
 
 private theorem next_matches (j : Fin 2 → Fin 2) :
     game.toModel.Satisfies equalBits (game.toModel.next 0 j) ↔ j 0 = j 1 := by
