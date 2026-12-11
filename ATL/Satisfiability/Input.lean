@@ -62,7 +62,7 @@ theorem exists_input (f : Formula (Fin k) (Fin p)) : ∃ t : InputFormula k p, t
   | neg _ ih => exact ih
   | disj _ _ ih jh => exact ⟨Classical.choice ih, Classical.choice jh⟩
   | next _ _ ih | always _ _ ih => exact ⟨fun _ => inferInstance, Classical.choice ih⟩
-  | until _ _ _ ih jh => exact ⟨fun _ => inferInstance, Classical.choice ih, Classical.choice jh⟩
+  | «until» _ _ _ ih jh => exact ⟨fun _ => inferInstance, Classical.choice ih, Classical.choice jh⟩
 
 def decisions : (f : InputFormula k p) → f.decode.CoalitionDecisions
   | .atom _ => ()
