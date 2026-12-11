@@ -1,3 +1,4 @@
+import ATL.Util.List
 import ATL.Satisfiability.Input
 
 /-! Extended closure for type elimination (Walther et al., Definition 4.1).
@@ -63,24 +64,27 @@ theorem mem_closure_iff (f x : InputFormula k p) :
   exact ⟨fun hx S root closed => entries_least S closed f root x hx,
     fun h => h _ (root_mem f) (entries_closed f)⟩
 
+theorem root_mem_closure (f : InputFormula k p) : f ∈ closure f :=
+  List.mem_eraseDups.mpr (root_mem f)
+
+theorem closure_closed (f : InputFormula k p) : Closed (· ∈ closure f) := by
+  intro x hx y hy
+  exact List.mem_eraseDups.mpr (entries_closed f x (List.mem_eraseDups.mp hx) y hy)
+
 private theorem entries_length (f : InputFormula k p) :
     (entries f).length ≤ 4 * f.decode.nodeCount := by
   induction f <;> simp_all [entries, InputFormula.decode, Formula.nodeCount, Nat.mul_add] <;> omega
 
 theorem closure_size (f : InputFormula k p) :
     (closure f).Nodup ∧ (closure f).length ≤ 4 * f.decode.nodeCount := by
-  have bound (xs : List (InputFormula k p)) : xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
-    match xs with
-    | [] => exact ⟨.nil, Nat.le_refl _⟩
-    | a :: tail =>
-      rw [List.eraseDups_cons, List.nodup_cons]
-      obtain ⟨nd, size⟩ := bound (tail.filter fun b => !b == a)
-      refine ⟨⟨?_, nd⟩, Nat.succ_le_succ (Nat.le_trans size (List.length_filter_le ..))⟩
-      intro mem
-      have := (List.mem_filter.mp (List.mem_eraseDups.mp mem)).2
-      simpa using this
-  termination_by xs.length
-  decreasing_by exact Nat.lt_succ_of_le (List.length_filter_le ..)
-  exact ⟨(bound _).1, Nat.le_trans (bound _).2 (entries_length f)⟩
+  obtain ⟨nd, len⟩ := eraseDups_spec (entries f)
+  exact ⟨nd, Nat.le_trans len (entries_length f)⟩
+
+/-- Repeated negations remain distinct subformulas. A G continuation uses the original coalition. -/
+example :
+    let a : InputFormula 1 1 := .atom 0
+    let g := InputFormula.always #v[true] a
+    (closure (.neg (.neg a))).length = 3 ∧ (closure g).length = 6 ∧
+      .next #v[true] g ∈ closure g ∧ .next #v[false] g ∉ closure g := by decide
 
 end ATL.TypeElimination

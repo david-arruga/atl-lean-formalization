@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Formalize the executable extended closure for type elimination and its linear cardinality bound (Walther et al., Definition 4.1). Check the existing closures against this definition before reusing them.
+**Next mathematical checkpoint.** Formalize the local type conditions T1–T4 of Walther et al., Definition 4.2, over the explicit closure. Prove that the truth set of a state satisfies these conditions.
+
+[Type-elimination closure](ATL/Satisfiability/TypeClosure.lean) enumerates the least closed set on raw input syntax. Its duplicate-free list has at most four entries per original syntax node.
 
 The [finite CTL reduction](ATL/Satisfiability/CTLReduction.lean) preserves and reflects satisfiability and preserves the formula payload size at one player. The [complexity note](docs/satisfiability-complexity.md) distinguishes the upper bounds for fixed and varying agent signatures and records the remaining lower-bound obligations.
 
