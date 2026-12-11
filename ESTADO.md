@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Compare the literature's exponential-time decision procedure with the verified exhaustive search, specifying the input encoding and upper- and lower-bound obligations. The computational complexity of satisfiability remains open in Lean.
+**Next mathematical checkpoint.** Formalize the executable extended closure for type elimination and its linear cardinality bound (Walther et al., Definition 4.1). Check the existing closures against this definition before reusing them.
+
+The [finite CTL reduction](ATL/Satisfiability/CTLReduction.lean) preserves and reflects satisfiability and preserves the formula payload size at one player. The [complexity note](docs/satisfiability-complexity.md) distinguishes the upper bounds for fixed and varying agent signatures and records the remaining lower-bound obligations.
 
 [Finite satisfiability decision](ATL/Satisfiability/Decision.lean) returns either an accepted pointed model or an accepted Hilbert refutation. Each finite stage searches the two kinds of evidence. Fair enumeration and finite completeness prove termination for nonempty finite player and atom signatures. The exhaustive procedure establishes decidability without a complexity bound.
 
