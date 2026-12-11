@@ -1,3 +1,4 @@
+import ATL.Model.FiniteMoveArena
 import ATL.Game.MoveArena
 import ATL.Model.FiniteCheck
 import ATL.Model.FinitePredecessor

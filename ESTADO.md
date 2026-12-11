@@ -1,6 +1,8 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** demostrar en la representación finita las cotas del número de estados y aristas del juego de la proposición 5.1 en función de las entradas de la tabla original.
+**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** verificar un algoritmo de atracción por propagación en un grafo finito por turnos y conectarlo con alcanzabilidad antes de analizar el tiempo de ejecución.
+
+El [recuento de la arena finita](ATL/Model/FiniteMoveArena.lean) usa como unidad una entrada de la tabla de transición de AHK. Cada perfil aporta la arista de propuesta y la arista de resolución. Lean verifica que la lista con repeticiones tiene longitud 2m y que su pertenencia equivale a la relación de aristas del juego semántico. Existen enumeraciones sin repeticiones de todos los nodos y todas las aristas con a lo sumo 2m elementos cada una. La cota es de tamaño de grafo.
 
 La [proposición 5.1 de AHK](ATL/Game/MoveArena.lean) se demuestra directamente con las nociones de alcanzabilidad y seguridad del paquete. En el juego de dos jugadores, uno elige una jugada legal de la coalición A y el otro elige un sucesor compatible. El nodo intermedio contiene el estado de origen y la jugada. Para F, el objetivo solo se cumple en estados originales. Para G, la propiedad se admite también en todo nodo intermedio. El teorema para U fuerte extiende la guarda a esos nodos y reserva el objetivo para los estados originales. Las pruebas comparan regiones ganadoras desde estados originales y admiten objetivos arbitrarios de estados. [Fuente primaria, §5.1](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24)
 
