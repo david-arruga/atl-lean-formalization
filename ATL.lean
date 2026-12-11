@@ -1,4 +1,4 @@
-import ATL.Satisfiability.UntilWitness
+import ATL.Satisfiability.SemanticWitness
 import ATL.Satisfiability.Witness
 import ATL.Satisfiability.Preservation
 import ATL.Satisfiability.OneStepGame
