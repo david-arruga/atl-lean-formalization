@@ -45,10 +45,10 @@ def Matches (root : InputFormula n p) (parent child : List (InputFormula n p))
   Matching (fun i => ((slots root)[i.val]).1) (fun i => ((slots root)[i.val]).2)
     (· ∈ parent) (· ∈ child) v
 
-private instance {m : Nat} (owner : Fin m → Vector Bool n) (v : Profile n m) (i : Fin m) :
+instance negativeMatchDecidable {m : Nat} (owner : Fin m → Vector Bool n) (v : Profile n m) (i : Fin m) :
     Decidable (negativeMatch owner v i) := by unfold negativeMatch; infer_instance
 
-private instance (root : InputFormula n p) (parent child : List (InputFormula n p))
+instance matchesDecidable (root : InputFormula n p) (parent child : List (InputFormula n p))
     (v : RootProfile root) : Decidable (Matches root parent child v) := by
   unfold Matches
   apply decidable_of_iff _ (Iff.intro (fun h => Matching.mk h.1 h.2)

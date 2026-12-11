@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Construct and verify the eventuality witness test. One-step pruning alone can retain a pending until request indefinitely.
+**Next mathematical checkpoint.** Relate semantic eventualities in genuine models to finite witness trees over their represented types. Then integrate witness and one-step tests into elimination.
+
+[Finite eventuality witnesses](ATL/Satisfiability/Witness.lean) decide positive until and negative always witness existence in a supplied family of candidate labels. A layer adds a goal leaf or an internal label whose required voting profiles all admit a matching child of lower height. The layer at the number of candidate labels already detects every finite witness.
 
 [Semantic preservation](ATL/Satisfiability/Preservation.lean) gives each signed profile a matching successor in the original model. If the candidates represent every immediate successor of a state, its type passes the executable one-step test. Every state of every model remains represented after any finite number of one-step pruning rounds.
 
