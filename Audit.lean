@@ -347,3 +347,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.stateType_isType
 #print axioms ATL.TypeElimination.isType_iff_enumerated
 #print axioms ATL.TypeElimination.types_length_le
+#print axioms ATL.TypeElimination.stateType_nextCompatible
+#print axioms ATL.TypeElimination.next_mem_iff
+#print axioms ATL.TypeElimination.checkNext_correct
