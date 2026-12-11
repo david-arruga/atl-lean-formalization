@@ -154,7 +154,7 @@ private theorem represents_derivation {base : Fin p} {φ : Formula (Fin k) (Fin 
     obtain ⟨b,rfl⟩ := exists_input g
     have ok : ∀ i : Fin k, c[i.val] = true → d[i.val] = true → False := disj
     exact ⟨.superadd c d a b, by
-      simp [Realizes, check, ok, imp, conj, decode, union_eq, Formula.imp, Formula.conj]⟩
+      simp only [Realizes, check, dif_pos ok, imp, conj, decode, union_eq, Formula.imp, Formula.conj]⟩
   | fpAlways A f =>
     obtain ⟨c,rfl⟩ := representsCoalition A
     obtain ⟨a,rfl⟩ := exists_input f
