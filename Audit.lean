@@ -338,3 +338,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Certificate.refutation_sound
 #print axioms ATL.Certificate.derivable_iff_certificate
 #print axioms ATL.Certificate.unsatisfiable_iff_refutation
+#print axioms ATL.CertificateSearch.search_complete
+#print axioms ATL.Satisfiability.check_correct
