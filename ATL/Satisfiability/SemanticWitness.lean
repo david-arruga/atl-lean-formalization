@@ -96,7 +96,7 @@ theorem reach_hasWitness (M : Model (Fin n) State (Fin p)) (root : InputFormula 
       (fun v hv => (kids v hv).choose) (fun v hv => (kids v hv).choose_spec.1)
       (fun v hv => (kids v hv).choose_spec.2)⟩
 
-private theorem escape_direction (root : InputFormula n p) (c : Vector Bool n) (a : InputFormula n p)
+theorem escape_direction (root : InputFormula n p) (c : Vector Bool n) (a : InputFormula n p)
     (v : RootProfile root) :
     v ∈ directions root (.escape c a) ↔ ∃ i : Fin (slots root).length,
       (slots root)[i.val] = (c, .always c a) ∧ negativeMatch (owner root) v i := by

@@ -1,3 +1,4 @@
+import ATL.Satisfiability.EliminationTruth
 import ATL.Satisfiability.ScheduledFulfillment
 import ATL.Satisfiability.ScheduledModel
 import ATL.Satisfiability.WitnessStep

@@ -60,6 +60,7 @@ theorem scheduled_induction (root : InputFormula n p) (e : Eventuality n p) (Y :
       · apply waitStep z mem done
         intro j next
         have eq : advance root ((model root).next z j).2 d = advance root z.2 (d+1) := by
+          change advance root (advance root z.2 1) d = _
           simpa only [Nat.add_comm 1 d] using advance_add root z.2 1 d
         exact ih _ next (eq ▸ turn) (eq ▸ full)
   obtain ⟨d, _, turn, full⟩ := reaches_block root s.2 e ((localType root s).subset _ claim)
@@ -101,5 +102,49 @@ theorem labelled_until_iff (root : InputFormula n p) (c : Vector Bool n) (a b : 
     apply (rule z).mpr
     exact step.elim Or.inl (fun w => Or.inr ⟨w.1,
       (next_mem_iff (localType root z) (nextCompatible root z) c u nx).mpr w.2⟩)
+
+/-- Labelled always is the strategic safety region of the labelled operand. -/
+theorem labelled_always_iff (root : InputFormula n p) (c : Vector Bool n) (a : InputFormula n p)
+    (inside : InputFormula.always c a ∈ closure root) (s : State root) :
+    labelled root (.always c a) s ↔ (model root).safe (members c) (labelled root a) s := by
+  classical
+  let g := InputFormula.always c a
+  let M := model root
+  let safe := M.safe (members c) (labelled root a)
+  have nx : .next c g ∈ closure root := closure_closed root _ inside _ (by simp [g, obligations])
+  have ia : a ∈ closure root := closure_closed root _ inside _ (by simp [obligations])
+  have rule (z : State root) : labelled root g z ↔
+      labelled root a z ∧ labelled root (.next c g) z := (localType root z).rules _ inside
+  have neg (z : State root) : labelled root (.neg g) z ↔ ¬ labelled root g z :=
+    opposite_label (localType root z) inside
+  constructor
+  · apply M.safe_of_invariant (members c) (labelled root a) (labelled root g)
+    intro z h
+    obtain ⟨now, cont⟩ := (rule z).mp h
+    exact ⟨now, (nextCompatible root z).positive c g cont⟩
+  · intro hs
+    apply Classical.byContradiction
+    intro absent
+    apply (scheduled_induction root (.escape c a) (fun z => ¬ safe z) _ _ _ s ((neg s).mpr absent)) hs
+    · intro z _ hit good
+      exact ((opposite_label (localType root z) ia).mp hit) (M.safe_postfixed good).1
+    · intro z claim _ rest good
+      obtain ⟨now, move, keep⟩ := M.safe_postfixed good
+      have ncont : ¬ labelled root (.next c g) z :=
+        fun cont => (neg z).mp claim ((rule z).mpr ⟨now,cont⟩)
+      have forbidden : labelled root (.neg (.next c g)) z :=
+        (opposite_label (localType root z) nx).mpr ncont
+      obtain ⟨j, compat, bad⟩ := (nextCompatible root z).negative c g forbidden move
+      exact rest j ((neg _).mpr bad) (keep j compat)
+    · intro z _ _ rest good
+      obtain ⟨_, move, keep⟩ := M.safe_postfixed good
+      obtain ⟨ix, bound, atIx⟩ := List.getElem_of_mem ((mem_slots root c g).mpr nx)
+      let k : Fin (slots root).length := ⟨ix, bound⟩
+      have own : ownerOf root k = c := congrArg Prod.fst atIx
+      have hm : 0 < (slots root).length := Nat.zero_lt_of_lt bound
+      obtain ⟨j, compat, block⟩ := blocking_reply (ownerOf root) hm k
+        (fun x hx => move x (own ▸ hx))
+      have dir := (Eventuality.escape_direction root c a _).mpr ⟨k,atIx,block⟩
+      exact rest hm j dir (keep j fun x hx => compat x (own.symm ▸ hx))
 
 end ATL.TypeElimination.ScheduledModel

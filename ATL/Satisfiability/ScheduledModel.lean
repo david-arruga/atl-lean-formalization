@@ -23,7 +23,7 @@ def width (root : InputFormula n p) := max 1 (survivors root).length
 def period (root : InputFormula n p) := max 1 (agenda root).length * width root
 
 private theorem width_pos (root : InputFormula n p) : 0 < width root := Nat.le_max_left ..
-private theorem period_pos (root : InputFormula n p) : 0 < period root :=
+theorem period_pos (root : InputFormula n p) : 0 < period root :=
   Nat.mul_pos (Nat.le_max_left ..) (width_pos root)
 
 abbrev Clock (root : InputFormula n p) := Fin (period root)

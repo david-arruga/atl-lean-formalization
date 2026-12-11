@@ -388,3 +388,7 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.ScheduledModel.witness_progress
 #print axioms ATL.TypeElimination.ScheduledModel.scheduled_induction
 #print axioms ATL.TypeElimination.ScheduledModel.labelled_until_iff
+#print axioms ATL.TypeElimination.ScheduledModel.labelled_always_iff
+#print axioms ATL.TypeElimination.ScheduledModel.truth
+#print axioms ATL.TypeElimination.ScheduledModel.survives_iff_satisfied
+#print axioms ATL.TypeElimination.ScheduledModel.accepts_iff_satisfiable
