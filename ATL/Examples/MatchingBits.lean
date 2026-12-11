@@ -1,3 +1,4 @@
+import ATL.Model.NumberedArena
 import ATL.Game.Attractor
 import ATL.Model.FiniteCheck
 import ATL.Model.FinitePredecessor
@@ -48,6 +49,15 @@ def attractorMatchAnswers : Bool × Bool :=
 /-- info: (true, false) -/
 #guard_msgs in
 #eval attractorMatchAnswers
+
+/-- The numbered arena uses the same target and coalitions as the reference check. -/
+def numberedMatchAnswers : Bool × Bool :=
+  let T := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
+  (game.numberedReach (fun _ => True) T 0, game.numberedReach (fun a => a = 0) T 0)
+
+/-- info: (true, false) -/
+#guard_msgs in
+#eval numberedMatchAnswers
 
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
