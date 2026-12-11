@@ -1,3 +1,4 @@
+import ATL.Model.FiniteCheck
 import ATL.Model.FinitePredecessor
 import ATL.Model.StrategicDual
 import ATL.Deduction.Soundness
@@ -33,6 +34,21 @@ theorem computed_match_regions :
 
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
+
+/-- The coalition can reach a state where equality persists under all choices. -/
+def reachPermanentMatch (C : Fin 2 → Prop) : Formula (Fin 2) (Fin 1) :=
+  .until C (.disj equalBits (.neg equalBits)) (.always (fun _ => False) equalBits)
+
+def permanentMatchAnswers (C : Fin 2 → Prop) [DecidablePred C] : List Bool :=
+  let labels (s : Fin 5) (_ : Fin 1) : Decidable (s = 1 ∨ s = 4) := inferInstance
+  let choices : (reachPermanentMatch C).CoalitionDecisions :=
+    ⟨inferInstance, ((), ()), (fun _ => isFalse id), ()⟩
+  (List.finRange 5).map (game.check labels (reachPermanentMatch C) choices)
+
+theorem permanentMatchAnswers_expected :
+    permanentMatchAnswers (fun _ => True) = [true, true, false, false, true] ∧
+    permanentMatchAnswers (fun a => a = 0) = [false, true, false, false, true] := by
+  decide
 
 private theorem next_matches (j : Fin 2 → Fin 2) :
     game.toModel.Satisfies equalBits (game.toModel.next 0 j) ↔ j 0 = j 1 := by

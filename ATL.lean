@@ -1,3 +1,4 @@
+import ATL.Model.FiniteCheck
 import ATL.Model.FinitePredecessor
 import ATL.Model.FiniteRegions
 import ATL.Game.StrategyProfile
