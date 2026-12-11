@@ -1,6 +1,8 @@
 # Formalizar ATL en Lean · Punto de reanudación
 
-**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** verificar un algoritmo de atracción por propagación en un grafo finito por turnos y conectarlo con alcanzabilidad antes de analizar el tiempo de ejecución.
+**Última revisión:** 11 de diciembre de 2026. **Fase:** formalización incremental contrastada con fuentes primarias y código previo. **Siguiente paso:** representar las adyacencias mediante índices y mantener un contador de sucesores pendientes por vértice universal, con una prueba de su invariante para el análisis lineal.
+
+El [atractor por propagación](ATL/Game/Attractor.lean) tiene un conjunto de vértices aún sin marcar y una lista de trabajo. Cada marca nueva vuelve a poner en la lista los predecesores del vértice marcado. La prueba conserva dos invariantes: toda marca se justifica por alcanzabilidad y todo vértice elegible sin marcar está programado. Cuando se vacía la lista, la inducción de U identifica las marcas con la región ganadora. En la arena de propuestas y respuestas, `attractorCheck_correct` transporta el resultado al CGS original. La implementación de referencia usa listas, igualdad decidible de nodos y búsquedas por filtrado de aristas. La cota temporal lineal requiere un análisis adicional.
 
 El [recuento de la arena finita](ATL/Model/FiniteMoveArena.lean) usa como unidad una entrada de la tabla de transición de AHK. Cada perfil aporta la arista de propuesta y la arista de resolución. Lean verifica que la lista con repeticiones tiene longitud 2m y que su pertenencia equivale a la relación de aristas del juego semántico. Existen enumeraciones sin repeticiones de todos los nodos y todas las aristas con a lo sumo 2m elementos cada una. La cota es de tamaño de grafo.
 

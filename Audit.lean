@@ -306,3 +306,4 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.FiniteCGS.moveArena_size
 
 #print axioms ATL.Attractor.remaining_correct
+#print axioms ATL.FiniteCGS.attractorCheck_correct
