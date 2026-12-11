@@ -110,8 +110,10 @@ def search (f : InputFormula k p) (n : Nat) : Option (Witness k p) :=
   (stage k p n).find? fun w => w.2.accepts f
 
 theorem search_sound {f : InputFormula k p} {n} {w : Witness k p}
-    (found : search f n = some w) : w.2.game.toModel.Satisfies f.decode w.2.root :=
-  (w.2.accepts_iff f).mp (List.find?_some found)
+    (found : search f n = some w) : w.2.game.toModel.Satisfies f.decode w.2.root := by
+  unfold search at found
+  have accepted := List.find?_some found
+  exact (w.2.accepts_iff f).mp accepted
 
 /-- Every sufficiently large stage returns a witness for a satisfiable input. -/
 theorem search_complete (f : InputFormula k p) (sat : FiniteSatisfiable f.decode) :
@@ -124,5 +126,22 @@ theorem search_complete (f : InputFormula k p) (sat : FiniteSatisfiable f.decode
   | none =>
     have miss := List.find?_eq_none.mp eq
     exact False.elim ((miss ⟨q,c⟩ (hb n hn)) hc)
+
+/-- Finite satisfiability is recognizable by running the stages in order. -/
+theorem finiteSatisfiable_iff_found (f : InputFormula k p) :
+    FiniteSatisfiable f.decode ↔ ∃ n w, search f n = some w := by
+  constructor
+  · intro sat
+    obtain ⟨b,hb⟩ := search_complete f sat
+    have hit := hb b (Nat.le_refl b)
+    cases eq : search f b with
+    | none => simp [eq] at hit
+    | some w => exact ⟨b,w,eq⟩
+  · rintro ⟨_, ⟨q,c⟩, found⟩
+    exact ⟨q,c.game,c.root,search_sound found⟩
+
+/-- A one-player atom needs a pointed model. Stage zero has none, and stage one finds one. -/
+example : (search (.atom 0 : InputFormula 1 1) 0).isSome = false ∧
+    (search (.atom 0 : InputFormula 1 1) 1).isSome = true := by decide
 
 end ATL.CandidateSearch

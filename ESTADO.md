@@ -4,7 +4,7 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Establish an effective termination argument for negative instances of finite-signature ATL satisfiability. Check which bounds in the finite-model construction can be computed from the input formula.
+**Next mathematical checkpoint.** Develop an effective search for finite Hilbert refutations over a finite signature with a player and a designated atom. Finite completeness then supplies the mathematical basis for interleaving refutation search with witness search. The refutation checker, its exhaustive enumeration, and the total decision procedure remain open.
 
 [Finite-stage witness search](ATL/Satisfiability/Search.lean) enumerates candidate data and returns a pointed model on success. Every sufficiently large stage succeeds on a satisfiable input. A failed stage only exhausts its own finite search space.
 

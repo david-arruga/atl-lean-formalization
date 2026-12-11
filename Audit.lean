@@ -330,3 +330,4 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Candidate.finiteSatisfiable_iff
 #print axioms ATL.CandidateSearch.search_sound
 #print axioms ATL.CandidateSearch.search_complete
+#print axioms ATL.CandidateSearch.finiteSatisfiable_iff_found
