@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Decision
 import ATL.Satisfiability.Certificate
 import ATL.Satisfiability.Tautology
 import ATL.Satisfiability.Search

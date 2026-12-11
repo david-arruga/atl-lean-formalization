@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Enumerate finite proof certificates fairly and prove that every refutable input eventually yields an accepted certificate. Interleave this enumeration with finite-model search to obtain a total decision procedure.
+**Next mathematical checkpoint.** Compare the literature's exponential-time decision procedure with the verified exhaustive search, specifying the input encoding and upper- and lower-bound obligations. The computational complexity of satisfiability remains open in Lean.
+
+[Finite satisfiability decision](ATL/Satisfiability/Decision.lean) returns either an accepted pointed model or an accepted Hilbert refutation. Each finite stage searches the two kinds of evidence. Fair enumeration and finite completeness prove termination for nonempty finite player and atom signatures. The exhaustive procedure establishes decidability without a complexity bound.
 
 [Hilbert certificates](ATL/Satisfiability/Certificate.lean) check all axiom schemata and inference rules. Every derivation has an accepted certificate. For a finite signature with at least one player and a designated atom, absence of a finite model is equivalent to existence of an accepted certificate for ¬f.
 
