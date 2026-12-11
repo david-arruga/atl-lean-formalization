@@ -4,6 +4,8 @@ A Lean 4 library for the alternating-time temporal logic of Alur, Henzinger, and
 
 For a finite player signature and a designated atom, every syntactically consistent ATL formula holds at the root of a tree model. Folding this tree yields a finite CGS satisfying the same formula. For a finite signature with at least one player and a designated atom, validity over all finite CGSs is equivalent to derivability in the Hilbert calculus.
 
+The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results.
+
 English is the official language of the project. Earlier documentation is being translated section by section.
 
 | Topic | Definitions, theorems, and sources |
