@@ -82,7 +82,7 @@ theorem visits_le_edges (edges : List (Fin n × Fin n)) (xs : List (Fin n)) (dis
     have zero (ys : List (Fin n)) : visits (build []) ys = 0 := by
       induction ys with
       | nil => rfl
-      | cons y ys ih => simp [visits, build, Graph.pred, read] at *
+      | cons y ys ih => simpa [visits, build, Graph.pred, read] using ih
     simp [zero]
   | cons e edges ih =>
     obtain ⟨u,v⟩ := e

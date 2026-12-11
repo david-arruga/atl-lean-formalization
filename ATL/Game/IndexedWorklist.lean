@@ -120,4 +120,14 @@ theorem solve_work (edges : List (Fin n × Fin n)) (owner target : Fin n → Boo
   have bound := visits_le_edges edges (solve edges owner target).expanded h.1
   exact ⟨balance, bound, by rw [balance]; exact Nat.add_le_add_left bound n⟩
 
+/- A loop and two parallel edges. With every vertex a target, all three
+incoming occurrences are visited; with no existential target, none are. -/
+/-- info: [(5, 3), (2, 0)] -/
+#guard_msgs in
+#eval
+  let edges : List (Fin 2 × Fin 2) := [(0,0), (0,1), (0,1)]
+  [true, false].map fun isTarget =>
+    let r := solve edges (fun _ => true) (fun _ => isTarget)
+    (r.pops, visits (build edges) r.expanded)
+
 end ATL.Attractor.Indexed
