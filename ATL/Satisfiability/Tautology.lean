@@ -1,3 +1,4 @@
+import ATL.Util.List
 import ATL.Satisfiability.Input
 
 namespace ATL.InputFormula
@@ -13,19 +14,6 @@ private def evalRow (row : List (InputFormula k p)) : InputFormula k p → Bool
   | .neg f => !(evalRow row f)
   | .disj f g => evalRow row f || evalRow row g
   | f => decide (f ∈ row)
-
-private def subsets : List α → List (List α)
-  | [] => [[]]
-  | x :: xs =>
-    let rest := subsets xs
-    rest ++ rest.map (x :: ·)
-
-private theorem filter_mem (xs : List α) (test : α → Bool) :
-    xs.filter test ∈ subsets xs := by
-  induction xs with
-  | nil => simp [subsets]
-  | cons x xs ih =>
-    cases h : test x <;> simp [h, subsets, ih]
 
 /-- Test the TAUT axiom side condition on every assignment to its distinct letters. -/
 def isTautology (f : InputFormula k p) : Bool :=
@@ -63,7 +51,7 @@ theorem isTautology_correct (f : InputFormula k p) :
   · intro rows v
     let test (a : InputFormula k p) := decide (v a.decode)
     let xs := (letters f).eraseDups
-    apply (agrees (xs.filter test) v f ?_).mp (rows _ (filter_mem xs test))
+    apply (agrees (xs.filter test) v f ?_).mp (rows _ (filter_mem_subsets xs test))
     intro a ha
     simp [xs, test, ha]
   · intro valid row _
