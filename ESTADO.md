@@ -2,7 +2,9 @@
 
 **Updated 11 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
 
-**Next mathematical checkpoint.** Extend the indexed solver to guarded strong until. The cost of translating the input CGS and the end-to-end running time in AHK Theorem 5.2 remain open.
+**Next mathematical checkpoint.** Account for constructing and numbering the coalition arena from an explicit CGS, including the guard-dependent arena for strong until. The end-to-end running time in AHK Theorem 5.2 remains open.
+
+[Guarded strong until](ATL/Model/NumberedUntil.lean) now uses one indexed reachability run on a CGS whose transitions loop wherever the guard fails. The target still wins immediately. The reduction preserves the number of transition-table entries.
 
 `numberedSafe_correct` identifies safety in the original CGS with exclusion from the responder’s attractor to unsafe original states. The proof uses determinacy in the turn-based arena for the original coalition. One indexed run suffices, with the same event bounds as reachability.
 
