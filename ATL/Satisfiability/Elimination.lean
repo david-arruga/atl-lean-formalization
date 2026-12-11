@@ -36,15 +36,10 @@ theorem passes_iff (root : InputFormula n p) (rows : List (List (InputFormula n 
       | _ => rfl
     | _ => rfl
 
-private def asRequest : InputFormula n p → Option (Eventuality n p)
-  | .until c a b => some (.reach c a b)
-  | .neg (.always c a) => some (.escape c a)
-  | _ => none
-
 /-- Each distinct requested formula contributes one table, even when it
 occurs in multiple rows. This works for arbitrary lists of candidate rows. -/
 private def requests (rows : List (List (InputFormula n p))) :=
-  rows.flatten.eraseDups.filterMap asRequest
+  rows.flatten.eraseDups.filterMap Eventuality.ofFormula
 
 private theorem requested (rows : List (List (InputFormula n p))) (i : Fin rows.length)
     (e : Eventuality n p) (inside : e.claim ∈ rows[i.val]) : e ∈ requests rows := by

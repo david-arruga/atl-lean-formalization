@@ -7,12 +7,7 @@ namespace ATL.TypeElimination.ScheduledModel
 open Voting
 variable {n p : Nat}
 
-private def asEvent : InputFormula n p → Option (Eventuality n p)
-  | .until c a b => some (.reach c a b)
-  | .neg (.always c a) => some (.escape c a)
-  | _ => none
-
-def agenda (root : InputFormula n p) := (closure root).filterMap asEvent
+def agenda (root : InputFormula n p) := (closure root).filterMap Eventuality.ofFormula
 
 theorem on_agenda (root : InputFormula n p) (e : Eventuality n p) (h : e.claim ∈ closure root) :
     e ∈ agenda root := by

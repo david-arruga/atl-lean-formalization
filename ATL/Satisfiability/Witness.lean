@@ -14,6 +14,12 @@ inductive Eventuality (n p : Nat) where
 
 namespace Eventuality
 
+def ofFormula : InputFormula n p → Option (Eventuality n p)
+  | .until c a b => some (.reach c a b)
+  | .neg (.always c a) => some (.escape c a)
+  | _ => none
+
+
 def claim : Eventuality n p → InputFormula n p
   | .reach c a b => .until c a b
   | .escape c a => .neg (.always c a)
@@ -30,6 +36,19 @@ def pending (e : Eventuality n p) (row : List (InputFormula n p)) : Bool :=
 private def assignments (xs : List α) : (k : Nat) → List (Fin k → α)
   | 0 => [fun i => Fin.elim0 i]
   | k+1 => xs.flatMap fun x => (assignments xs k).map fun tail => Fin.cases x tail
+
+private theorem assignments_length (xs : List α) (k : Nat) :
+    (assignments xs k).length = xs.length ^ k := by
+  induction k with
+  | zero => simp [assignments]
+  | succ k ih =>
+    have count (ys : List α) :
+        (ys.flatMap fun x => (assignments xs k).map fun tail => Fin.cases x tail).length =
+          ys.length * xs.length ^ k := by
+      induction ys with
+      | nil => simp
+      | cons x ys hy => simp [hy, ih, Nat.succ_mul, Nat.add_comm]
+    simpa [assignments, Nat.pow_succ, Nat.mul_comm] using count xs
 
 private theorem covers_assignments (xs : List α) (all : ∀ x, x ∈ xs)
     (k : Nat) (f : Fin k → α) : f ∈ assignments xs k := by
@@ -53,6 +72,13 @@ def triggers (root : InputFormula n p) (e : Eventuality n p) (v : RootProfile ro
 
 def directions (root : InputFormula n p) (e : Eventuality n p) :=
   (assignments (alphabet (slots root).length) n).filter (triggers root e)
+
+/-- The witness direction filter inspects this many signed profiles before
+retaining those triggered by the eventuality. -/
+theorem directions_length_le (root : InputFormula n p) (e : Eventuality n p) :
+    (directions root e).length ≤ (2 * (slots root).length) ^ n := by
+  apply Nat.le_trans (List.length_filter_le ..)
+  simp [assignments_length, alphabet, Nat.two_mul]
 
 theorem mem_directions (root : InputFormula n p) (e : Eventuality n p) (v : RootProfile root) :
     v ∈ directions root e ↔ triggers root e v = true := by
@@ -169,8 +195,7 @@ theorem witnessTable_correct (height : Nat) (i : Fin rows.length) :
         layer root e rows h := funext ih
     change (fill root e rows (directions root e) (witnessTable root e rows h))[i.val] = _
     simp only [fill, Vector.getElem_ofFn]
-    rw [prev]
-    rfl
+    exact congrArg (fun last => growWith root e rows (directions root e) last i) prev
 
 /-- Charge one cell update per output index of each fill. Direction
 enumeration, initialization and the work inside a cell are outside this count. -/
