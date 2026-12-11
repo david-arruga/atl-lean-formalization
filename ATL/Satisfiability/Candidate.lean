@@ -71,13 +71,11 @@ theorem represents (S : FiniteCGS k q p) (s : Fin q) :
     refine ⟨Vector.ofFn (fun t => Vector.ofFn fun a => decide (label t a)), ?_⟩
     funext t a
     simp
-  let S : FiniteCGS k q p := ⟨hp, _, _, pos, tr⟩
+  let S : FiniteCGS k q p := ⟨hp, fun t a => labels[t.val][a.val] = true, _, pos, tr⟩
   let rows := Vector.ofFn fun t => (S.jointProfiles t).map fun j => (key j, tr t j)
   refine ⟨⟨hp, s, labels, menus, rows⟩, ?_, rfl⟩
   suffices eq : (fun t j => lookup (key j) t rows[t.val]) = tr by
-    unfold game
-    cases eq
-    rfl
+    exact congrArg (fun transition => FiniteCGS.mk hp (fun t a => labels[t.val][a.val] = true) _ pos transition) eq
   funext t j
   simpa only [rows, Vector.getElem_ofFn] using
     lookup_map (tr t) t j (S.jointProfiles t) (S.mem_jointProfiles t j)
