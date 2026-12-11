@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Prove preservation of genuine state types by one-step elimination, by finding matching successor labels in a model containing the parent. Eventuality fulfillment and iteration remain open.
+**Next mathematical checkpoint.** Construct and verify the eventuality witness test. One-step pruning alone can retain a pending until request indefinitely.
+
+[Semantic preservation](ATL/Satisfiability/Preservation.lean) gives each signed profile a matching successor in the original model. If the candidates represent every immediate successor of a state, its type passes the executable one-step test. Every state of every model remains represented after any finite number of one-step pruning rounds.
 
 [One-step CGS realization](ATL/Satisfiability/OneStepGame.lean) gives each player two digits per next slot and one additional legal digit. A modular reply works against arbitrary legal moves of a proper coalition. The executable test survivesNext enumerates every legal profile. If it accepts a parent type, the selected candidate types realize all signed next obligations at the root. With zero slots each player has one action and the search takes the first candidate.
 

@@ -1,3 +1,4 @@
+import ATL.Satisfiability.Preservation
 import ATL.Satisfiability.OneStepGame
 import ATL.Satisfiability.MatchingSearch
 import ATL.Satisfiability.Voting
