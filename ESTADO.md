@@ -2,7 +2,9 @@
 
 **Updated 11 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
 
-**Next mathematical checkpoint.** Bound the total number of queue pops and incoming edge occurrences visited by the indexed worklist. Account separately for the cost of constructing vertex identifiers.
+**Next mathematical checkpoint.** Reconcile the indexed reachability results with the remaining obligations for AHK Theorem 5.2, including safety, strong until, and the cost of translating the input CGS.
+
+For a numbered graph with V vertices and E edge occurrences, `solve_work` proves that queue pops equal V plus incoming visits, and that visits are at most E. For the coalition move arena, `numberedReach_work` gives at most 2m visits and 4m pops, counting m full profiles across original states. The [cost note](docs/semantica/coste-evaluador.md) describes the list searches in vertex numbering separately from these verified event counts.
 
 The [indexed worklist](ATL/Game/IndexedWorklist.lean) uses counters for both existential and universal vertices. Each expansion updates counters and queues incoming occurrences in one traversal. The expansion trace is duplicate-free, and the final marks agree with the reference attractor. The [numbered move arena](ATL/Model/NumberedArena.lean) assigns finite identifiers to original states and pending proposals and transports the computed answer to strategic reachability in the concurrent game. The overall running-time theorem remains open.
 

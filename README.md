@@ -18,7 +18,7 @@ English is the official language of the project. Earlier documentation is being 
 | Reduction to a two-player turn-based game | [Preservation of F, G, and guarded U at original states](ATL/Game/MoveArena.lean) · [AHK Proposition 5.1](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24) |
 | Attractor adjacency lists and counters | [Edge multiplicities, fresh marks, and the universal predecessor test](ATL/Game/AttractorCounters.lean) |
 | Reachability attractor | [Backward propagation and equivalence with coalition reachability](ATL/Game/Attractor.lean) |
-| Indexed attractor worklist | [Counter-based reachability and unique expansion of vertices](ATL/Game/IndexedWorklist.lean) · [Correctness on the numbered coalition arena](ATL/Model/NumberedArena.lean) |
+| Indexed attractor worklist | [Counter-based reachability, exact queue balance, and linear event bounds](ATL/Game/IndexedWorklist.lean) · [Correctness on the numbered coalition arena](ATL/Model/NumberedArena.lean) |
 | Size of the turn-based game | [At most 2m distinct vertices and 2m distinct edges for a table of m entries](ATL/Model/FiniteMoveArena.lean) |
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Executable model checking for finite ATL | [`FiniteCGS.check_correct` for all six constructors](ATL/Model/FiniteCheck.lean) |
