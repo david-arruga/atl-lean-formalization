@@ -83,8 +83,25 @@ theorem stateType_isType {State : Type} (M : Model (Fin k) State (Fin p)) (s : S
   have atChild (y) (hy : y ∈ obligations x) : stateType M s root y ↔ M.Satisfies y.decode s := by
     simp [stateType, closure_closed root x hx y hy]
   have truth := truth_rule M s x
-  cases x <;> simp only [localRule] at truth ⊢ <;>
-    first | trivial | simpa only [atRoot, atChild _ (by simp [obligations]),
-      atChild _ (by simp [obligations])] using truth
+  cases x with
+  | atom | next => trivial
+  | neg a =>
+    simpa only [localRule, atRoot, atChild a (by simp [obligations])] using truth
+  | disj a b =>
+    simpa only [localRule, atRoot, atChild a (by simp [obligations]),
+      atChild b (by simp [obligations])] using truth
+  | always c a =>
+    simpa only [localRule, atRoot, atChild a (by simp [obligations]),
+      atChild (.next c (.always c a)) (by simp [obligations])] using truth
+  | «until» c a b =>
+    simpa only [localRule, atRoot, atChild a (by simp [obligations]),
+      atChild b (by simp [obligations]), atChild (.next c (.until c a b)) (by simp [obligations])] using truth
+
+/-- At time zero an until target may hold while its guard fails. -/
+example :
+    let a : InputFormula 1 2 := .atom 0
+    let b : InputFormula 1 2 := .atom 1
+    let u := InputFormula.until #v[true] a b
+    localRule (· ∈ [b,u]) u ∧ ¬ localRule (· ∈ [b]) u := by decide
 
 end ATL.TypeElimination
