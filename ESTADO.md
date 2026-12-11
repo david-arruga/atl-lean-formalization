@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Relate semantic eventualities in genuine models to finite witness trees over their represented types. Then integrate witness and one-step tests into elimination.
+**Next mathematical checkpoint.** Prove the semantic witness theorem for negated always over represented model states. Then integrate witness and one-step tests into elimination.
+
+[Positive until preservation](ATL/Satisfiability/UntilWitness.lean) proves that a represented state satisfying a closure until formula passes the finite witness test whenever every state of its model is represented in the candidate family. The proof uses least-fixed-point induction and allows infinite state and action spaces.
 
 [Finite eventuality witnesses](ATL/Satisfiability/Witness.lean) decide positive until and negative always witness existence in a supplied family of candidate labels. A layer adds a goal leaf or an internal label whose required voting profiles all admit a matching child of lower height. The layer at the number of candidate labels already detects every finite witness.
 
