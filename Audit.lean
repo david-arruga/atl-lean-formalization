@@ -354,3 +354,4 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.unique_coalition
 #print axioms ATL.TypeElimination.Voting.refutation_complete
 #print axioms ATL.TypeElimination.Voting.grand_negative
+#print axioms ATL.TypeElimination.Voting.opposite_label
