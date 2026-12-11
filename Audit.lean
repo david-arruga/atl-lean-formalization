@@ -307,3 +307,8 @@ import ATL.Examples.MatchingBits
 
 #print axioms ATL.Attractor.remaining_correct
 #print axioms ATL.FiniteCGS.attractorCheck_correct
+
+#print axioms ATL.Attractor.Indexed.build_counts
+#print axioms ATL.Attractor.Indexed.seen_marks
+#print axioms ATL.Attractor.Indexed.exact_marks
+#print axioms ATL.Attractor.Indexed.universal_eligible
