@@ -15,12 +15,14 @@ private theorem covers (x : S.V A) : x ∈ S.arenaVertices A := by
   exact List.mem_eraseDups.mpr (List.mem_map.mpr
     ⟨(x,B.next x j), (S.mem_arenaEdgeList A x _).mpr ⟨j,rfl⟩, rfl⟩)
 
-private theorem distinct [DecidableEq α] (xs : List α) : xs.eraseDups.Nodup := by
+private theorem dedup_spec [DecidableEq α] (xs : List α) :
+    xs.eraseDups.Nodup ∧ xs.eraseDups.length ≤ xs.length := by
   match xs with
-  | [] => exact .nil
+  | [] => exact ⟨.nil, Nat.le_refl _⟩
   | a :: tail =>
     rw [List.eraseDups_cons, List.nodup_cons]
-    refine ⟨?_, distinct _⟩
+    obtain ⟨nd, size⟩ := dedup_spec (tail.filter fun b => !b == a)
+    refine ⟨⟨?_, nd⟩, Nat.succ_le_succ (Nat.le_trans size (List.length_filter_le ..))⟩
     intro mem
     have := (List.mem_filter.mp (List.mem_eraseDups.mp mem)).2
     simpa using this
@@ -36,7 +38,7 @@ def arenaNode (i : S.ArenaId A) : S.V A := (S.arenaVertices A)[i.val]
 
 @[simp] theorem node_id (x : S.V A) : S.arenaNode A (S.arenaId A x) = x := List.getElem_idxOf ..
 @[simp] theorem id_node (i : S.ArenaId A) : S.arenaId A (S.arenaNode A i) = i :=
-  Fin.ext ((distinct _).idxOf_getElem i.val i.isLt)
+  Fin.ext ((dedup_spec _).1.idxOf_getElem i.val i.isLt)
 
 def numberedEdges : List (S.ArenaId A × S.ArenaId A) :=
   (S.arenaEdgeList A).map fun (x,y) => (S.arenaId A x, S.arenaId A y)
@@ -140,5 +142,20 @@ theorem numberedReach_correct (T : Fin q → Bool) (s : Fin q) :
   refine ((solve_spec es owner target).2 _).trans ⟨?_, complete _⟩
   intro hit
   simpa using sound _ hit
+
+/-- Worklist costs after numbering the AHK arena of an explicit CGS.
+Here m counts original table entries, including profiles with the same successor. -/
+theorem numberedReach_work (owner target : S.ArenaId A → Bool) :
+    let edges := S.numberedEdges A
+    let r := solve edges owner target
+    visits (build edges) r.expanded ≤ 2 * S.transitionCount ∧ r.pops ≤ 4 * S.transitionCount := by
+  let edges := S.numberedEdges A
+  have E : edges.length = 2 * S.transitionCount := by
+    simp [edges, numberedEdges, arenaEdgeList_length]
+  have V : (S.arenaVertices A).length ≤ 2 * S.transitionCount := by
+    simpa only [arenaVertices, List.length_map, arenaEdgeList_length] using
+      (dedup_spec ((S.arenaEdgeList A).map Prod.fst)).2
+  obtain ⟨_, visitsBound, popBound⟩ := solve_work edges owner target
+  exact ⟨visitsBound.trans (Nat.le_of_eq E), by omega⟩
 
 end ATL.FiniteCGS
