@@ -340,3 +340,5 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Certificate.unsatisfiable_iff_refutation
 #print axioms ATL.CertificateSearch.search_complete
 #print axioms ATL.Satisfiability.check_correct
+#print axioms ATL.CTL.Formula.finiteSatisfiable_toInput
+#print axioms ATL.CTL.Formula.toInput_payloadBits
