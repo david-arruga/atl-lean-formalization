@@ -200,7 +200,7 @@ theorem some_iff (g : Graph n) (c : Counters n) (hc : Exact g c) (x : Fin n) :
       · rintro (hit | ⟨y,mem,hit⟩)
         · exact ⟨a,by simp,hit⟩
         · exact ⟨y,List.mem_cons_of_mem _ mem,hit⟩
-    rw [split, ← ih]
+    rw [propext split, ← propext ih]
     cases e : c.seen a <;> simp [missing, e] <;> omega
 
 /-- Decrement and schedule each incoming occurrence in the same traversal. -/
