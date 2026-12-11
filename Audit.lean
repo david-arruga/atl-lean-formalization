@@ -373,3 +373,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.matching_targets
 #print axioms ATL.TypeElimination.Voting.Eventuality.reach_hasWitness
 #print axioms ATL.TypeElimination.Voting.Eventuality.escape_hasWitness
+#print axioms ATL.TypeElimination.passes_iff
+#print axioms ATL.TypeElimination.survivors_fixed
+#print axioms ATL.TypeElimination.survivor_isType
+#print axioms ATL.TypeElimination.represented_in_survivors
+#print axioms ATL.TypeElimination.satisfied_has_survivor
+#print axioms ATL.TypeElimination.survivor_obligations
+#print axioms ATL.TypeElimination.rejects_sound
