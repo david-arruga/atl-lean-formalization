@@ -49,10 +49,20 @@ private theorem local_change (succ : V → List V) (owner target : V → Bool)
       decide (w ∉ remove v todo) = decide (w ∉ todo) := by
     have ne : w ≠ v := fun eq => hn (eq ▸ hw)
     simp [remove, ne]
+  let f (w : V) := decide (w ∉ remove v todo)
+  let g (w : V) := decide (w ∉ todo)
+  have both (xs : List V) (eq : ∀ w ∈ xs, f w = g w) :
+      xs.all f = xs.all g ∧ xs.any f = xs.any g := by
+    induction xs with
+    | nil => exact ⟨rfl,rfl⟩
+    | cons a xs ih =>
+      have tail := ih (fun w hw => eq w (List.mem_cons_of_mem _ hw))
+      simp [eq a (by simp), tail.1, tail.2]
+  have laws := both (succ x) same
   unfold eligible
   cases owner x <;> simp only [Bool.false_eq_true, if_false, if_true]
-  · rw [List.all_congr rfl same]
-  · rw [List.any_congr rfl same]
+  · exact congrArg (fun b => target x || b) laws.1
+  · exact congrArg (fun b => target x || b) laws.2
 
 /-- Every mark is justified and the final region is closed. The scheduling
 invariant says that every eligible unmarked vertex is waiting to be tested. -/
@@ -139,9 +149,14 @@ private theorem succ_mem {V : Type} [DecidableEq V] (es : List (V × V)) (x y : 
     y ∈ successors es x ↔ (x,y) ∈ es := by
   constructor
   · rintro h
-    obtain ⟨⟨a,b⟩, h, rfl⟩ := List.mem_map.mp h
-    obtain ⟨mem, eq⟩ := List.mem_filter.mp h
-    exact of_decide_eq_true eq ▸ mem
+    unfold successors at h
+    obtain ⟨⟨a,b⟩, hp, hy⟩ := List.mem_map.mp h
+    obtain ⟨mem, eq⟩ := List.mem_filter.mp hp
+    have e : a = x := of_decide_eq_true eq
+    change b = y at hy
+    subst x
+    subst y
+    exact mem
   · intro h
     exact List.mem_map.mpr ⟨(x,y), List.mem_filter.mpr ⟨h, by simp⟩, rfl⟩
 
@@ -152,6 +167,34 @@ private def owns {G : Game (Fin k) (Fin q)} {C : Fin k → Prop} : Node G C → 
 private def goal {G : Game (Fin k) (Fin q)} {C : Fin k → Prop} (T : Fin q → Bool) : Node G C → Bool
   | .original s => T s
   | .pending _ _ => false
+
+/-- Compare pending proposals on the agents that belong to A. -/
+instance nodeDecidableEq [DecidablePred A] : DecidableEq (Node S.toModel.toGame A) := by
+  intro x y
+  cases x with
+  | original s =>
+    cases y with
+    | original t => exact decidable_of_iff (s = t) (by simp)
+    | pending t n => exact isFalse (by intro h; cases h)
+  | pending s m =>
+    cases y with
+    | original t => exact isFalse (by intro h; cases h)
+    | pending t n =>
+      if h : s = t then
+        subst t
+        let same (a : Fin k) := if ha : A a then (show Fin (S.moveCount s a) from m a ha) = n a ha else True
+        letI : DecidablePred same := fun a => by unfold same; split <;> infer_instance
+        apply decidable_of_iff (∀ a, same a)
+        constructor
+        · intro agree
+          have eq : m = n := funext fun a => funext fun ha => by simpa [same, ha] using agree a
+          rw [eq]
+        · intro eq
+          cases eq
+          intro a
+          simp [same]
+      else
+        exact isFalse (fun eq => h (by cases eq; rfl))
 
 variable [DecidableEq (Node S.toModel.toGame A)]
 
