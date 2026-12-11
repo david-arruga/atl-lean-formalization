@@ -1,3 +1,4 @@
+import ATL.Game.Attractor
 import ATL.Model.FiniteCheck
 import ATL.Model.FinitePredecessor
 import ATL.Model.StrategicDual
@@ -38,6 +39,15 @@ theorem match_visit_counts :
     game.cpreStats (fun a => decide (a = 0)) target 0 = (false, 3) ∧
     game.cpreStats (fun _ => true) target 0 = (true, 1) := by
   decide
+
+/-- The attractor answers at 0 for the grand coalition and player 0, respectively. -/
+def attractorMatchAnswers : Bool × Bool :=
+  let T := fun s : Fin 5 => decide (s = 1 ∨ s = 4)
+  (game.attractorCheck (fun _ => True) T 0, game.attractorCheck (fun a => a = 0) T 0)
+
+/-- info: (true, false) -/
+#guard_msgs in
+#eval attractorMatchAnswers
 
 abbrev equalBits : Formula (Fin 2) (Fin 1) := .atom 0
 abbrev first : Fin 2 → Prop := fun a => a = 0
