@@ -156,6 +156,10 @@ theorem numberedReach_work (owner target : S.ArenaId A → Bool) :
     simpa only [arenaVertices, List.length_map, arenaEdgeList_length] using
       (dedup_spec ((S.arenaEdgeList A).map Prod.fst)).2
   obtain ⟨_, visitsBound, popBound⟩ := solve_work edges owner target
-  exact ⟨visitsBound.trans (Nat.le_of_eq E), by omega⟩
+  constructor
+  · exact Nat.le_trans visitsBound (Nat.le_of_eq E)
+  · apply Nat.le_trans popBound
+    rw [E]
+    omega
 
 end ATL.FiniteCGS
