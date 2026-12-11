@@ -95,6 +95,30 @@ def mark (g : Graph n) (c : Counters n) (v : Fin n) : Counters n :=
   if c.seen v then c else
     ⟨write c.marked v true, notify (g.pred v) c.pending⟩
 
+theorem seen_mark (g : Graph n) (c : Counters n) (v y : Fin n) :
+    (mark g c v).seen y = true ↔ y = v ∨ c.seen y = true := by
+  cases fresh : c.seen v with
+  | false =>
+    rw [mark, if_neg (by simp [fresh])]
+    change read (write c.marked v true) y = true ↔ _
+    rw [read_write]
+    by_cases h : y = v <;> simp [h, Counters.seen]
+  | true =>
+    rw [mark, if_pos fresh]
+    exact ⟨Or.inr, fun h => h.elim (fun eq => eq ▸ fresh) id⟩
+
+/-- The stored marks are precisely the vertices delivered to the counter update. -/
+theorem seen_marks (g : Graph n) (vs : List (Fin n)) (x : Fin n) :
+    (vs.foldl (mark g) (start g)).seen x = true ↔ x ∈ vs := by
+  have loop (xs : List (Fin n)) (c : Counters n) :
+      (xs.foldl (mark g) c).seen x = true ↔ x ∈ xs ∨ c.seen x = true := by
+    induction xs generalizing c with
+    | nil => simp
+    | cons v xs ih =>
+      rw [List.foldl_cons, ih, seen_mark, List.mem_cons]
+      simp only [or_assoc, or_left_comm, or_comm]
+  simpa [start, Counters.seen, read] using loop vs (start g)
+
 private theorem missing_split (seen : Fin n → Bool) (v : Fin n) (fresh : seen v = false)
     (vs : List (Fin n)) :
     missing seen vs = missing (fun y => if y = v then true else seen y) vs + vs.count v := by
