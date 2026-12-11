@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Integrate both witness tests and one-step compatibility into an elimination operator. Establish preservation through iteration and stabilization before the global model construction.
+**Next mathematical checkpoint.** Construct a global model from the stable family and a surviving label containing the input. Schedule all eventuality witnesses and prove the truth lemma.
+
+[Combined elimination](ATL/Satisfiability/Elimination.lean) checks every candidate against the same family for one-step compatibility and for every until and negated-always request it contains. The executable iteration yields a fixed sublist of local types after at most one strict deletion round per initial candidate. Every model state remains represented. Absence of the root from all survivors certifies unsatisfiability.
 
 [Semantic witness preservation](ATL/Satisfiability/SemanticWitness.lean) proves that each represented state passes the witness tests for its true positive until and negated always requests when every state of the model has a candidate representative. Fixed-point induction and safety coinduction allow infinite state and action spaces.
 
