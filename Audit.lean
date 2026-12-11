@@ -370,3 +370,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.Voting.represented_after_nextRounds
 #print axioms ATL.TypeElimination.Voting.Eventuality.layer_correct
 #print axioms ATL.TypeElimination.Voting.Eventuality.hasWitness_iff
+#print axioms ATL.TypeElimination.Voting.matching_targets
+#print axioms ATL.TypeElimination.Voting.Eventuality.reach_hasWitness
+#print axioms ATL.TypeElimination.Voting.Eventuality.escape_hasWitness

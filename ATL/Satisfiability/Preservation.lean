@@ -6,30 +6,32 @@ namespace ATL.TypeElimination.Voting
 variable {n m p : Nat} {State : Type}
 open InputFormula
 
-/-- At every signed profile, all triggered requests can be met at a single
-actual successor. The model may have infinitely many states or legal moves. -/
-theorem matching_successor (M : Model (Fin n) State (Fin p)) (s : State)
-    (root : InputFormula n p) (owner : Fin m → Vector Bool n) (body : Fin m → InputFormula n p)
-    (inside : ∀ i, body i ∈ closure root) (v : Profile n m) :
-    ∃ j : (a : Fin n) → M.Action s a, Matching owner body (stateType M s root)
-      (stateType M (M.next s j) root) v := by
+/-- Combine arbitrary positive forcing targets and negative reply targets
+at one voting profile. Targets may carry an additional progress condition. -/
+theorem matching_targets (G : Game (Fin n) State) (s : State)
+    (owner : Fin m → Vector Bool n) (pos neg : Fin m → Prop) (T U : Fin m → State → Prop)
+    (positive : ∀ i, pos i → G.cpre (members (owner i)) (T i) s)
+    (negative : ∀ i, neg i → ∀ move : G.CoalitionMove (members (owner i)) s,
+      ∃ j, G.Compatible (members (owner i)) s move j ∧ U i (G.next s j))
+    (v : Profile n m) :
+    ∃ j : (a : Fin n) → G.Action s a,
+      (∀ i, pos i → (∀ a : Fin n, (owner i)[a.val] = true → v a = .inl i) → T i (G.next s j)) ∧
+      (∀ i, neg i → negativeMatch owner v i → U i (G.next s j)) := by
   classical
-  let P := stateType M s root
   let C := fun i => members (owner i)
-  have hc := stateType_nextCompatible M s root
-  let defaultMove (a : Fin n) := Classical.choice (M.actionNonempty s a)
-  let win (i : Fin m) (h : P (.next (owner i) (body i))) := (hc.positive _ _ h).choose
+  let defaultMove (a : Fin n) := Classical.choice (G.actionNonempty s a)
+  let win (i : Fin m) (h : pos i) := (positive i h).choose
   let act (a : Fin n) (i : Fin m) :=
-    if h : P (.next (owner i) (body i)) ∧ C i a then win i h.1 a h.2 else defaultMove a
+    if h : pos i ∧ C i a then win i h.1 a h.2 else defaultMove a
   let base (a : Fin n) := (v a).elim (act a) (fun _ => defaultMove a)
-  let hit (i : Fin m) := P (.neg (.next (owner i) (body i))) ∧
+  let hit (i : Fin m) := neg i ∧
     refutation owner v (owner i) = some i
-  have pick : ∃ j : (a : Fin n) → M.Action s a,
+  have pick : ∃ j : (a : Fin n) → G.Action s a,
       (∀ a, (lowMask v)[a.val] = true → j a = base a) ∧
-      ∀ i, hit i → ¬ stateType M (M.next s j) root (body i) := by
+      ∀ i, hit i → U i (G.next s j) := by
     by_cases active : ∃ i, hit i
     · obtain ⟨i, neg, ref⟩ := active
-      obtain ⟨j, compat, fails⟩ := hc.negative _ _ neg (fun a _ => base a)
+      obtain ⟨j, compat, fails⟩ := negative i neg (fun a _ => base a)
       refine ⟨j, fun a ha => compat a (by simpa [C, members, ← mask_of_refutation ref] using ha), ?_⟩
       intro k hk
       have same := unique_coalition ref hk.2
@@ -38,23 +40,38 @@ theorem matching_successor (M : Model (Fin n) State (Fin p)) (s : State)
     · exact ⟨base, fun _ _ => rfl, fun i h => (active ⟨i, h⟩).elim⟩
   obtain ⟨j, agrees, blocks⟩ := pick
   refine ⟨j, ?_, ?_⟩
-  · intro i pos voted
-    apply (hc.positive _ _ pos).choose_spec j
+  · intro i hp voted
+    apply (positive i hp).choose_spec j
     intro a ha
     have vote := voted a ha
     rw [agrees a (by simp [lowMask, vote])]
-    change (v a).elim (act a) (fun _ => defaultMove a) = win i pos a ha
+    change (v a).elim (act a) (fun _ => defaultMove a) = win i hp a ha
     rw [vote]
-    change act a i = win i pos a ha
+    change act a i = win i hp a ha
     unfold act
-    rw [dif_pos (And.intro pos ha : P (.next (owner i) (body i)) ∧ C i a)]
+    rw [dif_pos (And.intro hp ha : pos i ∧ C i a)]
   · intro i neg matched
-    apply (opposite_label (stateType_isType M _ root) (inside i)).mpr
     rcases matched with grand | ref
-    · obtain ⟨k, compat, fails⟩ := hc.negative _ _ neg (fun a _ => j a)
+    · obtain ⟨k, compat, fails⟩ := negative i neg (fun a _ => j a)
       have eq : k = j := funext fun a => compat a (grand a)
       exact eq ▸ fails
     · exact blocks i ⟨neg, ref⟩
+
+/-- At every signed profile, all triggered requests can be met at a single
+actual successor. The model may have infinitely many states or legal moves. -/
+theorem matching_successor (M : Model (Fin n) State (Fin p)) (s : State)
+    (root : InputFormula n p) (owner : Fin m → Vector Bool n) (body : Fin m → InputFormula n p)
+    (inside : ∀ i, body i ∈ closure root) (v : Profile n m) :
+    ∃ j : (a : Fin n) → M.Action s a, Matching owner body (stateType M s root)
+      (stateType M (M.next s j) root) v := by
+  have hc := stateType_nextCompatible M s root
+  obtain ⟨j, pos, neg⟩ := matching_targets M.toGame s owner
+    (fun i => stateType M s root (.next (owner i) (body i)))
+    (fun i => stateType M s root (.neg (.next (owner i) (body i))))
+    (fun i t => stateType M t root (body i)) (fun i t => ¬ stateType M t root (body i))
+    (fun i => hc.positive _ _) (fun i => hc.negative _ _) v
+  exact ⟨j, pos, fun i h vote =>
+    (opposite_label (stateType_isType M _ root) (inside i)).mpr (neg i h vote)⟩
 
 abbrev Represents (M : Model (Fin n) State (Fin p)) (s : State)
     (root : InputFormula n p) (row : List (InputFormula n p)) :=
