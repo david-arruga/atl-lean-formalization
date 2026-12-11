@@ -321,6 +321,7 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Attractor.Indexed.solve_work
 #print axioms ATL.FiniteCGS.numberedReach_work
 
+#print axioms ATL.InputFormula.exists_input
 #print axioms ATL.InputFormula.decode_encode
 #print axioms ATL.InputFormula.check_correct
 #print axioms ATL.InputFormula.finiteSatisfiable_iff

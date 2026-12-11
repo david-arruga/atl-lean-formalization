@@ -48,6 +48,21 @@ def encode : (f : Formula (Fin k) (Fin p)) → f.CoalitionDecisions → InputFor
 @[simp] theorem decode_encode (f : Formula (Fin k) (Fin p)) (d : f.CoalitionDecisions) :
     (encode f d).decode = f := by
   induction f <;> simp_all [encode, decode]
+  case neg _ ih => exact ih d
+
+/-- The semantic grammar may use arbitrary predicates. Classically every such
+formula over a finite signature has an explicit representative. -/
+theorem exists_input (f : Formula (Fin k) (Fin p)) : ∃ t : InputFormula k p, t.decode = f := by
+  classical
+  suffices d : Nonempty f.CoalitionDecisions by
+    obtain ⟨choices⟩ := d
+    exact ⟨encode f choices, decode_encode f choices⟩
+  induction f with
+  | atom => exact ⟨()⟩
+  | neg _ ih => exact ih
+  | disj _ _ ih jh => exact ⟨Classical.choice ih, Classical.choice jh⟩
+  | next _ _ ih | always _ _ ih => exact ⟨fun _ => inferInstance, Classical.choice ih⟩
+  | until _ _ _ ih jh => exact ⟨fun _ => inferInstance, Classical.choice ih, Classical.choice jh⟩
 
 def decisions : (f : InputFormula k p) → f.decode.CoalitionDecisions
   | .atom _ => ()
