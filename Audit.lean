@@ -325,3 +325,6 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.InputFormula.decode_encode
 #print axioms ATL.InputFormula.check_correct
 #print axioms ATL.InputFormula.finiteSatisfiable_iff
+#print axioms ATL.Candidate.represents
+#print axioms ATL.Candidate.accepts_iff
+#print axioms ATL.Candidate.finiteSatisfiable_iff

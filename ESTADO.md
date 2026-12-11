@@ -4,7 +4,9 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Give finite candidate models an explicit data representation and prove that every finite satisfiability witness can be represented. Termination of a search that decides negative instances remains open.
+**Next mathematical checkpoint.** Enumerate finite candidates fairly or by explicit size bounds, and prove that every satisfiable input eventually yields an accepted witness. A terminating decision for negative instances still requires a separate argument.
+
+[Explicit candidates](ATL/Satisfiability/Candidate.lean) store a root, Boolean labels, action menus and finite transition rows. Every pointed finite CGS admits such a representation with the same states, action indices and transition function. Candidate acceptance characterizes finite satisfiability.
 
 The [finite formula input](ATL/Satisfiability/Input.lean) represents each coalition by a vector of membership bits. Decoding after encoding recovers the original formula. An explicit formula is finitely satisfiable exactly when some pointed finite CGS passes its Boolean candidate check.
 
