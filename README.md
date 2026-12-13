@@ -27,6 +27,8 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Finite satisfiability | [Terminating decision, model and refutation certificates](ATL/Satisfiability/Decision.lean) |
 | Satisfiability by type elimination | [Executable rejection test](ATL/Satisfiability/Elimination.lean) and [truth in the finite scheduled model](ATL/Satisfiability/EliminationTruth.lean) |
+| Agreement of the two decisions | [Finite table criterion, Boolean polarity and independently checked refutations](ATL/Satisfiability/Agreement.lean) |
+| Named and outside players | [Regrouping actions](ATL/Model/BundlePlayers.lean) · [Support and renaming](ATL/Satisfiability/Support.lean) · [General satisfiability](ATL/Satisfiability/General.lean) · [Separation](ATL/Examples/PlayerSupport.lean) |
 | Executable model checking for finite ATL | [`FiniteCGS.check_correct` for all six constructors](ATL/Model/FiniteCheck.lean) |
 | Evaluation by regions | [Correctness for nested formulas and the q-round bound on q states](ATL/Model/FiniteRegions.lean) · [AHK Figure 3](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=20) |
 | Perfect-recall and positional strategies | [Equality of truth sets for all ATL formulas on finite states](ATL/Model/Positional.lean) · [Nested X and G example](ATL/Examples/MatchingBits.lean) |
@@ -56,6 +58,23 @@ open ATL.Examples.MatchingBits
 #eval permanentMatchAnswers (fun _ => True)       -- [true, true, false, false, true]
 #eval permanentMatchAnswers (fun a => a = 0)      -- [false, true, false, false, true]
 ```
+
+## Which players can the model use?
+
+Consider a player who cannot force p at the next state and cannot force its negation either. This is impossible if that player chooses the entire action profile. An outsider who controls the next bit makes it possible. The [example](ATL/Examples/PlayerSupport.lean) proves both statements.
+
+```lean
+import ATL
+open ATL
+#eval
+  let p : InputFormula 1 1 := .atom 0
+  let yes := InputFormula.next #v[true] p
+  let no := InputFormula.next #v[true] (.neg p)
+  let f := InputFormula.neg (.disj yes no)
+  (!TypeElimination.rejects f, f.checkGeneral)  -- (false, true)
+```
+
+The first answer uses exactly the supplied player set. The second allows extra players. [Agreement and player support](docs/player-support.md) explains why one fresh player suffices and how a zero-width namespace differs from a zero-player game.
 
 ## Foundations and derived operators
 

@@ -2,11 +2,13 @@
 
 [Roadmap](../ROADMAP.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Scope](../SCOPE.md)
 
-These are proposed theorem statements and encoding choices. The existing typed semantics remains the specification. None of the proposed word decoders, machine bounds or new public declarations is claimed as a Lean result here.
+The agreement and support statements below are verified for typed inputs. See [the implementation](player-support.md). Word decoders and machine bounds remain proposals.
 
 ## The first change to verify
 
-Add a small agreement module importing [Decision](../ATL/Satisfiability/Decision.lean) and [EliminationTruth](../ATL/Satisfiability/EliminationTruth.lean), then export it from [ATL](../ATL.lean). Keep the two implementations independent below the new module. The [audited diagnostic](audit-2026-12-13.md#signature-agreement-and-counterexample) supplies checked prototypes. The public result needs the following statements, with the original Boolean polarities.
+**Completed.** The stronger statement also characterizes finite table satisfiability at zero players.
+
+[Agreement](../ATL/Satisfiability/Agreement.lean) imports Decision and EliminationTruth. [ATL](../ATL.lean) exports it. The [audited diagnostic](audit-2026-12-13.md#signature-agreement-and-counterexample) supplies checked prototypes. The library proves the following statements, with the original Boolean polarities.
 
 | Parameters | Statement |
 |---|---|
@@ -16,7 +18,7 @@ Add a small agreement module importing [Decision](../ATL/Satisfiability/Decision
 
 The first direction uses [accepts_iff_satisfiable](../ATL/Satisfiability/EliminationTruth.lean#L58) followed by [finiteSatisfiable_of_satisfies](../ATL/Completeness/FiniteModel.lean#L43). For the converse use the table's own model. The second row then follows from [check_correct](../ATL/Satisfiability/Decision.lean#L68). A well-formed formula in the six-constructor grammar contains a leaf. Recursing down the first operand where necessary extracts an atom, so the public statement in the first row need not take a separate base argument. The checker still has an explicit base parameter. A language with primitive constants would need a different argument.
 
-**Acceptance test.** Check the public statements via an import of ATL alone. Include a satisfiable atom, an unsatisfiable conjunction, a nested strategic example and the zero-player boundary. Confirm that neither elimination nor the finite model theorem imports the new agreement module. Replay the expanded module set, inspect the new declarations and update [Audit.lean](../Audit.lean). Do not use the unbounded search as the runtime witness for elimination.
+**Regression checks.** [Audit.lean](../Audit.lean) exercises a satisfiable atom, an unsatisfiable conjunction, nested strategic X, the zero-player boundary, the separating formula and the empty namespace. The two decision procedures remain independent below Agreement. The runtime of certificate search is irrelevant to the elimination bound.
 
 ## Signature and invalid-input policy
 
@@ -35,7 +37,7 @@ For a fixed player signature, enforce its prescribed player count. The atom voca
 
 **Separating cases.** With only a, the conjunction ¬⟨⟨{a}⟩⟩X p ∧ ¬⟨⟨{a}⟩⟩X ¬p is impossible. An extra player can control the next value of p. With no player mentioned, p has a one-player model but no positive tight carrier. These tests are independent of whether the empty coalition itself is allowed. Compare [WLWW06 §3 and GS09 §2.4](../SCOPE.md#agent-conventions-for-satisfiability).
 
-For a signature extension, preservation on an existing game with dummy moves, compression of a witnessing model by bundling outsiders, and equisatisfiability of the word translations are separate obligations. Prove matching of predecessor sets for all occurring coalitions before structural induction. A proof for the grand coalition of a fixed model cannot be used after unnamed players have been introduced.
+For a signature extension, preservation on an existing game with dummy moves, compression of a witnessing model by bundling outsiders, and equisatisfiability of the word translations are separate obligations. [The grouping proof](../ATL/Model/BundlePlayers.lean) establishes matching predecessor sets and equality of outcomes. Only the latter is needed in the structural induction. A proof for the grand coalition of a fixed model cannot be used after unnamed players have been introduced.
 
 ## A reproducible encoding proposal
 

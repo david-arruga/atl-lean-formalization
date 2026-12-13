@@ -4,9 +4,9 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 49 proved entries, five definitions, nine partial results and seven open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The synthesis changes no Lean proof status.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 51 proved entries, five definitions, eleven partial results and three open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
-The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) remains the build and axiom baseline for the unchanged Lean sources.
+The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
 | Family | Definitions | Proved | Partial | Open | Total |
 |---|---:|---:|---:|---:|---:|
@@ -16,10 +16,18 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 4 | 3 | 6 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 9 | 7 | 15 | 31 |
-| **Total** | 5 | 62 | 17 | 34 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
+| **Total** | 5 | 64 | 19 | 30 | 118 |
 
-The catalogue links to 147 distinct Lean declarations. The fourth review added seven entries to isolate two representation obligations, one model-checking reduction and four satisfiability obligations. The 62 proved entries are unchanged. The inventory includes alternative proofs and tests of boundary cases. Its row counts do not measure a percentage of the project completed.
+The catalogue links to 168 distinct Lean declarations. SAT-015 and SAT-016 are now proved for the stated CGS conventions. SAT-017 and SAT-018 have semantic reduction results and remain partial. Neither complexity classification follows from the current code. The counts include alternative proofs and tests of boundary cases. They do not measure a percentage of the project completed.
+
+## Agreement and support checkpoint
+
+[Agreement and player support](docs/player-support.md) traces the formal statements, the zero-player boundary, the separating game and the executable general decision. The decision procedures agree on all positive signatures. Grouping outside moves preserves the entire state-path objective for coalitions of whole groups.
+
+At [cee3373](https://github.com/david-arruga/atl-lean-formalization/tree/cee3373f430f4b48aaaead7e302eb6465a5b5cdf), Lean 4.33.1 completed a clean build of 112 jobs. The 13 linter warnings were in ten unchanged files. All 382 distinct axiom queries and four type queries in Audit.lean succeeded. Kernel replay covered exactly 110 modules, including the import root and seven examples. The full environment scan found 4,284 constants in the 109 modules below the root, including private and generated declarations. None was an axiom declaration. Every dependency list was a subset of `propext`, `Classical.choice` and `Quot.sound`.
+
+Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this revision. For the [whole environment scan](docs/audit-2026-12-13.md#whole-environment-scan), add `import ATL.Examples.PlayerSupport` to the historical import list. The [README example](README.md#which-players-can-the-model-use) returned `(false, true)` with only the public import.
 
 ## Findings from the fourth pass
 
@@ -44,6 +52,6 @@ The catalogue links to 147 distinct Lean declarations. The fourth review added s
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin [agreement](ROADMAP.md#first-lean-checkpoint). Keep the signature boundary test and verify through the public import. Follow with support transport and the strategic duals. Resume cost proofs under the [dependency map](ROADMAP.md#dependency-map).
+On the next manual instruction, begin [co-strategies](docs/co-strategies.md) with FP-012. Compare the successors of state-valued responses and completion-valued responses under the same proposal. Use this correspondence for the dual fixed points in FP-007 and FP-008. Keep the distinction between dependent and uniform responses explicit. See the [dependency map](ROADMAP.md#dependency-map).
 
-Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending. These issues do not block the agreement proof.
+Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

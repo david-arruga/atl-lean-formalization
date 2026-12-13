@@ -4,7 +4,7 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Current checkpoint.** The [synthesis](PROGRESS.md) and [dependency map](ROADMAP.md) cover the four reviews. The [audit](docs/audit-2026-12-13.md) at `1ee2d6e` remains the verification baseline. No Lean file or dependency changed in the synthesis. On the next manual instruction, begin the [agreement module](ROADMAP.md#first-lean-checkpoint) with the [public statements and tests](docs/implementation-contracts.md#the-first-change-to-verify). The cost and reduction plans remain unproved.
+**Current checkpoint.** [Agreement and player support](docs/player-support.md) covers the public decision bridge, SAT-015, SAT-016 and the typed general satisfiability decision. See [verification and counts](PROGRESS.md#agreement-and-support-checkpoint). On the next manual instruction, begin [FP-012](docs/co-strategies.md) and then FP-007 and FP-008. The [roadmap](ROADMAP.md) keeps the encoded complexity obligations separate.
 
 [Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 
@@ -58,7 +58,7 @@ For a numbered graph with V vertices and E edge occurrences, `solve_work` proves
 
 The [indexed worklist](ATL/Game/IndexedWorklist.lean) uses counters for both existential and universal vertices. Each expansion updates counters and queues incoming occurrences in one traversal. The expansion trace is duplicate-free, and the final marks agree with the reference attractor. The [numbered move arena](ATL/Model/NumberedArena.lean) assigns finite identifiers to original states and pending proposals and transports the computed answer to strategic reachability in the concurrent game. The overall running-time theorem remains open.
 
-**Translation progress.** The README introduction, overview table, runnable example instructions, and [finite evaluator cost note](docs/semantica/coste-evaluador.md) are in English. The remaining README sections, earlier checkpoint entries, and other Spanish notes will be translated in subsequent blocks.
+**Translation progress.** The README and the new documentation are in English. Earlier Spanish notes and historical checkpoint entries remain to be translated.
 
 Sobre vértices `Fin n`, los [índices y contadores](ATL/Game/AttractorCounters.lean) conservan la multiplicidad de la lista de aristas de entrada. Tras cualquier secuencia de marcas, el contador de cada origen es el número de aristas salientes cuyo destino sigue sin marcar. Una marca repetida deja intacto el estado. `universal_eligible` enlaza el test de cero con la regla universal de la implementación de referencia. The [worklist proof](ATL/Game/IndexedWorklist.lean) bounds propagation events. Total running time still requires a representation cost model.
 

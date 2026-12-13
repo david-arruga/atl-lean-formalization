@@ -2,19 +2,17 @@
 
 [Mission](MISSION.md) · [Scope](SCOPE.md) · [Catalogue of statements and evidence](THEOREM_CATALOGUE.md) · [Review status](PROGRESS.md)
 
-The four literature reviews support keeping the original grammar, history-based strategic semantics, finite tables, fixed-point theorems and completeness proof. The first missing public result connects two already verified decision procedures. The largest remaining obligations concern exact signatures, representations and machine costs. None of the four reviews establishes a need to rebuild the semantic core.
+The four literature reviews support keeping the original grammar, history-based strategic semantics, finite tables, fixed-point theorems and completeness proof. The first public bridge now connects the two verified decision procedures. The largest remaining obligations concern exact signatures, representations and machine costs. None of the four reviews establishes a need to rebuild the semantic core.
 
 This is a proposed order for the next proofs. The catalogue records what has actually been proved. A proof of one formulation can close a second entry only through a checked implication with the right hypotheses.
 
 ## First Lean checkpoint
 
-Add `ATL/Satisfiability/Agreement.lean`. For positive k, show that elimination accepts exactly the formulas having a finite table witness. Then show that `Satisfiability.check` returns true exactly when `rejects` returns false. Use the existing finite model theorem, extract a base atom from the syntax where needed, and keep the zero-player counterexample. Both algorithms remain independently usable.
-
-The [audit diagnostic](docs/audit-2026-12-13.md#signature-agreement-and-counterexample) used a supplied base atom. The [public contract and tests](docs/implementation-contracts.md#the-first-change-to-verify) specify the stronger interface, examples, imports and axiom checks. Export the result through `ATL.lean` and update `Audit.lean`. Agreement gives a correctness bridge for the upper bound. It gives no running time.
+[Agreement](ATL/Satisfiability/Agreement.lean) connects finite satisfiability to elimination for all signatures, including the zero-player exception. The [agreement and support note](docs/player-support.md) explains the Boolean polarity, the construction for outside players and the verified general decision. [Audit.lean](Audit.lean) checks these results and examples. Runtime bounds are separate.
 
 ## Proof order and acceptance criteria
 
-1. **Agreement and support.** After the first checkpoint, prove preservation under renaming and dummy players, then bundle unnamed players into one outside player. Prove the reverse satisfiability implications as well. Test the [empty support and positive signature cases](docs/implementation-contracts.md#signature-and-invalid-input-policy) before comparing the four decision languages.
+1. **Agreement and support.** The semantic results are verified, including arbitrary strict extensions and empty support. The typed general decision uses one extra mask position. Computing a compact enumeration for tight inputs and proving costs on words remain part of the encoding work.
 2. **Strategic duals.** Relate state responses and completing moves by their successors. Derive the dual fixed points and co-strategy statements for failed G and U. Check the order of quantifiers against simultaneous play. Use finite ranks only under justified hypotheses. See [co-strategies](docs/co-strategies.md).
 3. **Common inputs and machines.** Fix the [binary formats](docs/implementation-contracts.md#a-reproducible-encoding-proposal), including malformed words. Prove parser and writer laws, resource accounting, reduction composition and complement closure. Keep [machine definitions](docs/machine-choice.md#common-machine-interface) independent of ATL. Pin assumptions before writing either half of a completeness proof.
 4. **Upper bounds.** For explicit model checking, prove polynomial time on words and independently the [indexed whole-region bound](docs/model-checking-plan.md), including preprocessing and every formula occurrence. For satisfiability, implement and charge [type elimination](docs/satisfiability-upper-bounds.md) on words. Include table construction, storage access, matching, all rounds and termination. Count every cost even if a different argument replaces SAT-029.
@@ -26,13 +24,13 @@ The [audit diagnostic](docs/audit-2026-12-13.md#signature-agreement-and-countere
 
 | Role | Definitions | Proved | Partial | Open | Total |
 |---|---:|---:|---:|---:|---:|
-| Core | 5 | 49 | 9 | 7 | 70 |
+| Core | 5 | 51 | 11 | 3 | 70 |
 | Route | 0 | 10 | 2 | 4 | 16 |
 | Comparison | 0 | 0 | 6 | 21 | 27 |
 | Test | 0 | 3 | 0 | 2 | 5 |
-| Total | 5 | 62 | 17 | 34 | 118 |
+| Total | 5 | 64 | 19 | 30 | 118 |
 
-- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The 16 partial or open entries are FP-007, FP-008, FP-012, MC-005–008, SAT-009, SAT-011, SAT-013–018 and SAT-024.
+- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The 14 partial or open entries are FP-007, FP-008, FP-012, MC-005–008, SAT-009, SAT-011, SAT-013–014, SAT-017–018 and SAT-024.
 - **Route** identifies intermediate results and alternative proofs. The proposed proofs use the arena, elimination and CTL transfer groups. Within these groups SAT-025 needs a writer, SAT-010 supplies an existing special case and SAT-029 is a useful estimate. A direct proof from a machine does not settle a theorem about a different reduction source.
 - **Comparison** marks independent results, variants and extensions. They remain visible even when the original-language proofs do not need them. For example, [abstract validity](docs/implementation-contracts.md#abstract-validity-and-source-safeguards) and exact representation have different hypotheses.
 - **Test** marks mathematical counterexamples. Retain them as checks on changes to definitions or hypotheses.
@@ -54,8 +52,8 @@ Read each row after the groups in its third column. These are grouped planning d
 | Certificates | Core | Calculus, Evaluation | SAT-001–002 | Typed masks, decision with evidence and checked refutations |
 | Arena | Route | Regions | MC-002–004 | Two-stage arena, counters and objective bounds |
 | Elimination | Route | Regions | SAT-003–008, SAT-029 | Type elimination, semantic correctness and matching budgets |
-| Agreement | Interface | Certificates, Elimination | — | Export the positive-player bridge and both answers, including their polarity |
-| Support | Core | Regions | SAT-015–016 | Renaming, dummy players, outsider product and support |
+| Agreement | Interface | Certificates, Elimination | — | Verified positive-player bridge and equality with the correct polarity |
+| Support | Core | Regions, Calculus | SAT-015–016 | Renaming, dummy players, outsider product and support |
 | Encoding | Interface | Foundation | — | Total word decoders, validity of instances and round trips |
 | Machines | Interface | — | — | Deterministic time, log-space writers and reductions on binary words |
 | Cell values | Interface | Machines | — | Local deterministic computation and the ranked cell lemma |
