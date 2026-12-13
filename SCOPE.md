@@ -33,7 +33,7 @@ Let supp(φ) be the players occurring in coalition annotations. A bit position i
 | Tight | Exactly the support | [WLWW06 §3(iii)](BIBLIOGRAPHY.md#wlww06) and [GS09 Def. 2.22](BIBLIOGRAPHY.md#gs09) |
 | Loose, in the terminology following GS09 Cor. 2.25 | The support plus one fresh agent | [GS09 §2.4](BIBLIOGRAPHY.md#gs09) |
 
-**Boundary case.** If the support is empty, the tight carrier conflicts with the positive-player requirement. Specify the admissible inputs or an explicit convention before stating the tight theorem. The generic zero-agent semantics and the absence of a zero-agent FiniteCGS are distinguished in the [checked diagnostic](docs/audit-2026-12-13.md#signature-agreement-and-counterexample).
+**Boundary case.** If the support is empty, the tight carrier conflicts with the positive-player requirement. The [proposed word languages](docs/implementation-contracts.md#signature-and-invalid-input-policy) reject empty support for positive tight instances and use one fresh player for general instances with empty support. The empty coalition remains legal for every positive carrier. The generic zero-agent semantics and the absence of a zero-agent FiniteCGS are distinguished in the [checked diagnostic](docs/audit-2026-12-13.md#signature-agreement-and-counterexample).
 
 With nonempty support, the formula ¬⟨⟨{a}⟩⟩X p ∧ ¬⟨⟨{a}⟩⟩X ¬p separates two conventions. With a as sole agent, choosing a full profile forces one of the two outcomes. With an extra agent who controls the truth of p at the next state, a can force neither. The example is from [GS09 §2.4](BIBLIOGRAPHY.md#gs09).
 

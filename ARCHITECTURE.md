@@ -1,6 +1,6 @@
 # Architecture notes from the literature review
 
-These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The proposed constructions below are mathematical arguments awaiting formalization. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
+These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The [roadmap](ROADMAP.md) orders the proofs. The proposed constructions below are mathematical arguments awaiting formalization. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
 
 ## Representation and signature checks
 
@@ -63,10 +63,12 @@ Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease
 
 ## Encoding and execution
 
-**MC-004–013.** The sequential search issue and missing all-states evaluator are documented in the [source audit](docs/audit-2026-12-13.md#findings). For hardness use the [layered alternating graph](docs/reduction-sources.md#fixed-formula-model-checking) with no universal sinks. This avoids dependence on the different conventions in I81 and GHR95. The final game has two players and a fixed eventuality. Log-space output remains a formal obligation.
+**MC-004–013.** The sequential search issue and missing all-states evaluator are documented in the [source audit](docs/audit-2026-12-13.md#findings). The [indexed design](docs/model-checking-plan.md) charges setup and computes every truth region once. The [direct reduction](docs/machine-choice.md#polynomial-time-to-explicit-model-checking) produces a two-player game with a fixed eventuality. The [layered alternating graph](docs/reduction-sources.md#fixed-formula-model-checking) remains an alternative. Both require a log-space writer.
 
-**SAT-009–018, SAT-025, SAT-028–031.** See [the upper-bound comparison](docs/satisfiability-upper-bounds.md) for the automaton, the matching-call estimate and the remaining machine costs. The exponential upper-bound branch is type elimination. Its shared witness tables and counts are relevant to the cost proof. The certificate-producing search is a separate correctness witness. For hardness use [MMTV08 and M11](docs/reduction-sources.md#finite-serial-ctl-satisfiability) with the all-branch termination assumption from CKS81. The [four signature cases](docs/reduction-sources.md#one-translation-for-four-signature-conventions) use only the empty coalition apart from a valid support conjunct where needed. The growing atom vocabulary leaves SAT-022 separate. [SAT-027](docs/fragment-reductions.md#one-letter-for-the-hardness-reduction) gives a candidate preprocessing step to close this gap.
+**SAT-009–018, SAT-025, SAT-028–031.** See [the upper-bound comparison](docs/satisfiability-upper-bounds.md) for the automaton, the matching-call estimate and the remaining machine costs. The exponential upper-bound branch is type elimination. Its shared witness tables and counts are relevant to the cost proof. The certificate-producing search is a separate correctness witness. For hardness, the [local computation construction](docs/machine-choice.md#exponential-time-to-finite-serial-satisfiability) targets the same serial fragment as the [alternative based on MMTV08 and M11](docs/reduction-sources.md#finite-serial-ctl-satisfiability). The latter needs the all-branch termination assumption from CKS81. The [four signature cases](docs/reduction-sources.md#one-translation-for-four-signature-conventions) use only the empty coalition apart from a valid support conjunct where needed. The growing atom vocabulary leaves SAT-022 separate. [SAT-027](docs/fragment-reductions.md#one-letter-for-the-hardness-reduction) gives a candidate preprocessing step to close this gap.
 
 ## Machine interfaces
+
+Use the [proposed word formats](docs/implementation-contracts.md#a-reproducible-encoding-proposal) for both directions of the classifications. The [working choice](docs/machine-choice.md) shares a single tape simulation and cell lemma between the two reductions. The two writers have different resource constraints.
 
 The [theorem-level comparison](docs/machine-reductions.md) identifies a candidate shared circuit source. For MC-013 the address width must be logarithmic and the table must be streamed within logarithmic work space. For SAT-031 a verified polynomial-time compiler for the compact description would still need a separate formula writer. This alternative keeps the deterministic lower-bound route distinct from CKS81. Neither route changes the semantic core.

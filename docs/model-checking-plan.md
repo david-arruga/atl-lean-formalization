@@ -1,0 +1,61 @@
+# Explicit model checking from input to truth region
+
+[Roadmap](../ROADMAP.md) · [MC-001–013](../THEOREM_CATALOGUE.md#model-checking) · [Encoding proposal](implementation-contracts.md#a-reproducible-encoding-proposal)
+
+This is the proof plan for [AHK02 §2.1 and Thm. 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24). It covers setup, one shared result per strategic occurrence and the full formula traversal. The indexed layout, cost proof and composition are pending. The [existing audit](audit-2026-12-13.md#findings) explains why current solver event counts alone cannot close MC-005.
+
+## Two statements to prove independently
+
+**MC-006.** On finite binary inputs, the language of valid explicit pointed games and formulas true at their designated states belongs to P. A sufficient implementation uses the [q-round reference semantics](../ATL/Model/FiniteCheck.lean) with actual stored truth vectors. For each of q states enumerate the local coalition and outside choices. The products multiply to the number of full profiles at that state. One simultaneous predecessor round therefore examines at most m completions over the entire game. At most q rounds per G or U and one per X suffice. The number of iterations is polynomial in the encoded size. Each scan, tuple update, table read, mask test and equality check still needs a polynomial simulation on the chosen word machine. Bound storage of the regions, validate input before allocating any table and reject malformed words. This proof can tolerate sequential scans.
+
+**MC-005.** Evaluate the entire truth region in $O(m\ell)$ indexed operations under specified access assumptions. Here m counts profile entries with multiplicity and ℓ counts nodes in the original syntax tree. Seriality gives $1\le q\le m$ for a pointed game. Begin with a fixed proposition alphabet and fixed player set for the dense table implementation. For a varying player set, expose the setup cost of reading a dense menu directory and masks. The construction below also targets $O(m\ell)$ on a prepared table for variable k, given direct indexed access to mask entries and only nontrivial local menus. No bound on a dense bit string is inferred from this access model.
+
+## Number each proposal without searching
+
+For state s let $r_i$ be the positive number of moves of player i. Let $D_s=\prod_i r_i$ and $P_s=\prod_{i\in A} r_i$. There are $D_s$ entries at s, and $P_s$ different proposals for the current coalition A. Assign the original states indices 0 through q−1. For a full profile x, assign its projected proposal the index
+
+$$
+q+\sum_{t<s}P_t+\sum_{i\in A} x_i\,\prod_{j>i,\ j\in A} r_j .
+$$
+
+Local indices start at zero. An empty product is one. For the empty coalition the rank is zero and there is exactly one proposal per state. For the grand coalition the rank is the lexicographic row number. A menu of size one has no effect on a rank.
+
+Prove the local ranking bijective by mixed-radix division. Then each full profile belongs to exactly one proposal, all proposals occur, and two profiles share a rank at the same state exactly when they agree on the coalition. Each proposal occurs $D_s/P_s$ times. The total vertex count is $q+\sum_sP_s\le 2m$. This avoids the sequential [eraseDups and idxOf](../ATL/Model/NumberedArena.lean#L11) in the reference numbering. Different numberings need an explicit relabelling theorem.
+
+### Variable player count
+
+Read the dense menu directory once and retain each nontrivial pair (player index, radix) in order, together with the starting offset of the state's transition table. At state s there are at most $\log_2 D_s$ such pairs, including zero pairs when $D_s=1$. Their total is at most m. Compute proposal strides by a reverse pass with the current indexed mask. Nonmembers have stride zero. Record the offsets with a prefix sum.
+
+Stream the full rows in the order of [jointProfiles](../ATL/Model/FinitePredecessor.lean#L101), last digit fastest. Maintain the projected rank. Adding one to a digit adds its stride. Resetting it to zero subtracts its old contribution. Skip radix-one digits. Counting a final carry back to zero, the number of digit changes is bounded by
+
+$$
+D_s+D_s/2+D_s/4+\cdots < 2D_s
+$$
+
+because every active radix is at least two. The actual row loop also pays one visit per profile, including when there are no active digits. The [finite check](synthesis-checks.md#proposal-numbering) compares these ranks to direct tuple projection.
+
+## Charge each operation
+
+Use word indices large enough for counts, offsets and storage addresses, including the formula and masks. Assume constant-time indexed reads, writes, tests and arithmetic on in-range words. Products for strides and offsets can be precomputed once per active coordinate. The proof must track the maximum intermediate value, or use checked arithmetic. In-place updates need a costed implementation or a refinement theorem. The mathematical semantics of a Lean vector update does not supply that bound.
+
+| Step | Work in indexed operations | Correctness obligation |
+|---|---|---|
+| Dense input preparation | $O(qk+qp+m+\ell+kt)$ for k players, p atoms and t strategic occurrences | Read each menu, label, profile output, constructor and explicit mask. Prepare active menus and region addresses once. |
+| Atomic and Boolean nodes | $O(q)$ per node | Tabulate truth directly, negate or combine existing child regions. |
+| Strategic X | $O(m)$ per occurrence | For each proposal conjoin the truth bits of all completions. Disjoin the proposal results per original state. Compare with [cpreBool_correct](../ATL/Model/FinitePredecessor.lean). |
+| Arena for G or U | $O(m)$ per occurrence | Produce one original-to-proposal edge and one proposal-to-successor edge per full profile. Preserve all repetitions. Prove agreement with [arenaEdgeList](../ATL/Model/FiniteMoveArena.lean#L43) up to renumbering and ordering. |
+| Incoming rows and degrees | $O(m)$ per arena | Initialize at most 2m vertices. Count degrees, form prefix offsets and fill arrays in bounded passes over 2m edge occurrences. Match [build_counts](../ATL/Game/AttractorCounters.lean#L41). |
+| Solve and project | $O(m)$ per arena | Initialize queue and counters, propagate at most 2m incoming visits and perform at most 4m pops, then read the q original-state marks once. |
+| Formula traversal | $O(\ell)$ scheduling plus the above work | Process children before parents. Materialize each node once, including nested strategic operands. Return the root vector. |
+
+Thus the combined target on dense **word** tables is $O(qk+qp+kt+m\ell)$, which specializes to $O(m\ell)$ for fixed k and p. With a fixed alphabet and a prepared sparse menu directory, the main pass costs $O(m\ell)$ even for variable k given addressable masks. With one state, a single profile and many forced players, reading a dense menu alone costs k. State which version is proved. A theorem for the main pass must keep its input assumptions visible.
+
+### Objective-specific checks
+
+- **G.** Only unsafe original states are targets in the responder's attractor. Original nodes require all outgoing occurrences, pending nodes require some. Complement the resulting marks on original states. The responder observes the proposed move in the arena. This does not imply a uniform strategy for the complementary coalition in the simultaneous game.
+- **U.** Use [stopOutside](../ATL/Model/NumberedUntil.lean#L8) while streaming the transition table. Replace the successor by the source where the guard fails and leave menu counts unchanged. Targets are still tested on all original nodes, including a target where the guard is false at time zero. Original nodes require some outgoing occurrence, pending nodes require all.
+- **Both.** The current [solve_spec and solve_work](../ATL/Game/IndexedWorklist.lean#L95) separate semantic correctness and queue balance. The indexed replacement may choose another visitation order. Prove the same least attractor and the same bounds for that order, or reproduce the existing lists. Do not equate exact event traces across order changes. A point query must read a stored region, never repeat the solve.
+
+### Exit tests
+
+Use a chain with one profile per state, mixed singleton and nontrivial menus, the empty and grand coalitions, repeated target states, a guard false at an immediate goal, an all-unsafe loop and the simultaneous matching game. Compare **every** original-state entry with the reference evaluator. Record construction costs separately from solver counts. The final theorem must quantify over formulas and games, state the access model and cover output extraction. The independent [fixed-query reduction](machine-choice.md#polynomial-time-to-explicit-model-checking) supplies hardness for the bit-language theorem.

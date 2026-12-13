@@ -2,7 +2,9 @@
 
 13 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
-## Fourth inventory
+## Consolidated inventory
+
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 49 proved entries, five definitions, nine partial results and seven open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The synthesis changes no Lean proof status.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) remains the build and axiom baseline for the unchanged Lean sources.
 
@@ -17,7 +19,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 9 | 7 | 15 | 31 |
 | **Total** | 5 | 62 | 17 | 34 | 118 |
 
-The catalogue links to 147 distinct Lean declarations. Seven new entries isolate two representation obligations, one model-checking reduction and four satisfiability obligations. The 62 proved entries are unchanged. The inventory includes alternative proofs and tests of boundary cases. Its row counts do not measure a percentage of the project completed.
+The catalogue links to 147 distinct Lean declarations. The fourth review added seven entries to isolate two representation obligations, one model-checking reduction and four satisfiability obligations. The 62 proved entries are unchanged. The inventory includes alternative proofs and tests of boundary cases. Its row counts do not measure a percentage of the project completed.
 
 ## Findings from the fourth pass
 
@@ -33,10 +35,15 @@ The catalogue links to 147 distinct Lean declarations. Seven new entries isolate
 - Keep the [restricted fragment arguments](docs/fragment-reductions.md) separate from the main upper bounds. The single-variable hardness route does not require the full block translation.
 - Continue to separate semantic correctness, event counts, cost on words and the fine O(mℓ) implementation target. The complexity libraries remain external candidates. No change of Lean toolchain or dependencies has been made.
 
-## Next literature pass
+## Decisions after the four reviews
 
-1. Consolidate the four reviews into a dependency order for formal work. Identify the minimum set of statements needed for the original language, independent literature comparisons and optional alternative proofs. Keep alternative routes out of the count of mandatory milestones.
-2. Recheck the highest-risk transfers before coding. Prioritize the exact semantics of abstract validity, the scope of the existing finite-table bridge and how invalid input and empty support are handled at the interface. Check that the proof plan for explicit model checking charges arena construction and formula evaluation.
-3. Compare the external circuit path with a self-contained construction on the same machine interface, including transitive axioms, version compatibility and licensing. Access to the original FOCS text and the cited Coq archive remains unresolved. Neither item is evidence against the current CGS formalization.
+- The [agreement contract](docs/implementation-contracts.md) specializes the generic semantics to positive signatures and records the zero-player exception. The proposed word languages separate invalid input from semantic rejection. Empty support has different consequences for tight and general satisfiability.
+- The [model-checking plan](docs/model-checking-plan.md) charges table preparation, proposal numbering, arena construction, worklists and complete formula evaluation. An indexed operation bound and polynomial membership on binary words need separate proofs.
+- The [machine comparison](docs/machine-choice.md) selects a direct local computation argument for both hardness results. The circuit and alternating-graph approaches remain documented. The external source scan does not establish transitive axiom dependencies. No external code has been incorporated.
+- [Reproducible tests](docs/synthesis-checks.md) compare projected ranks, address updates, cell assertions and bounded tape computations. The [README](README.md) is now in English.
 
-The current phase is literature review. Development of additional Lean proofs and cost procedures is paused.
+## Next Lean checkpoint
+
+On the next manual instruction, begin [agreement](ROADMAP.md#first-lean-checkpoint). Keep the signature boundary test and verify through the public import. Follow with support transport and the strategic duals. Resume cost proofs under the [dependency map](ROADMAP.md#dependency-map).
+
+Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending. These issues do not block the agreement proof.

@@ -1,0 +1,81 @@
+# Complexity foundations after the four reviews
+
+[Roadmap](../ROADMAP.md) · [Earlier candidate libraries](mechanization-review.md) · [Circuit comparison](machine-reductions.md)
+
+**Working decision.** Build a small, independent word-machine interface outside the ATL semantic modules. Use a local computation argument for both hardness results. Keep the external machine-to-circuit solution as a comparison. This selects a proof strategy for planning. No external code was incorporated and no complexity theorem has been added to Lean.
+
+## Dependency and reuse audit
+
+The ATL snapshot [265cbf3](https://github.com/david-arruga/atl-lean-formalization/tree/265cbf33bcfa6c3b0aeaf8f252b9d8f85937de83) uses Lean 4.33.1 with no mathlib dependency. The three projects inspected below target Lean 4.30.0 and the same mathlib revision c5ea00351c28e24afc9f0f84379aa41082b1188f, directly or via the lockfile. A source comparison is possible without changing the environment of any current ATL proof.
+
+The table reports static inspection of project-local imports at the linked commits, including p-complement when imported by classical-complexity. For each row start with the listed modules, follow their local import lines, count each distinct source once and inspect the explicit axiom declarations in those files. Exclude Lean and mathlib sources from these counts. A module can expose a declaration that no selected proof actually uses.
+
+| Roots inspected | Files | Explicit axiom declarations | Interpretation |
+|---|---:|---:|---|
+| [Lax434930](https://github.com/EdouardBonnet/classical-complexity/blob/557e11e3eac8a60b14421d316444ef7878fb6b09/concepts/Lax434930.lean) | 16 | 11 | The aggregate imports include [P_ne_NP](https://github.com/EdouardBonnet/classical-complexity/blob/557e11e3eac8a60b14421d316444ef7878fb6b09/concepts/Lax434930/PVersusNP.lean#L20), explicitly presented as an open question. Never use it as evidence. |
+| [PolynomialTime](https://github.com/EdouardBonnet/classical-complexity/blob/557e11e3eac8a60b14421d316444ef7878fb6b09/concepts/Lax434930/PolynomialTime.lean), [ExponentialTime](https://github.com/EdouardBonnet/classical-complexity/blob/557e11e3eac8a60b14421d316444ef7878fb6b09/concepts/Lax434930/ExponentialTime.lean), [LogarithmicSpace](https://github.com/EdouardBonnet/classical-complexity/blob/557e11e3eac8a60b14421d316444ef7878fb6b09/concepts/Lax434930/LogarithmicSpace.lean) | 7 | 0 | These definitions are useful for comparing the intended classes. Their import paths avoid the conjecture. |
+| [Lax554803Proofs.ModelEquivalence](https://github.com/EdouardBonnet/p-complement/blob/289e82d4351fe8c710add0dcbffd0290f016994e/proofs/Lax554803Proofs/ModelEquivalence.lean) | 17 | 4 | The concepts package contains statements as axioms. The proofs package also exposes a separate direct equality, singleTapeP_eq_P_closed. |
+| [TapeToStack](https://github.com/EdouardBonnet/p-complement/blob/289e82d4351fe8c710add0dcbffd0290f016994e/proofs/Lax554803Proofs/TapeToStack.lean) and [StackToTape](https://github.com/EdouardBonnet/p-complement/blob/289e82d4351fe8c710add0dcbffd0290f016994e/proofs/Lax554803Proofs/StackToTape.lean) | 11 | 0 | These supply the two inclusions used by that direct equality. The authors report a separate [audit](https://github.com/EdouardBonnet/p-complement/blob/289e82d4351fe8c710add0dcbffd0290f016994e/AUDIT.md). |
+| [GroupWL.Complexity](https://github.com/positivesemidefinite/group-wl-exptime/blob/4864ce1a56e99f252af44c1af483718078da702b/formalization/GroupWL/Complexity.lean), [MachineCircuit](https://github.com/positivesemidefinite/group-wl-exptime/blob/4864ce1a56e99f252af44c1af483718078da702b/formalization/GroupWL/MachineCircuit.lean) and [CompilerAssembly](https://github.com/positivesemidefinite/group-wl-exptime/blob/4864ce1a56e99f252af44c1af483718078da702b/formalization/GroupWL/MachinePrograms/CompilerAssembly.lean) | 48 | 0 | The project has its own [transitive axiom check](https://github.com/positivesemidefinite/group-wl-exptime/blob/4864ce1a56e99f252af44c1af483718078da702b/formalization/GroupWL/AllAxioms.lean), imported by [Certificate](https://github.com/positivesemidefinite/group-wl-exptime/blob/4864ce1a56e99f252af44c1af483718078da702b/formalization/Certificate.lean). |
+
+These are overlapping import sets. The inspected files had no literal proof placeholders or native-decision shortcuts in the source scan. This does **not** certify the transitive axiom dependencies of any external declaration. No compatible clean build or kernel replay of these external repositories was performed in this review. A future adapter needs a pinned build, exact type checks, replay and Lean's transitive axiom report for every theorem used. Compare the output with the [existing trust baseline](audit-2026-12-13.md#scope-and-evidence). Do not infer either dependence on a conjecture or freedom from extra axioms from import counts.
+
+**Licensing.** The inspected [p-complement license](https://github.com/EdouardBonnet/p-complement/blob/289e82d4351fe8c710add0dcbffd0290f016994e/LICENSE) and [classical-complexity license](https://github.com/EdouardBonnet/classical-complexity/blob/557e11e3eac8a60b14421d316444ef7878fb6b09/LICENSE) are Apache-2.0. No repository license file was located for the pinned GroupWL snapshot or this ATL snapshot. The [GitHub licensing guide](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository) distinguishes public visibility from a grant of reuse rights. Keep GroupWL as a cited reference. The ATL owner's license choice remains outstanding. This review grants no new rights.
+
+## Common machine interface
+
+Proposed decisions use a deterministic one-tape machine with a finite alphabet, a separate blank, two input symbols, a two-way tape and a finite control. One tick reads a cell, writes a symbol and moves at most one position. One machine and its resource constants are fixed before quantifying over the input. The empty word starts with the head on blank. Accept and reject are absorbing halting controls. Time to first halt remains the decision measure.
+
+- P and EXPTIME are classes of binary languages with total deciders bounded respectively by a polynomial or two raised to a polynomial in word length.
+- For P-hardness use deterministic transducers with a read-only input, a separate write-only output, and logarithmic work space. Use endmarkers on the input, count all work cells visited and allow only forward emission on the output. Require halting on every input. Repeating an internal configuration would cause a loop because output cannot be read. The polynomial bound on internal configurations therefore also bounds the output length. For EXPTIME-hardness use total polynomial-time many-one maps. Prove correctness for all source words.
+- Parsing, serialization, resource bounds, composition of reductions and the connection from a costed implementation to actual machine steps are mathematical obligations. Any alternate model must have the needed simulations with resource bounds. A computable map by itself is insufficient.
+- For the two lower bounds below the original decider can be the machine from the class definition. This avoids an additional assumption about a pre-existing hard source language. It does not remove the need to prove the resources of the reduction writers.
+
+## One local computation lemma
+
+The proof of [CKS81 Thm. 3.4](../BIBLIOGRAPHY.md#cks81) reasons backwards from a claim about a cell at a time. Its representation uses a four-symbol neighborhood. The following project adaptation stores the control on the scanned cell, so a triple suffices. The construction is independent of the external circuit code. It specializes the local-checking idea directly to the two target languages.
+
+Fix a total decider and input of length n. Choose a clock H at least 1, n and the decision bound. Use $H=2^d-1$ and a circular tape of width $W=2^{d+2}$. Start at position zero, place the word at positions 0 through n−1 and fill the rest with blanks. A cell carries a symbol and optionally the current control. On legal configurations exactly one cell carries control.
+
+The middle cell of a triple keeps its symbol unless it is scanned. Its new control comes from a head arriving from the left, staying at the middle or arriving from the right. Halting configurations are frozen. Complete the local rule R arbitrarily on impossible triples. Prove first that one simultaneous update preserves legality and implements one machine tick. During H ticks the head stays in the interval $[-H,H]$, which also contains the input. Reduction modulo W is injective there, with blank space beyond both ends. Induction on time, tracking the head, visited cells and untouched blanks, proves agreement with the two-way tape. This is the required boundary lemma, including on empty input.
+
+Write $V(t,i,a)$ for the assertion that position i at time t has cell value a. At time zero use the explicit initial row. For positive t use the equivalence
+
+$$
+V(t,i,a)\ \longleftrightarrow\
+\bigvee_{R(b_{-1},b_0,b_1)=a}
+\bigwedge_{j=-1}^{1} V(t-1,(i+j)\bmod W,b_j).
+$$
+
+Both directions follow by induction on t. The real triple witnesses the forward implication. Any successful triple agrees with the unique preceding row in all three positions. Thus acceptance is equivalent to some $V(H,i,a)$ carrying an accepting control. A finite truth tree need never be printed by a reduction.
+
+## Polynomial time to explicit model checking
+
+Take an explicit integer polynomial majorant for the given time bound, for example $c(n+2)^r$ with fixed positive integers c and r. For this polynomial time bound choose the smallest d with $2^d$ strictly larger than the maximum of the bound, n and 1. Then d is logarithmic and both H and W are polynomial. The following fixed two-player game realizes the recurrence.
+
+1. An OR root chooses the position and an accepting cell value at time H.
+2. At a positive-time claim, OR chooses a triple yielding its asserted value. A separate AND vertex challenges one of the three predecessor claims. A claim with no available triple goes to Lose.
+3. At time zero send a correct initial claim to Win and a false one to Lose. Both sinks loop. From every positive-time claim, two moves suffice to decrease the time or enter a sink. The AND vertices have exactly three choices.
+4. The player controlling a vertex chooses its outgoing edge. The other player has one move. Mark only Win by p. By induction on t, player 0 can force eventual p at a claim exactly when V holds. Use the same query ⟨⟨{0}⟩⟩F p on every output, expanding F with p as its base atom.
+
+With a fixed machine the alphabet and possible triples are constant. The number of vertices and table entries is $O((H+1)W)$, including root choices. Enumerate blocks by time, position, cell value and a constant-size triple index. Store a constant number of logarithmic counters, rescan the input for a requested initial symbol, recompute offsets or menu sizes as needed, and stream the [explicit format](implementation-contracts.md#a-reproducible-encoding-proposal). Work space and header generation must be proved against the writer. This is the proposed direct proof of MC-007. The [alternating graph proof](reduction-sources.md#fixed-formula-model-checking) and [compact circuit proof](machine-reductions.md#mc-007-via-the-same-semantic-compiler) are independent alternatives.
+
+## Exponential time to finite serial satisfiability
+
+For a time bound $2^{p(n)}$ with a fixed nonnegative integer polynomial majorant in the exponent, use $d=p(n)+n+2$. The width in **bits** is polynomial. The graph itself must stay implicit in the formula. Use d time bits, d+2 position bits, a one-hot cell alphabet, and three tag atoms for the offsets −1, 0 and 1. The source formula uses Boolean connectives, AX and AG, with EX expanded by Boolean duality.
+
+At the root require time H and an accepting cell value, leaving the position free. Under AG require exactly one cell value and the following rules.
+
+- At zero time require the exact initial symbol and head annotation for the current address. Specify each input index and an otherwise-blank clause, with a special head-at-zero case covering empty input. No successor restriction is needed at zero.
+- At positive time require that every successor has time one less. For each tag j require that every successor with that tag has position $i+j$ modulo W. Bit clauses compare a Boolean predicate on the parent with the required bit under AX at the child.
+- For each asserted value a require one disjunction over triples producing a. Inside each disjunct require all three existential children $EX(\mathrm{tag}_j\land\mathrm{value}_{b_j})$. A disjunction with no alternatives means false. All these conditions on predecessors are guarded by positive time.
+
+A decrement flips a bit precisely when all lower bits are zero. An increment uses all lower bits one. Emit each implication for a bit and its negation, with the appropriate tag in the AX consequent. This checks all bits of the same existentially selected child. The offset zero copies the position. The parent chooses **one** triple before checking the three children. Reversing this quantifier order could mix inconsistent triples.
+
+**Forward.** Unfold the true claim into a finite proof tree, with a distinct tagged copy of each required child. Loop at zero-time leaves. This is a finite serial Kripke graph satisfying the formula. **Backward.** In any satisfying model, the time bits strictly decrease at every required positive-time edge. Induct on the decoded time of a reachable state. The leaf clause fixes the initial cell, and every witnessed triple consists of three correct earlier values. Therefore each reachable claim is true and the accepting root proves machine acceptance.
+
+With a fixed machine there are constantly many triple alternatives. Explicit carry and borrow tests take $O(d^2)$ syntax occurrences, and initial-row tests take $O((n+1)(d+2))$. Binary atom identifiers and fixed constructor tags cost a further logarithmic factor. A polynomial-time writer can calculate d, loop over bit positions and input indices and emit the clauses without enumerating time rows, tape positions or models. Connect to [SAT-025](reduction-sources.md#one-translation-for-four-signature-conventions) by empty-coalition X and G, preserving support as specified there.
+
+## Proof boundary
+
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. They do not prove the machine simulation, formula construction, graph reduction or either resource bound. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.

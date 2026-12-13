@@ -1,6 +1,6 @@
 # Bibliography of classical ATL
 
-Fourth literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
+Review synthesis, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
 
 ## Foundations and semantics
 
@@ -86,7 +86,7 @@ N. Immerman. *Number of Quantifiers Is Better Than Number of Tape Cells*. Journa
 
 ### CKS81
 
-A. K. Chandra, D. C. Kozen and L. J. Stockmeyer. *Alternation*. Journal of the ACM 28(1), 114–133, 1981. **Text.** Thms. 2.5–2.6, Thms. 3.3–3.4 and Cor. 3.5–3.6. For constructible space bounds at least logarithmic, the halting normalization bounds every branch. Alternating logarithmic and polynomial space supply the two source classes. [Article](https://doi.org/10.1145/322234.322243) · [Text](https://people.cs.umass.edu/~immerman/cs601/alternation.pdf#page=8)
+A. K. Chandra, D. C. Kozen and L. J. Stockmeyer. *Alternation*. Journal of the ACM 28(1), 114–133, 1981. **Text.** Thms. 2.5–2.6, Thms. 3.3–3.4 and Cor. 3.5–3.6. For constructible space bounds at least logarithmic, the halting normalization bounds every branch. Alternating logarithmic and polynomial space supply the two source classes. The [direct proof plan](docs/machine-choice.md#one-local-computation-lemma) adapts the backward cell test of Thm. 3.4. Annotating a scanned cell with the control reduces the four-symbol neighborhood there to three cells here. [Article](https://doi.org/10.1145/322234.322243) · [Text](https://people.cs.umass.edu/~immerman/cs601/alternation.pdf#page=8)
 
 ### GHR95
 

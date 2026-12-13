@@ -2,7 +2,9 @@
 
 [Earlier software inventory](mechanization-review.md#lean-complexity-libraries-inspected) · [Alternating-machine proofs](reduction-sources.md) · [Finite checks](fourth-review-checks.md)
 
-**Decision after source inspection.** Investigate the explicit one-tape machine and addressed circuits below as a shared proof route for both lower bounds. Use the independent P and EXPTIME definitions as comparison targets. Keep the existing alternating-machine arguments as literature references. The projects inspected use Lean 4.30.0 and the ATL repository pins 4.33.1. No dependency has been added. External declarations below were read at specific commits. They have not been rebuilt, audited for transitive assumptions or imported into ATL.
+**Update after synthesis.** The [working choice](machine-choice.md) uses a direct local argument. The circuit approach below remains an alternative.
+
+**Fourth review.** Investigate the explicit one-tape machine and addressed circuits below as a shared proof route for both lower bounds. Use the independent P and EXPTIME definitions as comparison targets. Keep the existing alternating-machine arguments as literature references. The projects inspected use Lean 4.30.0 and the ATL repository pins 4.33.1. No dependency has been added. External declarations below were read at specific commits. They have not been rebuilt, audited for transitive assumptions or imported into ATL.
 
 ## What is actually defined?
 
