@@ -1,3 +1,7 @@
+import ATL.Satisfiability.General
+import ATL.Satisfiability.Support
+import ATL.Model.BundlePlayers
+import ATL.Satisfiability.Agreement
 import ATL.Satisfiability.MatchingCost
 import ATL.Satisfiability.EliminationTruth
 import ATL.Satisfiability.ScheduledFulfillment

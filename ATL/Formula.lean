@@ -38,5 +38,11 @@ def eventually (p : Atom) (A : Agent → Prop) (φ : Formula Agent Atom) := Form
 
 def everywhere (φ : Formula Agent Atom) := always (fun _ => False) φ
 
+/-- The leftmost atom, available because the original grammar has no nullary
+Boolean constants. It can supply the base atom for the Hilbert calculus. -/
+def baseAtom : Formula Agent Atom → Atom
+  | .atom p => p
+  | .neg f | .next _ f | .always _ f | .disj f _ | .until _ f _ => baseAtom f
+
 end Formula
 end ATL

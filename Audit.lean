@@ -1,3 +1,4 @@
+import ATL.Examples.PlayerSupport
 import ATL.Examples.MergedOutcomes
 import ATL.Examples.Release
 import ATL.Examples.Railway
@@ -400,3 +401,61 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.TypeElimination.MatchingCost.cell_profile_bound
 #print axioms ATL.TypeElimination.MatchingCost.next_spec
 #print axioms ATL.TypeElimination.MatchingCost.table_spec
+
+-- Agreement, regrouping of players and general satisfiability.
+#print axioms ATL.Formula.baseAtom
+#print axioms ATL.TypeElimination.finiteSatisfiable_iff
+#print axioms ATL.TypeElimination.accepts_iff_finiteSatisfiable
+#print axioms ATL.TypeElimination.rejects_iff_refutation
+#print axioms ATL.TypeElimination.zero_players_atom
+#print axioms ATL.Satisfiability.check_iff_accepts
+#print axioms ATL.Satisfiability.check_eq_not_rejects
+#print axioms ATL.Satisfiability.check_base_independent
+#print axioms ATL.Formula.renamePlayers_id
+#print axioms ATL.Formula.support_renamePlayers
+#print axioms ATL.Formula.satisfies_renamePlayers
+#print axioms ATL.Formula.satisfies_dummy_extension
+#print axioms ATL.Formula.exists_regrouping
+#print axioms ATL.Formula.rename_finiteSatisfiable
+#print axioms ATL.Formula.tight_iff
+#print axioms ATL.Formula.general_iff_strict
+#print axioms ATL.Formula.strict_extensions_iff
+#print axioms ATL.Formula.general_iff_one_more
+#print axioms ATL.Formula.empty_support
+#print axioms ATL.InputFormula.decode_withOutsider
+#print axioms ATL.InputFormula.checkGeneral_correct
+#print axioms ATL.Examples.PlayerSupport.not_tight
+#print axioms ATL.Examples.PlayerSupport.general
+#print axioms ATL.Examples.PlayerSupport.separation
+#print axioms ATL.Model.bundlePlayers_dummy
+#print axioms ATL.Model.outcome_bundlePlayers_iff
+#print axioms ATL.Model.enforces_bundlePlayers_iff
+#print axioms ATL.Model.cpre_bundlePlayers_iff
+
+section
+open ATL
+open ATL.TypeElimination
+
+-- (certificate answer, rejection flag) for an atom, a contradiction and nested X.
+/-- info: [(true, false), (false, true), (true, false)] -/
+#guard_msgs in
+#eval
+  let a : InputFormula 1 1 := .atom 0
+  let impossible := InputFormula.neg (.disj (.neg a) (.neg (.neg a)))
+  let nested := InputFormula.next #v[false] (.next #v[true] a)
+  [a, impossible, nested].map fun f => (Satisfiability.check (by decide) 0 f, rejects f)
+
+example : rejects (.atom 0 : InputFormula 0 1) = false ∧
+    ¬ FiniteSatisfiable (InputFormula.atom 0 : InputFormula 0 1).decode :=
+  zero_players_atom 0
+
+-- Supplied rejection, general acceptance and the empty namespace.
+/-- info: (true, true, true) -/
+#guard_msgs in
+#eval
+  let a : InputFormula 1 1 := .atom 0
+  let pos := InputFormula.next #v[true] a
+  let neg := InputFormula.next #v[true] (.neg a)
+  let gap := InputFormula.neg (.disj pos neg)
+  (rejects gap, gap.checkGeneral, (InputFormula.atom 0 : InputFormula 0 1).checkGeneral)
+end

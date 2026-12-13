@@ -70,18 +70,13 @@ theorem regularTree_of_root {n k : Nat} {Atom : Type} {p : Atom} {x : NormalForm
     simp [dropCopies, MoveTable.profile_index]
   · rintro _ b rfl z; rfl
 
--- Every formula in the AHK grammar contains an atom for the Hilbert basis.
-private def baseAtom {Agent Atom : Type} : Formula Agent Atom → Atom
-  | .atom p => p
-  | .neg f | .next _ f | .always _ f | .disj f _ | .until _ f _ => baseAtom f
-
 /-- Corollary 45. Only the valuation is existential: at fixed n and length
 the branching degree, joint moves and transition tree are the same. -/
 theorem bounded_branching_model {n : Nat} {Atom State : Type}
     (M : Model (Fin n) State Atom) {f : Formula (Fin n) Atom} {s : State} (h : M.Satisfies f s) :
     ∃ V : List (Fin ((uniformMoves n f.nodeCount) ^ n)) → Atom → Prop,
       (regularTree (uniformMoves_pos n f.nodeCount) V).Satisfies f [] := by
-  let p := baseAtom f
+  let p := f.baseAtom
   obtain ⟨g, root⟩ := tree_model_exists p f (M.consistent_of_satisfies h p)
   obtain ⟨V, agrees⟩ := regularTree_of_root g (moveBound_le_uniform f)
   exact ⟨V, (agrees f).mp root⟩
