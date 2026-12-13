@@ -6,6 +6,8 @@ For a finite player signature and a designated atom, every syntactically consist
 
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 
+[Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture notes](ARCHITECTURE.md) · [Review status](PROGRESS.md)
+
 English is the official language of the project. Earlier documentation is being translated section by section.
 
 | Topic | Definitions, theorems, and sources |

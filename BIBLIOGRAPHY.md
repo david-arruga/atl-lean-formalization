@@ -1,0 +1,95 @@
+# Bibliography of classical ATL
+
+First literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
+
+## Foundations and semantics
+
+### AHK97
+
+R. Alur, T. A. Henzinger and O. Kupferman. *Alternating-Time Temporal Logic*. FOCS 1997, pp. 100–109. **Lead.** Historical conference account. Compare the earlier model presentation with AHK02 and the transition-system convention used in WLWW06. [Conference DOI](https://doi.org/10.1109/SFCS.1997.646098)
+
+### AHK02
+
+R. Alur, T. A. Henzinger and O. Kupferman. *Alternating-Time Temporal Logic*. Journal of the ACM 49(5), 672–713, 2002. **Text.** §§2.1, 3.1–3.2, Remark 3.4, Fig. 3, Prop. 5.1, Thms. 5.2 and 6.1. Baseline game, original grammar, strategic quantifiers, explicit model checking and the alternation-free comparison. [Article](https://doi.org/10.1145/585265.585270) · [Author PDF](https://www.cis.upenn.edu/~alur/Jacm02.pdf)
+
+### AHKV98
+
+R. Alur, T. A. Henzinger, O. Kupferman and M. Y. Vardi. *Alternating Refinement Relations*. CONCUR 1998. **Text.** Thms. 3, 6, 8 and 9. Alternating simulation and bisimulation on alternating transition systems (ATSs). The last characterization fixes a coalition and its complement and uses an ATL* fragment. Compare the proof of Thm. 6 with LMO08 Remark 4.6 before transferring any statement to all-coalition CGS semantics. [Article](https://doi.org/10.1007/BFb0055622) · [Author PDF](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=16)
+
+### GJ04
+
+V. Goranko and W. Jamroga. *Comparing Semantics of Logics for Multi-agent Systems*. Synthese 139, 241–280, 2004. **Text.** Defs. 4–8, Thm. 5 as cited there and Thm. 19. Distinguish a local representation by a game from equality of sets of valid formulas. Apply the qualification in GJT13 when outcome sets may be infinite. [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf)
+
+### P02
+
+M. Pauly. *A Modal Logic for Coalitional Power in Games*. Journal of Logic and Computation 12(1), 2002. **Lead.** Historical source for playability. The version of the representation claim used for comparison is stated in GJ04 Thm. 5 and reassessed in GJT13 §3. [Article](https://doi.org/10.1093/logcom/12.1.149)
+
+### GJT13
+
+V. Goranko, W. Jamroga and P. Turrini. *Strategic Games and Truly Playable Effectivity Functions*. Autonomous Agents and Multi-Agent Systems, 2013. **Text.** Def. 3, Props. 4–6, Thm. 1 and Remark 2 in the author manuscript. Corrects the scope of the representation theorem. Remark 2 outlines why the ATL validities can still coincide. [Article](https://doi.org/10.1007/s10458-012-9192-y) · [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/trulyplayable12jaamas.pdf)
+
+## Proof theory, satisfiability and fragments
+
+### VD03
+
+G. van Drimmelen. *Satisfiability in Alternating-time Temporal Logic*. LICS 2003. **Lead.** Automata approach. Use GvD06 §5 and WLWW06 Thm. 1.1 for the fixed-player qualification. [Proceedings record](https://lics.siglog.org/2003/vanDrimmelen-SatisfiabilityinAlt.html)
+
+### GvD06
+
+V. Goranko and G. van Drimmelen. *Complete axiomatization and decidability of Alternating-time temporal logic*. Theoretical Computer Science 353, 93–117, 2006. **Text.** Prop. 13, Lemmas 17–18, Def. 19, Remark 20, Def. 27, Props. 28–30, the construction through Thm. 46, and §5, particularly Thms. 50–52. Source of the calculus, model existence argument and fixed-player automata target. [Article](https://doi.org/10.1016/j.tcs.2005.07.043) · [Consulted text](https://www.researchgate.net/publication/220153965_Complete_axiomatization_and_decidability_of_Alternating-time_temporal_logic)
+
+### WLWW06
+
+D. Walther, C. Lutz, F. Wolter and M. Wooldridge. *ATL Satisfiability is Indeed ExpTime-complete*. Journal of Logic and Computation 16(6), 765–787, 2006. **Text.** Def. 2.2, Thm. 3.1, Lemma 3.2, Defs. 4.1–4.2 and 4.6, Lemmas 4.7–4.10. Supplied, arbitrary and formula-defined signatures are distinct input conventions. See the [seriality check](ARCHITECTURE.md#modal-reduction) before adapting Lemma 4.10. [Article](https://doi.org/10.1093/logcom/exl009) · [Journal PDF](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf) · [Author version](https://www.informatik.uni-leipzig.de/kr/research/papers/2006/WaLuWoWo-JLC06.pdf)
+
+### GS09
+
+V. Goranko and D. Shkatov. *Tableau-based decision procedures for logics of strategic ability in multiagent systems*. ACM Transactions on Computational Logic, 2009. **Text.** Catalogue numbering follows arXiv:0803.2306, especially §2.4, Thms. 2.24, 2.33, 3.5, 3.9, 5.15, 5.37 and 6.4. The arXiv positional completeness result 5.37 appears as 5.39 in the journal text. [Article](https://doi.org/10.1145/1614431.1614434) · [Numbered text](https://arxiv.org/pdf/0803.2306) · [Journal text](https://www.academia.edu/19269796/Tableau_based_decision_procedures_for_logics_of_strategic_ability_in_multiagent_systems)
+
+### GV14
+
+V. Goranko and S. Vester. *Optimal Decision Procedures for Satisfiability in Fragments of Alternating-time Temporal Logics*. Advances in Modal Logic 10, 2014. **Text.** §§2–3 and Thm. 5.7(iv). Tight satisfiability, flat strategic syntax with release. Keep the fragment label separate from the AHK grammar. [Proceedings](https://www.aiml.net/volumes/volume10/Goranko-Vester.pdf) · [Author PDF](https://www2.philosophy.su.se/goranko/papers/AiML2014-Optimal%20decision%20procedures%20for%20satisfiability%20in%20fragments%20of%20alternating-time%20temporal%20logics.pdf)
+
+### RS19
+
+M. Rybakov and D. Shkatov. *Complexity and Expressivity of Branching- and Alternating-Time Temporal Logics with Finitely Many Variables*. arXiv:1810.09142v2, 2019. **Text.** Remark 4.1 and Thms. 5.2, 5.6. Uses fixed agents, primitive falsity and a single propositional variable. The embedding claim is equisatisfiability. On p. 14 the displayed ATL until clause repeats an unsubscripted operand. Read it against the indexed path clause on the same page and AHK02 §3.2. [Versioned preprint](https://arxiv.org/abs/1810.09142v2) · [PDF](https://arxiv.org/pdf/1810.09142#page=14)
+
+### RS22
+
+M. Rybakov and D. Shkatov. *Complexity of finite-variable fragments of propositional temporal and modal logics of computation*. Theoretical Computer Science, 2022. **Lead with abstract confirmation.** The journal abstract confirms the one-variable ATL complexity result. Keep the stronger preprint embedding claim separately attributed until its detailed proof has been checked. [Article](https://www.sciencedirect.com/science/article/abs/pii/S0304397522002845) · [Abstract](https://publications.hse.ru/en/articles/619245943)
+
+## Model representation, expressiveness and complexity dependencies
+
+### LMO08
+
+F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** §3.1–3.3, Thm. 4.2, Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
+
+### I81
+
+N. Immerman. *Number of Quantifiers Is Better Than Number of Tape Cells*. Journal of Computer and System Sciences 22, 384–406, 1981. **Text.** §5, p. 393, Prop. 6. Alternating graph accessibility (AGAP) on acyclic graphs is complete for P under log-space reductions. The text sketches hardness. The printed AND clause requires at least one outgoing edge. [Author PDF](https://people.cs.umass.edu/~immerman/pub/quantifiers.pdf#page=10)
+
+### EH85
+
+E. A. Emerson and J. Y. Halpern. *Decision Procedures and Expressiveness in the Temporal Logic of Branching Time*. Journal of Computer and System Sciences 30, 1985. **Text.** Thm. 4.1, Thm. 5.1 and Remark 5.2. Finite models and a deterministic exponential upper bound for CTL. The lower-bound remark refers back to the dynamic logic proof. [Article](https://www.sciencedirect.com/science/article/pii/0022000085900017) · [Author PDF](https://www.cs.cornell.edu/home/halpern/papers/ctl.pdf)
+
+### FL79
+
+M. J. Fischer and R. E. Ladner. *Propositional Dynamic Logic of Regular Programs*. Journal of Computer and System Sciences 18, 194–211, 1979. **Lead.** EH85 Remark 5.2 points to the adaptation of this argument. Extract or replace the hardness proof for the precise serial CTL language used in Lean. [Article](https://www.sciencedirect.com/science/article/pii/0022000079900461)
+
+### SEP
+
+*Modal Logic*, Stanford Encyclopedia of Philosophy. **Convention check.** The frame condition for D is seriality. The basic K frame convention permits dead ends. This distinction matters in the translation of global consequence. [Entry](https://plato.stanford.edu/entries/logic-modal/)
+
+## Previous mechanization
+
+### ZLS12
+
+D. Zanarini, C. Luna and L. Sierra. *Alternating-time Temporal Logic in the Calculus of (Co)Inductive Constructions*. SBMF 2012. **Text.** Def. 4 and §§3–4, Thm. 1 and Lemma 1. The Coq account uses inductive and coinductive temporal predicates. Compare their proof of the validity of the schemes with the path semantics and fixed-point characterizations in Lean. A formal proof of validity of schemes alone gives no completeness theorem. [Author PDF](https://fceia.unr.edu.ar/~dante/archivos/sbmf12.pdf)
+
+### LSZ14
+
+C. Luna, L. Sierra and D. Zanarini. *Formalizing Alternating-time Temporal Logic in the Coq Proof Assistant*. Technical report RT 14-13, 2014. **Lead.** Compare the expanded presentation and locate the matching code version before crediting additional mechanized results. [Report](https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/5822/1/TR1413.pdf)
+
+## Search record
+
+The first pass followed the semantics, proof theory and decision arguments of AHK02, GvD06, WLWW06 and LMO08 in both directions. The incoming dependencies include AGAP, finite CTL satisfiability and game representation. Forward searches targeted corrections to playability, model translations, tableau methods, restricted signatures, flat fragments and prior mechanization. The primary-text notes describe the passages checked. A later pass should record proof dependencies for each lead, alternative proofs and newer work, including any errata. The corpus remains open.

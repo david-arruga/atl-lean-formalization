@@ -4,7 +4,7 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Current checkpoint.** Further formalization is paused for review. The [source and architecture audit](docs/audit-2026-12-13.md) covers all 106 Lean files at `1ee2d6e`. The former matching-cost task is off the active plan. The main design decisions concern the all-states evaluator, the representation of inputs and the scope of the complexity theorems. Resume development on the project owner's instruction.
+**Current checkpoint.** The owner authorized the literature review. The [first inventory](PROGRESS.md) links the [catalogue](THEOREM_CATALOGUE.md) to the [bibliography](BIBLIOGRAPHY.md) and [architecture notes](ARCHITECTURE.md). Continue with the [next literature pass](PROGRESS.md#next-literature-pass) on the next manual instruction. Start with the AGAP, finite serial CTL and global modal consequence dependencies. Additional Lean proofs and matching-cost work remain paused. The [source audit](docs/audit-2026-12-13.md) records the verified baseline at `1ee2d6e`.
 
 [Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 

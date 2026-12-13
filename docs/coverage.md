@@ -2,6 +2,8 @@
 
 Use this index to find a theorem, inspect its assumptions, or identify an open obligation. The reference language is classical ATL on synchronous concurrent games with perfect information. A coalition chooses a pure strategy on histories of states. Each strategic modality introduces its own strategy. The finite input model is an explicit table of joint moves. ATL* and imperfect-information semantics are outside the current scope.
 
+The [theorem catalogue](../THEOREM_CATALOGUE.md) records publication targets and links to the audited declarations. The [scope notes](../SCOPE.md) distinguish the source languages, model representations and player signatures.
+
 ## Foundations
 
 | Mathematical statement | Domain and convention | Lean definition or theorem | Source or relation |
