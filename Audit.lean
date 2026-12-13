@@ -511,3 +511,140 @@ example {Agent State : Type} (G : ATL.Game Agent State) (A : Agent → Prop) (s 
   intro block
   have lose := (G.not_reachUntil_iff_coStrategy A (fun _ => False) (fun _ => True) s).mpr block
   exact lose ((G.reachUntil_unfold ..).mpr (.inl trivial))
+
+-- Formula words, exact support, decisions and transfers.
+#print axioms ATL.Encoding.putHeader_append
+#print axioms ATL.Encoding.putHeader_length
+#print axioms ATL.Encoding.readHeader_putHeader
+#print axioms ATL.Encoding.readHeader_iff
+#print axioms ATL.Encoding.indexWidth_pos
+#print axioms ATL.Encoding.indexWidth_fits
+#print axioms ATL.Encoding.indexWidth_le_iff
+#print axioms ATL.Encoding.putIndex_append
+#print axioms ATL.Encoding.putIndex_length
+#print axioms ATL.Encoding.readIndex_putIndex
+#print axioms ATL.Encoding.readIndex_iff
+#print axioms ATL.Encoding.readMask_iff
+#print axioms ATL.Encoding.readMask_append
+#print axioms ATL.Encoding.putTree_append
+#print axioms ATL.Encoding.putTree_length
+#print axioms ATL.Encoding.nodes_le_payload
+#print axioms ATL.Encoding.readTreeAux_putTree
+#print axioms ATL.Encoding.readTreeAux_sound
+#print axioms ATL.Encoding.readTree_putTree
+#print axioms ATL.Encoding.readTree_iff
+#print axioms ATL.Encoding.putTree_inj
+#print axioms ATL.Encoding.ctl_payload_length
+#print axioms ATL.Encoding.FormulaInput.atoms_pos
+#print axioms ATL.Encoding.putFormula_eq
+#print axioms ATL.Encoding.encodeFormula_length
+#print axioms ATL.Encoding.readFormula_encode
+#print axioms ATL.Encoding.readFormula_iff
+#print axioms ATL.Encoding.decodeFormula_iff
+#print axioms ATL.Encoding.decodeFormula_encode
+#print axioms ATL.Encoding.decodeFormula_none_iff
+#print axioms ATL.Encoding.encodeFormula_prefix
+#print axioms ATL.Encoding.decodeFormula_trailing
+#print axioms ATL.InputFormula.mentions_iff
+#print axioms ATL.InputFormula.mem_namedPlayers
+#print axioms ATL.InputFormula.namedPlayers_nodup
+#print axioms ATL.InputFormula.namedPlayers_length_le
+#print axioms ATL.InputFormula.compact_exact
+#print axioms ATL.InputFormula.compact_iff
+#print axioms ATL.InputFormula.checkTight_correct
+#print axioms ATL.InputFormula.compact_payload_le
+#print axioms ATL.Encoding.onFormula_iff
+#print axioms ATL.Encoding.onFormula_encode
+#print axioms ATL.Encoding.FormulaInput.sat_iff
+#print axioms ATL.Encoding.suppliedSAT_iff
+#print axioms ATL.Encoding.fixedSAT_iff
+#print axioms ATL.Encoding.tightSAT_iff
+#print axioms ATL.Encoding.generalSAT_iff
+#print axioms ATL.Encoding.encodeFormula_neg_length
+#print axioms ATL.Encoding.mapFormula_encode
+#print axioms ATL.Encoding.negateWord_encode
+#print axioms ATL.Encoding.finiteValid_iff_neg_unsat
+#print axioms ATL.Encoding.fixedValid_iff
+#print axioms ATL.Encoding.invalid_rejected
+#print axioms ATL.Encoding.fixedSAT_ctl
+#print axioms ATL.InputFormula.maskCount_le_nodes
+#print axioms ATL.InputFormula.withOutsider_payload
+#print axioms ATL.Encoding.encodeFormula_tight_le
+#print axioms ATL.Encoding.encodeFormula_general_length
+#print axioms ATL.Encoding.tightSAT_transfer
+#print axioms ATL.Encoding.generalSAT_transfer
+#print axioms ATL.Encoding.mapFormula_lengths
+#print axioms ATL.Encoding.fixedWellFormed_iff
+#print axioms ATL.Encoding.fixedValid_encode
+#print axioms ATL.Encoding.negateOrTruth_wellFormed
+#print axioms ATL.Encoding.not_fixedSAT_eq_fixedValid
+#print axioms ATL.Encoding.fixedValid_eq_not_fixedSAT
+#print axioms ATL.Encoding.negateOrTruth_length
+
+namespace BinaryRegression
+open ATL ATL.Encoding
+
+-- A hand-specified word with all six constructors, all three atom indices,
+-- distinct coalition masks and the unused atom code 11 excluded.
+private def sample : FormulaInput :=
+  ⟨2, 3, .until #v[true, false] (.always #v[false, true] (.atom 2))
+    (.disj (.neg (.atom 1)) (.next #v[true, true] (.atom 0)))⟩
+
+private def bits (s : String) : Word := s.toList.map (· == '1')
+
+example : encodeFormula sample = bits "1101110101101000100010010001000010111100000" := by decide
+
+example : decodeFormula (bits "1101110101101000100010010001000010111100000") = some sample := by
+  rw [decodeFormula_iff]
+  decide
+
+-- Structural rejection, independent of the mathematical decision.
+-- Unterminated header, zero atoms, invalid index for p=1 and p=3,
+-- unused tags, short mask, missing operand, trailing bit.
+example :
+    ["1", "1000000", "10100001", "10111000011", "1010110",
+      "1010111", "110100111", "10100100000", "101000000"].all
+      (fun s => (decodeFormula (bits s)).isNone) = true := by decide
+
+-- Index 2 out of 3 uses big-endian 10. Only the prefix is consumed.
+example : readIndex 3 [true, false, true] = some (2, [true]) := by decide
+example : readIndex 3 [true, true] = none := by decide
+example : readMask 2 [true] = none := by decide
+
+-- The two children mention different players. Each keeps its own bit
+-- in the same compact signature, with the unused slots 0 and 2 removed.
+example :
+    let f : InputFormula 4 1 := .disj (.next #v[false,true,false,false] (.atom 0))
+      (.always #v[false,false,false,true] (.atom 0))
+    encodeFormula (FormulaInput.tight ⟨4,1,f⟩) =
+      encodeFormula ⟨2,1,.disj (.next #v[true,false] (.atom 0)) (.always #v[false,true] (.atom 0))⟩ :=
+  by decide
+
+/-- info: (true, false, false, true) -/
+#guard_msgs in
+#eval
+  let a : InputFormula 2 1 := .atom 0
+  let gap := InputFormula.neg (.disj (.next #v[false,true] a) (.next #v[false,true] (.neg a)))
+  let w := encodeFormula ⟨2,1,gap⟩
+  (suppliedSAT w, fixedSAT 1 w, tightSAT w, generalSAT w)
+
+/-- info: (false, false, true, false) -/
+#guard_msgs in
+#eval
+  let w := encodeFormula ⟨0,1,.atom 0⟩
+  (suppliedSAT w, tightSAT w, generalSAT w, fixedValid 0 w)
+
+/-- info: (true, false, false, false) -/
+#guard_msgs in
+#eval
+  let a : InputFormula 1 1 := .atom 0
+  let w := encodeFormula ⟨1,1,.disj a (.neg a)⟩
+  (fixedValid 1 w, fixedValid 2 w, fixedValid 1 (w ++ [false]), fixedSAT 1 (negateWord w))
+
+-- A failed parse and a wrong signature both receive the valid fallback.
+example :
+    negateOrTruth 1 [] = encodeFormula (truthInput 1) ∧
+    negateOrTruth 1 (encodeFormula sample) = encodeFormula (truthInput 1) := by
+  decide
+
+end BinaryRegression
