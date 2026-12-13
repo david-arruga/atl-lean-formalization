@@ -1,10 +1,10 @@
 # ATL Lean Formalization · Project checkpoint
 
-**Updated 11 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
+**Updated 13 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Next mathematical checkpoint.** Bound one signed matching decision, profile construction, and list access in terms of encoded sizes. Combine those costs with the round and iteration counts.
+**Current checkpoint.** Further formalization is paused for review. The [source and architecture audit](docs/audit-2026-12-13.md) covers all 106 Lean files at `1ee2d6e`. The former matching-cost task is off the active plan. The main design decisions concern the all-states evaluator, the representation of inputs and the scope of the complexity theorems. Resume development on the project owner's instruction.
 
 [Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 
@@ -30,7 +30,7 @@
 
 [Voting profiles](ATL/Satisfiability/Voting.lean) implement the partial refutation function for proper coalitions and the matching conditions M1–M2 for an indexed family of next formulas. Every assignment of positive votes within a proper coalition extends to the requested negative slot. Grand-coalition negative obligations constrain every matching successor.
 
-[Signed next obligations](ATL/Satisfiability/SuccessorType.lean) check a proposed finite transition table and successor labels. Genuine state types satisfy the conditions on arbitrary state spaces. For locally consistent parent labels, compatibility determines the truth value of every next formula in the closure. Constructing a suitable table from a family of candidate types remains open.
+[Signed next obligations](ATL/Satisfiability/SuccessorType.lean) check a proposed finite transition table and successor labels. Genuine state types satisfy the conditions on arbitrary state spaces. For locally consistent parent labels, compatibility determines the truth value of every next formula in the closure. [One-step realization](ATL/Satisfiability/OneStepGame.lean) supplies a table for a passing typed parent. [Scheduled transitions](ATL/Satisfiability/ScheduledModel.lean) handle global progress.
 
 [Local types](ATL/Satisfiability/LocalType.lean) enumerate exactly the subsets satisfying T1–T4 of Definition 4.2, up to membership. The truth set of any state restricted to the closure is a type. The initial enumeration has at most two to the power of four times the formula node count entries.
 
@@ -168,8 +168,8 @@ La [versión indexada](ATL/Expressiveness/FiniteRelease.lean) conserva la tabla 
 
 La revisión `38522f90` de Path1 ya incluía `InClosure` con reglas inductivas para signos y pasos temporales. En este repositorio se enumeran las subfórmulas de la gramática normal completa, se añaden los dos signos de cada continuación y se prueba minimalidad para las reglas de la definición 23. [Antecedente en Path1](https://github.com/david-arruga/ATL-LEAN/blob/38522f90a0b2c1115db61d56809e2e57ec133aeb/Lean/ATL.lean)
 
-## Cómo continuar en un chat nuevo
+## Resuming work
 
-Leer este archivo en la rama de trabajo y comprobar el último commit. Retomar el problema abierto y revisar sus fuentes. Cada checkpoint debe indicar qué cuestión se cerró, su evidencia y qué queda pendiente. Registrar una verificación Lean con revisión y resultado de compilación. El historial Git permite reconstruir las decisiones anteriores.
+Check the branch head and read the current checkpoint and the audit before resuming. Record the question settled, its evidence, the source revision, verification results and any remaining obligations. Earlier notes describe historical milestones.
 
 [Alur, Henzinger y Kupferman (2002)](https://www.cis.upenn.edu/~alur/Jacm02.pdf) · [Goranko y van Drimmelen (2006)](https://doi.org/10.1016/j.tcs.2005.07.043) · [Laroussinie, Markey y Oreiby (2008)](https://lmcs.episciences.org/826)
