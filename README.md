@@ -31,7 +31,8 @@ English is the official language of the project. Earlier documentation is being 
 | Named and outside players | [Regrouping actions](ATL/Model/BundlePlayers.lean) · [Support and renaming](ATL/Satisfiability/Support.lean) · [General satisfiability](ATL/Satisfiability/General.lean) · [Separation](ATL/Examples/PlayerSupport.lean) |
 | Executable model checking for finite ATL | [`FiniteCGS.check_correct` for all six constructors](ATL/Model/FiniteCheck.lean) |
 | Evaluation by regions | [Correctness for nested formulas and the q-round bound on q states](ATL/Model/FiniteRegions.lean) · [AHK Figure 3](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=20) |
-| Perfect-recall and positional strategies | [Equality of truth sets for all ATL formulas on finite states](ATL/Model/Positional.lean) · [Nested X and G example](ATL/Examples/MatchingBits.lean) |
+| Co-strategies | [Proposals and joint plays](ATL/Game/CoStrategy.lean) · [Dual fixed points for failed G and U](ATL/Game/CoStrategyDuality.lean) · [Source comparison](docs/co-strategies.md) |
+| Perfect-recall and positional strategies | [Equality of truth sets for all ATL formulas on finite states](ATL/Model/Positional.lean) · [Image-finite extension](ATL/Model/ImageFinitePositional.lean) · [Nested X and G example](ATL/Examples/MatchingBits.lean) |
 | Alternating bisimulation | [Coalitional definition and invariance for ATL](ATL/Model/Bisimulation.lean) · [Two implementations of the switch](ATL/Examples/Switch.lean) |
 | Hennessy–Milner characterization | [Logical equivalence, alternating bisimulation, and separating formulas with X](ATL/Model/HennessyMilner.lean) |
 | Depth of a separating formula | [Bisimulation rounds and a finite bound](ATL/Model/BisimulationDepth.lean) · [A family with exact minimum depth](ATL/Examples/Countdown.lean) |
@@ -112,6 +113,14 @@ The unfolding records histories of observed states. Profiles giving the same suc
 A positional choice in the tree can distinguish two visits to the same original state. Starting with the switch off, a positional tree strategy can ensure “off at time 1 and on at time 2”. The original game requires distinguishing the two visits to the off state for this path objective. The correspondence holds from the root for every predicate on state sequences. [Strategy correspondence](ATL/Model/UnfoldingStrategy.lean) · [Verified example](ATL/Examples/Switch.lean)
 
 Every joint outcome of compatible strategies follows each strategy separately. The converse holds if each observed transition identifies a unique complete profile. In the two-bit example, 00 and 11 can explain the same step even though the combined instructions require 01. [Strategy composition](ATL/Game/StrategyUnion.lean) · [Counterexample](ATL/Examples/MergedOutcomes.lean)
+
+## Co-strategies and the order of choices
+
+A co-strategy answers each possible coalition proposal. An ordinary strategy of the complementary coalition only sees the state history. If a coalition cannot maintain P, one co-strategy forces a violation of P on every compatible play. If the coalition cannot enforce P until Q, one co-strategy ensures that every occurrence of Q has a strictly earlier failure of P. A target at time zero rules this out. See the [definitions, fixed points and proofs](docs/co-strategies.md).
+
+When every state has finitely many distinct successors, positional and perfect-recall truth agree for all original ATL formulas, even with infinitely many states. The [infinite-branching example](ATL/Examples/InfiniteBranching.lean) illustrates the difference between eventual success on each play and a single finite deadline for all plays.
+
+The [three-state safety example](ATL/Examples/SafetyWitnesses.lean) shows why two separate G guarantees may require incompatible choices. A common strategy or an implication that holds on every reachable state suffices for [the corresponding inference](ATL/Game/Always.lean).
 
 ## A uniformly branching tree
 

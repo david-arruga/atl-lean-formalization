@@ -38,7 +38,7 @@ V. Goranko, W. Jamroga and P. Turrini. *Strategic Games and Truly Playable Effec
 
 ### GKR18
 
-V. Goranko, A. Kuusisto and R. Rönnholm. *Game-Theoretic Semantics for Alternating-Time Temporal Logic*. ACM Transactions on Computational Logic, 2018. **Text.** Numbering from arXiv v3 (2019), Defs. 2.1–2.3 and 4.16, Example 3.11, Thms. 4.29, 5.1 and 5.6, Prop. 5.7. Positional object-level strategies, primitive R and derived G. Compare finite time limits with ordinary truth on image-finite games. [Article](https://doi.org/10.1145/3179998) · [Versioned text](https://arxiv.org/pdf/1602.07667v3)
+V. Goranko, A. Kuusisto and R. Rönnholm. *Game-Theoretic Semantics for Alternating-Time Temporal Logic*. ACM Transactions on Computational Logic, 2018. **Text.** Numbering from arXiv v3 (2019), Defs. 2.1–2.3 and 4.16, [Example 3.11](https://arxiv.org/pdf/1602.07667#page=12), Thms. 4.29, 5.1 and 5.6, Prop. 5.7. Positional object-level strategies, primitive R and derived G. Compare finite time limits with ordinary truth on image-finite games. [Article](https://doi.org/10.1145/3179998) · [Versioned text](https://arxiv.org/pdf/1602.07667v3)
 
 ## Proof theory, satisfiability and fragments
 
@@ -60,7 +60,7 @@ D. Walther, C. Lutz, F. Wolter and M. Wooldridge. *ATL Satisfiability is Indeed 
 
 ### GS09
 
-V. Goranko and D. Shkatov. *Tableau-based decision procedures for logics of strategic ability in multiagent systems*. ACM Transactions on Computational Logic, 2009. **Text.** Catalogue numbering follows arXiv:0803.2306, especially §2.4, Defs. 2.26–2.32 and Thms. 2.24, 2.33, 3.5, 3.9, 5.15, 5.37 and 6.4. The arXiv positional completeness result 5.37 appears as 5.39 in the journal text. [Article](https://doi.org/10.1145/1614431.1614434) · [Numbered text](https://arxiv.org/pdf/0803.2306) · [Journal text](https://www.academia.edu/19269796/Tableau_based_decision_procedures_for_logics_of_strategic_ability_in_multiagent_systems)
+V. Goranko and D. Shkatov. *Tableau-based decision procedures for logics of strategic ability in multiagent systems*. ACM Transactions on Computational Logic, 2009. **Text.** Catalogue numbering follows arXiv:0803.2306, especially §2.4, Defs. 2.26–2.32 and Thms. 2.24, 2.33, 3.5, 3.9, 5.15, 5.37 and 6.4, and Remark 2.34. The arXiv positional completeness result 5.37 appears as 5.39 in the journal text. [Article](https://doi.org/10.1145/1614431.1614434) · [Numbered text](https://arxiv.org/pdf/0803.2306) · [Journal text](https://www.academia.edu/19269796/Tableau_based_decision_procedures_for_logics_of_strategic_ability_in_multiagent_systems)
 
 ### GV14
 

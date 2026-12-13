@@ -4,7 +4,7 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Current checkpoint.** [Agreement and player support](docs/player-support.md) covers the public decision bridge, SAT-015, SAT-016 and the typed general satisfiability decision. See [verification and counts](PROGRESS.md#agreement-and-support-checkpoint). On the next manual instruction, begin [FP-012](docs/co-strategies.md) and then FP-007 and FP-008. The [roadmap](ROADMAP.md) keeps the encoded complexity obligations separate.
+**Current checkpoint.** [Co-strategies and positional truth](docs/co-strategies.md) covers the strategic duals and the branching boundary. See [verification and counts](PROGRESS.md#co-strategy-checkpoint). On the next manual instruction, begin the [formula encoding and decoding laws](docs/implementation-contracts.md#a-reproducible-encoding-proposal). Follow the [roadmap](ROADMAP.md) for parsing costs and machine-level obligations.
 
 [Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 

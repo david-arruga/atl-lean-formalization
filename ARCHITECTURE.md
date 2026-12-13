@@ -41,9 +41,9 @@ The repository’s [CTL reduction](ATL/Satisfiability/CTLReduction.lean) assumes
 
 ## Co-strategies and strategic duality
 
-**FP-006–008, FP-012–015.** [GvD06 Defs. 11–12](BIBLIOGRAPHY.md#gvd06) select a compatible successor for each proposal. [GS09 Defs. 2.26–2.32](BIBLIOGRAPHY.md#gs09) select a complete profile extending it. The [comparison](docs/co-strategies.md) gives the projection, choice-based lift, joint play recursion and a two-bit test for merged transitions. Define the state-valued interface first for the existing state-history semantics.
+**FP-006–008, FP-012–015.** [GvD06 Defs. 11–12](BIBLIOGRAPHY.md#gvd06) select a compatible successor for each proposal. [GS09 Defs. 2.26–2.32](BIBLIOGRAPHY.md#gs09) select a complete profile extending it. The [comparison](docs/co-strategies.md) gives the projection, choice-based lift, joint play recursion and a two-bit test for merged transitions. The [state and profile interfaces](ATL/Game/CoStrategy.lean) both use state histories.
 
-For the temporal duals, use [one-step responses](ATL/Game/Coalition.lean#L55) and complement the existing fixed-point characterizations. The [rank argument](docs/co-strategies.md#how-much-finiteness-is-needed) needs only finitely many distinct successors at each state. A single uniform bound over all starting states is unnecessary. The [tree construction](ATL/Completeness/TreeModel.lean#L59) can observe move history in addresses. General state histories may merge profiles.
+The [temporal duals](ATL/Game/CoStrategyDuality.lean) use [one-step responses](ATL/Game/Coalition.lean#L55), complement the existing fixed-point characterizations and transfer strategies through a response game on the original states. The [rank argument](docs/co-strategies.md#how-much-finiteness-is-needed) needs only finitely many distinct successors at each state. A single uniform bound over all starting states is unnecessary. The [tree construction](ATL/Completeness/TreeModel.lean#L59) can observe move history in addresses. General state histories may merge profiles.
 
 ## Representation of coalition power
 
