@@ -92,7 +92,7 @@ This explains the uniform EXPTIME route. The estimate on matching calls alone do
 |---|---|
 | Fixed | Specialize elimination, or use the fixed-player automaton construction. |
 | Supplied | Use the actual signature. With a strategic node its explicit mask already pays for k. |
-| Tight | Compute the support and reindex. Under a convention requiring a positive carrier, empty support gives no admissible tight model. If the language excludes such inputs, state how the parser handles them. |
-| General | Use exactly the support plus one fresh player. A model over the support expands by a dummy. For a strict extension bundle the outsiders' moves using [GS09 Thm. 2.24](../BIBLIOGRAPHY.md#gs09). With empty support any positive carrier is already a strict extension. |
+| Tight | [Compute the support and reindex](../ATL/Satisfiability/Tight.lean). Empty support gives no positive tight model and the decision returns false. |
+| General | One fresh player beyond the support suffices. The [implemented writer](../ATL/Encoding/SignatureWords.lean) keeps unused positions and adds one fresh player, which gives the same answer. A model over the support expands by a dummy. For a strict extension bundle the outsiders' moves using [GS09 Thm. 2.24](../BIBLIOGRAPHY.md#gs09). With empty support any positive carrier is already a strict extension. |
 
 For a supplied signature with many unmentioned players, the same bundling principle can compress a strict extension before expanding masks if the source encoding lists only names. The formula transformer need not construct the witness game. In the tight case, silently adding a player can change the answer. The [zero-player counterexample](audit-2026-12-13.md#signature-agreement-and-counterexample) concerns generic models versus finite tables. The [finite-model transfer](../ATL/Completeness/FiniteModel.lean#L43) requires positive player count and a base atom. The empty coalition is legal with any positive carrier.

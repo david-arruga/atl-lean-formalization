@@ -4,7 +4,7 @@
 
 **Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
 
-**Current checkpoint.** [Co-strategies and positional truth](docs/co-strategies.md) covers the strategic duals and the branching boundary. See [verification and counts](PROGRESS.md#co-strategy-checkpoint). On the next manual instruction, begin the [formula encoding and decoding laws](docs/implementation-contracts.md#a-reproducible-encoding-proposal). Follow the [roadmap](ROADMAP.md) for parsing costs and machine-level obligations.
+**Current checkpoint.** [Binary formulas](docs/binary-formulas.md) covers exact parsing, four SAT signatures, validity, support enumeration and size bounds. See the [verification record](PROGRESS.md#binary-formula-checkpoint). On the next manual instruction, start [explicit pointed game words](docs/implementation-contracts.md#a-reproducible-encoding-proposal). The [roadmap](ROADMAP.md) keeps the machine-level obligations separate.
 
 [Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 

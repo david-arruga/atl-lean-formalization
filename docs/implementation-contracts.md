@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Scope](../SCOPE.md)
 
-The agreement and support statements below are verified for typed inputs. See [the implementation](player-support.md). Word decoders and machine bounds remain proposals.
+The agreement and support statements below are verified for typed inputs. See [the implementation](player-support.md). [Formula words](binary-formulas.md) have verified readers, writers and decision predicates. The game decoder and machine bounds remain proposals.
 
 ## The first change to verify
 
@@ -22,15 +22,15 @@ The first direction uses [accepts_iff_satisfiable](../ATL/Satisfiability/Elimina
 
 ## Signature and invalid-input policy
 
-The internal generic semantics continues to admit zero agents. The proposed public decision languages quantify over positive finite agent sets. For wire formats use a parser returning either a well-formed instance or failure. Every language on words rejects failed parses. Rejection of an ill-formed word is a parsing convention. It makes no claim that a decoded formula is unsatisfiable.
+The internal generic semantics continues to admit zero agents. The public formula decision languages quantify over positive finite agent sets. For wire formats use a parser returning either a well-formed instance or failure. Every language on words rejects failed parses. Rejection of an ill-formed word is a parsing convention. It makes no claim that a decoded formula is unsatisfiable.
 
 | Input | Meaning or required result |
 |---|---|
 | Supplied k = 0 | Reject at the public boundary. The generic theorem retains its original quantifiers. |
 | Positive k, a modality with all-zero mask | Valid empty coalition. All profiles are possible. |
 | k positive, formula names fewer than k players | Use all k players in the supplied problem. Replacing k by the support can change satisfiability. |
-| Tight support empty | No positive exact carrier exists. Reject this instance in the proposed positive-player tight language and record the reason separately from a logical refutation. |
-| General support empty | Use one fresh player. For nonempty support add one fresh player as well, using dummy expansion for a tight witness and bundling for strict extensions. |
+| Tight support empty | No positive exact carrier exists. The tight checker returns false before elimination. This is distinct from a Hilbert refutation. |
+| General support empty | One player suffices. The general writer retains unused positions and adds one fresh player. Every strict extension gives the same answer. |
 | Zero atoms, unrecognised tag, extra bits, partial mask, out-of-range index, empty game, zero local menu or missing table entry | Fail parsing. A pointed game must include a valid initial state. |
 
 For a fixed player signature, enforce its prescribed player count. The atom vocabulary may grow with the input in all four problems. For the supplied problem, include the carrier in the input. For tight and general formulas, a declared namespace provides positions for masks. Compute the union of the set bits, enumerate it in increasing order and transport each mask along that injective renaming. Unset positions in the namespace do not name players. This definition has no primitive grand-coalition abbreviation. A grand-coalition reference must already have been expanded relative to a specified carrier.
@@ -41,14 +41,14 @@ For a signature extension, preservation on an existing game with dummy moves, co
 
 ## A reproducible encoding proposal
 
-A concrete common format prevents each half of a completeness theorem from choosing a different language. This is a project convention, independent of the source papers. Review the following choices once before implementing them.
+A concrete common format prevents each half of a completeness theorem from choosing a different language. This is a project convention, independent of the source papers. The formula clauses are implemented. The explicit game clause is the next target.
 
 - A word is a finite list of bits. Encode a nonnegative header integer n by n ones followed by zero. Encode an index below a positive bound b using exactly $\max(1,\lceil\log_2 b\rceil)$ bits, most significant bit first. Reject an index ≥ b.
 - A formula instance carries the player or namespace width k and the atom count p as headers, followed by one prefix tree. Tags 000, 001, 010, 011, 100 and 101 represent atom, negation, disjunction, X, G and strong U respectively. An atom carries its index. Each strategic tag carries k membership bits in player order before its operands. Use left-to-right operands. Require exact consumption. Width zero is permitted for a support namespace, subject to the policy above.
 - An explicit pointed game instance carries positive k, p and state count q, then the starting index. For states in increasing order, list the p truth bits, k positive local menu counts and one successor index per full profile in lexicographic order, last player fastest. Follow this with the formula tree using the shared signature. Its definition agrees with the order of [profiles](../ATL/Model/FinitePredecessor.lean#L7). A well-formed input defines a FiniteCGS with an explicit interpretation of every array.
 - Treat formulas as trees. The Boolean and temporal abbreviations have already been expanded. A succinct formula DAG or binary count of anonymous players is a separate representation. The payload matches [payloadBits](../ATL/Satisfiability/CTLReduction.lean#L8) with the chosen atom width. Header lengths and the game fields are additional.
 
-**Parsing time on invalid words.** Maintain a remaining-length counter. When computing products of menu sizes, stop as soon as the remaining bits cannot hold the required entries. Saturating products at one above the remaining budget suffices because every successor uses at least one bit. A malformed header must not trigger an exponentially large allocation or loop. The formula parser can maintain pending operand slots and reject trailing data after the count reaches zero. Prove the two round trips on representable data and canonical valid words, a polynomial cost bound including failures, and semantic transport for reindexed or generated instances.
+**Parsing time on invalid words.** Maintain a remaining-length counter. When computing products of menu sizes, stop as soon as the remaining bits cannot hold the required entries. Saturating products at one above the remaining budget suffices because every successor uses at least one bit. A malformed header must not trigger an exponentially large allocation or loop. The formula parser uses the remaining length divided by three as a depth limit. It rejects trailing data and satisfies both round trips. Prove the analogous game results, then a polynomial cost bound including failures and semantic transport for reindexed or generated instances.
 
 This format gives an explicit instance of the source problem. A theorem advertised for another encoding requires reductions of the appropriate strength. In particular a polynomial-time recoding alone does not transfer a log-space hardness claim.
 
@@ -56,7 +56,7 @@ This format gives an explicit instance of the source problem. A theorem advertis
 
 Let W be the well-formed words for the chosen fixed-player language. Define Neg only by adding a negation to a valid formula body while preserving its header. For a valid word x, validity of x is equivalent to failure of satisfiability of Neg(x). For invalid x, both public decision languages answer false. Consequently the word-level validity algorithm must check W first. Raw complementation of a total SAT decider would accept malformed words.
 
-For hardness of fixed-player validity, take any EXPTIME language L, reduce its complement to SAT and negate the resulting well-formed instances. This gives membership in L exactly when the output is valid. For a reduction that might emit invalid words, map those outputs to a fixed valid tautology before concluding the equivalence. Complement closure on all words and correctness of this repair both belong in the proof. Keep one available atom for the tautology.
+For hardness of fixed-player validity, take any EXPTIME language L, reduce its complement to SAT and negate the resulting well-formed instances. This gives membership in L exactly when the output is valid. For a reduction that might emit invalid words, map those outputs to a fixed valid tautology before concluding the equivalence. [Validity](../ATL/Encoding/Validity.lean) verifies this repair in both directions and bounds the output length. The fallback uses one atom. The time bound and complement closure for the machine class remain open.
 
 ## Abstract validity and source safeguards
 

@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 16 | 27 | 118 |
 
-The catalogue links to 196 distinct Lean declarations. The six newly proved rows are FP-007, FP-008, FP-012, FP-013, FP-015 and FP-016. The evaluation-game comparison in FP-014 remains open. The counts include alternative proofs and tests of boundary cases. They do not measure a percentage of the project completed.
+The catalogue links to 223 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Binary formula checkpoint
+
+[Binary formula inputs](docs/binary-formulas.md) describes the canonical parser, exact size, decision problems and signature transformations. It includes a comparison of the reader with independent syntax counts on all 524,287 words of length at most 18. The general round trips are Lean theorems. The semantic interpretation of a parsed formula uses the existing typed decoder.
+
+At [e26aba0](https://github.com/david-arruga/atl-lean-formalization/tree/e26aba0ad00642ff5d4d63a3de9eaf3ceea61543), Lean 4.33.1 completed 124 clean build jobs. The 13 linter warnings were in ten unchanged files. All 489 distinct axiom queries and four type queries in Audit.lean succeeded. A separate file importing only ATL checked all 67 new public theorems and the new regression cases. Kernel replay covered 122 compiled modules including the root and nine examples. The environment scan inspected 4,812 constants from all 121 modules below the root. It found no project axiom declarations or transitive dependencies beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this revision and the same additional example imports as in the [co-strategy checkpoint](#co-strategy-checkpoint).
 
 ## Co-strategy checkpoint
 
@@ -53,13 +61,13 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Decisions after the four reviews
 
-- The [agreement contract](docs/implementation-contracts.md) specializes the generic semantics to positive signatures and records the zero-player exception. The proposed word languages separate invalid input from semantic rejection. Empty support has different consequences for tight and general satisfiability.
+- The [agreement contract](docs/implementation-contracts.md) specializes the generic semantics to positive signatures and records the zero-player exception. The formula word languages separate invalid input from semantic rejection. Empty support has different consequences for tight and general satisfiability.
 - The [model-checking plan](docs/model-checking-plan.md) charges table preparation, proposal numbering, arena construction, worklists and complete formula evaluation. An indexed operation bound and polynomial membership on binary words need separate proofs.
 - The [machine comparison](docs/machine-choice.md) selects a direct local computation argument for both hardness results. The circuit and alternating-graph approaches remain documented. The external source scan does not establish transitive axiom dependencies. No external code has been incorporated.
 - [Reproducible tests](docs/synthesis-checks.md) compare projected ranks, address updates, cell assertions and bounded tape computations. The [README](README.md) is now in English.
 
 ## Next Lean checkpoint
 
-On the next manual instruction, start [common binary inputs](docs/implementation-contracts.md#a-reproducible-encoding-proposal). First relate the formula encoder to the existing payload measure and prove decoding after encoding with an arbitrary suffix. Then check canonical parsing, exact consumption and invalid words. Keep the [machine interface](docs/machine-choice.md#common-machine-interface) independent of ATL. See the [dependency map](ROADMAP.md#dependency-map).
+On the next manual instruction, start [explicit pointed game words](docs/implementation-contracts.md#a-reproducible-encoding-proposal). Relate row order to the existing joint profile enumeration and validate products against the remaining input. Establish canonical round trips for data with Boolean labels, then connect the decoded game and formula to finite model checking. Keep parsing costs, indexed operations and word-machine costs separate. See the [dependency map](ROADMAP.md#dependency-map).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

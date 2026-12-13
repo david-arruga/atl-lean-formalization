@@ -25,6 +25,7 @@ English is the official language of the project. Earlier documentation is being 
 | Indexed attractor worklist | [Counter-based reachability, exact queue balance, and linear event bounds](ATL/Game/IndexedWorklist.lean) · [Correctness on the numbered coalition arena](ATL/Model/NumberedArena.lean) · [Guarded strong until](ATL/Model/NumberedUntil.lean) |
 | Size of the turn-based game | [At most 2m distinct vertices and 2m distinct edges for a table of m entries](ATL/Model/FiniteMoveArena.lean) |
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
+| Binary formulas | [Format and worked example](docs/binary-formulas.md) · [Round trips](ATL/Encoding/FormulaInput.lean) · [Decisions on words](ATL/Encoding/FormulaLanguages.lean) |
 | Finite satisfiability | [Terminating decision, model and refutation certificates](ATL/Satisfiability/Decision.lean) |
 | Satisfiability by type elimination | [Executable rejection test](ATL/Satisfiability/Elimination.lean) and [truth in the finite scheduled model](ATL/Satisfiability/EliminationTruth.lean) |
 | Agreement of the two decisions | [Finite table criterion, Boolean polarity and independently checked refutations](ATL/Satisfiability/Agreement.lean) |
@@ -76,6 +77,22 @@ open ATL
 ```
 
 The first answer uses exactly the supplied player set. The second allows extra players. [Agreement and player support](docs/player-support.md) explains why one fresh player suffices and how a zero-width namespace differs from a zero-player game.
+
+## Reading a binary input
+
+A formula word contains two unary headers followed by a prefix tree. The following atom is satisfiable under the supplied one-player signature. It is not valid. It names no players in coalition annotations, so it has no positive tight carrier. General satisfiability permits an outsider.
+
+```lean
+import ATL
+open ATL.Encoding
+
+#eval
+  let w := encodeFormula ⟨1, 1, .atom 0⟩
+  (w.length, suppliedSAT w, fixedValid 1 w, tightSAT w, generalSAT w)
+  -- (8, true, false, false, true)
+```
+
+[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. Their running times and the format for explicit game tables remain open.
 
 ## Foundations and derived operators
 
