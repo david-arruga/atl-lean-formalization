@@ -1,6 +1,6 @@
 # Bibliography of classical ATL
 
-First literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
+Second literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
 
 ## Foundations and semantics
 
@@ -28,6 +28,10 @@ M. Pauly. *A Modal Logic for Coalitional Power in Games*. Journal of Logic and C
 
 V. Goranko, W. Jamroga and P. Turrini. *Strategic Games and Truly Playable Effectivity Functions*. Autonomous Agents and Multi-Agent Systems, 2013. **Text.** Def. 3, Props. 4–6, Thm. 1 and Remark 2 in the author manuscript. Corrects the scope of the representation theorem. Remark 2 outlines why the ATL validities can still coincide. [Article](https://doi.org/10.1007/s10458-012-9192-y) · [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/trulyplayable12jaamas.pdf)
 
+### GKR18
+
+V. Goranko, A. Kuusisto and R. Rönnholm. *Game-Theoretic Semantics for Alternating-Time Temporal Logic*. ACM Transactions on Computational Logic, 2018. **Text.** Numbering from arXiv v3 (2019), Defs. 2.1–2.3 and 4.16, Example 3.11, Thms. 4.29, 5.1 and 5.6, Prop. 5.7. Positional object-level strategies, primitive R and derived G. Compare finite time limits with ordinary truth on image-finite games. [Article](https://doi.org/10.1145/3179998) · [Versioned text](https://arxiv.org/pdf/1602.07667v3)
+
 ## Proof theory, satisfiability and fragments
 
 ### VD03
@@ -36,7 +40,7 @@ G. van Drimmelen. *Satisfiability in Alternating-time Temporal Logic*. LICS 2003
 
 ### GvD06
 
-V. Goranko and G. van Drimmelen. *Complete axiomatization and decidability of Alternating-time temporal logic*. Theoretical Computer Science 353, 93–117, 2006. **Text.** Prop. 13, Lemmas 17–18, Def. 19, Remark 20, Def. 27, Props. 28–30, the construction through Thm. 46, and §5, particularly Thms. 50–52. Source of the calculus, model existence argument and fixed-player automata target. [Article](https://doi.org/10.1016/j.tcs.2005.07.043) · [Consulted text](https://www.researchgate.net/publication/220153965_Complete_axiomatization_and_decidability_of_Alternating-time_temporal_logic)
+V. Goranko and G. van Drimmelen. *Complete axiomatization and decidability of Alternating-time temporal logic*. Theoretical Computer Science 353, 93–117, 2006. **Text.** Def. 1, Remark 2, Defs. 11–12, Prop. 13, Lemmas 17–18, Def. 19, Remark 20, Def. 27, Props. 28–30, the construction through Thm. 46, and §5, particularly Thms. 50–52. Source of the calculus, model existence argument and fixed-player automata target. [Article](https://doi.org/10.1016/j.tcs.2005.07.043) · [Consulted text](https://www.researchgate.net/publication/220153965_Complete_axiomatization_and_decidability_of_Alternating-time_temporal_logic)
 
 ### WLWW06
 
@@ -44,7 +48,7 @@ D. Walther, C. Lutz, F. Wolter and M. Wooldridge. *ATL Satisfiability is Indeed 
 
 ### GS09
 
-V. Goranko and D. Shkatov. *Tableau-based decision procedures for logics of strategic ability in multiagent systems*. ACM Transactions on Computational Logic, 2009. **Text.** Catalogue numbering follows arXiv:0803.2306, especially §2.4, Thms. 2.24, 2.33, 3.5, 3.9, 5.15, 5.37 and 6.4. The arXiv positional completeness result 5.37 appears as 5.39 in the journal text. [Article](https://doi.org/10.1145/1614431.1614434) · [Numbered text](https://arxiv.org/pdf/0803.2306) · [Journal text](https://www.academia.edu/19269796/Tableau_based_decision_procedures_for_logics_of_strategic_ability_in_multiagent_systems)
+V. Goranko and D. Shkatov. *Tableau-based decision procedures for logics of strategic ability in multiagent systems*. ACM Transactions on Computational Logic, 2009. **Text.** Catalogue numbering follows arXiv:0803.2306, especially §2.4, Defs. 2.26–2.32 and Thms. 2.24, 2.33, 3.5, 3.9, 5.15, 5.37 and 6.4. The arXiv positional completeness result 5.37 appears as 5.39 in the journal text. [Article](https://doi.org/10.1145/1614431.1614434) · [Numbered text](https://arxiv.org/pdf/0803.2306) · [Journal text](https://www.academia.edu/19269796/Tableau_based_decision_procedures_for_logics_of_strategic_ability_in_multiagent_systems)
 
 ### GV14
 
@@ -68,9 +72,25 @@ F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity o
 
 N. Immerman. *Number of Quantifiers Is Better Than Number of Tape Cells*. Journal of Computer and System Sciences 22, 384–406, 1981. **Text.** §5, p. 393, Prop. 6. Alternating graph accessibility (AGAP) on acyclic graphs is complete for P under log-space reductions. The text sketches hardness. The printed AND clause requires at least one outgoing edge. [Author PDF](https://people.cs.umass.edu/~immerman/pub/quantifiers.pdf#page=10)
 
+### CKS81
+
+A. K. Chandra, D. C. Kozen and L. J. Stockmeyer. *Alternation*. Journal of the ACM 28(1), 114–133, 1981. **Text.** Thms. 2.5–2.6, Thms. 3.3–3.4 and Cor. 3.5–3.6. For constructible space bounds at least logarithmic, the halting normalization bounds every branch. Alternating logarithmic and polynomial space supply the two source classes. [Article](https://doi.org/10.1145/322234.322243) · [Text](https://people.cs.umass.edu/~immerman/cs601/alternation.pdf#page=8)
+
+### GHR95
+
+R. Greenlaw, H. J. Hoover and W. L. Ruzzo. *Limits to Parallel Computation. P-Completeness Theory*. Oxford University Press, 1995. **Text.** §§6.1–6.2, Thm. 6.2.2 and Appendix A.2.3. Circuit-value route and a universal successor clause without the explicit nonemptiness condition of I81. The book’s circuit reduction convention should be distinguished from the project’s log-space transducer obligation. [Publisher](https://academic.oup.com/book/41695) · [Author PDF](https://homes.cs.washington.edu/~ruzzo/papers/limits.pdf#page=145)
+
 ### EH85
 
 E. A. Emerson and J. Y. Halpern. *Decision Procedures and Expressiveness in the Temporal Logic of Branching Time*. Journal of Computer and System Sciences 30, 1985. **Text.** Thm. 4.1, Thm. 5.1 and Remark 5.2. Finite models and a deterministic exponential upper bound for CTL. The lower-bound remark refers back to the dynamic logic proof. [Article](https://www.sciencedirect.com/science/article/pii/0022000085900017) · [Author PDF](https://www.cs.cornell.edu/home/halpern/papers/ctl.pdf)
+
+### MMTV08
+
+A. Meier, M. Mundhenk, M. Thomas and H. Vollmer. *The Complexity of Satisfiability for Fragments of CTL and CTL⋆*. Electronic Notes in Theoretical Computer Science 223, 201–213, 2008. **Text.** §2 and Thm. 3.2(iii), pp. 208–209. The models are finite with a total successor relation. The pair {AX, AG} with full Booleans belongs to the EXPTIME-complete cases. See M11 for the proof details. [Article](https://doi.org/10.1016/j.entcs.2008.12.040) · [Text](https://d-nb.info/121381054X/34#page=8)
+
+### M11
+
+A. Meier. *On the Complexity of Modal Logic Variants and their Fragments*. Dissertation, Leibniz Universität Hannover, 2011. **Text.** Lemma 3.7, especially the {AX, AG} construction. Alternating polynomial-space configurations, local successor obligations and EX by Boolean duality. The [proposed adaptation](docs/reduction-sources.md#configuration-formula) makes branch termination and the extraction of an accepting tree explicit. [University PDF](https://www.thi.uni-hannover.de/fileadmin/thi/abschlussarbeiten/meier-diss.pdf#page=56)
 
 ### FL79
 
@@ -93,3 +113,5 @@ C. Luna, L. Sierra and D. Zanarini. *Formalizing Alternating-time Temporal Logic
 ## Search record
 
 The first pass followed the semantics, proof theory and decision arguments of AHK02, GvD06, WLWW06 and LMO08 in both directions. The incoming dependencies include AGAP, finite CTL satisfiability and game representation. Forward searches targeted corrections to playability, model translations, tableau methods, restricted signatures, flat fragments and prior mechanization. The primary-text notes describe the passages checked. A later pass should record proof dependencies for each lead, alternative proofs and newer work, including any errata. The corpus remains open.
+
+The second pass compared I81 to GHR95 and followed both lower bounds back to CKS81. Searching for finite total CTL models with a restricted temporal vocabulary led to MMTV08 and M11. The [reduction notes](docs/reduction-sources.md) separate these sources from the project's adaptations. A parallel reading of GvD06, GS09 and GKR18 identified [two co-move conventions](docs/co-strategies.md) and the precise role of image-finiteness. No new proof status follows from a bibliographic match.

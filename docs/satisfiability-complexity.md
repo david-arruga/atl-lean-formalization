@@ -4,6 +4,8 @@ The verified [decision procedure](../ATL/Satisfiability/Decision.lean) searches 
 
 See the [signature conventions](../SCOPE.md#agent-conventions-for-satisfiability) and the [seriality check for the arbitrary-agent reduction](../ARCHITECTURE.md#modal-reduction).
 
+For the planned hardness proof, [MMTV08 and M11](reduction-sources.md#finite-serial-ctl-satisfiability) supply a finite serial source using AX, AG and Booleans. [The proposed translation](reduction-sources.md#one-translation-for-four-signature-conventions) uses the empty coalition for both temporal operators, with support padding for tight and general inputs. The following full CTL result is the existing Lean component.
+
 ## The CTL lower-bound reduction
 
 The source problem asks whether a CTL formula over finitely indexed atoms holds at a state of a finite serial Kripke graph. The target uses the same atom indices and exactly one player. Universal path quantification becomes the empty coalition and existential path quantification becomes the singleton. Each constructor translates directly, including nested until. To realize a serial graph as a finite CGS, the sole player proposes a state. A legal proposal reaches that state and every other proposal reaches a designated legal successor. In the reverse direction, forgetting the moves leaves a serial graph. [Reduction and equivalence](../ATL/Satisfiability/CTLReduction.lean)

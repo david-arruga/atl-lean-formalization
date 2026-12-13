@@ -4,7 +4,9 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 ## Modal reduction
 
-**SAT-018.** In the proof of the arbitrary-agent lower bound, [WLWW06 Lemma 4.10](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf#page=21) translates a modal box into ⟨⟨∅⟩⟩X and expresses global truth via ⟨⟨∅⟩⟩G. This requires care when moving from Kripke structures to the total games used here. Standard [modal K](BIBLIOGRAPHY.md#sep) permits worlds without successors. Every pointed game here has a next state by [moveOutcome_nonempty](ATL/Game/Basic.lean).
+**SAT-018.** Prefer the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
+
+In the proof of the arbitrary-agent lower bound, [WLWW06 Lemma 4.10](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf#page=21) translates a modal box into ⟨⟨∅⟩⟩X and expresses global truth via ⟨⟨∅⟩⟩G. This requires care when moving from Kripke structures to the total games used here. Standard [modal K](BIBLIOGRAPHY.md#sep) permits worlds without successors. Every pointed game here has a next state by [moveOutcome_nonempty](ATL/Game/Basic.lean).
 
 **Test the unguarded translation.** Take global premise ⊤ and conclusion ◇⊤. A one-world frame with empty relation refutes global consequence in unrestricted K. In every total game, the proposed translation of ◇⊤ is ¬⟨⟨∅⟩⟩X ¬⊤, which holds at every state. Consequently the translated search for a countermodel is unsatisfiable. This rules out the unrestricted-source to total-target equivalence with this literal translation. It concerns a change of conventions. The published complexity classification remains the target.
 
@@ -23,9 +25,9 @@ $$
 
 - **Forward.** Mark every source world. Add one unmarked absorbing state and send each dead end there. Keep all existing edges. The resulting serial graph has a one-player CGS realization by choosing successors. Structural induction at marked states preserves the modal clauses, including vacuous box truth.
 - **Backward.** Restrict to marked worlds reachable from the root by a path entirely in marked worlds. Keep edges between these worlds, allowing dead ends. Every marked successor of a retained world is retained. The same induction applies. The outer empty-coalition G supplies φ at each retained world while the root violates ψ.
-- **Still required.** Prove the finite source hardness or a finite countermodel transfer for global K, prove the encoding and translation cost, and track complement polarity. Global consequence maps to unsatisfiability. A hardness proof for satisfiability can start from nonconsequence using closure of EXPTIME under complement. An alternative is a serial source problem with its own hardness proof.
+- **Still required for this alternative.** Prove the finite source hardness or a finite countermodel transfer for global K, prove the encoding and translation cost, and track complement polarity. Global consequence maps to unsatisfiability. A hardness proof for satisfiability can start from nonconsequence using closure of EXPTIME under complement.
 
-The repository’s [CTL reduction](ATL/Satisfiability/CTLReduction.lean) assumes a finite serial source explicitly. It also names the grand coalition. Its proof covers a different interface and does not discharge SAT-018. Fresh r changes the propositional signature, so this repair alone would not prove the single-variable claim.
+The repository’s [CTL reduction](ATL/Satisfiability/CTLReduction.lean) assumes a finite serial source explicitly. Its full language can also name the grand coalition. Its proof covers a different interface and does not discharge SAT-018. Fresh r changes the propositional signature, so this repair alone would not prove the single-variable claim.
 
 ## Agent support and renaming
 
@@ -35,9 +37,9 @@ An efficient proof interface would transport CPre for the coalitions actually oc
 
 ## Co-strategies and strategic duality
 
-**FP-006–008.** In [GvD06 Lemma 18](BIBLIOGRAPHY.md#gvd06) and [GS09 Thm. 2.33](https://arxiv.org/pdf/0803.2306#page=11) a co-move picks a compatible completion for each proposed coalition move. A co-strategy makes these choices at successive histories. This object differs from both a single strategy of the complementary coalition and a response chosen after seeing a complete candidate strategy.
+**FP-006–008, FP-012–015.** [GvD06 Defs. 11–12](BIBLIOGRAPHY.md#gvd06) select a compatible successor for each proposal. [GS09 Defs. 2.26–2.32](BIBLIOGRAPHY.md#gs09) select a complete profile extending it. The [comparison](docs/co-strategies.md) gives the projection, choice-based lift, joint play recursion and a two-bit test for merged transitions. Define the state-valued interface first for the existing state-history semantics.
 
-Let D(Y) be the complement of CPre(A, complement Y). The negative G target is the least fixed point of Y ↦ ¬P ∪ D(Y). The negative U target is the greatest fixed point of Y ↦ ¬Q ∩ (¬P ∪ D(Y)). Prove the selector and outcome correspondence on general games, using the existing [one-step response theorem](ATL/Game/Coalition.lean#L55). The [tree construction](ATL/Completeness/TreeModel.lean#L59) can observe move history in addresses. General state histories may merge profiles.
+For the temporal duals, use [one-step responses](ATL/Game/Coalition.lean#L55) and complement the existing fixed-point characterizations. The [rank argument](docs/co-strategies.md#how-much-finiteness-is-needed) needs only finitely many distinct successors at each state. A single uniform bound over all starting states is unnecessary. The [tree construction](ATL/Completeness/TreeModel.lean#L59) can observe move history in addresses. General state histories may merge profiles.
 
 ## Representation of coalition power
 
@@ -57,6 +59,6 @@ Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease
 
 ## Encoding and execution
 
-**MC-004–011.** The sequential search issue and missing all-states evaluator are documented in the [source audit](docs/audit-2026-12-13.md#findings). A separate dependency is [I81 Prop. 6](BIBLIOGRAPHY.md#i81). In AGAP the target wins immediately. A different sink loses even when marked AND. For an ATL reduction, label the target and use self-loops at sinks so that no new way to reach the target is introduced. Use two players with the protagonist controlling OR and the opponent controlling AND. Prove agreement by acyclic induction and verify log-space output, including menu counts and the fixed formula. The source gives a proof sketch of hardness.
+**MC-004–012.** The sequential search issue and missing all-states evaluator are documented in the [source audit](docs/audit-2026-12-13.md#findings). For hardness use the [layered alternating graph](docs/reduction-sources.md#fixed-formula-model-checking) with no universal sinks. This avoids dependence on the different conventions in I81 and GHR95. The final game has two players and a fixed eventuality. Log-space output remains a formal obligation.
 
-**SAT-009–014.** The exponential upper-bound branch is type elimination. Its shared witness tables and counts are relevant to the cost proof. The certificate-producing search is a separate correctness witness. For fixed signatures, a one-player CTL reduction can be lifted by interpreting E with the full, known agent set and A with the empty coalition. Verify the inverse graph semantics for all target games and use dummy moves only in the forward witness. [EH85 Thm. 4.1 and Remark 5.2](BIBLIOGRAPHY.md#eh85) give the finite model bridge and point to a lower-bound argument that still needs reconstruction for the source grammar.
+**SAT-009–018, SAT-025.** The exponential upper-bound branch is type elimination. Its shared witness tables and counts are relevant to the cost proof. The certificate-producing search is a separate correctness witness. For hardness use [MMTV08 and M11](docs/reduction-sources.md#finite-serial-ctl-satisfiability) with the all-branch termination assumption from CKS81. The [four signature cases](docs/reduction-sources.md#one-translation-for-four-signature-conventions) use only the empty coalition apart from a valid support conjunct where needed. The growing atom vocabulary leaves SAT-022 separate.
