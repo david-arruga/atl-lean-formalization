@@ -2,6 +2,10 @@
 
 These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The proposed constructions below are mathematical arguments awaiting formalization. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
 
+## Representation and signature checks
+
+The [model comparison](docs/model-representations.md) gives a CGS-to-ATS construction that covers every original state and distinguishes fixed-coalition matching from all-coalition invariance. The [fragment analysis](docs/fragment-reductions.md) isolates the X-only lower bound for flat inputs and gives separate candidate translations for one-letter CTL and full classical ATL. The [mechanization review](docs/mechanization-review.md) lists transfer assumptions and candidate machine foundations. The [finite diagnostics](docs/review-checks.md) supply reproducible small cases for these arguments.
+
 ## Modal reduction
 
 **SAT-018.** Prefer the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
@@ -61,4 +65,4 @@ Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease
 
 **MC-004–012.** The sequential search issue and missing all-states evaluator are documented in the [source audit](docs/audit-2026-12-13.md#findings). For hardness use the [layered alternating graph](docs/reduction-sources.md#fixed-formula-model-checking) with no universal sinks. This avoids dependence on the different conventions in I81 and GHR95. The final game has two players and a fixed eventuality. Log-space output remains a formal obligation.
 
-**SAT-009–018, SAT-025.** The exponential upper-bound branch is type elimination. Its shared witness tables and counts are relevant to the cost proof. The certificate-producing search is a separate correctness witness. For hardness use [MMTV08 and M11](docs/reduction-sources.md#finite-serial-ctl-satisfiability) with the all-branch termination assumption from CKS81. The [four signature cases](docs/reduction-sources.md#one-translation-for-four-signature-conventions) use only the empty coalition apart from a valid support conjunct where needed. The growing atom vocabulary leaves SAT-022 separate.
+**SAT-009–018, SAT-025.** The exponential upper-bound branch is type elimination. Its shared witness tables and counts are relevant to the cost proof. The certificate-producing search is a separate correctness witness. For hardness use [MMTV08 and M11](docs/reduction-sources.md#finite-serial-ctl-satisfiability) with the all-branch termination assumption from CKS81. The [four signature cases](docs/reduction-sources.md#one-translation-for-four-signature-conventions) use only the empty coalition apart from a valid support conjunct where needed. The growing atom vocabulary leaves SAT-022 separate. [SAT-027](docs/fragment-reductions.md#one-letter-for-the-hardness-reduction) gives a candidate preprocessing step to close this gap.

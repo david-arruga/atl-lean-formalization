@@ -1,12 +1,16 @@
 # Bibliography of classical ATL
 
-Second literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
+Third literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
 
 ## Foundations and semantics
 
 ### AHK97
 
-R. Alur, T. A. Henzinger and O. Kupferman. *Alternating-Time Temporal Logic*. FOCS 1997, pp. 100–109. **Lead.** Historical conference account. Compare the earlier model presentation with AHK02 and the transition-system convention used in WLWW06. [Conference DOI](https://doi.org/10.1109/SFCS.1997.646098)
+R. Alur, T. A. Henzinger and O. Kupferman. *Alternating-Time Temporal Logic*. FOCS 1997, pp. 100–109. **Lead.** Conference citation. The full proceedings text remains to be checked. For the early ATS model use the explicitly related AHK98 report and the attribution in LMO08 §2.2. [Conference DOI](https://doi.org/10.1109/SFCS.1997.646098)
+
+### AHK98
+
+R. Alur, T. A. Henzinger and O. Kupferman. *Alternating-Time Temporal Logic*. University of California, Berkeley, ERL-98-20, 15 April 1998. **Text.** Abstract footnote, §§2.1, 3.1–3.2 and Thm. 5.1. Choice-set ATS semantics and model checking measured by joint transitions. Read with LMO08 §3 for the cost of the succinct input. A separate Penn report MS-CIS-98-09 also identifies the FOCS paper as an abbreviated version. [Berkeley report](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1998/ERL-98-20.pdf) · [Penn front matter](https://files01.core.ac.uk/download/pdf/76383799.pdf#page=1)
 
 ### AHK02
 
@@ -14,7 +18,7 @@ R. Alur, T. A. Henzinger and O. Kupferman. *Alternating-Time Temporal Logic*. Jo
 
 ### AHKV98
 
-R. Alur, T. A. Henzinger, O. Kupferman and M. Y. Vardi. *Alternating Refinement Relations*. CONCUR 1998. **Text.** Thms. 3, 6, 8 and 9. Alternating simulation and bisimulation on alternating transition systems (ATSs). The last characterization fixes a coalition and its complement and uses an ATL* fragment. Compare the proof of Thm. 6 with LMO08 Remark 4.6 before transferring any statement to all-coalition CGS semantics. [Article](https://doi.org/10.1007/BFb0055622) · [Author PDF](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=16)
+R. Alur, T. A. Henzinger, O. Kupferman and M. Y. Vardi. *Alternating Refinement Relations*. CONCUR 1998. **Text.** Thms. 3, 6, 8 and 9. Alternating simulation and bisimulation on alternating transition systems (ATSs). The positive fragment in §5 restricts negation. Compare the fixed-coalition clauses on p. 16 with the two coalitions mentioned in Thm. 9. See the [row and column test](docs/model-representations.md#which-coalitions-must-be-matched). [Article](https://doi.org/10.1007/BFb0055622) · [Author PDF](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=16)
 
 ### GJ04
 
@@ -52,11 +56,11 @@ V. Goranko and D. Shkatov. *Tableau-based decision procedures for logics of stra
 
 ### GV14
 
-V. Goranko and S. Vester. *Optimal Decision Procedures for Satisfiability in Fragments of Alternating-time Temporal Logics*. Advances in Modal Logic 10, 2014. **Text.** §§2–3 and Thm. 5.7(iv). Tight satisfiability, flat strategic syntax with release. Keep the fragment label separate from the AHK grammar. [Proceedings](https://www.aiml.net/volumes/volume10/Goranko-Vester.pdf) · [Author PDF](https://www2.philosophy.su.se/goranko/papers/AiML2014-Optimal%20decision%20procedures%20for%20satisfiability%20in%20fragments%20of%20alternating-time%20temporal%20logics.pdf)
+V. Goranko and S. Vester. *Optimal Decision Procedures for Satisfiability in Fragments of Alternating-time Temporal Logics*. Advances in Modal Logic 10, 2014. **Text.** §§2–3, Prop. 5.4 and Thm. 5.7(iv). Tight satisfiability, flat strategic syntax with release. The hardness instances use only strategic X. [Proceedings](https://www.aiml.net/volumes/volume10/Goranko-Vester.pdf) · [Author PDF](https://www2.philosophy.su.se/goranko/papers/AiML2014-Optimal%20decision%20procedures%20for%20satisfiability%20in%20fragments%20of%20alternating-time%20temporal%20logics.pdf)
 
 ### RS19
 
-M. Rybakov and D. Shkatov. *Complexity and Expressivity of Branching- and Alternating-Time Temporal Logics with Finitely Many Variables*. arXiv:1810.09142v2, 2019. **Text.** Remark 4.1 and Thms. 5.2, 5.6. Uses fixed agents, primitive falsity and a single propositional variable. The embedding claim is equisatisfiability. On p. 14 the displayed ATL until clause repeats an unsubscripted operand. Read it against the indexed path clause on the same page and AHK02 §3.2. [Versioned preprint](https://arxiv.org/abs/1810.09142v2) · [PDF](https://arxiv.org/pdf/1810.09142#page=14)
+M. Rybakov and D. Shkatov. *Complexity and Expressivity of Branching- and Alternating-Time Temporal Logics with Finitely Many Variables*. arXiv:1810.09142v2, 2019. **Text.** §3, Thms. 3.10–3.11, Remark 4.1 and Thms. 5.2, 5.6. Uses fixed agents, primitive falsity and a single propositional variable. The embedding claim is equisatisfiability. On p. 14 the displayed ATL until clause repeats an unsubscripted operand. Read it against the indexed path clause on the same page and AHK02 §3.2. [Versioned preprint](https://arxiv.org/abs/1810.09142v2) · [PDF](https://arxiv.org/pdf/1810.09142#page=14)
 
 ### RS22
 
@@ -66,7 +70,7 @@ M. Rybakov and D. Shkatov. *Complexity of finite-variable fragments of propositi
 
 ### LMO08
 
-F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** §3.1–3.3, Thm. 4.2, Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
+F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** Defs. 2.2–2.3, §3.1–3.3, Def. 4.1, Thm. 4.2 (including the construction on pp. 19–20), Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
 
 ### I81
 
@@ -108,10 +112,16 @@ D. Zanarini, C. Luna and L. Sierra. *Alternating-time Temporal Logic in the Calc
 
 ### LSZ14
 
-C. Luna, L. Sierra and D. Zanarini. *Formalizing Alternating-time Temporal Logic in the Coq Proof Assistant*. Technical report RT 14-13, 2014. **Lead.** Compare the expanded presentation and locate the matching code version before crediting additional mechanized results. [Report](https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/5822/1/TR1413.pdf)
+C. Luna, L. Sierra and D. Zanarini. *Formalizing Alternating-time Temporal Logic in the Coq Proof Assistant*. Technical report RT 14-13, 2014. **Text.** §§3.2–3.3, Defs. 5–7, Thm. 1, Lemma 2 and reference 27. See the [comparison and tests](docs/mechanization-review.md) for action legality, membership types, overlapping coalitions and separate strategy witnesses. [Report](https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/5822/1/TR1413.pdf)
+
+### Z10
+
+D. Zanarini. *Formalization of alternating time temporal logic in Coq*, 2010, as cited in ZLS12 reference 23 and LSZ14 reference 27. **Lead.** The author's index links an archive. Its revision and proof contents are unverified. A separate GitHub repository citing the 2012 paper is discussed in the [code review](docs/mechanization-review.md#coq-provenance). [Author index](https://www.fceia.unr.edu.ar/~dante/in.html)
 
 ## Search record
 
 The first pass followed the semantics, proof theory and decision arguments of AHK02, GvD06, WLWW06 and LMO08 in both directions. The incoming dependencies include AGAP, finite CTL satisfiability and game representation. Forward searches targeted corrections to playability, model translations, tableau methods, restricted signatures, flat fragments and prior mechanization. The primary-text notes describe the passages checked. A later pass should record proof dependencies for each lead, alternative proofs and newer work, including any errata. The corpus remains open.
 
 The second pass compared I81 to GHR95 and followed both lower bounds back to CKS81. Searching for finite total CTL models with a restricted temporal vocabulary led to MMTV08 and M11. The [reduction notes](docs/reduction-sources.md) separate these sources from the project's adaptations. A parallel reading of GvD06, GS09 and GKR18 identified [two co-move conventions](docs/co-strategies.md) and the precise role of image-finiteness. No new proof status follows from a bibliographic match.
+
+The third pass checked the early technical report, representation changes, fixed-coalition quantifiers and the operators used in hardness instances. It compared LSZ14 with ZLS12 and followed their shared code citation. The [software inventory](docs/mechanization-review.md#lean-complexity-libraries-inspected) pins four external Lean snapshots for source inspection. Software snapshots and repository diagnostics are tracked separately from the publication counts. The [fragment notes](docs/fragment-reductions.md) identify original project adaptations separately from the published arguments.
