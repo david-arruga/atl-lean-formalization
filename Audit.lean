@@ -1,3 +1,5 @@
+import ATL.Examples.InfiniteBranching
+import ATL.Examples.SafetyWitnesses
 import ATL.Examples.PlayerSupport
 import ATL.Examples.MergedOutcomes
 import ATL.Examples.Release
@@ -459,3 +461,53 @@ example : rejects (.atom 0 : InputFormula 0 1) = false ∧
   let gap := InputFormula.neg (.disj pos neg)
   (rejects gap, gap.checkGeneral, (InputFormula.atom 0 : InputFormula 0 1).checkGeneral)
 end
+
+-- Co-strategies, image-finite positional truth and boundary tests.
+#print axioms ATL.Game.project_liftMove
+#print axioms ATL.Game.project_liftStrategy
+#print axioms ATL.Game.completionOutcome_iff
+#print axioms ATL.Game.liftStrategy_outcome_iff
+#print axioms ATL.Game.coPlay_joint
+#print axioms ATL.Game.jointPlay_iff
+#print axioms ATL.Game.coPlay_outcomes
+#print axioms ATL.Game.coPlay_liftStrategy
+#print axioms ATL.Game.coOutcome_iff_exists_coPlay
+#print axioms ATL.Game.dpre_iff
+#print axioms ATL.Game.not_cpre_iff_dpre
+#print axioms ATL.Game.not_safe_least
+#print axioms ATL.Game.not_reachUntil_greatest
+#print axioms ATL.Game.responseOutcome_iff
+#print axioms ATL.Game.response_cpre_iff
+#print axioms ATL.Game.response_reach_of_not_safe
+#print axioms ATL.Game.not_safe_iff_coStrategy
+#print axioms ATL.Game.not_reachUntil_positional
+#print axioms ATL.Game.not_reachUntil_iff_coStrategy
+#print axioms ATL.Game.coStrategy_iff_completion
+#print axioms ATL.Model.not_satisfies_next_iff_completion
+#print axioms ATL.Model.not_satisfies_always_iff_completion
+#print axioms ATL.Model.not_satisfies_until_iff_completion
+#print axioms ATL.Game.predecessor_stage
+#print axioms ATL.Game.reachUntil_iff_exists_layer
+#print axioms ATL.Game.responseGame_imageFinite
+#print axioms ATL.Game.not_safe_positional
+#print axioms ATL.Model.satisfiesPositional_eq_of_imageFinite
+#print axioms ATL.Model.not_always_iff_positional_completion
+#print axioms ATL.Model.not_until_iff_positional_completion
+#print axioms ATL.Examples.MergedOutcomes.coOutcome_intersection_gap
+#print axioms ATL.Examples.InfiniteBranching.eventual
+#print axioms ATL.Examples.InfiniteBranching.delay_after
+#print axioms ATL.Examples.InfiniteBranching.no_finite_layer
+#print axioms ATL.Examples.InfiniteBranching.not_imageFinite
+#print axioms ATL.Examples.SafetyWitnesses.separate_safety
+#print axioms ATL.Model.always_mp_shared
+#print axioms ATL.Model.always_mp_of_empty
+#print axioms ATL.Game.untilLayer_succ
+#print axioms ATL.Model.satisfiesPositional_eq_of_until
+
+-- A target at time zero precludes blocking, even if the guard is false.
+example {Agent State : Type} (G : ATL.Game Agent State) (A : Agent → Prop) (s : State) :
+    ¬ ∃ R : G.CoStrategy A, ∀ u, G.CoOutcome A s R u →
+      ∀ i, (fun _ : State => True) (u i) → ∃ j < i, ¬ (fun _ : State => False) (u j) := by
+  intro block
+  have lose := (G.not_reachUntil_iff_coStrategy A (fun _ => False) (fun _ => True) s).mpr block
+  exact lose ((G.reachUntil_unfold ..).mpr (.inl trivial))

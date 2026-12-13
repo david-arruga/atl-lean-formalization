@@ -96,4 +96,26 @@ theorem satisfies_always_greatest {Agent State Atom : Type} (M : ATL.Model Agent
       ∀ s, I s → M.Satisfies (.always C φ) s) :=
   ⟨M.safe_unfold C (M.Satisfies φ), M.safe_of_invariant C (M.Satisfies φ)⟩
 
+/-- A common strategy for the implication and antecedent suffices. -/
+theorem always_mp_shared {Agent State Atom : Type} (M : Model Agent State Atom)
+    {A : Agent → Prop} {s : State} {p q : Formula Agent Atom} (F : M.Strategy A)
+    (imp : ∀ u, M.Outcome A s F u → ∀ i, M.Satisfies (.imp p q) (u i))
+    (antecedent : ∀ u, M.Outcome A s F u → ∀ i, M.Satisfies p (u i)) :
+    M.Satisfies (.always A q) s :=
+  ⟨F, fun u hu i => (M.satisfies_imp ..).mp (imp u hu i) (antecedent u hu i)⟩
+
+/-- An empty-coalition implication holds on all outcomes of the strategy
+witnessing the antecedent, so that same strategy ensures the consequent. -/
+theorem always_mp_of_empty {Agent State Atom : Type} (M : Model Agent State Atom)
+    {A : Agent → Prop} {s : State} {p q : Formula Agent Atom}
+    (imp : M.Satisfies (.always (fun _ => False) (.imp p q)) s)
+    (antecedent : M.Satisfies (.always A p) s) :
+    M.Satisfies (.always A q) s := by
+  obtain ⟨F, allP⟩ := antecedent
+  obtain ⟨E, allImp⟩ := imp
+  refine M.always_mp_shared F (fun u hu => allImp u ?_) allP
+  refine ⟨hu.1, fun i => ?_⟩
+  obtain ⟨j, _, step⟩ := hu.2 i
+  exact ⟨j, fun _ h => h.elim, step⟩
+
 end ATL.Model

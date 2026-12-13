@@ -1,3 +1,6 @@
+import ATL.Game.CoStrategy
+import ATL.Game.CoStrategyDuality
+import ATL.Model.ImageFinitePositional
 import ATL.Satisfiability.General
 import ATL.Satisfiability.Support
 import ATL.Model.BundlePlayers

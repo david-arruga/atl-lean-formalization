@@ -38,6 +38,30 @@ theorem positional_always_iff (C : Agent → Prop) (P : State → Prop) (s : Sta
   obtain ⟨move, wins⟩ := M.invariant_positional C P (M.safe C P) (fun _ => M.safe_postfixed)
   exact ⟨move, wins s win⟩
 
+/-- Once positional witnesses exist for strong until, the already proved X
+and G laws give equivalence through arbitrary nesting. -/
+theorem satisfiesPositional_eq_of_until
+    (untilEquiv : ∀ C (P T : State → Prop) s,
+      M.EnforcesPositional C s (fun path => ∃ i, T (path i) ∧ ∀ j < i, P (path j)) ↔
+        M.reachUntil C P T s) (f : Formula Agent Atom) :
+    M.SatisfiesPositional f = M.Satisfies f := by
+  induction f with
+  | atom => rfl
+  | neg f ih => simp only [SatisfiesPositional, Satisfies, ih]
+  | disj f g ih jh => simp only [SatisfiesPositional, Satisfies, ih, jh]
+  | next C f ih =>
+    funext s
+    simp only [SatisfiesPositional, Satisfies, ih]
+    exact propext (M.positional_next_iff ..)
+  | always C f ih =>
+    funext s
+    simp only [SatisfiesPositional, Satisfies, ih]
+    exact propext (M.positional_always_iff ..)
+  | «until» C f g ih jh =>
+    funext s
+    simp only [SatisfiesPositional, Satisfies, ih, jh]
+    exact propext (untilEquiv ..)
+
 variable {q : Nat} (N : Model Agent (Fin q) Atom)
 
 theorem positional_until_iff (C : Agent → Prop) (P T : Fin q → Prop) (s : Fin q) :
@@ -52,22 +76,7 @@ theorem positional_until_iff (C : Agent → Prop) (P T : Fin q → Prop) (s : Fi
 /-- On finite enumerated states the positional and perfect-recall semantics
 have identical truth sets for the entire ATL grammar (AHK, JACM 2002, p. 690). -/
 theorem satisfiesPositional_eq (f : Formula Agent Atom) :
-    N.SatisfiesPositional f = N.Satisfies f := by
-  induction f with
-  | atom => rfl
-  | neg f ih => simp only [SatisfiesPositional, Satisfies, ih]
-  | disj f g ih jh => simp only [SatisfiesPositional, Satisfies, ih, jh]
-  | next C f ih =>
-    funext s
-    simp only [SatisfiesPositional, Satisfies, ih]
-    exact propext (N.positional_next_iff ..)
-  | always C f ih =>
-    funext s
-    simp only [SatisfiesPositional, Satisfies, ih]
-    exact propext (N.positional_always_iff ..)
-  | «until» C f g ih jh =>
-    funext s
-    simp only [SatisfiesPositional, Satisfies, ih, jh]
-    exact propext (N.positional_until_iff ..)
+    N.SatisfiesPositional f = N.Satisfies f :=
+  N.satisfiesPositional_eq_of_until N.positional_until_iff f
 
 end ATL.Model

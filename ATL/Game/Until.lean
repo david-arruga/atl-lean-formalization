@@ -176,4 +176,15 @@ theorem untilLayer_positional (C : Agent → Prop) (P T : State → Prop) :
             simpa only [Nat.add_right_comm start 1 j, Nat.add_succ] using before j (by omega)
   simpa using descend n 0 (hp.1.symm ▸ hs)
 
+/-- More time cannot destroy membership in an until layer. -/
+theorem untilLayer_succ (C : Agent → Prop) (P T : State → Prop)
+    (n : Nat) (s : State) :
+    G.untilLayer C P T n s → G.untilLayer C P T (n+1) s := by
+  induction n generalizing s with
+  | zero => exact Or.inl
+  | succ n ih =>
+    rintro (ht | ⟨hp, hm⟩)
+    · exact Or.inl ht
+    · exact Or.inr ⟨hp, G.cpre_mono C ih hm⟩
+
 end ATL.Game

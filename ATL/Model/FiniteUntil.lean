@@ -16,14 +16,8 @@ theorem untilLayer_stable (C : Agent → Prop) (P T : Fin q → Prop) :
     G.untilLayer C P T q = G.untilLayer C P T (q + 1) := by
   classical
   let L := G.untilLayer C P T
-  have increasing (n : Nat) (s : Fin q) : L n s → L (n + 1) s := by
-    induction n generalizing s with
-    | zero => exact Or.inl
-    | succ n ih =>
-      rintro (ht | ⟨hp, hm⟩)
-      · exact Or.inl ht
-      · exact Or.inr ⟨hp, G.cpre_mono C ih hm⟩
-  exact finiteLayer_stable L increasing (fun _ h => congrArg (G.untilStep C P T) h)
+  exact finiteLayer_stable L (G.untilLayer_succ C P T)
+    (fun _ h => congrArg (G.untilStep C P T) h)
 
 /-- Layer q consists exactly of the states that satisfy strategic strong until. -/
 theorem reachUntil_iff_layer (C : Agent → Prop) (P T : Fin q → Prop) (s : Fin q) :
