@@ -1,0 +1,98 @@
+# Two upper bounds for ATL satisfiability
+
+[Catalogue](../THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) · [Existing Lean components](satisfiability-complexity.md) · [Lower bounds](reduction-sources.md)
+
+The class target is deterministic EXPTIME on finite encodings. Let k be the positive number of agents, L the original formula tree node count, q the number of occurrences of strategic X, G or U, and B the bit length including headers. Use the original grammar, dense masks and a common atom width as in [payloadBits](../ATL/Satisfiability/CTLReduction.lean). Then $B\ge 3L+kq$. Cost claims about the source's formula length and this payload need separate statements.
+
+**Decision.** Use type elimination for a uniform CGS upper bound. Keep the automaton characterization as a separate classical theorem with a fixed-signature time analysis. The procedures below are mathematical constructions, with links identifying the parts already in Lean. The [certificate search](../ATL/Satisfiability/Decision.lean) is a separate terminating decision procedure with no discovery-time estimate here.
+
+## Fixed player set and tree automata
+
+[VD03](../BIBLIOGRAPHY.md#vd03) announces a reduction to alternating tree automata. [GvD06 Cor. 45, Def. 48, Prop. 49, Thms. 50–52 and Remark 53](../BIBLIOGRAPHY.md#gvd06) give the construction and the restriction on the player count. [WLWW06 Thm. 1.1 and §3](../BIBLIOGRAPHY.md#wlww06) distinguish the other input conventions.
+
+The [Lean regular tree theorem](../ATL/Completeness/Branching.lean) uses a common move count $u=4L(1+2\cdot 2^k)+1$ and branching $d=u^k$. For fixed k this is polynomial in L. Each direction denotes a full profile. Truth at the root depends on the labelling, so the remaining problem is to choose a label at **each input node**, shared by all automaton copies reading it.
+
+The automaton uses a linear-size signed closure with temporal continuations. For a fixed letter, the positive X transition disjoins proposals and conjoins all completion directions of the selected proposal. The negative transition conjoins proposals and disjoins available replies with the negated child objective. G and U unfold once and pass any recursive call to a child. Invariant states (positive G and negated U) are accepting. Persistent unfulfilled positive U or negated G cannot justify an infinite accepting branch. The translation needs both a proof that every accepting run gives truth and a proof that semantic witnesses generate an accepting run. The latter must justify progress of eventualities. Merely checking the unfolding equations admits spurious solutions.
+
+### Accounting for the alphabet and nonemptiness
+
+[MS95 Thm. 1.2](../BIBLIOGRAPHY.md#ms95) supplies the qualitative simulation into nondeterministic tree automata, retaining Büchi acceptance in this case. Below is a separate proof plan for an explicit bound. It avoids applying an unspecified exponential algorithm to a transition table that may already be exponential in the formula.
+
+Let h be the number of states and a the number of occurring atoms. Project the alphabet to those atoms, so there are at most $2^a$ letters. For one letter, use a shared Boolean circuit for the transitions. The next rules use at most d profile occurrences per modality since the completions partition the profiles. The Boolean rules and the single-step unfoldings refer to already constructed tests or child obligations. The circuit has polynomial size in h, d and the formula representation. Prove label projection by structural induction and extend any satisfying labelling arbitrarily on unused atoms.
+
+**A direct Büchi construction.** Use pairs $(U,O)$ with $O\subseteq U$ of active states and states still waiting for a visit to the accepting set F. Start with the initial state alone in U and empty O. At each node choose a single letter and, for each active state, a set of direction-state pairs satisfying its positive transition. Use the same choice for every occurrence of that active state there. For each direction j let $R_j$ be the resulting relation from active states to their j-successors. Send to that child
+
+$$
+U_j=R_j[U],\qquad O_j=R_j[D]\setminus F,\qquad
+D=\begin{cases}U& O=\varnothing,\\ O&\text{otherwise.}\end{cases}
+$$
+
+Require empty O infinitely often on every branch. A successful finite branch can terminate with no child obligations. Empty U propagates as an accepting empty pair. A false transition has no legal choice.
+
+- From an accepting pair tree, unfold the recorded choices. An infinite thread avoiding F after some point would remain in the waiting sets after the next reset on its branch. This contradicts subsequent resets.
+- Conversely take a finitely branching accepting run. At a fixed input node and automaton state, choose a representative occurrence minimizing the maximum remaining length of a prefix that avoids F. Such lengths are finite for nonaccepting occurrences by finite branching and absence of an infinite avoiding branch. Use zero at F and count a terminal nonaccepting occurrence as one. Each waiting thread strictly decreases this number until it visits F or ends, because a selected child representative can only improve the bound. Representatives at the same input node use the same letter. After a reset there are finitely many active states, so the waiting set empties again. This explains why merging copies needs a progress argument.
+
+There are at most $3^h$ pairs and $2^{dh^2}$ possible families of successor relations per pair. Enumerate the letters and relations and test legality before building a finite Büchi game. The existential side chooses the letter and relations, the universal side chooses a direction. A position with no legal existential choice loses. A strategy unrolls into a labelled tree because every input address has a unique direction prefix. Conversely a pair tree supplies a strategy. A polynomial-time solution of this explicit game gives a single-exponential bound when k is fixed, h is linear and a ≤ L. This argument needs formal proofs of the game construction, its solution and its cost. The pair count here is a project proof target, separate from the numerical bounds of MS95.
+
+### Why varying the signature matters
+
+In [WLWW06 §2](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf#page=7), each of k players can separately force either value of its own next-state proposition. By combining the disjoint singleton proposals, every bit vector must occur at some immediate successor. Different vectors require different labels, hence at least $2^k$ distinct successors. A simultaneous bit game realizes the requirement. This is a lower bound on branching in terms of **players**. With dense k-bit masks this particular formula already uses $2k^2$ mask bits. It does not show a double-exponential lower bound for satisfiability. It defeats the fixed-degree polynomial argument for that automaton construction.
+
+## Variable player set and elimination
+
+[WLWW06 Def. 4.6 and Lemmas 4.7–4.9](../BIBLIOGRAPHY.md#wlww06) repeatedly remove types that fail a next-state condition or an eventuality witness condition. They work with ATSs. Lean constructs CGSs directly. The [representation comparison](model-representations.md) concerns equality of satisfiability under the game assumptions. Translating an input game is unnecessary for this formula-only decision problem.
+
+| Source obligation | Implementation and qualification |
+|---|---|
+| Extended closure and local types | [TypeClosure](../ATL/Satisfiability/TypeClosure.lean) counts raw syntax and single negations. [LocalType](../ATL/Satisfiability/LocalType.lean) filters subsets by Boolean and temporal rules. |
+| Realize each relevant next choice | [Voting](../ATL/Satisfiability/Voting.lean) and [OneStepGame](../ATL/Satisfiability/OneStepGame.lean) distinguish signed profiles from legal digits. The latter include an extra digit. A proper coalition's proposal can be answered by an outsider using the residue. |
+| Positive U and negative G | [Witness](../ATL/Satisfiability/Witness.lean) computes one vector per height, using the previous height and the filtered directions. A goal can finish immediately. A pending branch needs a nonempty direction list and a matching marked child for every required direction. |
+| Eliminate simultaneously | [Elimination](../ATL/Satisfiability/Elimination.lean) collects distinct requests, shares their final vectors over all rows, and uses the same input family for the entire round. Its fuel is the initial number of rows. |
+| Accept if a surviving row contains the root | [EliminationTruth](../ATL/Satisfiability/EliminationTruth.lean#L58) proves that a false rejection flag is equivalent to satisfaction in a generic model. The scheduled model proves existence. The Boolean decider need not construct that model. |
+
+### A global bound on matching calls
+
+This is a new paper estimate for the control flow above. It counts only calls of Matches in the scans, using the sharing in kept. It is not a timing theorem for compiled Lean.
+
+Write $R_0$ for the initial row count, R for the current count, m for the number of distinct next slots, E for the number of different witness requests in one round, and $P=(2m+1)^k$. By [types_length_le](../ATL/Satisfiability/LocalType.lean#L54) and deletion, $R\le R_0\le 2^{4L}$. Each row is contained in the closure. Each requested formula produces at most one eventuality, so $E\le 4L$. A signed direction list has length at most $(2m)^k\le P$.
+
+| Stage | Bound on matching calls | Reason |
+|---|---:|---|
+| Next tests in a round | $R^2P$ | R parents, at most P digit profiles, at most R candidates. No matching calls if m = 0. |
+| One witness vector at height R | $R^3P$ | R layers, R cells per layer, at most P directions and R candidate children. |
+| All witness requests in a round | $4L R^3 P$ | Each distinct request has one shared sweep. |
+| All rounds | $(4L+1)R_0^4 P$ | At most $R_0$ invocations of prune, with no invocations when $R_0=0$. |
+
+The two scan estimates are [table_spec and next_spec](../ATL/Satisfiability/MatchingCost.lean). The last two rows still require a formal accounting of shared execution. In particular a mathematical equality with the individual predicate does not bound the cost of recomputing that predicate.
+
+**A sharper count for explicit masks.** The current [slots_size](../ATL/Satisfiability/MatchingSearch.lean#L36) proves $m\le 4L$. The defining list gives a sharper target $m\le q$. Before deduplication each original X contributes one positive X entry. Each G or U contributes one positive X continuation. Atoms, negations and disjunctions add no positive X entries of their own. This follows constructor by constructor from [entries](../ATL/Satisfiability/TypeClosure.lean#L20). The filter selects positive X only, and the two deduplication steps cannot increase that count.
+
+Since $2m+1\le 3^m\le 2^{2q}$, we have $P\le 2^{2kq}$. For $L\ge 1$, $4L+1\le 2^{3L}$. Combining these inequalities with the header-independent lower bound on B gives
+
+$$
+(4L+1)R_0^4 P\ \le\ 2^{19L+2kq}\ \le\ 2^{7B}.
+$$
+
+The estimate also handles a formula with no strategic nodes. The signed and legal menus have different sizes there. The bound depends on charging a full mask at each occurrence. A source encoding with binary agent names or shared subtrees needs its own size proof.
+
+### What would establish machine time?
+
+A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
+
+1. Parse and validate the input. Reject malformed syntax, invalid atom indices and a zero-player supplied signature. Project the atom vocabulary to occurring atoms. For q = 0 handle the Boolean fragment directly if k is given only by a binary header.
+2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
+3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
+4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Prove termination on malformed inputs too.
+
+This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.
+
+## Signature boundaries
+
+| Input | Membership route under positive-player CGS semantics |
+|---|---|
+| Fixed | Specialize elimination, or use the fixed-player automaton construction. |
+| Supplied | Use the actual signature. With a strategic node its explicit mask already pays for k. |
+| Tight | Compute the support and reindex. Under a convention requiring a positive carrier, empty support gives no admissible tight model. If the language excludes such inputs, state how the parser handles them. |
+| General | Use exactly the support plus one fresh player. A model over the support expands by a dummy. For a strict extension bundle the outsiders' moves using [GS09 Thm. 2.24](../BIBLIOGRAPHY.md#gs09). With empty support any positive carrier is already a strict extension. |
+
+For a supplied signature with many unmentioned players, the same bundling principle can compress a strict extension before expanding masks if the source encoding lists only names. The formula transformer need not construct the witness game. In the tight case, silently adding a player can change the answer. The [zero-player counterexample](audit-2026-12-13.md#signature-agreement-and-counterexample) concerns generic models versus finite tables. The [finite-model transfer](../ATL/Completeness/FiniteModel.lean#L43) requires positive player count and a base atom. The empty coalition is legal with any positive carrier.

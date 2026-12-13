@@ -1,6 +1,6 @@
 # Bibliography of classical ATL
 
-Third literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
+Fourth literature pass, 13 December 2026. The [catalogue](THEOREM_CATALOGUE.md) uses the identifiers below. Numbering follows the linked text, which can differ between a preprint and the journal article. “Text” means the indicated passages were consulted. “Lead” records a bibliographic dependency or abstract for further review. A source may be evidence for one result and a lead for another.
 
 ## Foundations and semantics
 
@@ -22,15 +22,19 @@ R. Alur, T. A. Henzinger, O. Kupferman and M. Y. Vardi. *Alternating Refinement 
 
 ### GJ04
 
-V. Goranko and W. Jamroga. *Comparing Semantics of Logics for Multi-agent Systems*. Synthese 139, 241–280, 2004. **Text.** Defs. 4–8, Thm. 5 as cited there and Thm. 19. Distinguish a local representation by a game from equality of sets of valid formulas. Apply the qualification in GJT13 when outcome sets may be infinite. [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf)
+V. Goranko and W. Jamroga. *Comparing Semantics of Logics for Multi-agent Systems*. Synthese 139, 241–280, 2004. **Text.** Defs. 4–8, Thm. 5 as cited there, the fixed-point clauses after Def. 8, Prop. 18 and Thm. 19. Distinguish a local representation by a game from equality of sets of valid formulas. Apply the qualification in GJT13 when outcome sets may be infinite. [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf)
+
+### P01
+
+M. Pauly. *Logic for Social Software*. ILLC Dissertation Series 2001-10, University of Amsterdam, 2001. **Text.** Defs. 2.17, 2.23 and 2.25, Lemma 2.26 and Thm. 2.27. Outcome monotonicity is required at the level of the definition. The source calls the nonempty-game version strong playability. The claimed converse of Thm. 2.27 requires the qualification in GJT13. [Dissertation](https://eprints.illc.uva.nl/id/eprint/2029/1/DS-2001-10.text.pdf#page=40)
 
 ### P02
 
-M. Pauly. *A Modal Logic for Coalitional Power in Games*. Journal of Logic and Computation 12(1), 2002. **Lead.** Historical source for playability. The version of the representation claim used for comparison is stated in GJ04 Thm. 5 and reassessed in GJT13 §3. [Article](https://doi.org/10.1093/logcom/12.1.149)
+M. Pauly. *A Modal Logic for Coalitional Power in Games*. Journal of Logic and Computation 12(1), 149–166, 2002. **Lead with abstract confirmation.** For the detailed original argument this review used P01, the work cited as reference 16 in GJT13. The version of the representation claim used for comparison is stated in GJ04 Thm. 5 and reassessed in GJT13 §3. [Article](https://doi.org/10.1093/logcom/12.1.149)
 
 ### GJT13
 
-V. Goranko, W. Jamroga and P. Turrini. *Strategic Games and Truly Playable Effectivity Functions*. Autonomous Agents and Multi-Agent Systems, 2013. **Text.** Def. 3, Props. 4–6, Thm. 1 and Remark 2 in the author manuscript. Corrects the scope of the representation theorem. Remark 2 outlines why the ATL validities can still coincide. [Article](https://doi.org/10.1007/s10458-012-9192-y) · [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/trulyplayable12jaamas.pdf)
+V. Goranko, W. Jamroga and P. Turrini. *Strategic Games and Truly Playable Effectivity Functions*. Autonomous Agents and Multi-Agent Systems, 2013. **Text.** Defs. 3 and 8–9, Props. 1–2 and 4–6, Thm. 1 and Remark 2 in the author manuscript. Corrects the scope of the representation theorem. Remark 2 outlines why the ATL validities can still coincide. [Article](https://doi.org/10.1007/s10458-012-9192-y) · [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/trulyplayable12jaamas.pdf)
 
 ### GKR18
 
@@ -40,15 +44,19 @@ V. Goranko, A. Kuusisto and R. Rönnholm. *Game-Theoretic Semantics for Alternat
 
 ### VD03
 
-G. van Drimmelen. *Satisfiability in Alternating-time Temporal Logic*. LICS 2003. **Lead.** Automata approach. Use GvD06 §5 and WLWW06 Thm. 1.1 for the fixed-player qualification. [Proceedings record](https://lics.siglog.org/2003/vanDrimmelen-SatisfiabilityinAlt.html)
+G. van Drimmelen. *Satisfiability in Alternating-time Temporal Logic*. LICS 2003, 208–217. **Lead with abstract confirmation.** Automata approach. Use GvD06 §5 and WLWW06 Thm. 1.1 for the fixed-player qualification. [Proceedings record](https://lics.siglog.org/2003/vanDrimmelen-SatisfiabilityinAlt.html)
 
 ### GvD06
 
-V. Goranko and G. van Drimmelen. *Complete axiomatization and decidability of Alternating-time temporal logic*. Theoretical Computer Science 353, 93–117, 2006. **Text.** Def. 1, Remark 2, Defs. 11–12, Prop. 13, Lemmas 17–18, Def. 19, Remark 20, Def. 27, Props. 28–30, the construction through Thm. 46, and §5, particularly Thms. 50–52. Source of the calculus, model existence argument and fixed-player automata target. [Article](https://doi.org/10.1016/j.tcs.2005.07.043) · [Consulted text](https://www.researchgate.net/publication/220153965_Complete_axiomatization_and_decidability_of_Alternating-time_temporal_logic)
+V. Goranko and G. van Drimmelen. *Complete axiomatization and decidability of Alternating-time temporal logic*. Theoretical Computer Science 353, 93–117, 2006. **Text.** Def. 1, Remark 2, Defs. 11–12, Prop. 13, Lemmas 17–18, Def. 19, Remark 20, Def. 27, Props. 28–30, the construction through Thm. 46, and §5, particularly Def. 48, Prop. 49, Thms. 50–52 and Remark 53. Source of the calculus, model existence argument and fixed-player automata target. [Article](https://doi.org/10.1016/j.tcs.2005.07.043) · [Consulted text](https://www.researchgate.net/publication/220153965_Complete_axiomatization_and_decidability_of_Alternating-time_temporal_logic)
+
+### MS95
+
+D. E. Muller and P. E. Schupp. *Simulating alternating tree automata by nondeterministic automata. New results and new proofs of the theorems of Rabin, McNaughton and Safra*. Theoretical Computer Science 141, 69–107, 1995. **Text.** §1, Thm. 1.2. Simulation and the Büchi acceptance clause cited by GvD06. The [pair construction](docs/satisfiability-upper-bounds.md#accounting-for-the-alphabet-and-nonemptiness) is a separate proposed proof with an explicit transition count. [Article](https://doi.org/10.1016/0304-3975(94)00214-4) · [Text](https://www.sciencedirect.com/science/article/pii/0304397594002144/pdf)
 
 ### WLWW06
 
-D. Walther, C. Lutz, F. Wolter and M. Wooldridge. *ATL Satisfiability is Indeed ExpTime-complete*. Journal of Logic and Computation 16(6), 765–787, 2006. **Text.** Def. 2.2, Thm. 3.1, Lemma 3.2, Defs. 4.1–4.2 and 4.6, Lemmas 4.7–4.10. Supplied, arbitrary and formula-defined signatures are distinct input conventions. See the [seriality check](ARCHITECTURE.md#modal-reduction) before adapting Lemma 4.10. [Article](https://doi.org/10.1093/logcom/exl009) · [Journal PDF](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf) · [Author version](https://www.informatik.uni-leipzig.de/kr/research/papers/2006/WaLuWoWo-JLC06.pdf)
+D. Walther, C. Lutz, F. Wolter and M. Wooldridge. *ATL Satisfiability is Indeed ExpTime-complete*. Journal of Logic and Computation 16(6), 765–787, 2006. **Text.** Thm. 1.1, Def. 2.2, §2 branching example, Thm. 3.1, Lemma 3.2, Defs. 4.1–4.6, Lemmas 4.7–4.10. Supplied, arbitrary and formula-defined signatures are distinct input conventions. See the [seriality check](ARCHITECTURE.md#modal-reduction) before adapting Lemma 4.10. [Article](https://doi.org/10.1093/logcom/exl009) · [Journal PDF](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf) · [Author version](https://www.informatik.uni-leipzig.de/kr/research/papers/2006/WaLuWoWo-JLC06.pdf)
 
 ### GS09
 
@@ -125,3 +133,5 @@ The first pass followed the semantics, proof theory and decision arguments of AH
 The second pass compared I81 to GHR95 and followed both lower bounds back to CKS81. Searching for finite total CTL models with a restricted temporal vocabulary led to MMTV08 and M11. The [reduction notes](docs/reduction-sources.md) separate these sources from the project's adaptations. A parallel reading of GvD06, GS09 and GKR18 identified [two co-move conventions](docs/co-strategies.md) and the precise role of image-finiteness. No new proof status follows from a bibliographic match.
 
 The third pass checked the early technical report, representation changes, fixed-coalition quantifiers and the operators used in hardness instances. It compared LSZ14 with ZLS12 and followed their shared code citation. The [software inventory](docs/mechanization-review.md#lean-complexity-libraries-inspected) pins four external Lean snapshots for source inspection. Software snapshots and repository diagnostics are tracked separately from the publication counts. The [fragment notes](docs/fragment-reductions.md) identify original project adaptations separately from the published arguments.
+
+The fourth pass traced the representation correction to P01 and checked the abstract temporal semantics against the [calculus](docs/effectivity.md). It separated the [two upper-bound proofs](docs/satisfiability-upper-bounds.md) and followed the alternating automata citation to MS95. The [machine comparison](docs/machine-reductions.md) records the exact P dependency and the circuit compiler declarations consulted. Direct retrieval of the AHK97 proceedings text and the Z10 archive remained unsuccessful.

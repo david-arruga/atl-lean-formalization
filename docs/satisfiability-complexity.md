@@ -14,6 +14,8 @@ For a fixed signature, the payload budget uses three bits per constructor and a 
 
 ## Upper-bound targets
 
+The [upper-bound review](satisfiability-upper-bounds.md) traces the automaton and elimination arguments separately. Its [aggregate count](satisfiability-upper-bounds.md#a-global-bound-on-matching-calls) combines the scan bounds below on paper. Lean still needs the sharper slot estimate, the shared execution count and the resource proof on encoded inputs.
+
 | Agent signature | Literature route | Outstanding formal work |
 |---|---|---|
 | A fixed finite set across all inputs | Van Drimmelen translates satisfiability to nonemptiness of alternating tree automata. Polynomial branching for this argument uses the fixed number of agents. | Connect the bounded-branching model theorem to the automaton, verify nonemptiness and account for its time on encoded inputs. |
@@ -25,7 +27,7 @@ For a fixed family of R candidates, elimination collects the distinct until and 
 
 With R candidate rows, m next slots and n agents, a witness cell tests at most R candidates for each relevant signed profile, hence at most R(2m)^n calls to Matches. The instrumented sweep accumulates all cell counts and agrees with the production vector at every height. At height R this gives at most R³D matching calls for one request, where D is its number of relevant profiles. The next test checks at most R(2m+1)^n matches per parent and makes zero matching calls when there are no next slots. Its additional action digit keeps every agent's legal menu nonempty. The counted scans stop at the first qualifying candidate or first profile without a reply, and successful goal leaves charge zero matches. Each unit measures a call to Matches, whose own formula, agent and membership checks still require an encoded cost analysis. [Counted scans and bounds](../ATL/Satisfiability/MatchingCost.lean)
 
-The parameter k in the Lean input fixes the agents of each individual model. A uniform complexity theorem must quantify over encoded signatures and account for their size. The paper's other conventions allow extra agents or require exactly those occurring in the formula. The supplied-signature reduction above makes no claim about those variants.
+The parameter k in the Lean input fixes the agents of each individual model. A uniform complexity theorem must quantify over encoded signatures and account for their size. The paper's other conventions allow extra agents or require exactly those occurring in the formula. The [signature comparison](satisfiability-upper-bounds.md#signature-boundaries) states the additional reductions and the empty-support case.
 
 **Sources.** Van Drimmelen, [Satisfiability in Alternating-time Temporal Logic](https://lics.siglog.org/2003/vanDrimmelen-SatisfiabilityinAlt.html), LICS 2003. Walther, Lutz, Wolter and Wooldridge, [ATL Satisfiability is Indeed ExpTime-Complete](https://www.informatik.uni-leipzig.de/kr/research/papers/2006/WaLuWoWo-JLC06.pdf), §§1, 3–4, especially Definition 4.1 and Lemma 4.9.
 
