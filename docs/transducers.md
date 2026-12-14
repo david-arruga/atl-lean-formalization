@@ -131,7 +131,7 @@ $$
 S \le d+2+R(w+2) \le (4+R(3c+2))\lfloor\log_2(m+2)\rfloor.
 $$
 
-The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The model-checking reduction still needs to combine movement with arithmetic, input scans and output on this tape.
+The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The model-checking reduction still needs the full arithmetic, input scans and output on this tape.
 
 ## Two-way register navigation
 
@@ -146,3 +146,13 @@ S(u)=S(s).
 $$
 
 A rightward move can increase space if its destination lies beyond all previously visited cells. The theorem `allocated_visit` connects this particular round trip to a complete run from blank tape with at least two registers. The combined machine halts on the last marker with the original allocation guarantee.
+
+## Fixed-distance register calls
+
+[RegisterAccess](../ATL/Complexity/RegisterAccess.lean) starts at a marker and calls increment or zero test on the slot d places to its left. Distance zero selects the local operation. The distance is fixed when constructing the machine. Each extra level adds a three-state leftward scan and two three-state rightward scans. The inner operation selects the return scan according to its result bit. Thus the bit survives the return without an extra tape cell.
+
+The proof of `wrap` requires neighbouring markers both before and after the inner operation. A same-width update supplies this second condition. The theorem `other_slot` preserves each other register's original digits. Increment returns the carry bit and wraps on overflow. Zero test leaves the tape intact and returns true for zero. At width zero both flags are true.
+
+For a positive distance all visits lie between the selected marker and the starting marker. In a host simulating the call, `remote_run` gives the original input position, output prefix and accumulated space at return. A local call may need to visit cells beyond its starting marker and uses the selected register's delimiter as an upper bound instead.
+
+The theorem `allocated_call` starts with blank tape, allocates j+d+2 registers and accesses slot j from the last marker at distance d+1. The first halt has the predicted tape and result label within the allocator's space budget. Conditional operations on a second slot remain a separate step.

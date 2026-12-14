@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after two-way register navigation.** MC-007 has verified movement between neighbouring markers with arbitrary fixed-width contents. Next on request, operate on a neighbouring register and bring back the flag. Both ATL complexity classifications remain open.
+**Status: paused after fixed-distance register calls.** MC-007 has verified increment and zero test with a result bit returned to the starting marker. Next on request, branch on that bit to operate on a second slot. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [b9cb7c34](https://github.com/david-arruga/atl-lean-formalization/tree/b9cb7c34fdf3fd7d5f49f7e9ab63aace747238ae) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b9cb7c34fdf3fd7d5f49f7e9ab63aace747238ae/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b9cb7c34fdf3fd7d5f49f7e9ab63aace747238ae/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#movement-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [2d8310b1](https://github.com/david-arruga/atl-lean-formalization/tree/2d8310b1400860c38953a7f5d687cbd98f6c7331) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/2d8310b1400860c38953a7f5d687cbd98f6c7331/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/2d8310b1400860c38953a7f5d687cbd98f6c7331/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#access-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), nineteen Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -43,14 +43,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 17. [Dynamic scratch allocation](docs/transducers.md#dynamic-scratch-allocation) · [714919a3](https://github.com/david-arruga/atl-lean-formalization/commit/714919a3cf026e04f15b8ba2f44f593eb24e6d54). The loop restores every length digit and reaches the measured capacity. Its constants describe this implementation. The reference target remains the fixed-formula hardness claim from AHK02, Theorem 5.2.
 18. [Adjacent registers](docs/transducers.md#adjacent-registers) · [633a69da](https://github.com/david-arruga/atl-lean-formalization/commit/633a69dac174a337ec13fb0334d7847f6f86549b). Each extra register has the same width as its source. Allocation preserves the earlier tape and halts on the last marker. The register count must be fixed independently of the input.
 19. [Two-way register navigation](docs/transducers.md#two-way-register-navigation) · [b9cb7c34](https://github.com/david-arruga/atl-lean-formalization/commit/b9cb7c34fdf3fd7d5f49f7e9ab63aace747238ae). A visit from the right marker to the left and back preserves the tape, input position, output prefix and accumulated space. A same-width replacement preserves the register layout. Combining a visit with an operation remains pending.
+20. [Fixed-distance register calls](docs/transducers.md#fixed-distance-register-calls) · [2d8310b1](https://github.com/david-arruga/atl-lean-formalization/commit/2d8310b1400860c38953a7f5d687cbd98f6c7331). A call to a slot strictly to the left preserves accumulated space, input position, output and other slots. The distance is fixed in the control. The blank-tape proof includes allocation and the first call.
 
-Lean 4.33.1 completed 157 clean build jobs with 13 existing linter warnings. Kernel replay matched all 155 modules including the import root. Audit.lean passed 752 distinct axiom queries and four type checks. The environment scan covered 6,864 constants from 154 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#movement-checkpoint).
+Lean 4.33.1 completed 158 clean build jobs with 13 existing linter warnings. Kernel replay matched all 156 modules including the import root. Audit.lean passed 763 distinct axiom queries and four type checks. The environment scan covered 6,949 constants from 155 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#access-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · operate on a neighbouring register
+### Next block on request · conditional register operations
 
-On the next manual instruction, combine movement with a counter operation. Start at the right marker, move left, test or increment that register and return to the right marker with the result flag in finite control. Use [Stores and Valid](ATL/Complexity/RegisterMove.lean) to prove the precise change, preservation of all other slots, unchanged input and output and the visited interval. Include carry and zero width. Then extend access to a chosen slot at a fixed distance. Arithmetic, lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, use the result bit of a [register call](ATL/Complexity/RegisterAccess.lean) to select between two finite continuations. Prove a reusable simulation rule and exercise it with a conditional operation on a second slot, preserving all other slots, input, output and the visited interval. Keep the home marker to the right of both targets. Include both flag values and zero width. The [stream](docs/claim-numbering.md#sequential-emission) still needs arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

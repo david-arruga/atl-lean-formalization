@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 297 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 304 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Access checkpoint
+
+At [2d8310b1](https://github.com/david-arruga/atl-lean-formalization/tree/2d8310b1400860c38953a7f5d687cbd98f6c7331), [Fixed-distance register calls](docs/transducers.md#fixed-distance-register-calls) combine two-way movement with increment or zero test. A pair of return scans carries the result in finite control. MC-007 remains partial until the full stream is implemented within the space bound.
+
+Lean 4.33.1 completed 158 clean build jobs with 13 existing linter warnings. Kernel replay matched all 156 modules including the import root. Audit.lean passed 763 distinct axiom queries and four type checks. The environment scan covered 6,949 constants from 155 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all 11 new public theorem names and repeated nine regressions.
+
+A separate diagnostic covered every integer at widths zero through eight, both operations and distances 0, 1, 2 and 4. All 4,088 calls matched the expected result bit, integer arithmetic, head interval, input position, output and tape contents. Another 1,116 runs started from blank tape with all words of lengths zero through four, multipliers 0, 1 and 2, target slots 0 and 1, distances 1 through 3 and both operations. Each halted at the expected marker with the correct flag and unchanged space after allocation.
 
 ## Movement checkpoint
 
@@ -194,6 +202,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, combine movement with a counter operation. Start at the right marker, move left, test or increment that register and return to the right marker with the result flag in finite control. Use [Stores and Valid](ATL/Complexity/RegisterMove.lean) to prove the precise change, preservation of all other slots, unchanged input and output and the visited interval. Include carry and zero width. Then extend access to a chosen slot at a fixed distance. Arithmetic, lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, use the result bit of a [register call](ATL/Complexity/RegisterAccess.lean) to select between two finite continuations. Prove a reusable simulation rule and exercise it with a conditional operation on a second slot, preserving all other slots, input, output and the visited interval. Keep the home marker to the right of both targets. Include both flag values and zero width. The [stream](docs/claim-numbering.md#sequential-emission) still needs arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
