@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after the semantic game reduction.** MC-007 is partial. Next on request: explicit numbering and size formulas for the two-player claim game. Both ATL complexity classifications remain open.
+**Status: paused after numbering and binary transport.** MC-007 now has a proved map on words. Next on request: the transducer model for log-space reductions. The writer space bound and both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [37deabf8](https://github.com/david-arruga/atl-lean-formalization/tree/37deabf8ca1f58524aad77752867eccc781ddcb9) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/37deabf8ca1f58524aad77752867eccc781ddcb9/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/37deabf8ca1f58524aad77752867eccc781ddcb9/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#reachability-game-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [1c32cdee](https://github.com/david-arruga/atl-lean-formalization/tree/1c32cdee27de054126b97141997eb97bdf9eaf91) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/1c32cdee27de054126b97141997eb97bdf9eaf91/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/1c32cdee27de054126b97141997eb97bdf9eaf91/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#numbering-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), eight Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), nine Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -32,14 +32,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 6. [Local computation](docs/machine-choice.md#verified-integer-tape) · [8e46bfb0](https://github.com/david-arruga/atl-lean-formalization/commit/8e46bfb0b21281aba8687b583771e6232901ca60). A legal row encodes one configuration. The three-cell rule implements each tick. Backward claims characterize cell values and both decision outcomes by the deadline. The proof of `Layout.claim_iff` already allows an arbitrary index type and neighbour maps.
 7. [Circular simulation](docs/machine-choice.md#verified-finite-boundary) · [6b517b92](https://github.com/david-arruga/atl-lean-formalization/commit/6b517b921257c549002670db19e87f25d53d0be1). For input length ≤ H, width 4(H+1) preserves every cell through H. The two report theorems in [Clock](ATL/Complexity/Clock.lean) specialize this to explicit and exponential budgets.
 8. [Fixed reachability query](docs/machine-choice.md#verified-semantic-reduction) · [37deabf8](https://github.com/david-arruga/atl-lean-formalization/commit/37deabf8ca1f58524aad77752867eccc781ddcb9). Every claim has the winning status predicted by the cell recurrence. At the root the fixed query expresses acceptance. Every play reaches a sink by 2H+2 moves. This is a semantic reduction on typed states and actions.
+9. [Numbering and binary transport](docs/claim-numbering.md) · [1c32cdee](https://github.com/david-arruga/atl-lean-formalization/commit/1c32cdee27de054126b97141997eb97bdf9eaf91). States and local actions have invertible indices. Alternating bisimulation transfers all ATL formulas. The fixed query is correct on the generated binary words, with exact state, entry and bit counts. The evaluator stores each round as a vector and the sequence reader splits numeric indices directly.
 
-The 14 December game verification completed 136 clean jobs, 607 axiom queries and 134 module replays. The scan covered 5,613 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. See the [verification record](PROGRESS.md#reachability-game-checkpoint).
+The 14 December numbering verification completed 140 clean jobs, 621 axiom queries and 138 module replays. The scan covered 5,757 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. See the [verification record](PROGRESS.md#numbering-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · finite numbering
+### Next block on request · log-space transducers
 
-On the next manual instruction, number the [claim game](ATL/Complexity/ClaimGame.lean) for MC-007. Give the cell alphabet, triples, states and local choices explicit finite indices with inverse laws. Keep H = 0, the root and both sinks, and preserve the multiplicity of moves with equal targets. Derive exact sizes. Connect the numbered table to [of_inP](ATL/Complexity/ClaimTruth.lean) and the existing binary format before claiming a word reduction. A log-space writer and its resource proof remain separate obligations.
+On the next manual instruction, begin the [log-space transducer interface](docs/machine-choice.md#common-machine-interface) for MC-007. Give the input endmarkers, a bounded read-only input head, a finite work alphabet and control, a work tape and a write-only output stream. Charge all work cells visited, including visits to blanks. Separate internal configurations from output and prove that equal internal configurations on a fixed input have the same continuation of emitted bits. Include empty input and a halted run. Later prove the space bound and agreement of the claim-game writer with [word_reduction](ATL/Complexity/ClaimTable.lean).
 
 ### What remains after encoding
 

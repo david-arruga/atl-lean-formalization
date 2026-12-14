@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 230 distinct Lean declarations. MC-007 moved from Open to Partial. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 236 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Numbering checkpoint
+
+At [1c32cdee](https://github.com/david-arruga/atl-lean-formalization/tree/1c32cdee27de054126b97141997eb97bdf9eaf91), [numbering](docs/claim-numbering.md) preserves every formula by alternating bisimulation. MC-007 has a fixed-query word map and exact sizes. The space bound on a transducer remains open. See the [execution notes](ARCHITECTURE.md#executable-checks-on-the-numbered-game) for two implementation changes to the reference checker and input reader.
+
+Lean 4.33.1 completed 140 clean build jobs with 13 existing linter warnings. Audit.lean passed 621 distinct axiom queries, four type queries and the new regression cases. A separate public import checked the numbering laws and theorem names. Replay matched 138 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 5,757 constants from 137 modules below the root. No project axioms or dependencies beyond the standard three were found.
+
+The audit checks acceptance and rejection through the binary reader and evaluator for H = 0. For the H = 1 case in [the example](docs/claim-numbering.md#exact-counts), an independent Python enumeration regenerated every bit using the block offsets and the stationary machine's center-cell rule. All 320,527 bits agreed. The 6,144 two-state X, G and U comparisons from the pointed game checkpoint also passed after the evaluator changes.
 
 ## Reachability game checkpoint
 
@@ -106,6 +114,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, number the [claim game](ATL/Complexity/ClaimGame.lean) for MC-007. Give the cell alphabet, triples, states and local choices explicit finite indices with inverse laws. Keep H = 0, the root and both sinks, and preserve the multiplicity of moves with equal targets. Derive exact sizes. Connect the numbered table to [of_inP](ATL/Complexity/ClaimTruth.lean) and the existing binary format before claiming a word reduction. A log-space writer and its resource proof remain separate obligations.
+On the next manual instruction, begin the [log-space transducer interface](docs/machine-choice.md#common-machine-interface) for MC-007. Give the input endmarkers, a bounded read-only input head, a finite work alphabet and control, a work tape and a write-only output stream. Charge all work cells visited, including visits to blanks. Separate internal configurations from output and prove that equal internal configurations on a fixed input have the same continuation of emitted bits. Include empty input and a halted run. Later prove the space bound and agreement of the claim-game writer with [word_reduction](ATL/Complexity/ClaimTable.lean).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
