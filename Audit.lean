@@ -1329,3 +1329,41 @@ private def checkAppend (bs : List Bool) (c : Nat) : Bool :=
 #guard checkAppend [true,false,true] 4
 
 end ScratchRegression
+
+-- One zero block per length digit plus padding.
+#print axioms ATL.Complexity.LengthNavigation.earliest
+#print axioms ATL.Complexity.ScratchLoop.embed
+#print axioms ATL.Complexity.ScratchLoop.shuttle
+#print axioms ATL.Complexity.ScratchLoop.after_digits
+#print axioms ATL.Complexity.ScratchLoop.allocation
+#print axioms ATL.Complexity.ScratchLoop.run_allocator
+#print axioms ATL.Complexity.ScratchLoop.stream_register
+
+section AllocationRegression
+open ATL.Complexity ATL.Complexity.ScratchLoop
+
+private def checkAllocation (w : List Bool) (d c : Nat) : Bool := Id.run do
+  let m := allocator c
+  let mut y := m.initial w
+  let mut high := 0
+  let k := c*(d+1)
+  for _ in [:30*w.length+20+(d+1)*(2*k+3*d+20)] do
+    if m.halt y.control then break
+    let (z,b) := m.tick y
+    if b.isSome then return false
+    high := max high z.head
+    y := z
+  return m.halt y.control && y.head == d+2 && y.input.val == w.length+1 &&
+    high+1 == d+k+4 && y.tape 0 == .work 0 && y.tape (d+1) == .blank &&
+    y.tape (d+2) == .work 0 && y.tape (d+k+3) == .blank &&
+    (List.range d).all (fun j => y.tape (j+1) == .input (w.length.testBit j)) &&
+    (List.range k).all (fun j => y.tape (d+3+j) == .input false)
+
+#guard checkAllocation [] 0 0
+#guard checkAllocation [] 0 3
+#guard checkAllocation [true] 1 0
+#guard checkAllocation [false,true] 2 2
+#guard checkAllocation [true,false,true] 2 1
+#guard checkAllocation (List.replicate 8 false) 4 3
+
+end AllocationRegression

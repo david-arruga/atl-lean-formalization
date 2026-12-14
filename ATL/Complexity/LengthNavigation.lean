@@ -174,7 +174,7 @@ theorem unused (w : List Bool) :
   rw [frame _ _ _ _ (.inr (by omega))]
   rfl
 
-private theorem earliest {n a : Nat} {M : Transducer n a} (u : Nat) (h : M.Halted w u) :
+theorem earliest {n a : Nat} {M : Transducer n a} (u : Nat) (h : M.Halted w u) :
     ∃ t ≤ u, M.FirstHalt w t := by
   induction u using Nat.strongRecOn with
   | ind u ih =>
