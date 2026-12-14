@@ -21,6 +21,14 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 
 The catalogue links to 226 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
 
+## Local computation checkpoint
+
+At [8e46bfb0](https://github.com/david-arruga/atl-lean-formalization/tree/8e46bfb0b21281aba8687b583771e6232901ca60), [local simulation](docs/machine-choice.md#verified-integer-tape) preserves a unique head and the complete row at every time. Backward claims determine a unique value at each integer position. At a sufficient deadline, an accepting report is equivalent to membership and a rejecting report to nonmembership. This advances the cell interface outside the catalogue. The finite boundary and the reductions for MC-007 and SAT-011 remain open.
+
+Lean 4.33.1 completed 131 clean build jobs with 13 existing linter warnings. Audit.lean passed 560 distinct axiom queries, four type queries and the regression cases. A standalone import of ATL checked all 17 new public theorems and repeated the cases. Replay matched 129 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 5,328 constants from 128 modules below the root. No project axioms or dependencies beyond `propext`, `Quot.sound` and `Classical.choice` were found.
+
+A separate finite diagnostic compared the center cell after one local step with that after one machine tick. It varied all 64 triples over the blank, two bits and one work symbol, five head locations from −2 to 2, three controls (running, accepting, rejecting), three directions, four writes and three target controls. Each test used a constant instruction table. All 34,560 cases agreed. The Lean proof quantifies over arbitrary transition tables.
+
 ## Machine checkpoint
 
 At [5df2dd70](https://github.com/david-arruga/atl-lean-formalization/tree/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8), [deterministic time](docs/machine-choice.md#common-machine-interface) covers all binary words. Observation at a deadline is equivalent to first halting by that deadline. Flipping the final controls preserves the configuration trace and gives complement closure for DTime, P and EXPTIME. SAT-024 remains partial. Polynomial-time writing, composition and SAT-013 are still required.
@@ -82,6 +90,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin the [local computation lemma](docs/machine-choice.md#one-local-computation-lemma). Encode the control on the scanned cell. Prove that a simultaneous three-cell update on the integer tape implements one tick, including both moves, a stationary write and frozen halts. Derive preservation of the unique head and the time-indexed recurrence from legal rows. Keep finite circular simulation, resource-bounded writers and reduction composition as explicit subsequent obligations.
+On the next manual instruction, prove the [finite boundary](docs/machine-choice.md#pending-finite-boundary) for a circular tape. For H at least the input length and the decision budget, use width W = 4(H+1), giving the planned power of two when H = 2^d − 1. Define the initial layout, wraparound neighbours and the correspondence of integer positions with residues. Prove agreement on the active interval and absence of spurious control elsewhere through time H, including empty input, both directions across zero, and early halts. Apply `Layout.claim_iff` to transfer both reports. Leave the two reduction writers and their resource bounds separate.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

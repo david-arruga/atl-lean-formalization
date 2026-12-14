@@ -47,9 +47,19 @@ The [audit examples](../Audit.lean) include a one-tick decision for words beginn
 
 The proof of [CKS81 Thm. 3.4](../BIBLIOGRAPHY.md#cks81) reasons backwards from a claim about a cell at a time. Its representation uses a four-symbol neighborhood. The following project adaptation stores the control on the scanned cell, so a triple suffices. The construction is independent of the external circuit code. It specializes the local-checking idea directly to the two target languages.
 
+### Verified integer tape
+
+[Local](../ATL/Complexity/Local.lean) represents the configuration by an integer-indexed row. Each cell carries its symbol and, only at the head, the control. The map is injective and its image consists exactly of legal rows. A local step writes at the center if scanned. It looks for a rightward arrival from the left, a stationary control in the center or a leftward arrival from the right. Only malformed rows can give conflicting arrivals. A halted control stays in place without changing the symbol.
+
+For example, if the machine writes a mark on the first input bit and moves right, position zero keeps the mark and loses the control. Position one gains the new control and keeps its old symbol, including when that symbol is blank. The two positions use the same old row. The theorem `update_row` proves equality of the entire new row with the encoding of one tick. Induction gives `evolution_eq` for every time, including after a halt.
+
+[CellClaim](../ATL/Complexity/CellClaim.lean) defines the backward recurrence independently of the shape of the tape. A layout supplies two neighbour maps and an initial row. For any sequence of rows satisfying the forward equation, `Layout.claim_iff` proves the backward claim exactly when the specified cell has the claimed value. The proof uses the actual triple as witness and induction to exclude any other triple. On the integer line, `line_reports_firstHalt` equates a report of bit b at time t with first halting with b by t. A running control yields neither report. For a time-bounded decider, `DecidesWithin.local_accepts` and `local_rejects` recover membership and nonmembership at every deadline at least as large as the budget.
+
+### Pending finite boundary
+
 Fix a total decider and input of length n. Choose a clock H at least 1, n and the decision bound. Use $H=2^d-1$ and a circular tape of width $W=2^{d+2}$. Start at position zero, place the word at positions 0 through n−1 and fill the rest with blanks. A cell carries a symbol and optionally the current control. On legal configurations exactly one cell carries control.
 
-The middle cell of a triple keeps its symbol unless it is scanned. Its new control comes from a head arriving from the left, staying at the middle or arriving from the right. Halting configurations are frozen. Complete the local rule R arbitrarily on impossible triples. Prove first that one simultaneous update preserves legality and implements one machine tick. During H ticks the head stays in the interval $[-H,H]$, which also contains the input. Reduction modulo W is injective there, with blank space beyond both ends. Induction on time, tracking the head, visited cells and untouched blanks, proves agreement with the two-way tape. This is the required boundary lemma, including on empty input.
+Use the same local rule with circular neighbours. During H ticks the head stays in the interval $[-H,H]$, which also contains the input. Reduction modulo W is injective there, with blank space beyond both ends. Induction on time, tracking the head, visited cells and untouched blanks, proves agreement with the two-way tape. This is the required boundary lemma, including on empty input.
 
 Write $V(t,i,a)$ for the assertion that position i at time t has cell value a. At time zero use the explicit initial row. For positive t use the equivalence
 
@@ -59,7 +69,7 @@ V(t,i,a)\ \longleftrightarrow\
 \bigwedge_{j=-1}^{1} V(t-1,(i+j)\bmod W,b_j).
 $$
 
-Both directions follow by induction on t. The real triple witnesses the forward implication. Any successful triple agrees with the unique preceding row in all three positions. Thus acceptance is equivalent to some $V(H,i,a)$ carrying an accepting control. A finite truth tree need never be printed by a reduction.
+The generic claim theorem applies to these neighbours. Once the finite boundary is proved, acceptance will be equivalent to some $V(H,i,a)$ carrying an accepting control. A finite truth tree need never be printed by a reduction.
 
 ## Polynomial time to explicit model checking
 
@@ -90,4 +100,4 @@ With a fixed machine there are constantly many triple alternatives. Explicit car
 
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. They do not prove the machine simulation, formula construction, graph reduction or either resource bound. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. The integer simulation and backward recurrence are now proved in Lean. The finite simulation, formula construction, graph reduction and resource bounds remain open. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
