@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 290 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 297 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Movement checkpoint
+
+At [b9cb7c34](https://github.com/david-arruga/atl-lean-formalization/tree/b9cb7c34fdf3fd7d5f49f7e9ab63aace747238ae), [Two-way register navigation](docs/transducers.md#two-way-register-navigation) works for arbitrary register contents, including zero width. The combined blank-tape machine allocates at least two registers, visits the penultimate marker and returns to the last. MC-007 remains partial.
+
+Lean 4.33.1 completed 157 clean build jobs with 13 existing linter warnings. Kernel replay matched all 155 modules including the import root. Audit.lean passed 752 distinct axiom queries and four type checks. The environment scan covered 6,864 constants from 154 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all 12 new public theorem names and repeated six regressions.
+
+A separate diagnostic checked both directions at offsets zero and five for every pair of equal-width bit strings of widths zero through five. All 5,460 walks matched the expected head positions, tape contents, input position, silence and halt. A second check ran the combined machine from blank tape on every binary word of lengths zero through five with 2, 3 or 5 registers and multipliers 0, 1, 2 or 4. All 756 runs reached the penultimate marker and returned with unchanged space and the expected final tape.
 
 ## Adjacent checkpoint
 
@@ -186,6 +194,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, implement non-destructive navigation between neighbouring register markers in both directions. Generalize the tape invariant to arbitrary digit contents of the same width, including width zero. Prove the exact destination, preservation of all cells, unchanged input and output, and a visited interval between the two markers. Then combine movement and counter operations on a chosen register while preserving the others. The [stream](docs/claim-numbering.md#sequential-emission) still needs arithmetic, input lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, combine movement with a counter operation. Start at the right marker, move left, test or increment that register and return to the right marker with the result flag in finite control. Use [Stores and Valid](ATL/Complexity/RegisterMove.lean) to prove the precise change, preservation of all other slots, unchanged input and output and the visited interval. Include carry and zero width. Then extend access to a chosen slot at a fixed distance. Arithmetic, lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

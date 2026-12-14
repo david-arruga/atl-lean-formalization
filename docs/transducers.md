@@ -131,4 +131,18 @@ $$
 S \le d+2+R(w+2) \le (4+R(3c+2))\lfloor\log_2(m+2)\rfloor.
 $$
 
-The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The model-checking reduction still needs navigation, arithmetic, input scans and output on this tape.
+The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The model-checking reduction still needs to combine movement with arithmetic, input scans and output on this tape.
+
+## Two-way register navigation
+
+[RegisterMove](../ATL/Complexity/RegisterMove.lean) defines `Stores` by requiring that rewriting the specified marker, digits and delimiter leaves the tape identical. The invariant `Valid` permits arbitrary digits at each allocated width. It holds after allocation and survives replacing a slot by digits of the same width. Disjoint slots retain their previous contents.
+
+Each direction uses a three-state control. The first step leaves the starting marker. The scan passes both digit symbols and blanks, then stops on the first work marker. The proof of `Valid.neighbours` rules out any intervening marker, including when a blank delimiter is the only interior cell. Each leg preserves the entire tape and input position, emits nothing and stays within the closed interval between markers.
+
+Suppose the host machine starts the visit at time s on the right marker q. It reaches the left marker p and returns to q at time u. Since q already counts towards space at s, the theorem `visit_run` gives
+
+$$
+S(u)=S(s).
+$$
+
+A rightward move can increase space if its destination lies beyond all previously visited cells. The theorem `allocated_visit` connects this particular round trip to a complete run from blank tape with at least two registers. The combined machine halts on the last marker with the original allocation guarantee.

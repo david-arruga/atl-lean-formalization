@@ -95,6 +95,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [Adjacent](ATL/Complexity/Adjacent.lean) reuses the same loop with an empty target and one zero per source digit. Each extension uses the preceding register as its width reference. Chaining a fixed number of extensions preserves logarithmic space.
 
+[RegisterMove](ATL/Complexity/RegisterMove.lean) describes registers by their contents and width. A marker scan preserves every cell. Starting from the last allocated marker, the combined machine can visit the preceding marker and return within the original budget.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.
