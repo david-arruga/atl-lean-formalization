@@ -256,4 +256,14 @@ The rank X−e decreases independently of accumulator overflow. The theorem `cou
 
 If Z+XY is below 2^k, the theorem `no_wrap` proves that every required addition fits. The theorem `exact_product` specializes to Z = 0. For arbitrary inputs `chain_accumulate` gives the modular result, preserves all cells outside the multiplier and accumulator digits and returns to the home marker without changing input position, output or accumulated space. The blank-tape theorem `allocated_unit` includes initialization of two nonzero operands and the product 1 × 1.
 
-The [clock specification](../ATL/Complexity/ClaimCounters.lean) uses a fixed power of m+2 for input length m. Computing that base and its power on the allocated tape remains a separate step.
+The [clock specification](../ATL/Complexity/ClaimCounters.lean) uses a fixed power of m+2 for input length m. The following construction prepares the base on the allocated tape.
+
+## Polynomial clock base
+
+[ClockBase](../ATL/Complexity/ClockBase.lean) starts after allocation with the input head at the right marker. The earlier length register holds m and has a width determined by m. A separate full-width slot is needed for subsequent arithmetic. The loader counts every marked input position in reverse order, using one remote increment per position. It checks for the left marker after incrementing, so both markers count even for the empty word.
+
+For an input cursor at index i and initial register value v, the theorem `scan` gives v+i+1 at the left marker if this value fits. Starting with zero at index m+1 therefore yields m+2. Carry selects a failure exit. The capacity proof excludes that exit on the allocated runs covered by `stream_base`.
+
+The work head returns to its home marker, the original length and all other slots are preserved, and no output is emitted. The theorem `CursorExec.chain_run` permits the input head to change position while preserving the previous space usage exactly.
+
+For a fixed source machine and exponent k, the stream ceiling bounds m+2 and every power (m+2)^e for 0 ≤ e ≤ k. This follows from the [clock specification](../ATL/Complexity/Clock.lean) and the tape width term in the [stream ceiling](../ATL/Complexity/ClaimCounters.lean). One fixed multiplier therefore suffices for all inputs. The loader computes the base. Exponentiation and conversion of its result into the game deadline remain separate operations.

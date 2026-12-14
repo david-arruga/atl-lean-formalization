@@ -111,6 +111,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [Multiply](ATL/Complexity/Multiply.lean) decrements the multiplier and adds the preserved multiplicand to the accumulator. The nested loops reuse the same temporary slot and return to the same marker.
 
+[ClockBase](ATL/Complexity/ClockBase.lean) scans the input from right to left to load m+2. The generalized `CursorExec` interface allows a silent call to reposition the input head while retaining the work-space guarantee. Ordinary register calls still preserve the input position.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

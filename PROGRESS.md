@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 351 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 358 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Base checkpoint
+
+At [4d2b5f20](https://github.com/david-arruga/atl-lean-formalization/tree/4d2b5f20e20644eb4a5ee67c6546e1b3fa8d8bc7), [Polynomial clock base](docs/transducers.md#polynomial-clock-base) computes m+2 from blank tape, using the existing register allocation and a backward scan of the marked input. Every required power fits the same width. Computing the powers and the game deadline remains pending.
+
+Lean 4.33.1 completed 165 clean build jobs with 13 existing linter warnings. Kernel replay matched all 163 modules including the import root. Audit.lean passed 868 distinct axiom queries and four type checks. The environment scan covered 7,367 constants from 162 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the 11 new public theorem names and repeated five regressions, including a deliberately undersized register that takes the failure exit.
+
+A separate diagnostic covered all words of lengths zero through four, width multipliers 2 and 3, and each target strictly left of home slots 1, 2 and 3. All 372 runs passed. Another 15 alternating inputs tested lengths 5–9, 13–17 and 29–33. The checks counted increment calls and compared cursor positions, the final tape, success label, output silence, head interval and unchanged space after allocation.
 
 ## Multiplication checkpoint
 
@@ -250,6 +258,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin preparing the base m+2 of the polynomial clock in a full-width scratch slot. The [allocated bank](ATL/Complexity/Adjacent.lean) starts with zero slots and the input head on the right marker. Use a backward input scan that increments the chosen slot once per bit, account for the two markers to obtain m+2 and prove the cursor and register invariants. Choose a sufficient fixed width multiplier, including for empty input. Preserve the length register, other slots and output and account for every visited cell. Then use multiplication for the fixed exponent and connect the result to [deadline](ATL/Complexity/ClaimCounters.lean). Input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin computing the fixed power (m+2)^k from [ClockBase.stream_base](ATL/Complexity/ClockBase.lean). Use five slots with the base preserved, two alternating power slots, one zero workspace and the home marker. Initialize one power slot to one for exponent zero. For each exponent step consume the current power as multiplier, retain the base as multiplicand and write into the other, initially zero slot using [Multiply.exact_product](ATL/Complexity/Multiply.lean). Prove the slot invariant, handle both parities, use the capacity bound for every intermediate exponent and preserve the cursor at the left input marker. The power is the time budget. Conversion to [deadline](ATL/Complexity/ClaimCounters.lean), input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
