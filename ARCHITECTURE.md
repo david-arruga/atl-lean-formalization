@@ -151,6 +151,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [DigitScan](ATL/Complexity/DigitScan.lean) shares the five-state traversal between RootIndex and [PaddedIndex](ATL/Complexity/PaddedIndex.lean). The root rule emits a zero for every significant digit. The general rule suppresses the high one and copies the lower digits. Both clear the scanned register. The latter requires a marked value and a bank that can hold it.
 
+[IndexMarker](ATL/Complexity/IndexMarker.lean) computes the leading one in slot 3. The common ceiling reserves room for any marked target when choosing the initial bank. The prefix machine halts with this one in place and the lower digits clear.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

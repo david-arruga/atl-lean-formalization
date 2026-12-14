@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: arbitrary binary indices can be emitted from a prepared register.** MC-007 has a logarithmic capacity bound for marked indices. The blank-tape machine stops before the first successor. Preparing the leading one on tape comes next. Both ATL complexity classifications remain open.
+**Status: the high marker bit is prepared from blank tape.** MC-007 uses one bank coefficient for the entire prefix and every marked successor. The machine stops before adding the first target. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [ea7d5b93](https://github.com/david-arruga/atl-lean-formalization/tree/ea7d5b93848a52a6ec7a7858b6adabd63ff12aeb) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/ea7d5b93848a52a6ec7a7858b6adabd63ff12aeb/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/ea7d5b93848a52a6ec7a7858b6adabd63ff12aeb/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#padded-index-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [238d15d1](https://github.com/david-arruga/atl-lean-formalization/tree/238d15d1dfb99783a55f49310b85288d4d442393) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/238d15d1dfb99783a55f49310b85288d4d442393/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/238d15d1dfb99783a55f49310b85288d4d442393/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#index-marker-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-six Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-seven Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -70,14 +70,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 44. [Root row fields](docs/transducers.md#root-row-fields) · [adc87169](https://github.com/david-arruga/atl-lean-formalization/commit/adc8716941447bd1585398e40b25aaf8d5a63cad). The first row begins with a false label and the two unary move counts. The machine appends exactly rootCount + 4 bits. The successor list is identified in the word and still needs a machine implementation. Scope unchanged.
 45. [Ordered root successors](docs/transducers.md#ordered-root-successors) · [66fc3192](https://github.com/david-arruga/atl-lean-formalization/commit/66fc31927fcd472c570d5e756a1c2f71f9a0f166). The nested visit matches the ordered fields for all root moves, including repeated Lose targets. The proof gives the exact prefix after the row. Transducer emission of these fields remains open. Scope unchanged.
 46. [Padded binary emission](docs/transducers.md#padded-binary-emission) · [ea7d5b93](https://github.com/david-arruga/atl-lean-formalization/commit/ea7d5b93848a52a6ec7a7858b6adabd63ff12aeb). A shared scanner handles the root and marked successor indices. Given the marked value in slot 3, it emits the exact field and restores the initialized tape with unchanged peak space. The bound for a wider bank still needs to be connected to initialization. Scope unchanged.
+47. [Preparing the index marker](docs/transducers.md#preparing-the-index-marker) · [238d15d1](https://github.com/david-arruga/atl-lean-formalization/commit/238d15d1dfb99783a55f49310b85288d4d442393). The common ceiling now includes twice the state count. After the root move counts, the machine silently prepares the high bit in slot 3. The other cells, both heads and peak space agree with initialization. Scope unchanged.
 
-Lean 4.33.1 completed 185 clean build jobs with 13 existing linter warnings. Kernel replay matched all 183 modules including the import root. Audit.lean passed 1,078 distinct axiom queries and four type checks. The environment scan covered 8,236 constants from 182 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#padded-index-checkpoint).
+Lean 4.33.1 completed 186 clean build jobs with 13 existing linter warnings. Kernel replay matched all 184 modules including the import root. Audit.lean passed 1,084 distinct axiom queries and four type checks. The environment scan covered 8,252 constants from 183 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#index-marker-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · preparing the leading one
+### Next block on request · adding the Lose target
 
-On the next manual instruction, begin preparing the leading one on tape. Given sufficient room and ClaimInit.Ready with zero counters, load Q with StateCount.load, decrement, use ClockRound.fill_positive on Q minus one and increment to get 2^indexWidth Q in slot 3. Prove silence, exact value, frame, head restoration and peak space. The game has Q greater than one. Separately ensure the blank-tape prefix and marked targets share one sufficiently large bank coefficient. Adding the target, iterating the root moves, the other rows and the total writer bound remain open. RootRow.before_successors is still the last verified blank-tape halt.
+On the next manual instruction, begin adding a target to the prepared marker. Handle the constant Lose index 2 first. Reuse StateCount.affine with zero copies of the clock and two increments, IndexMarker.marked_fit and PaddedIndex.from_scratch_slot. Prove exact append, clearing, restored heads and unchanged peak. Connect to the first root choice under the explicit hypothesis that control zero does not answer true. Keep accepting controls, the ordered loop, other rows and total space proof open for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

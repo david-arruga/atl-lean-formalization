@@ -584,4 +584,24 @@ The theorem `append_index` proves exact append to an arbitrary prior output at t
 
 If $Q<2^b$, then $d\le b$ and $2^d+v<2^{b+1}$. The theorem `capacity` starts with a uniform coefficient $c$ for the original ceiling. Increasing it to $c+1$ adds at least one digit even on empty input. For input length $m$ the enlarged register width is at most $3(c+1)\lfloor\log_2(m+2)\rfloor$.
 
-This bound concerns the register layout. A complete writer still has to choose a common coefficient at initialization, construct the marked values on tape and link each emission to traversal. The rule and capacity estimate are implementation details of the reduction.
+This estimate concerns the register layout. The integrated construction below reserves the extra bit when choosing the bank. The rule and capacity estimate are implementation details of the reduction.
+
+## Preparing the index marker
+
+[ClaimCounters](../ATL/Complexity/ClaimCounters.lean) uses the common ceiling $2Q+R+D+3+W$, where $Q$ is the state count, $R$ the root menu size, $D$ the triple count and $W$ the circular width. Only the coefficient of $Q$ changed. This preserves polynomial growth. The bound is used to size registers and does not change any field in the output.
+
+Let $b$ be the allocated register width and $d=\mathrm{indexWidth}(Q)$. The strict ceiling bound implies $2Q<2^b$, so $Q<2^{b-1}$. Hence $d\le b-1$ and every valid target $v$ satisfies
+
+$$
+2^d\le 2^d+v<2^{d+1}\le 2^b.
+$$
+
+The theorem `marked_fit` proves this for the same bank used by the prefix. [IndexMarker](../ATL/Complexity/IndexMarker.lean) prepares the leading one in three steps.
+
+1. Reuse the root index computation to put $Q-1$ in slot 3. The three special states ensure this number is positive.
+2. Use [ClockRound](../ATL/Complexity/ClockRound.lean) to fill all significant positions with ones, obtaining $2^d-1$.
+3. Increment once. The result is $2^d$ with all lower digits clear. The capacity bound rules out overflow.
+
+For example, both $Q=7$ and $Q=8$ produce `1000`. At $Q=9$ the result becomes `10000`. These examples show the significant digits with the high end first.
+
+The theorem `before_target` starts on blank tape and uses one coefficient for every input to the fixed reduction. The output ends just after the two move counts in the root row. The input and work heads have returned to their initialized positions. Only slot 3 differs from the initialized tape and peak space equals the initializer's peak. A successor field still requires adding its target index and running the [padded scanner](#padded-binary-emission).

@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 564 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 570 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Index marker checkpoint
+
+At [238d15d1](https://github.com/david-arruga/atl-lean-formalization/tree/238d15d1dfb99783a55f49310b85288d4d442393), [Preparing the index marker](docs/transducers.md#preparing-the-index-marker) links the high bit to the blank-tape prefix. The ceiling in ClaimCounters now uses twice the state count. This strengthens the numerical premise of routines taking a ceiling bound. The polynomial estimate and all dependent existence proofs were checked again. The word encoding is unchanged. MC-007 remains partial.
+
+Lean 4.33.1 completed 186 clean build jobs with 13 existing linter warnings. Kernel replay matched all 184 modules including the import root. Audit.lean passed 1,084 distinct axiom queries and four type checks. The environment scan covered 8,252 constants from 183 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked six new theorems and seven regressions.
+
+A native diagnostic started the fill and increment routine on every predecessor for state counts 2 through 4,097 with zero, one or five extra digits beyond the marker. All 12,288 cases checked silent execution, the head boundary, the right input marker, the final tape including a sentinel and the return to home.
+
+The cached simulator ran the blank-tape prefix through marker preparation for one control and no extra symbols. It checked the enlarged ceiling, full output, halt, heads and exact equality with the tape snapshot after five output bits except for the single high bit. The per-run coefficients below are one larger than in the root row diagnostic. The theorem gives a uniform coefficient for all words at each fixed reduction. Peak equality compares stages within a run.
+
+| Input | Exponent | Coefficient | States | Marker | Ticks | Peak cells |
+|---|---:|---:|---:|---:|---:|---:|
+| Empty | 0 | 12 | 1,827 | 2,048 | 6,750,840 | 72 |
+| One true bit | 1 | 8 | 10,755 | 16,384 | 34,841,431 | 93 |
+| Empty | 2 | 17 | 49,923 | 65,536 | 134,651,540 | 97 |
 
 ## Padded index checkpoint
 
@@ -439,6 +455,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin preparing the leading one on tape. Given sufficient room and ClaimInit.Ready with zero counters, load Q with StateCount.load, decrement, use ClockRound.fill_positive on Q minus one and increment to get 2^indexWidth Q in slot 3. Prove silence, exact value, frame, head restoration and peak space. The game has Q greater than one. Separately ensure the blank-tape prefix and marked targets share one sufficiently large bank coefficient. Adding the target, iterating the root moves, the other rows and the total writer bound remain open. RootRow.before_successors is still the last verified blank-tape halt.
+On the next manual instruction, begin adding a target to the prepared marker. Handle the constant Lose index 2 first. Reuse StateCount.affine with zero copies of the clock and two increments, IndexMarker.marked_fit and PaddedIndex.from_scratch_slot. Prove exact append, clearing, restored heads and unchanged peak. Connect to the first root choice under the explicit hypothesis that control zero does not answer true. Keep accepting controls, the ordered loop, other rows and total space proof open for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
