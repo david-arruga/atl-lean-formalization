@@ -2800,3 +2800,43 @@ open ATL.Complexity ClaimGame StateCount
 #guard stateCount 2 1 1 == 14019
 
 end StateCountRegression
+#print axioms ATL.Complexity.RootIndex.significant_cons
+#print axioms ATL.Complexity.RootIndex.left
+#print axioms ATL.Complexity.RootIndex.right
+#print axioms ATL.Complexity.RootIndex.sweep
+#print axioms ATL.Complexity.RootIndex.Path.run
+#print axioms ATL.Complexity.RootIndex.chain_scan
+#print axioms ATL.Complexity.RootIndex.zero_bits
+#print axioms ATL.Complexity.RootIndex.zero_index
+#print axioms ATL.Complexity.RootIndex.root_prefix
+#print axioms ATL.Complexity.RootIndex.predecessor
+#print axioms ATL.Complexity.RootIndex.before_rows
+
+namespace RootIndexRegression
+open ATL.Complexity ATL.Complexity.BinaryCounter ATL.Complexity.RootIndex
+
+-- Scan a padded predecessor with a nonblank sentinel beyond home.
+def check (q width : Nat) : Bool := Id.run do
+  let home := width+2
+  let old := put (fun _ => .blank) (home+1) (.input true)
+  let t := layout 0 ((List.range width).map (q-1).testBit) old
+  let cleared := layout 0 (List.replicate width false) old
+  let mut z : Transducer.Internal 5 1 [true] := { scan.initial [true] with tape := t, head := home, input := 2 }
+  let mut out := #[]
+  for _ in [:2*width+4] do
+    if scan.halt z.control || z.head > home then return false
+    let (u,f) := scan.tick z
+    if let some bit := f then out := out.push bit
+    z := u
+  return scan.halt z.control && z.head == home && z.input.val == 2 &&
+    out.toList == List.replicate (ATL.Encoding.indexWidth q) false &&
+    (List.range (home+2)).all fun j => z.tape j == cleared j
+
+#guard check 2 1
+#guard check 7 6
+#guard check 8 6
+#guard check 9 6
+#guard check 256 8
+#guard check 257 12
+
+end RootIndexRegression
