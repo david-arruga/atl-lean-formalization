@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 271 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 277 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Padding checkpoint
+
+At [28946f76](https://github.com/david-arruga/atl-lean-formalization/tree/28946f7659de09765c202f2c937d10cf54a5f9bd), [Scratch marker and padding](docs/transducers.md#scratch-marker-and-padding) establish the first c zero bits from blank tape. The extension proof accepts arbitrary pre-existing digits on a blank suffix. The finite control still needs to call this block once per length digit. MC-007 remains partial.
+
+Lean 4.33.1 completed 154 clean build jobs with 13 existing linter warnings. Kernel replay matched all 152 modules including the import root. Audit.lean passed 718 distinct axiom queries and four type checks. The environment scan covered 6,562 constants from 151 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all nine new public theorems. Six regressions cover empty input, zero block size, nonempty inputs and extension of an existing nonzero register at offset three.
+
+A separate diagnostic exercised block sizes 0, 1, 2, 5 and 16. For each size it ran every binary word of lengths zero through eight and all-zero words immediately below, at and above lengths 16, 32, 64 and 128. All 2,615 runs halted silently with the expected heads, markers, length digits, zero bits and blank delimiters. They visited d+c+4 cells. The formal theorem gives this upper bound.
 
 ## Navigation checkpoint
 
@@ -162,6 +170,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin allocating a zero-filled scratch register of width c(d+1) after the length delimiter. Here d is the observed binary length width and c is the fixed multiplier in [measured_capacity](ATL/Complexity/ClaimCounters.lean). Start with a bounded routine to append a fixed block of c zeros to a marked register on a blank suffix. Then repeat once for padding and once per length digit, restoring the length tape and preserving the input position. Charge every visited cell, including delimiters, and handle d = 0. Further registers, arithmetic, input lookups and output for the full [stream](docs/claim-numbering.md#sequential-emission) remain necessary for `hard_of_streamed_writer`.
+On the next manual instruction, implement the finite-control loop that appends one more c-bit zero block per length digit. Start from the padding configuration in [ScratchBlock](ATL/Complexity/ScratchBlock.lean). Prove the shuttle between the current digit and the scratch marker, preserving or restoring that digit and the delimiter. Transfer the existing block writer into this loop. After j digits the scratch width should be c(j+1), with the original input position, no output and a bound on every visited cell. Include d = 0, where padding alone suffices. Connect the final width to [measured_capacity](ATL/Complexity/ClaimCounters.lean). Further registers, arithmetic, input lookups and output for the full [stream](docs/claim-numbering.md#sequential-emission) remain necessary for `hard_of_streamed_writer`.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

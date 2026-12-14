@@ -90,3 +90,17 @@ S = d+3 \le 5\lfloor\log_2(m+2)\rfloor.
 $$
 
 For empty input the machine visits the marker, the delimiter and the following cell. The continuation leaves that last cell available for [scratch allocation](claim-numbering.md#counter-bounds-and-proof-boundary).
+
+## Scratch marker and padding
+
+[ScratchBlock](../ATL/Complexity/ScratchBlock.lean) composes the length computation with marker installation. For d length digits the original delimiter is at d+1. The installer writes a second marker at d+2. The theorem `dispatch` starts any compatible continuation there with the input head on the right endmarker and the output still empty.
+
+The block writer uses c+4 states independent of the old width k. It seeks the old delimiter, writes c zero bits, writes a new blank delimiter and rewinds to the scratch marker. For a register starting at p with a blank suffix, `append_block` bounds all visits by the inclusive interval from p through p+k+c+1. Since the new digits have higher significance than every old digit, `append_value` preserves the old value. Both k and c may be zero.
+
+For the first block, the run from blank tape satisfies
+
+$$
+S \le d+c+4 \le (c+6)\lfloor\log_2(m+2)\rfloor.
+$$
+
+This counts both markers and both delimiters. The theorem `grow` also handles a scratch register already containing k zeros. To reach the [required capacity](claim-numbering.md#counter-bounds-and-proof-boundary) c(d+1), the machine still needs a loop that invokes the extension once per length digit after padding.
