@@ -1864,3 +1864,77 @@ private def checkUnit (w : List Bool) (c : Nat) : Bool := Id.run do
 #guard checkUnit [true,false] 2
 
 end TransferRegression
+
+-- Source-preserving addition and copying.
+#print axioms ATL.Complexity.PreservingAdd.unique_bits
+#print axioms ATL.Complexity.PreservingAdd.after_move
+#print axioms ATL.Complexity.PreservingAdd.advance
+#print axioms ATL.Complexity.PreservingAdd.step_frame
+#print axioms ATL.Complexity.PreservingAdd.advance_exec
+#print axioms ATL.Complexity.PreservingAdd.progress
+#print axioms ATL.Complexity.PreservingAdd.first_phase
+#print axioms ATL.Complexity.PreservingAdd.final_frame
+#print axioms ATL.Complexity.PreservingAdd.modular_sum
+#print axioms ATL.Complexity.PreservingAdd.exact_sum
+#print axioms ATL.Complexity.PreservingAdd.copy
+#print axioms ATL.Complexity.PreservingAdd.chain_sum
+#print axioms ATL.Complexity.PreservingAdd.allocated_copy
+
+section PreservingAddRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- Source, destination and temporary slot are a permutation of 0, 1, 2.
+private def checkAdd (k x y a j b : Nat) : Bool := Id.run do
+  let R := PreservingAdd.program (3-a) (3-j) (3-b)
+  let pos : Transducer.Position [true,false] := 2
+  let p := 3+a*(k+2)
+  let q := 3+j*(k+2)
+  let tmp := 3+b*(k+2)
+  let home := 3+3*(k+2)
+  let t := layout p ((List.range k).map x.testBit)
+    (layout q ((List.range k).map y.testBit)
+      (layout tmp (List.replicate k false)
+        (layout home (List.replicate k true) (fun _ => .input true))))
+  let mut z := cell pos R.runOn.start home t
+  for _ in [:64*(k+3)*(x+1)] do
+    if R.runOn.halt z.control then break
+    let (u,f) := R.runOn.tick z
+    unless u.head >= 3 && u.head <= home && u.input == pos && f.isNone do return false
+    z := u
+  let sum := (x+y) % 2^k
+  return R.runOn.halt z.control && z.head == home && R.readFlag z.control &&
+    (List.range (home+k+3)).all fun l =>
+      if q < l && l <= q+k then z.tape l == .input (sum.testBit (l-q-1))
+      else z.tape l == t l
+
+#guard checkAdd 0 0 0 0 1 2
+#guard checkAdd 3 0 7 2 0 1
+#guard checkAdd 3 7 0 1 0 2
+#guard checkAdd 3 3 4 0 2 1
+#guard checkAdd 3 5 7 2 1 0
+
+private def checkCopy (w : List Bool) (c : Nat) : Bool := Id.run do
+  let first := (build c 3).chain (RegisterAccess.call true 3).runOn
+  let m := first.chain (PreservingAdd.program 3 2 1).runOn
+  let lim := offset c 4 w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut before := 0
+  for _ in [:30*w.length+10*lim*lim] do
+    if m.halt z.control then break
+    if z.control.val >= states c 3 + (RegisterAccess.call true 3).n && before == 0 then
+      before := high+1
+    let (u,b) := m.tick z
+    if b.isSome then return false
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.head == offset c 3 w && z.input.val == w.length+1 &&
+    high+1 == before && before <= lim && (List.range (lim+1)).all fun l =>
+      if widthAt c w > 0 && (l == offset c 0 w + 1 || l == offset c 1 w + 1) then
+        z.tape l == .input true
+      else z.tape l == bank c w 4 l
+
+#guard checkCopy [] 0
+#guard checkCopy [false,true] 2
+
+end PreservingAddRegression
