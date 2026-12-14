@@ -2676,3 +2676,44 @@ private def checkBits (h : Nat) (w : List Bool) : Bool :=
 #guard checkBits 1 [false,true]
 
 end ChallengeRowsRegression
+
+-- Actual fixed-word output, including the two leading headers.
+#print axioms ATL.Complexity.FixedOutput.one_tick
+#print axioms ATL.Complexity.FixedOutput.progress
+#print axioms ATL.Complexity.FixedOutput.standalone
+#print axioms ATL.Complexity.FixedOutput.handoff
+#print axioms ATL.Complexity.FixedOutput.chain_prefix
+#print axioms ATL.Complexity.FixedOutput.chain_word
+#print axioms ATL.Complexity.FixedOutput.header_bits
+#print axioms ATL.Complexity.FixedOutput.header_fold
+#print axioms ATL.Complexity.FixedOutput.split_stream
+#print axioms ATL.Complexity.FixedOutput.stream_prefix
+#print axioms ATL.Complexity.FixedOutput.first_headers
+#print axioms ATL.Complexity.FixedOutput.append_payload
+
+namespace FixedOutputRegression
+open ATL.Complexity ATL.Complexity.FixedOutput ATL.Complexity.ClaimGame.Stream
+
+-- A first tick emits a bit, writes a mark and moves both heads.
+private def marked : Transducer 2 1 where
+  start := 0
+  halt q := q == 1
+  transition _ _ _ := ⟨1,.right,.work 0,.right,some false⟩
+
+private def checkWord (xs w : List Bool) : Bool :=
+  let m := marked.chain (FixedOutput.machine 1 xs)
+  (List.range (xs.length+1)).all fun j =>
+    let z := m.run w (1+j)
+    m.halt z.control == (j == xs.length) &&
+    m.output w (1+j) == false :: xs.take j && m.space w (1+j) == 2 &&
+    z.input.val == 1 && z.head == 1 && z.tape 0 == .work 0 && z.tape 1 == .blank
+
+#guard checkWord [] []
+#guard checkWord [false] [true]
+#guard checkWord [true] []
+#guard checkWord headers [false,true]
+#guard checkWord payload [true,false]
+#guard (FixedOutput.machine 0 headers).output [] 5 == [true,true,false,true,false]
+#guard ((FixedOutput.machine 0 [true]).chain (FixedOutput.machine 0 [])).output [] 1 == [true]
+
+end FixedOutputRegression
