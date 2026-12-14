@@ -4,14 +4,15 @@ import ATL.Model.FiniteCGS
 The two sides choose in separate blocks, even when their agent indices interleave. -/
 namespace ATL.FiniteCGS
 
-private def profiles : {n : Nat} → (d : Fin n → Nat) →
+/-- Enumerate joint profiles in player order, with the last player varying fastest. -/
+def profiles : {n : Nat} → (d : Fin n → Nat) →
     ((a : Fin n) → List (Fin (d a))) → List ((a : Fin n) → Fin (d a))
   | 0, _, _ => [fun a => Fin.elim0 a]
   | n+1, d, choices =>
     let tails := profiles (fun i : Fin n => d i.succ) (fun i => choices i.succ)
     (choices 0).flatMap fun head => tails.map fun tail => Fin.cases head tail
 
-private theorem mem_profiles {n : Nat} (d : Fin n → Nat) (choices : (a : Fin n) → List (Fin (d a)))
+theorem mem_profiles {n : Nat} (d : Fin n → Nat) (choices : (a : Fin n) → List (Fin (d a)))
     (j : (a : Fin n) → Fin (d a)) (legal : ∀ a, j a ∈ choices a) : j ∈ profiles d choices := by
   induction n with
   | zero =>

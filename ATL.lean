@@ -1,6 +1,7 @@
 import ATL.Encoding.Fields
 import ATL.Encoding.Formula
 import ATL.Encoding.FormulaInput
+import ATL.Encoding.GameInput
 import ATL.Satisfiability.Tight
 import ATL.Encoding.FormulaLanguages
 import ATL.Encoding.SignatureWords

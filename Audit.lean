@@ -648,3 +648,60 @@ example :
   decide
 
 end BinaryRegression
+
+-- Binary pointed games and the word-level model checker.
+#print axioms ATL.Encoding.Block.roundTrip
+#print axioms ATL.Encoding.Block.seq_bits
+#print axioms ATL.Encoding.mem_fullProfiles
+#print axioms ATL.Encoding.fullProfiles_succ
+#print axioms ATL.Encoding.fullProfiles_nodup
+#print axioms ATL.Encoding.fullProfiles_length
+#print axioms ATL.Encoding.entries_pos
+#print axioms ATL.Encoding.fits_iff
+#print axioms ATL.Encoding.tableBlock_order
+#print axioms ATL.Encoding.tableBlock_length
+#print axioms ATL.Encoding.rowCapacity
+#print axioms ATL.Encoding.readRow_iff
+#print axioms ATL.Encoding.GameInput.check_correct
+#print axioms ATL.Encoding.readGame_iff
+#print axioms ATL.Encoding.decodeGame_iff
+#print axioms ATL.Encoding.decodeGame_encode
+#print axioms ATL.Encoding.decodeGame_none_iff
+#print axioms ATL.Encoding.decodeGame_trailing
+#print axioms ATL.Encoding.modelCheck_iff
+#print axioms ATL.Encoding.modelCheck_encode
+#print axioms ATL.Encoding.fromCGS_game
+#print axioms ATL.Encoding.modelCheck_fromCGS
+#print axioms ATL.Encoding.Block.seq_length
+#print axioms ATL.Encoding.GameRow.bits_length
+#print axioms ATL.Encoding.encodeGame_length
+
+namespace PointedRegression
+open ATL.Encoding
+
+private def bits (s : String) : Word := s.toList.map (· == '1')
+
+-- State 0 has two by three actions. The first player can force p in
+-- one step by choosing action 1. The second player cannot.
+private def gameBits := bits "110101100" ++ bits "01101110000111" ++ bits "110101"
+private def yes := gameBits ++ bits "011100000"
+private def no := gameBits ++ bits "011010000"
+
+#guard modelCheck yes
+#guard modelCheck no == false
+#guard (decodeGame no).isSome
+#guard (decodeGame yes).map encodeGame == some yes
+#guard (decodeGame (yes ++ [false])).isNone
+#guard (decodeGame (yes.take 37)).isNone
+
+-- Zero player, atom or state count, bad initial index, empty menu,
+-- unused successor code for q = 1, and a second formula header.
+#guard [bits "01010001000000", bits "10010001000000", bits "10100001000000",
+    bits "101010101000000", bits "10101000000000", bits "101010001010000",
+    bits "1010100010010100000"].all (fun w => (decodeGame w).isNone)
+
+-- A 64-player row claims 2^64 entries but supplies only four bits.
+#guard (readRow 64 1 1 ([false] ++ (List.replicate 64 (bits "110")).flatten ++
+  bits "0000")).isNone
+
+end PointedRegression
