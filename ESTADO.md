@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after integer-tape local computation.** The three-cell rule and backward claims are verified. Next on request: the finite circular boundary. Both ATL complexity classifications remain open.
+**Status: paused after bounded circular simulation.** Both reductions have a verified finite cell recurrence and deadline choices. Next on request: a two-player reachability game for MC-007. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [8e46bfb0](https://github.com/david-arruga/atl-lean-formalization/tree/8e46bfb0b21281aba8687b583771e6232901ca60) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8e46bfb0b21281aba8687b583771e6232901ca60/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8e46bfb0b21281aba8687b583771e6232901ca60/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#local-computation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [6b517b92](https://github.com/david-arruga/atl-lean-formalization/tree/6b517b921257c549002670db19e87f25d53d0be1) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/6b517b921257c549002670db19e87f25d53d0be1/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/6b517b921257c549002670db19e87f25d53d0be1/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#circular-simulation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), six Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), seven Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -30,14 +30,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 4. [Explicit games](docs/binary-games.md) · [58661e9f](https://github.com/david-arruga/atl-lean-formalization/commit/58661e9fc510fbe14da79230c7a8591bc020e7ce). The model-checking language now accepts exactly the canonical words whose formula holds at the root. The proofs include arbitrary decidable finite inputs, table order, exact size and rejection of malformed words. The existing profile enumeration is now public.
 5. [Deterministic machines](docs/machine-choice.md#common-machine-interface) · [5df2dd70](https://github.com/david-arruga/atl-lean-formalization/commit/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8). The first halting time and answer are unique. The head moves at most one position per tick. Complement preserves the run and its time budget. Fixed machine definitions of P and EXPTIME are in place. SAT-024 still needs the cost of the writer, composition and SAT-013.
 6. [Local computation](docs/machine-choice.md#verified-integer-tape) · [8e46bfb0](https://github.com/david-arruga/atl-lean-formalization/commit/8e46bfb0b21281aba8687b583771e6232901ca60). A legal row encodes one configuration. The three-cell rule implements each tick. Backward claims characterize cell values and both decision outcomes by the deadline. The proof of `Layout.claim_iff` already allows an arbitrary index type and neighbour maps.
+7. [Circular simulation](docs/machine-choice.md#verified-finite-boundary) · [6b517b92](https://github.com/david-arruga/atl-lean-formalization/commit/6b517b921257c549002670db19e87f25d53d0be1). For input length ≤ H, width 4(H+1) preserves every cell through H. The two report theorems in [Clock](ATL/Complexity/Clock.lean) specialize this to explicit and exponential budgets.
 
-The 14 December local computation verification completed 131 clean jobs, 560 axiom queries and 129 module replays. The scan covered 5,328 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. See the [verification record](PROGRESS.md#local-computation-checkpoint).
+The 14 December circular simulation verification completed 134 clean jobs, 588 axiom queries and 132 module replays. The scan covered 5,436 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. See the [verification record](PROGRESS.md#circular-simulation-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 16 partial and 27 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 9 partial and 2 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · finite tape simulation
+### Next block on request · reachability game
 
-On the next manual instruction, prove the [finite boundary](docs/machine-choice.md#pending-finite-boundary) for a circular tape. For H at least the input length and the decision budget, use width W = 4(H+1), giving the planned power of two when H = 2^d − 1. Define the initial layout, wraparound neighbours and the correspondence of integer positions with residues. Prove agreement on the active interval and absence of spurious control elsewhere through time H, including empty input, both directions across zero, and early halts. Apply `Layout.claim_iff` to transfer both reports. Leave the two reduction writers and their resource bounds separate.
+On the next manual instruction, begin the semantic construction for [MC-007](docs/machine-choice.md#polynomial-time-to-explicit-model-checking). Build the two-player turn-based reachability game for finite cell claims. The proposer must choose a single triple before the challenger selects one of its three premises. Check the initial claims, empty choices, accepting root, both absorbing sinks and the decrease of time over two moves. Prove that forcing eventual Win at the root is equivalent to an accepting report. Keep explicit numbering, binary output and log-space writer bounds separate. SAT-011 will reuse the circular recurrence with a succinct time parameter.
 
 ### What remains after encoding
 

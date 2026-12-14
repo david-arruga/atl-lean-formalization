@@ -21,6 +21,14 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 
 The catalogue links to 226 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
 
+## Circular simulation checkpoint
+
+At [6b517b92](https://github.com/david-arruga/atl-lean-formalization/tree/6b517b921257c549002670db19e87f25d53d0be1), [bounded simulation](docs/machine-choice.md#verified-finite-boundary) covers all cells through H, preserves the unique head and transfers both decision outcomes. The width is 4(H+1) for inputs of length at most H. [Clock](ATL/Complexity/Clock.lean) supplies the two deadline choices. This completes the planned cell interface. The actual reductions and costs in MC-007 and SAT-011 remain open.
+
+Lean 4.33.1 completed 134 clean build jobs with 13 existing linter warnings. Audit.lean passed 588 distinct axiom queries, four type queries and the circular tests. A standalone import checked the 28 public theorems and repeated the tests. Replay matched 132 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 5,436 constants from 131 modules below the root. No project axioms or dependencies beyond the standard three were found.
+
+The audit includes wraparound in both directions, a blank input at time zero, a halted control and a walk beyond the guarantee. A separate diagnostic compared 80,616 cells over horizons 0 through 5, all words of length at most H, every time through H and every address. Six machine variants wrote a work mark on the first step, moved left, right or stayed, then either halted after the second step or continued. Subsequent true input bits selected a left move. All comparisons with the integer execution agreed.
+
 ## Local computation checkpoint
 
 At [8e46bfb0](https://github.com/david-arruga/atl-lean-formalization/tree/8e46bfb0b21281aba8687b583771e6232901ca60), [local simulation](docs/machine-choice.md#verified-integer-tape) preserves a unique head and the complete row at every time. Backward claims determine a unique value at each integer position. At a sufficient deadline, an accepting report is equivalent to membership and a rejecting report to nonmembership. This advances the cell interface outside the catalogue. The finite boundary and the reductions for MC-007 and SAT-011 remain open.
@@ -90,6 +98,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, prove the [finite boundary](docs/machine-choice.md#pending-finite-boundary) for a circular tape. For H at least the input length and the decision budget, use width W = 4(H+1), giving the planned power of two when H = 2^d − 1. Define the initial layout, wraparound neighbours and the correspondence of integer positions with residues. Prove agreement on the active interval and absence of spurious control elsewhere through time H, including empty input, both directions across zero, and early halts. Apply `Layout.claim_iff` to transfer both reports. Leave the two reduction writers and their resource bounds separate.
+On the next manual instruction, begin the semantic construction for [MC-007](docs/machine-choice.md#polynomial-time-to-explicit-model-checking). Build the two-player turn-based reachability game for finite cell claims. The proposer must choose a single triple before the challenger selects one of its three premises. Check the initial claims, empty choices, accepting root, both absorbing sinks and the decrease of time over two moves. Prove that forcing eventual Win at the root is equivalent to an accepting report. Keep explicit numbering, binary output and log-space writer bounds separate. SAT-011 will reuse the circular recurrence with a succinct time parameter.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

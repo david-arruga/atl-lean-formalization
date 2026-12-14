@@ -55,11 +55,15 @@ For example, if the machine writes a mark on the first input bit and moves right
 
 [CellClaim](../ATL/Complexity/CellClaim.lean) defines the backward recurrence independently of the shape of the tape. A layout supplies two neighbour maps and an initial row. For any sequence of rows satisfying the forward equation, `Layout.claim_iff` proves the backward claim exactly when the specified cell has the claimed value. The proof uses the actual triple as witness and induction to exclude any other triple. On the integer line, `line_reports_firstHalt` equates a report of bit b at time t with first halting with b by t. A running control yields neither report. For a time-bounded decider, `DecidesWithin.local_accepts` and `local_rejects` recover membership and nonmembership at every deadline at least as large as the budget.
 
-### Pending finite boundary
+### Verified finite boundary
 
-Fix a total decider and input of length n. Choose a clock H at least 1, n and the decision bound. Use $H=2^d-1$ and a circular tape of width $W=2^{d+2}$. Start at position zero, place the word at positions 0 through n−1 and fill the rest with blanks. A cell carries a symbol and optionally the current control. On legal configurations exactly one cell carries control.
+Fix an input of length n and an integer horizon H ≥ n. The [circle](../ATL/Complexity/Circular.lean) has width W = 4(H+1). The simulation holds for arbitrary machines through time H, including H = 0 on empty input. To decide a language choose H at least the decision bound. Start at position zero, place the word at positions 0 through n−1 and fill the rest with blanks. A cell carries a symbol and optionally the current control. On legal configurations exactly one cell carries control.
 
-Use the same local rule with circular neighbours. During H ticks the head stays in the interval $[-H,H]$, which also contains the input. Reduction modulo W is injective there, with blank space beyond both ends. Induction on time, tracking the head, visited cells and untouched blanks, proves agreement with the two-way tape. This is the required boundary lemma, including on empty input.
+The [finite simulation](../ATL/Complexity/FiniteTape.lean) uses signed representatives from −W/2 through W/2−1. For example, with H = 3 and W = 16, moving left from address 0 reaches address 15, which represents −1. Moving right returns to 0. The break in signed coordinates occurs between addresses 7 and 8. Both lie outside the interval [−3,3].
+
+For a general H, the head remains within [−H,H] for all ticks through H. Every position outside that interval stays blank and unmarked by `outside_blank`. The two neighbour lemmas show that a circular neighbour either has the expected integer coordinate or both coordinates lie outside the interval. Thus each local update sees exactly the same triple of **values** on the two tapes. The induction in `circularRun_eq` proves agreement at every address. The theorem `circularRun_control` identifies the unique head as the residue of the integer head.
+
+The restriction on time matters. In [CircularRegression](../Audit.lean), an endless rightward walk on an empty width-four circle returns to address zero after four ticks. The integer head is then at position four. This example lies outside the guarantee H = 0.
 
 Write $V(t,i,a)$ for the assertion that position i at time t has cell value a. At time zero use the explicit initial row. For positive t use the equivalence
 
@@ -69,7 +73,9 @@ V(t,i,a)\ \longleftrightarrow\
 \bigwedge_{j=-1}^{1} V(t-1,(i+j)\bmod W,b_j).
 $$
 
-The generic claim theorem applies to these neighbours. Once the finite boundary is proved, acceptance will be equivalent to some $V(H,i,a)$ carrying an accepting control. A finite truth tree need never be printed by a reduction.
+The theorem `circle_line_claim` transfers this recurrence. At any time t ≤ H, `circle_reports_firstHalt` equates a report of bit b with first halting with b by t. The two deadline theorems recover membership and nonmembership. A running control yields neither report.
+
+[Clock](../ATL/Complexity/Clock.lean) instantiates the result twice. For an explicit budget B, write m = max(1,n,B). The least d with $2^d > m$ gives $H=2^d-1$ and $W=2^{d+2}≤8m$. For a budget at most $2^e$, taking d = e+n+2 suffices. The resulting addresses use d+2 bits. The lemmas `explicit_reports` and `exponential_reports` prove the decision equivalences. The costs of generating the two reductions remain open.
 
 ## Polynomial time to explicit model checking
 
@@ -100,4 +106,4 @@ With a fixed machine there are constantly many triple alternatives. Explicit car
 
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. The integer simulation and backward recurrence are now proved in Lean. The finite simulation, formula construction, graph reduction and resource bounds remain open. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The formula construction, graph reduction and writer resource bounds remain open. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
