@@ -2326,3 +2326,54 @@ private def checkAddress (w : List Bool) (x time k : Nat) : Bool := Id.run do
 #guard checkAddress [true,true] 1 2 2
 
 end AddressRegression
+
+-- Claim counters and a first-cell predicate from blank tape.
+#print axioms ATL.Complexity.ClaimInit.countdown
+#print axioms ATL.Complexity.ClaimInit.inherited
+#print axioms ATL.Complexity.ClaimInit.after_deadline
+#print axioms ATL.Complexity.ClaimInit.clear
+#print axioms ATL.Complexity.ClaimInit.first_claim
+#print axioms ATL.Complexity.ClaimInit.first_probe
+
+section ClaimInitRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.RegisterBranch
+
+-- Run allocation, the deadline, initialization and a first-cell predicate.
+private def checkInitial (w : List Bool) (c k : Nat) (wanted : Option Bool) : Bool := Id.run do
+  let R := ClaimAddress.program k (fun b => pureFlag (b == wanted))
+  let m := (ClaimInit.machine c k).chain R.runOn
+  let lim := offset c 5 w
+  let width := widthAt c w
+  let d := max 1 (max w.length ((w.length+2)^k))
+  let mut h := 1
+  for _ in [:width] do
+    if h < d then h := 2*h+1
+  if h >= 2^width then return false
+  let p := offset c (if k == 0 then 0 else 1+k%2) w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut old := 0
+  for _ in [:200000] do
+    if m.halt z.control then break
+    if z.control.val >= states c 4 then
+      if old == 0 then old := high+1
+      unless offset c 0 w <= z.head && z.head <= offset c 4 w do return false
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    high := max high u.head
+    z := u
+  let label := R.exit (w[0]? == wanted)
+  return m.halt z.control && z.head == offset c 4 w && z.input.val == 0 &&
+    z.control.val == ClockPower.states c k + (ClockRound.program k).n +
+      (ClaimInit.clearTime k).n + label.val &&
+    high+1 == old && old <= lim && (List.range (lim+1)).all fun x =>
+      if p < x && x <= p+width then z.tape x == .input (h.testBit (x-p-1))
+      else z.tape x == bank c w 5 x
+
+#guard checkInitial [] 2 0 none
+#guard checkInitial [] 3 2 (some false)
+#guard checkInitial [false,true] 2 0 (some false)
+#guard checkInitial [true,false] 2 1 (some true)
+#guard checkInitial [true] 2 2 none
+
+end ClaimInitRegression

@@ -100,3 +100,4 @@ import ATL.Complexity.ClockRound
 import ATL.Complexity.InputLookup
 import ATL.Complexity.ProbeDispatch
 import ATL.Complexity.ClaimAddress
+import ATL.Complexity.ClaimInit
