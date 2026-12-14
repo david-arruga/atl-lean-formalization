@@ -1656,3 +1656,75 @@ private def checkBlank (w : List Bool) (c a j h : Nat) : Bool := Id.run do
 #guard checkBlank [false] 1 0 2 4
 
 end BranchRegression
+
+-- Terminating iteration and exact body counts.
+#print axioms ATL.Complexity.RegisterMove.local_body
+#print axioms ATL.Complexity.RegisterLoop.simulation
+#print axioms ATL.Complexity.RegisterLoop.Trace.execution
+#print axioms ATL.Complexity.RegisterLoop.ranked
+#print axioms ATL.Complexity.RegisterLoop.overwrite
+#print axioms ATL.Complexity.RegisterLoop.zero_digits
+#print axioms ATL.Complexity.RegisterLoop.reset_trace
+#print axioms ATL.Complexity.RegisterLoop.reset_exec
+#print axioms ATL.Complexity.RegisterLoop.cleared_valid
+#print axioms ATL.Complexity.RegisterLoop.cleared_target
+#print axioms ATL.Complexity.RegisterLoop.cleared_other
+#print axioms ATL.Complexity.RegisterLoop.allocated_cycle
+
+section LoopRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+open ATL.Complexity.RegisterLoop
+
+-- Count visits to the body entry independently of the clock.
+private def checkCycle (k v d : Nat) : Bool := Id.run do
+  let R := reset d
+  let m := R.runOn
+  let p := 3
+  let home := p+(d+1)*(k+2)
+  let pos : Transducer.Position [true,false] := 2
+  let mut t : Tape := fun _ => .input true
+  for a in [:d+2] do
+    let x := if a == 0 then v else a+1
+    t := layout (p+a*(k+2)) ((List.range k).map x.testBit) t
+  let mut y := cell pos m.start home t
+  let mut visits := 0
+  for _ in [:2^k*(2*(d+2)*(k+3)+2)] do
+    if m.halt y.control then break
+    if y.control == m.start then visits := visits+1
+    let (z,b) := m.tick y
+    unless z.head >= p && z.head <= home && z.input == pos && b.isNone do return false
+    y := z
+  return m.halt y.control && y.head == home && R.readFlag y.control && visits == 2^k-v &&
+    (List.range (home+k+3)).all fun x =>
+      if p < x && x <= p+k then y.tape x == .input false
+      else y.tape x == t x
+
+#guard checkCycle 0 0 0
+#guard checkCycle 3 7 1
+#guard checkCycle 3 0 0
+#guard checkCycle 4 9 2
+
+private def checkAllocatedCycle (w : List Bool) (c j d : Nat) : Bool := Id.run do
+  let last := j+d+1
+  let R := reset d
+  let m := (build c last).chain R.runOn
+  let k := widthAt c w
+  let lim := offset c (last+1) w
+  let mut y := m.initial w
+  let mut high := 0
+  let mut old := 0
+  for _ in [:30*w.length+10*lim*lim+2^k*(2*(d+2)*(k+3)+2)] do
+    if m.halt y.control then break
+    if y.control.val >= states c last && old == 0 then old := high+1
+    let (z,b) := m.tick y
+    if b.isSome then return false
+    high := max high z.head
+    y := z
+  return m.halt y.control && y.control == Transducer.rightLabel (states c last) (R.exit true) &&
+    y.head == offset c last w && y.input.val == w.length+1 && high+1 == old && old <= lim &&
+    (List.range (lim+1)).all (fun x => y.tape x == bank c w (last+1) x)
+
+#guard checkAllocatedCycle [] 0 0 0
+#guard checkAllocatedCycle [true,false] 1 1 1
+
+end LoopRegression

@@ -11,7 +11,7 @@ def Stores (t : Tape) (p : Nat) (bs : List Bool) : Prop := layout p bs t = t
 def Valid (c r : Nat) (w : List Bool) (t : Tape) : Prop :=
   ∀ j < r, ∃ bs, bs.length = widthAt c w ∧ Stores t (offset c j w) bs
 
-private theorem local_body (p : Nat) (bs : List Bool) (t u : Tape) (j : Nat)
+theorem local_body (p : Nat) (bs : List Bool) (t u : Tape) (j : Nat)
     (lo : p ≤ j) (hi : j ≤ p+bs.length) : body p bs t j = body p bs u j := by
   induction bs generalizing p t u with
   | nil =>
