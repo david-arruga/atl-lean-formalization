@@ -220,4 +220,24 @@ $$
 
 At width zero the first test succeeds. All cells outside the two digit ranges retain their contents, including markers and delimiters. The routine returns to the home marker with the same input position. The theorem `chain_sum` preserves prior output and accumulated space exactly under the capacity assumption. The blank-tape theorem `allocated_unit` allocates three registers, sets the first to one and transfers the unit into the second.
 
-This construction consumes the source value. The full instance writer will also need operations that retain operands for later use.
+This construction consumes the source value. The following routine uses it to restore an operand.
+
+## Source-preserving addition and copying
+
+[PreservingAdd](../ATL/Complexity/PreservingAdd.lean) uses three distinct k-bit slots to the left of the home marker. The source holds X, the destination holds Y and the temporary slot starts at zero. The physical order of these slots is unrestricted.
+
+The first loop decrements the source and increments both other slots. After e positive iterations their values are
+
+$$
+(X-e,\ (Y+e)\bmod 2^k,\ e).
+$$
+
+The source is the decreasing rank. The temporary value never exceeds X, so it fits even when the destination wraps. After the final zero test, the earlier transfer moves X from the temporary slot back into the empty source. Equal-width binary strings with equal values coincide digit by digit. Hence the final state is
+
+$$
+(X,\ (X+Y)\bmod 2^k,\ 0).
+$$
+
+Only destination digits can differ from the original tape. The theorem `exact_sum` gives the ordinary sum when X+Y is below 2^k. For Y = 0 the bound follows from the source width alone. The theorem `copy` then yields the original bit string in both slots, including the empty string at width zero.
+
+Both phases return to the same marker. The theorem `chain_sum` preserves prior output and accumulated space exactly, including on overflow. The blank-tape theorem `allocated_copy` allocates four slots, increments the first and copies it into the second while restoring the third to zero. The fourth supplies the home marker.
