@@ -2377,3 +2377,60 @@ private def checkInitial (w : List Bool) (c k : Nat) (wanted : Option Bool) : Bo
 #guard checkInitial [true] 2 2 none
 
 end ClaimInitRegression
+
+-- Advances through the address and time sentinels.
+#print axioms ATL.Complexity.ClaimAdvance.claim_number
+#print axioms ATL.Complexity.ClaimAdvance.placement
+#print axioms ATL.Complexity.ClaimAdvance.digits_at
+#print axioms ATL.Complexity.ClaimAdvance.replace
+#print axioms ATL.Complexity.ClaimAdvance.fits_next
+#print axioms ATL.Complexity.ClaimAdvance.advance
+#print axioms ATL.Complexity.ClaimAdvance.chain_advance
+#print axioms ATL.Complexity.ClaimAdvance.reset_address
+#print axioms ATL.Complexity.ClaimAdvance.rollover
+#print axioms ATL.Complexity.ClaimAdvance.end_slice
+
+section AdvanceRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+open ATL.Complexity.RegisterAccess ATL.Complexity.RegisterBranch
+
+-- Independent layout by parity. Mode 2 runs both calls at the slice boundary.
+private def checkAdvance (w : List Bool) (k time addr mode : Nat) : Bool := Id.run do
+  let c := 6
+  let width := widthAt c w
+  let h := ClaimGame.Stream.deadline k w.length
+  let limit := 4*(h+1)
+  if time > h || addr >= limit || limit >= 2^width then return false
+  if mode == 2 && addr+1 != limit then return false
+  let clock := if k == 0 then 0 else 1+k%2
+  let timer := if k == 0 then 1 else 0
+  let index := 3-clock-timer
+  let write := fun j (v : Nat) t => layout (offset c j w) ((List.range width).map v.testBit) t
+  let tape := fun i j => write index j (write timer i (write clock h (bank c w 5)))
+  let expected := match mode with
+    | 0 => tape time (addr+1)
+    | 1 => tape (time+1) addr
+    | _ => tape (time+1) 0
+  let R := match mode with
+    | 0 => ClaimAdvance.program k .address
+    | 1 => ClaimAdvance.program k .time
+    | _ => Control.branch (ClaimAdvance.program k .address) (fun _ => ClaimAdvance.nextSlice k)
+  let home := offset c 4 w
+  let cursor : Transducer.Position w := ⟨w.length+1,by omega⟩
+  let mut z := { R.runOn.initial w with head := home, input := cursor, tape := tape time addr }
+  for _ in [:20*(limit+2)*(home+1)] do
+    if R.runOn.halt z.control then break
+    unless offset c 0 w <= z.head && z.head <= home && z.input == cursor do return false
+    let (u,f) := R.runOn.tick z
+    if f.isSome then return false
+    z := u
+  return R.runOn.halt z.control && z.control == R.exit false && z.input == cursor &&
+    z.head == home && (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+#guard checkAdvance [] 0 1 7 0
+#guard checkAdvance [] 0 1 7 2
+#guard checkAdvance [false] 1 3 12 1
+#guard checkAdvance [true] 2 8 63 0
+#guard checkAdvance [true,false] 2 31 0 1
+
+end AdvanceRegression
