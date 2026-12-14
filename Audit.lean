@@ -1938,3 +1938,77 @@ private def checkCopy (w : List Bool) (c : Nat) : Bool := Id.run do
 #guard checkCopy [false,true] 2
 
 end PreservingAddRegression
+
+-- Counted multiplication with an accumulator.
+#print axioms ATL.Complexity.Multiply.decrement_state
+#print axioms ATL.Complexity.Multiply.test
+#print axioms ATL.Complexity.Multiply.stop_zero
+#print axioms ATL.Complexity.Multiply.positive_step
+#print axioms ATL.Complexity.Multiply.progress
+#print axioms ATL.Complexity.Multiply.no_wrap
+#print axioms ATL.Complexity.Multiply.counted
+#print axioms ATL.Complexity.Multiply.modular
+#print axioms ATL.Complexity.Multiply.exact_accumulate
+#print axioms ATL.Complexity.Multiply.exact_product
+#print axioms ATL.Complexity.Multiply.chain_accumulate
+#print axioms ATL.Complexity.Multiply.allocated_unit
+
+section MultiplyRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- The four operands occupy a permutation of the slots before the home marker.
+private def checkProduct (k x y z a j l b : Nat) : Bool := Id.run do
+  let R := Multiply.program (4-a) (4-j) (4-l) (4-b)
+  let pos : Transducer.Position [true,false] := 2
+  let slot := fun r => 2+r*(k+2)
+  let home := slot 4
+  let bits := fun (v : Nat) => (List.range k).map v.testBit
+  let t := layout (slot a) (bits x) (layout (slot j) (bits y)
+    (layout (slot l) (bits z) (layout (slot b) (bits 0)
+      (layout home (List.replicate k true) (fun _ => .input true)))))
+  let mut u := cell pos R.runOn.start home t
+  let mut count := 0
+  for _ in [:128*(k+3)*(x+1)*(y+1)] do
+    if R.runOn.halt u.control then break
+    if u.control == R.runOn.start then count := count+1
+    let (v,f) := R.runOn.tick u
+    unless v.head >= 2 && v.head <= home && v.input == pos && f.isNone do return false
+    u := v
+  let result := (z+x*y) % 2^k
+  return R.runOn.halt u.control && u.head == home && R.readFlag u.control && count == x+1 &&
+    (List.range (home+k+3)).all fun p =>
+      if slot a < p && p <= slot a+k then u.tape p == .input false
+      else if slot l < p && p <= slot l+k then u.tape p == .input (result.testBit (p-slot l-1))
+      else u.tape p == t p
+
+#guard checkProduct 0 0 0 0 0 1 2 3
+#guard checkProduct 3 0 7 5 1 0 3 2
+#guard checkProduct 2 3 0 1 2 3 1 0
+#guard checkProduct 3 2 3 1 3 1 0 2
+#guard checkProduct 2 3 3 3 0 2 3 1
+
+private def checkProductUnit (w : List Bool) (c : Nat) : Bool := Id.run do
+  let A := (build c 4).chain (RegisterAccess.call true 4).runOn
+  let B := A.chain (RegisterAccess.call true 3).runOn
+  let m := B.chain (Multiply.program 4 3 2 1).runOn
+  let lim := offset c 5 w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut before := 0
+  for _ in [:30*w.length+20*lim*lim] do
+    if m.halt z.control then break
+    if z.control.val >= states c 4 + (RegisterAccess.call true 4).n +
+        (RegisterAccess.call true 3).n && before == 0 then before := high+1
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.head == offset c 4 w && z.input.val == w.length+1 &&
+    high+1 == before && before <= lim && (List.range (lim+1)).all fun p =>
+      if p == offset c 1 w + 1 || p == offset c 2 w + 1 then z.tape p == .input true
+      else z.tape p == bank c w 5 p
+
+#guard checkProductUnit [] 1
+#guard checkProductUnit [true,false] 2
+
+end MultiplyRegression

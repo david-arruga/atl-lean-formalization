@@ -93,3 +93,4 @@ import ATL.Complexity.RegisterLoop
 import ATL.Complexity.Decrement
 import ATL.Complexity.Transfer
 import ATL.Complexity.PreservingAdd
+import ATL.Complexity.Multiply
