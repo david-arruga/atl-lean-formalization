@@ -1437,3 +1437,66 @@ private def checkOffset : Bool := Id.run do
 #guard checkOffset
 
 end AdjacentRegression
+
+-- Bidirectional movement on occupied registers.
+#print axioms ATL.Complexity.RegisterMove.stores_of_agreement
+#print axioms ATL.Complexity.RegisterMove.bank_valid
+#print axioms ATL.Complexity.RegisterMove.Stores.marker
+#print axioms ATL.Complexity.RegisterMove.Valid.neighbours
+#print axioms ATL.Complexity.RegisterMove.to_right
+#print axioms ATL.Complexity.RegisterMove.to_left
+#print axioms ATL.Complexity.RegisterMove.visit_legs
+#print axioms ATL.Complexity.RegisterMove.visit_run
+#print axioms ATL.Complexity.RegisterMove.ready_visit
+#print axioms ATL.Complexity.RegisterMove.allocated_visit
+#print axioms ATL.Complexity.RegisterMove.Stores.other
+#print axioms ATL.Complexity.RegisterMove.Valid.replace
+
+section MoveRegression
+open ATL.Complexity ATL.Complexity.RegisterMove ATL.Complexity.BinaryCounter
+
+-- Compare every intermediate configuration with the expected walk.
+private def checkMove (p : Nat) (xs ys : List Bool) (right : Bool) : Bool := Id.run do
+  let q := p+xs.length+2
+  let t := layout q ys (layout p xs (fun _ => .input true))
+  let i : Transducer.Position [false,true] := 2
+  let mut y := Adjacent.cell i (0 : Fin 3) (if right then p else q) t
+  for k in [:xs.length+3] do
+    let x := if right then p+k else q-k
+    unless y.head == x && !(seek right).halt y.control do return false
+    let (z,b) := (seek right).tick y
+    unless b.isNone && z.input == i &&
+        (List.range (q+ys.length+3)).all (fun j => z.tape j == t j) do return false
+    y := z
+  return (seek right).halt y.control && y.head == (if right then q else p)
+
+#guard checkMove 0 [] [] false
+#guard checkMove 0 [] [] true
+#guard checkMove 4 [false,true,false] [true,false,true] false
+#guard checkMove 4 [true,true,false] [false,true,true] true
+
+private def checkVisit (w : List Bool) (c r : Nat) : Bool := Id.run do
+  let m := (Adjacent.build c (r+1)).chain visit
+  let d := if w.isEmpty then 0 else w.length.log2+1
+  let k := c*(d+1)
+  let q := d+2+(r+1)*(k+2)
+  let mut y := m.initial w
+  let mut high := 0
+  let mut initialSpace := 0
+  let mut seen := false
+  for _ in [:30*w.length+10*(q+k+2)^2] do
+    if m.halt y.control then break
+    if y.control.val == Adjacent.states c (r+1) then initialSpace := high+1
+    if y.control.val == Adjacent.states c (r+1)+3 then seen := y.head == q-(k+2)
+    let (z,b) := m.tick y
+    if b.isSome then return false
+    high := max high z.head
+    y := z
+  return seen && m.halt y.control && y.head == q && y.input.val == w.length+1 &&
+    high+1 == initialSpace &&
+    (List.range (q+k+3)).all (fun j => y.tape j == Adjacent.bank c w (r+2) j)
+
+#guard checkVisit [] 0 0
+#guard checkVisit [true,false,true] 2 2
+
+end MoveRegression
