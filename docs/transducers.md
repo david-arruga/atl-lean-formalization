@@ -241,3 +241,19 @@ $$
 Only destination digits can differ from the original tape. The theorem `exact_sum` gives the ordinary sum when X+Y is below 2^k. For Y = 0 the bound follows from the source width alone. The theorem `copy` then yields the original bit string in both slots, including the empty string at width zero.
 
 Both phases return to the same marker. The theorem `chain_sum` preserves prior output and accumulated space exactly, including on overflow. The blank-tape theorem `allocated_copy` allocates four slots, increments the first and copies it into the second while restoring the third to zero. The fourth supplies the home marker.
+
+## Multiplication and accumulation
+
+[Multiply](../ATL/Complexity/Multiply.lean) uses four distinct k-bit slots to the left of the home marker. The multiplier X is consumed, the multiplicand Y is preserved, the accumulator starts at Z and the temporary slot starts at zero.
+
+Each outer call first tests the multiplier. If it is positive, decrement cannot borrow. The machine then adds Y to the accumulator using the preceding routine, which restores Y and clears the temporary slot. After e positive iterations the four values are
+
+$$
+(X-e,\ Y,\ (Z+eY)\bmod 2^k,\ 0).
+$$
+
+The rank X−e decreases independently of accumulator overflow. The theorem `counted` gives X+1 outer body calls including the final zero test. This count excludes the cost of the nested scans and addition loops. At width zero only the final test runs.
+
+If Z+XY is below 2^k, the theorem `no_wrap` proves that every required addition fits. The theorem `exact_product` specializes to Z = 0. For arbitrary inputs `chain_accumulate` gives the modular result, preserves all cells outside the multiplier and accumulator digits and returns to the home marker without changing input position, output or accumulated space. The blank-tape theorem `allocated_unit` includes initialization of two nonzero operands and the product 1 × 1.
+
+The [clock specification](../ATL/Complexity/ClaimCounters.lean) uses a fixed power of m+2 for input length m. Computing that base and its power on the allocated tape remains a separate step.

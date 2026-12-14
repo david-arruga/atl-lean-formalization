@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 343 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 351 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Multiplication checkpoint
+
+At [0b9fc5e8](https://github.com/david-arruga/atl-lean-formalization/tree/0b9fc5e8e5b267fa623f38ee31b91ee8ff62a371), [Multiplication and accumulation](docs/transducers.md#multiplication-and-accumulation) use the remaining multiplier as a decreasing rank. The outer loop terminates even if the accumulator wraps. The complete writer for MC-007 remains pending.
+
+Lean 4.33.1 completed 164 clean build jobs with 13 existing linter warnings. Kernel replay matched all 162 modules including the import root. Audit.lean passed 857 distinct axiom queries and four type checks. The environment scan covered 7,310 constants from 161 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all 12 new public theorem names and repeated seven regressions.
+
+A separate diagnostic covered all 73 triples of operand values at widths zero through two, including 28 sums at or above capacity. It also checked all 24 slot orders at width three with X = 2, Y = 3 and Z = 1. Each run checked the outer body count, the modular result, the visited interval, input position, silence and final tape. Another 14 runs started from blank tape on all words of lengths zero through two with width multipliers 1 and 2. They allocated five slots, initialized both operands to one and computed the product without increasing space during multiplication.
 
 ## Addition checkpoint
 
@@ -242,6 +250,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin multiplication by repeated [source-preserving addition](ATL/Complexity/PreservingAdd.lean). Use distinct slots for a decreasing multiplier, a preserved multiplicand, an accumulator and the initially zero workspace, all left of the home marker. Test the multiplier before decrement. Prove the loop invariant for adding a product to the accumulator, with the remaining multiplier as rank. Derive exact multiplication for a zero accumulator when the product fits. Preserve the multiplicand, restore the workspace and charge all visited cells. Include width zero. Further arithmetic, input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin preparing the base m+2 of the polynomial clock in a full-width scratch slot. The [allocated bank](ATL/Complexity/Adjacent.lean) starts with zero slots and the input head on the right marker. Use a backward input scan that increments the chosen slot once per bit, account for the two markers to obtain m+2 and prove the cursor and register invariants. Choose a sufficient fixed width multiplier, including for empty input. Preserve the length register, other slots and output and account for every visited cell. Then use multiplication for the fixed exponent and connect the result to [deadline](ATL/Complexity/ClaimCounters.lean). Input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
