@@ -1,3 +1,6 @@
+import ATL.Complexity.ClaimSpace
+import ATL.Complexity.ConfigurationBound
+import ATL.Complexity.Copy
 import ATL.Complexity.ClaimSize
 import ATL.Complexity.ClaimTruth
 import ATL.Complexity.Clock

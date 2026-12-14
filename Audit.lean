@@ -1041,3 +1041,61 @@ example (b : Bool) : modelCheck (emptyWord b) = true ↔ b = true := by
   (states 1 1 1).encode ((states 1 1 1).decode i) == i
 
 end NumberingRegression
+
+-- One-way output, visited work cells and configuration bounds.
+#print axioms ATL.Complexity.Transducer.read_left
+#print axioms ATL.Complexity.Transducer.read_bit
+#print axioms ATL.Complexity.Transducer.read_right
+#print axioms ATL.Complexity.Transducer.frozen
+#print axioms ATL.Complexity.Transducer.firstHalt_unique
+#print axioms ATL.Complexity.Transducer.output_length
+#print axioms ATL.Complexity.Transducer.continuation
+#print axioms ATL.Complexity.Transducer.no_repeat
+#print axioms ATL.Complexity.Transducer.space_mono
+#print axioms ATL.Complexity.Transducer.head_lt
+#print axioms ATL.Complexity.Transducer.head_step
+#print axioms ATL.Complexity.Transducer.visited_iff
+#print axioms ATL.Complexity.Transducer.blank_outside
+#print axioms ATL.Complexity.Transducer.Computes.unique
+#print axioms ATL.Complexity.Transducer.time_bound
+#print axioms ATL.Complexity.Transducer.capacity_poly
+#print axioms ATL.Complexity.Transducer.Computes.poly_time
+#print axioms ATL.Complexity.LogSpaceMap.poly_length
+#print axioms ATL.Complexity.Transducer.copy_space
+#print axioms ATL.Complexity.Transducer.copy_prefix
+#print axioms ATL.Complexity.Transducer.copy_result
+#print axioms ATL.Complexity.LogSpaceMap.identity
+#print axioms ATL.Complexity.LogSpaceReduces.refl
+#print axioms ATL.Complexity.ClaimGame.fixed_iff
+#print axioms ATL.Complexity.ClaimGame.hard_of_writer
+
+namespace WriterRegression
+open ATL.Complexity ATL.Complexity.Transducer
+
+example : read [] 0 = .left ∧ read [] 1 = .right := by decide
+example : shift (w := []) 0 .left = 0 ∧ shift (w := []) 1 .right = 1 := by decide
+example : copy.FirstHalt [] 2 := (copy_result []).1
+#guard copy.output [true,false,true,false] 20 == [true,false,true,false]
+
+-- Visiting blank cells costs space even if no bit is emitted.
+private def walk : Transducer 1 0 :=
+  ⟨0,fun _ => false,fun _ _ s => ⟨0,.stay,s,.right,none⟩⟩
+
+example : walk.space [] 4 = 5 ∧ walk.output [] 4 = [] := by decide
+
+private def stopped : Transducer 1 0 :=
+  ⟨0,fun _ => true,fun _ _ _ => ⟨0,.right,.input true,.right,some true⟩⟩
+
+example : stopped.FirstHalt [] 0 := ⟨rfl,fun _ h => (Nat.not_lt_zero _ h).elim⟩
+example : stopped.output [] 3 = [] ∧ stopped.space [] 3 = 1 := by decide
+
+-- The stream grows even though the same internal configuration recurs.
+private def loop : Transducer 1 0 :=
+  ⟨0,fun _ => false,fun _ _ s => ⟨0,.stay,s,.stay,some true⟩⟩
+
+example : loop.run [] 0 = loop.run [] 1 := by
+  simp [run,initial,tick,loop,move,shift]
+
+example : loop.output [] 0 ≠ loop.output [] 1 := by decide
+
+end WriterRegression
