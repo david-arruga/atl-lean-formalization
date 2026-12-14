@@ -1367,3 +1367,73 @@ private def checkAllocation (w : List Bool) (d c : Nat) : Bool := Id.run do
 #guard checkAllocation (List.replicate 8 false) 4 3
 
 end AllocationRegression
+
+-- Adjacent equal-width registers.
+#print axioms ATL.Complexity.ScratchBlock.before_pair
+#print axioms ATL.Complexity.ScratchBlock.prepareAt
+#print axioms ATL.Complexity.ScratchLoop.shuttleAt
+#print axioms ATL.Complexity.ScratchLoop.blocks
+#print axioms ATL.Complexity.ScratchLoop.allocationAt
+#print axioms ATL.Complexity.Adjacent.append
+#print axioms ATL.Complexity.Adjacent.preserve_source
+#print axioms ATL.Complexity.Adjacent.stride
+#print axioms ATL.Complexity.Adjacent.fresh
+#print axioms ATL.Complexity.Adjacent.earlier
+#print axioms ATL.Complexity.Adjacent.initial_bank
+#print axioms ATL.Complexity.Adjacent.Ready.next
+#print axioms ATL.Complexity.Adjacent.ready_bank
+#print axioms ATL.Complexity.Adjacent.stable
+#print axioms ATL.Complexity.Adjacent.stream_bank
+
+section AdjacentRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- With an added zero-width register the last delimiter remains unvisited.
+private def checkBank (w : List Bool) (c r : Nat) : Bool := Id.run do
+  let m := build c r
+  let d := if w.isEmpty then 0 else w.length.log2+1
+  let k := c*(d+1)
+  let endPos := d+2+(r+1)*(k+2)
+  let mut y := m.initial w
+  let mut high := 0
+  for _ in [:30*w.length+10*endPos*endPos] do
+    if m.halt y.control then break
+    let (z,b) := m.tick y
+    if b.isSome then return false
+    high := max high z.head
+    y := z
+  unless m.halt y.control && y.head == d+2+r*(k+2) && y.input.val == w.length+1 &&
+      high+1 == (if k == 0 && r > 0 then endPos-1 else endPos) && y.tape 0 == .work 0 && y.tape (d+1) == .blank &&
+      (List.range d).all (fun j => y.tape (j+1) == .input (w.length.testBit j)) do
+    return false
+  for a in [:r+1] do
+    let p := d+2+a*(k+2)
+    unless y.tape p == .work 0 && y.tape (p+k+1) == .blank &&
+        (List.range k).all (fun j => y.tape (p+1+j) == .input false) do
+      return false
+  return true
+
+#guard checkBank [] 0 3
+#guard checkBank [] 2 2
+#guard checkBank [true] 0 1
+#guard checkBank [false,true] 2 0
+#guard checkBank [true,true,false,true] 1 3
+
+private def checkOffset : Bool := Id.run do
+  let t : Tape := fun j => if j < 3 then .input true else .blank
+  let i : Transducer.Position [false] := 1
+  let src := layout 3 [true,false,true] t
+  let mut y := cell i extend.start 3 src
+  for _ in [:150] do
+    if extend.halt y.control then break
+    let (z,b) := extend.tick y
+    unless b.isNone && z.head >= 3 && z.head <= 12 && z.input == i do return false
+    y := z
+  return extend.halt y.control && y.head == 8 &&
+    (List.range 8).all (fun j => y.tape j == src j) &&
+    y.tape 8 == .work 0 && y.tape 12 == .blank &&
+    (List.range 3).all (fun j => y.tape (9+j) == .input false)
+
+#guard checkOffset
+
+end AdjacentRegression

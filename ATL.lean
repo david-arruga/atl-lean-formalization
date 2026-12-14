@@ -85,3 +85,4 @@ import ATL.Complexity.LengthRegister
 import ATL.Complexity.LengthNavigation
 import ATL.Complexity.ScratchBlock
 import ATL.Complexity.ScratchLoop
+import ATL.Complexity.Adjacent

@@ -193,19 +193,19 @@ private theorem right (j : Nat) (t : Tape) (s : Symbol 1) (e : t j = s) :
   change (pos i (if t j = .blank then 1 else 0) (j+1) (put t j (t j)),none) = _
   rw [keep _ _ _ rfl,e]
 
-private theorem cross (bs : List Bool) (t : Tape) (j r : Nat)
+private theorem cross (bs : List Bool) (t : Tape) (lo j r : Nat) (l : lo ≤ j)
     (h : j + bs.length + 1 = r) :
-    Silent install 0 r (pos i 0 j (body j bs t)) (pos i 1 r (body j bs t)) := by
+    Silent install lo r (pos i 0 j (body j bs t)) (pos i 1 r (body j bs t)) := by
   induction bs generalizing j t with
   | nil =>
     simp only [List.length_nil,Nat.add_zero] at h
     subst r
-    exact .step (Nat.zero_le _) (Nat.le_succ _) (Nat.zero_le _) (Nat.le_refl _)
+    exact .step l (Nat.le_succ _) (Nat.le.step l) (Nat.le_refl _)
       (by rw [right i _ _ .blank (by simp [body,put])]; rfl)
   | cons b bs ih =>
     simp only [List.length_cons] at h
-    refine Silent.trans ?_ (ih (put t j (.input b)) (j+1) (by omega))
-    exact .step (Nat.zero_le _) (show j ≤ r by omega) (Nat.zero_le _)
+    refine Silent.trans ?_ (ih (put t j (.input b)) (j+1) (Nat.le.step l) (by omega))
+    exact .step l (show j ≤ r by omega) (Nat.le.step l)
       (show j+1 ≤ r by omega) (by rw [right i _ _ _ (first j b bs t)]; rfl)
 
 def source (bs : List Bool) := layout 0 bs LengthRegister.blank
@@ -221,23 +221,41 @@ theorem tail_blank (bs : List Bool) (j : Nat) (h : bs.length+2 ≤ j) :
 theorem preserve (bs : List Bool) (k j : Nat) (h : j < bs.length+2) :
     area bs k j = source bs j := frame _ _ _ _ (.inl h)
 
+/-- Two adjacent registers. The right register contains k zeros. -/
+def pair (p : Nat) (t : Tape) (bs : List Bool) (k : Nat) :=
+  layout (p+bs.length+2) (List.replicate k false) (layout p bs t)
+
+theorem before_pair (p : Nat) (t : Tape) (bs : List Bool) (k j : Nat)
+    (h : j < p+bs.length+2) : pair p t bs k j = layout p bs t j :=
+  frame _ _ _ _ (.inl h)
+
+theorem prepareAt (p : Nat) (t : Tape) (bs : List Bool)
+    (free : ∀ j ≥ p+bs.length+2, t j = .blank) :
+    Silent install p (p+bs.length+2) (pos i 0 p (layout p bs t))
+      (pos i 2 (p+bs.length+2) (pair p t bs 0)) := by
+  have enter : Silent install p (p+bs.length+2) (pos i 0 p (layout p bs t))
+      (pos i 0 (p+1) (layout p bs t)) :=
+    .step (Nat.le_refl _) (show p ≤ p+bs.length+2 by omega) (Nat.le_succ _)
+      (show p+1 ≤ p+bs.length+2 by omega)
+      (by rw [right i _ _ _ (marker p bs t)]; rfl)
+  have mid := cross i bs (put t p (.work 0)) p (p+1) (p+bs.length+2) (Nat.le_succ _) (by omega)
+  apply (enter.trans mid).trans
+  have l : p ≤ p+bs.length+2 := by omega
+  refine .step l (Nat.le_refl _) l (Nat.le_refl _) ?_
+  have eq : pair p t bs 0 = put (layout p bs t) (p+bs.length+2) (.work 0) := by
+    unfold pair
+    simp only [layout,List.replicate_zero,body]
+    apply keep
+    rw [put,if_neg (by omega),outside _ _ _ _ (.inr (by omega)),put,if_neg (by omega)]
+    exact free _ (by omega)
+  rw [eq]
+  rfl
+
 theorem prepare (bs : List Bool) :
     Silent install 0 (bs.length+2) (pos i 0 0 (source bs))
       (pos i 2 (bs.length+2) (area bs 0)) := by
-  have enter : Silent install 0 (bs.length+2) (pos i 0 0 (source bs))
-      (pos i 0 1 (source bs)) :=
-    .step (Nat.zero_le _) (Nat.zero_le _) (Nat.zero_le _) (show 1 ≤ bs.length+2 by omega)
-      (by unfold source; rw [right i _ _ _ (marker 0 bs LengthRegister.blank)]; rfl)
-  have mid := cross i bs (put LengthRegister.blank 0 (.work 0)) 1 (bs.length+2) (by omega)
-  apply (enter.trans mid).trans
-  refine .step (Nat.zero_le _) (Nat.le_refl _) (Nat.zero_le _) (Nat.le_refl _) ?_
-  have eq : area bs 0 = put (source bs) (bs.length+2) (.work 0) := by
-    unfold area layout
-    simp only [List.replicate_zero,body]
-    apply keep
-    simp [put,tail_blank bs _ (Nat.le_succ _)]
-  rw [eq]
-  rfl
+  simpa only [pair,Nat.zero_add,area,source] using
+    prepareAt i 0 LengthRegister.blank bs (fun _ _ => rfl)
 
 theorem grow (bs : List Bool) (k : Nat) :
     Silent (writer c) (bs.length+2) (bs.length+2+k+c+1)
