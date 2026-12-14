@@ -1518,8 +1518,7 @@ section AccessRegression
 open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
 open ATL.Complexity.RegisterAccess
 
-private def testCall (inc : Bool) (k v d : Nat) : Bool := Id.run do
-  let R := call inc d
+private def checkCallResult (R : Routine) (k v d result : Nat) (f : Bool) : Bool := Id.run do
   let pos : Transducer.Position [true,false] := 2
   let start := 3
   let home := start+d*(k+2)
@@ -1528,18 +1527,20 @@ private def testCall (inc : Bool) (k v d : Nat) : Bool := Id.run do
     let x := if a == 0 then v else a+1
     t := layout (start+a*(k+2)) ((List.range k).map x.testBit) t
   let mut y := cell pos R.runOn.start home t
-  for _ in [:2*(d+1)*(k+3)+2] do
+  for _ in [:4*(d+1)*(k+3)+4] do
     if R.runOn.halt y.control then break
     let (z,b) := R.runOn.tick y
     unless z.head >= start && z.head <= max home (start+k+1) &&
         z.input == pos && b.isNone do return false
     y := z
-  let result := if inc then v+1 else v
-  let f := if inc then v+1 == 2^k else v == 0
   return R.runOn.halt y.control && y.head == home && R.readFlag y.control == f &&
     (List.range (home+k+3)).all fun x =>
       if start < x && x <= start+k then y.tape x == .input (result.testBit (x-start-1))
       else y.tape x == t x
+
+private def testCall (inc : Bool) (k v d : Nat) : Bool :=
+  checkCallResult (call inc d) k v d (if inc then v+1 else v)
+    (if inc then v+1 == 2^k else v == 0)
 
 #guard testCall true 0 0 1
 #guard testCall false 0 0 3
@@ -1548,9 +1549,9 @@ private def testCall (inc : Bool) (k v d : Nat) : Bool := Id.run do
 #guard testCall false 3 2 2
 #guard testCall false 3 0 1
 
-private def checkAllocated (w : List Bool) (inc : Bool) (c j d : Nat) : Bool := Id.run do
+private def checkAllocationResult (w : List Bool) (R : Routine) (c j d : Nat)
+    (flag : Nat → Bool) (bit : Nat → Bool) : Bool := Id.run do
   let last := j+d+1
-  let R := call inc (d+1)
   let m := (build c last).chain R.runOn
   let k := c*((if w.isEmpty then 0 else w.length.log2+1)+1)
   let p := offset c j w
@@ -1565,12 +1566,15 @@ private def checkAllocated (w : List Bool) (inc : Bool) (c j d : Nat) : Bool := 
     if b.isSome then return false
     high := max high z.head
     y := z
-  let expected := !inc || k == 0
-  return m.halt y.control && y.control == Transducer.rightLabel (states c last) (R.exit expected) &&
+  return m.halt y.control && y.control == Transducer.rightLabel (states c last) (R.exit (flag k)) &&
     y.head == offset c last w && y.input.val == w.length+1 && high+1 == old && old <= limit &&
     (List.range (limit+1)).all fun x =>
-      if inc && k > 0 && x == p+1 then y.tape x == .input true
+      if p < x && x <= p+k then y.tape x == .input (bit (x-p-1))
       else y.tape x == bank c w (last+1) x
+
+private def checkAllocated (w : List Bool) (inc : Bool) (c j d : Nat) : Bool :=
+  checkAllocationResult w (call inc (d+1)) c j d (fun k => !inc || k == 0)
+    (fun bit => inc && bit == 0)
 
 #guard checkAllocated [] true 0 0 0
 #guard checkAllocated [true,false] true 2 1 1
@@ -1728,3 +1732,55 @@ private def checkAllocatedCycle (w : List Bool) (c j d : Nat) : Bool := Id.run d
 #guard checkAllocatedCycle [true,false] 1 1 1
 
 end LoopRegression
+
+-- Fixed-width decrement and borrow.
+#print axioms ATL.Complexity.Decrement.length_inv
+#print axioms ATL.Complexity.Decrement.length_pred
+#print axioms ATL.Complexity.Decrement.complement
+#print axioms ATL.Complexity.Decrement.borrow_iff
+#print axioms ATL.Complexity.Decrement.arithmetic
+#print axioms ATL.Complexity.Decrement.positive
+#print axioms ATL.Complexity.Decrement.underflow
+#print axioms ATL.Complexity.Decrement.flip_twice
+#print axioms ATL.Complexity.Decrement.mirror_twice
+#print axioms ATL.Complexity.Decrement.mirror_layout
+#print axioms ATL.Complexity.Decrement.mirror_stores
+#print axioms ATL.Complexity.Decrement.mirror_valid
+#print axioms ATL.Complexity.Decrement.tick_dual
+#print axioms ATL.Complexity.Decrement.silent_dual
+#print axioms ATL.Complexity.Decrement.inv_twice
+#print axioms ATL.Complexity.Decrement.local_segment
+#print axioms ATL.Complexity.Decrement.remote_exec
+#print axioms ATL.Complexity.Decrement.target
+#print axioms ATL.Complexity.Decrement.valid_after
+#print axioms ATL.Complexity.Decrement.other
+#print axioms ATL.Complexity.Decrement.pred_inc
+#print axioms ATL.Complexity.Decrement.inc_pred
+#print axioms ATL.Complexity.Decrement.borrow_after_inc
+#print axioms ATL.Complexity.Decrement.round_trip
+#print axioms ATL.Complexity.Decrement.allocated
+
+section DecrementRegression
+open ATL.Complexity ATL.Complexity.RegisterAccess ATL.Complexity.Decrement
+
+private def checkDecrement (restore : Bool) (k v d : Nat) : Bool :=
+  if restore then
+    checkCallResult (RegisterBranch.Control.branch (call true d) (fun _ => dec d))
+      k v d v (v+1 == 2^k)
+  else
+    checkCallResult (dec d) k v d ((v+2^k-1)%2^k) (v == 0)
+
+private def checkUnderflow (w : List Bool) (c j d : Nat) : Bool :=
+  checkAllocationResult w (dec (d+1)) c j d (fun _ => true) (fun _ => true)
+
+#guard checkDecrement false 0 0 0
+#guard checkDecrement false 4 0 1
+#guard checkDecrement false 4 8 3
+#guard checkDecrement false 4 1 0
+#guard checkDecrement true 4 15 2
+#guard checkDecrement true 4 7 3
+#guard checkUnderflow [] 0 0 0
+#guard checkUnderflow [true,false] 2 1 1
+#guard checkUnderflow [false] 1 0 2
+
+end DecrementRegression

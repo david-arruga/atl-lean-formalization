@@ -90,3 +90,4 @@ import ATL.Complexity.RegisterMove
 import ATL.Complexity.RegisterAccess
 import ATL.Complexity.RegisterBranch
 import ATL.Complexity.RegisterLoop
+import ATL.Complexity.Decrement
