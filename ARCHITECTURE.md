@@ -139,6 +139,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [FixedOutput](ATL/Complexity/FixedOutput.lean) stores a fixed bit string in finite control. Linking it preserves the work tape and output prefix. The initialized machine emits the player and atom headers. A second application appends the fixed formula given a writer for all preceding fields.
 
+[UnaryOutput](ATL/Complexity/UnaryOutput.lean) extends the silent countdown with an output instruction after each test and guarded decrement. Only the register distance enters the control. For the third header, a preceding stage must supply the state count in slot 3. Emission then restores the initialized tape and preserves peak space.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

@@ -445,7 +445,17 @@ The theorem `split_stream` separates the [canonical output](../ATL/Complexity/Cl
 | Part | Fields | Verified machine behavior |
 |---|---|---|
 | Fixed prefix | Player count and atom count | Emits the first five bits from blank tape |
-| Input-dependent middle | State count, root index and all table rows | Specification available. Bounded emission still open |
+| Input-dependent middle | State count, root index and all table rows | State header verified given a prepared count. Full bounded emission still open |
 | Fixed suffix | Encoded ATL query | Appends the formula if the previous output is exactly the prefix and middle |
 
 The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must implement the middle with one space-bounded machine for every input to the chosen reduction.
+
+## Unary header output
+
+[UnaryOutput](../ATL/Complexity/UnaryOutput.lean) writes a variable number of bits using a single control for a fixed register distance. A binary register holding $v$ supplies the number of ones. A final zero ends the field. For example, zero produces `0` and three produces `1110`. The zero case tests the general encoder even though the game has a positive state count.
+
+The [countdown](../ATL/Complexity/ClaimInit.lean) tests the register and decrements it when positive. After each successful decrement the machine emits one and repeats. On the zero branch it emits zero and halts. Each invocation of the silent body adds one output tick. The $v+1$ output ticks exclude the work needed to read and update the register.
+
+Given a valid tape, a full-width register to the left of the home marker and a preceding first halt at home, `header_run` proves that the next first halt has the old output followed by `putHeader v []`. The input cursor is unchanged, the work head returns home and peak work space stays equal. The register is cleared. By `clear_frame`, every cell outside its digits is unchanged.
+
+For the reduction let $Q$ be the number of game states. The theorem `state_prefix` identifies the first $5+(Q+1)$ bits of the canonical word as `11010` followed by the unary header for $Q$. The machine theorem `state_header` requires exactly that five-bit starting output and a tape obtained by loading $Q$ in slot 3 of the initialized layout with time and address zero. Clearing slot 3 restores that original tape exactly. Computing and loading $Q$ from the initialized tape remains the next step toward [MC-007](../THEOREM_CATALOGUE.md#model-checking).

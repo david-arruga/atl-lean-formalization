@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after emitting the first two headers.** MC-007 now writes 11010 from blank tape after initializing the counters. Appending the formula suffix is verified given the exact preceding output. Next on request, implement variable unary headers. Both ATL complexity classifications remain open.
+**Status: paused after verifying unary output from a prepared register.** MC-007 emits 11010 from blank tape. Given the state count in slot 3, the next header recovers the initialized tape exactly. Computing this count on tape is next. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [9bf80c33](https://github.com/david-arruga/atl-lean-formalization/tree/9bf80c33219a41a7139cfda23aa132a8edb04777) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9bf80c33219a41a7139cfda23aa132a8edb04777/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9bf80c33219a41a7139cfda23aa132a8edb04777/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#fixed-output-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [337e0153](https://github.com/david-arruga/atl-lean-formalization/tree/337e015337f0777bd3db64dc9df08eafbaa4716f) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/337e015337f0777bd3db64dc9df08eafbaa4716f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/337e015337f0777bd3db64dc9df08eafbaa4716f/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#unary-output-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-one Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -64,14 +64,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 38. [Ordered claim rows](docs/claim-numbering.md#ordered-claim-rows) · [5cb95598](https://github.com/david-arruga/atl-lean-formalization/commit/5cb955983a48d44d9694c9b3b78d3db693f14c2a). Pair q and cell code x map to global state 3 + Cq + x. The nested order visits exactly the claim IDs once each. The shared-probe fold agrees with the canonical row fold for any bit consumer. Actual bit emission remains open.
 39. [Ordered challenge rows](docs/claim-numbering.md#ordered-challenge-rows) · [87c3e0cf](https://github.com/david-arruga/atl-lean-formalization/commit/87c3e0cf4f89b78250b4086e60c60ed27d57b5ba). Challenges occupy the last H W D IDs and need no input probe. Their three targets follow left, center and right order. The empty block preserves the consumer at H = 0. The ordered abstract table agrees with the canonical row traversal for every consumer.
 40. [Fixed-word output](docs/transducers.md#fixed-word-output) · [9bf80c33](https://github.com/david-arruga/atl-lean-formalization/commit/9bf80c33219a41a7139cfda23aa132a8edb04777). A fixed word takes one tick per bit and preserves the incoming tape, heads, output prefix and measured space. The first two headers match the first five bits of the canonical word. The state count, root index and complete table still need an actual bounded writer.
+41. [Unary header output](docs/transducers.md#unary-header-output) · [337e0153](https://github.com/david-arruga/atl-lean-formalization/commit/337e015337f0777bd3db64dc9df08eafbaa4716f). The transducer consumes a binary register, appends its unary header and preserves peak space. With the state count already loaded, the first three headers agree with the canonical prefix.
 
-Lean 4.33.1 completed 178 clean build jobs with 13 existing linter warnings. Kernel replay matched all 176 modules including the import root. Audit.lean passed 1,015 distinct axiom queries and four type checks. The environment scan covered 8,001 constants from 175 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#fixed-output-checkpoint).
+Lean 4.33.1 completed 179 clean build jobs with 13 existing linter warnings. Kernel replay matched all 177 modules including the import root. Audit.lean passed 1,025 distinct axiom queries and four type checks. The environment scan covered 8,019 constants from 176 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#unary-output-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · variable unary headers
+### Next block on request · computing the state count
 
-On the next manual instruction, begin variable unary header emission from a binary register. Build one fixed control for every value in the selected slot. A guarded countdown can emit true on each successful decrement and false on the final zero test. Reuse [ClaimInit.countdown](ATL/Complexity/ClaimInit.lean) and [FixedOutput](ATL/Complexity/FixedOutput.lean) where appropriate. Prove exact append of putHeader v [], including v = 0, to any preceding output, clearing only the consumed counter, restoring both heads and preserving peak space at the first halt. Distinguish the prepared-counter lemma from computing stateCount on tape. The variable state header, binary indices, row execution and the full space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin computing the state count Q on tape after FixedOutput.first_headers. Factor the count in terms of the deadline and fixed machine parameters. Prove intermediate values fit before implementing the arithmetic. The target is to load slot 3 silently, restoring every other cell and both heads with unchanged peak space, then apply UnaryOutput.state_header. Binary indices, table emission and the complete space proof still remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 501 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 511 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Unary output checkpoint
+
+At [337e0153](https://github.com/david-arruga/atl-lean-formalization/tree/337e015337f0777bd3db64dc9df08eafbaa4716f), [Unary header output](docs/transducers.md#unary-header-output) proves exact append, clearing and space preservation. The state header theorem requires the correct count in slot 3 and the first two headers already written. This is a transducer lemma for the chosen encoding in MC-007.
+
+Lean 4.33.1 completed 179 clean build jobs with 13 existing linter warnings. Kernel replay matched all 177 modules including the import root. Audit.lean passed 1,025 distinct axiom queries and four type checks. The environment scan covered 8,019 constants from 176 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the ten new theorems and repeated six regressions.
+
+A native diagnostic ran 126 cases across slots 1 through 3, three inputs and values from zero through the smaller of 16 and the largest representable value. It used a nonzero sentinel in slot 0. Another 31 cases linked the clock base, fixed headers and unary output on all binary inputs of lengths zero through four. They checked output, clearing, heads and peak space using the marked input length m + 2 as the test value. The state count computation remains open.
 
 ## Fixed output checkpoint
 
@@ -369,6 +377,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin variable unary header emission from a binary register. Build one fixed control for every value in the selected slot. A guarded countdown can emit true on each successful decrement and false on the final zero test. Reuse [ClaimInit.countdown](ATL/Complexity/ClaimInit.lean) and [FixedOutput](ATL/Complexity/FixedOutput.lean) where appropriate. Prove exact append of putHeader v [], including v = 0, to any preceding output, clearing only the consumed counter, restoring both heads and preserving peak space at the first halt. Distinguish the prepared-counter lemma from computing stateCount on tape. The variable state header, binary indices, row execution and the full space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin computing the state count Q on tape after FixedOutput.first_headers. Factor the count in terms of the deadline and fixed machine parameters. Prove intermediate values fit before implementing the arithmetic. The target is to load slot 3 silently, restoring every other cell and both heads with unchanged peak space, then apply UnaryOutput.state_header. Binary indices, table emission and the complete space proof still remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
