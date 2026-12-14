@@ -2861,3 +2861,35 @@ open ATL.Complexity ClaimGame RootRow
 #guard (fields 1 0 7).length == 100
 
 end RootRowRegression
+#print axioms ATL.Complexity.RootSuccessors.move_number
+#print axioms ATL.Complexity.RootSuccessors.ordered
+#print axioms ATL.Complexity.RootSuccessors.endpoints
+#print axioms ATL.Complexity.RootSuccessors.target_eq
+#print axioms ATL.Complexity.RootSuccessors.destination_number
+#print axioms ATL.Complexity.RootSuccessors.bits_eq
+#print axioms ATL.Complexity.RootSuccessors.field_length
+#print axioms ATL.Complexity.RootSuccessors.bits_length
+#print axioms ATL.Complexity.RootSuccessors.visit_eq_bits
+#print axioms ATL.Complexity.RootSuccessors.after_root
+
+namespace RootSuccessorRegression
+open ATL.Complexity ClaimGame RootSuccessors
+
+private def sample : Machine 3 1 where
+  start := 0
+  answer q := if q = 0 then some true else if q = 1 then some false else none
+  transition q b := ⟨q,b,.stay⟩
+
+private def dest (i : Circular.Index 1) (s : Fin 4) (q : Fin 3) :=
+  (destination sample i s q).val
+
+#guard dest 0 0 0 == 132
+#guard dest 0 0 1 == 2
+#guard dest 0 0 2 == 2
+#guard dest 0 1 0 == 136
+#guard dest 1 0 0 == 148
+#guard dest 7 3 0 == 256
+#guard (movesInOrder 3 1 1).map Fin.val == List.range 96
+#guard (bits sample 1).length == 96 * 16
+
+end RootSuccessorRegression

@@ -112,3 +112,4 @@ import ATL.Complexity.UnaryOutput
 import ATL.Complexity.StateCount
 import ATL.Complexity.RootIndex
 import ATL.Complexity.RootRow
+import ATL.Complexity.RootSuccessors
