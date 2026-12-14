@@ -2717,3 +2717,69 @@ private def checkWord (xs w : List Bool) : Bool :=
 #guard ((FixedOutput.machine 0 [true]).chain (FixedOutput.machine 0 [])).output [] 1 == [true]
 
 end FixedOutputRegression
+
+-- Header length supplied on the work tape.
+#print axioms ATL.Complexity.UnaryOutput.simulation
+#print axioms ATL.Complexity.UnaryOutput.emit_tick
+#print axioms ATL.Complexity.UnaryOutput.body_sim
+#print axioms ATL.Complexity.UnaryOutput.body_run
+#print axioms ATL.Complexity.UnaryOutput.trace_output
+#print axioms ATL.Complexity.UnaryOutput.chain_trace
+#print axioms ATL.Complexity.UnaryOutput.header_run
+#print axioms ATL.Complexity.UnaryOutput.clear_frame
+#print axioms ATL.Complexity.UnaryOutput.state_prefix
+#print axioms ATL.Complexity.UnaryOutput.state_header
+
+namespace UnaryOutputRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- Keep a sentinel in slot zero and start on the right input marker.
+private def checkUnary (w : List Bool) (x j : Nat) : Bool := Id.run do
+  let c := 3
+  let width := widthAt c w
+  if x >= 2^width || j == 0 || j >= 4 then return false
+  let expected := layout (offset c 0 w) (List.replicate width true) (bank c w 5)
+  let t := layout (offset c j w) ((List.range width).map x.testBit) expected
+  let m := UnaryOutput.machine (4-j)
+  let home := offset c 4 w
+  let cursor : Transducer.Position w := ⟨w.length+1,by omega⟩
+  let mut z := { m.initial w with head := home, input := cursor, tape := t }
+  let mut bits := #[]
+  for _ in [:50*(x+1)*(home+1)] do
+    if m.halt z.control then break
+    unless offset c j w <= z.head && z.head <= home && z.input == cursor do return false
+    let (u,f) := m.tick z
+    if let some bit := f then bits := bits.push bit
+    z := u
+  return m.halt z.control && z.input == cursor && z.head == home &&
+    bits.toList == List.replicate x true ++ [false] &&
+    (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+-- A genuine preceding computation loads the marked length, then emits
+-- a nonempty prefix. The test value here is the marked length.
+private def checkLinked (w : List Bool) : Bool := Id.run do
+  let p := (ClockBase.machine 2 3 4).chain (FixedOutput.machine 1 FixedOutput.headers)
+  let m := p.chain (UnaryOutput.machine 1)
+  let mut z := m.initial w
+  let mut bits := #[]
+  let mut high := 0
+  let mut before := 0
+  for _ in [:100000] do
+    if m.halt z.control then break
+    if bits.size == 5 && before == 0 then before := high+1
+    let (u,f) := m.tick z
+    if let some bit := f then bits := bits.push bit
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.input.val == 0 && z.head == offset 2 4 w &&
+    before == high+1 && bits.toList == FixedOutput.headers ++ ATL.Encoding.putHeader (w.length+2) [] &&
+    (List.range (offset 2 5 w + 1)).all fun i => z.tape i == bank 2 w 5 i
+
+#guard checkUnary [] 0 3
+#guard checkUnary [] 1 1
+#guard checkUnary [] 7 2
+#guard checkUnary [true] 8 3
+#guard checkLinked []
+#guard checkLinked [false,true]
+
+end UnaryOutputRegression

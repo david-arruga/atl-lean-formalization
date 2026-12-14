@@ -108,3 +108,4 @@ import ATL.Complexity.PairTraversal
 import ATL.Complexity.ClaimRows
 import ATL.Complexity.ChallengeRows
 import ATL.Complexity.FixedOutput
+import ATL.Complexity.UnaryOutput
