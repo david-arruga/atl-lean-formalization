@@ -562,4 +562,26 @@ $$
 
 For example, with $H=1$, three controls and one extra symbol, let the answers in order be true, false and absent. The first six target indices are 132, 2, 2, 136, 2, 2. Both repeated entries are required because they represent different moves. With 33,027 states each field occupies 16 bits, giving 1,536 bits for 96 moves.
 
-For $Q$ states and $R$ root moves the successor list has length $R\,\mathrm{indexWidth}(Q)$ bits. The theorem `visit_eq_bits` proves that the nested loops deliver these bits to any consumer in order. The theorem `after_root` identifies the resulting prefix of the canonical word. The machine from [RootRow](#root-row-fields) still halts just before this list. Emitting general indices with leading zeros under the work-space bound remains open.
+For $Q$ states and $R$ root moves the successor list has length $R\,\mathrm{indexWidth}(Q)$ bits. The theorem `visit_eq_bits` proves that the nested loops deliver these bits to any consumer in order. The theorem `after_root` identifies the resulting prefix of the canonical word. The machine from [RootRow](#root-row-fields) still halts just before this list. The [padded scanner](#padded-binary-emission) can emit each field once its marked value is available.
+
+## Padded binary emission
+
+A target $v<Q$ occupies exactly $d=\mathrm{indexWidth}(Q)$ bits. A scan that skips every leading zero would lose the width. [PaddedIndex](../ATL/Complexity/PaddedIndex.lean) places a one just above the field by storing $2^d+v$. This marker belongs to the work tape only.
+
+| Bound | Target | Marked digits, high end first | Output |
+|---:|---:|---|---|
+| 1 | 0 | `10` | `0` |
+| 8 | 0 | `1000` | `000` |
+| 8 | 7 | `1111` | `111` |
+| 9 | 2 | `10010` | `0010` |
+| 9 | 8 | `11000` | `1000` |
+
+The theorem `stored_form` identifies the digits of any register holding this number. In tape order they are the reversed field, then a one, then any unused zero padding. [DigitScan](../ATL/Complexity/DigitScan.lean) moves from high to low. Its output rule receives a flag indicating whether a significant digit has already been seen and the current digit. The marked rule ignores the first one and copies every subsequent digit. The root rule still emits zeros for all significant digits of the predecessor.
+
+The theorem `append_index` proves exact append to an arbitrary prior output at the first halt. Both heads return to their entry positions and peak space stays equal. The register is consumed. In `from_scratch_slot`, slot 3 was zero before loading, so clearing recovers the complete initialized tape.
+
+### Register capacity
+
+If $Q<2^b$, then $d\le b$ and $2^d+v<2^{b+1}$. The theorem `capacity` starts with a uniform coefficient $c$ for the original ceiling. Increasing it to $c+1$ adds at least one digit even on empty input. For input length $m$ the enlarged register width is at most $3(c+1)\lfloor\log_2(m+2)\rfloor$.
+
+This bound concerns the register layout. A complete writer still has to choose a common coefficient at initialization, construct the marked values on tape and link each emission to traversal. The rule and capacity estimate are implementation details of the reduction.

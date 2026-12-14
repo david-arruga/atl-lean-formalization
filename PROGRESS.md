@@ -19,7 +19,17 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 547 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 564 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Padded index checkpoint
+
+At [ea7d5b93](https://github.com/david-arruga/atl-lean-formalization/tree/ea7d5b93848a52a6ec7a7858b6adabd63ff12aeb), [Padded binary emission](docs/transducers.md#padded-binary-emission) verifies a transducer for any valid index given a prepared register. The representation and the logarithmic capacity bound are proved. The machine starting on blank tape still reaches RootRow.before_successors. MC-007 remains partial.
+
+Lean 4.33.1 completed 185 clean build jobs with 13 existing linter warnings. Kernel replay matched all 183 modules including the import root. Audit.lean passed 1,078 distinct axiom queries and four type checks. The environment scan covered 8,236 constants from 182 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked 17 new theorems and nine marked-index regressions.
+
+A native diagnostic tested every index for bounds 1 through 257 with zero, one and five extra padding digits, for 99,459 cases. Each run constructed the digits numerically, compared the output with putIndex and checked both heads, the upper work boundary, clearing, a sentinel beyond home and the halt at twice the register width plus four ticks. The same executable repeated 8,178 root scans. Timing here is an experimental check.
+
+The root scanner now specializes DigitScan. RootIndex.Path is an abbreviation for a zero-output-word specialization. Code that constructed traces directly should use DigitScan.Path.step and DigitScan.Path.join with explicit output words. The previous root theorems are checked again.
 
 ## Root successors checkpoint
 
@@ -429,6 +439,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin a general padded binary index writer for MC-007. For a state count Q and target v < Q, let d be Encoding.indexWidth Q. Investigate storing 2^d + v so that a high-to-low scan can skip the leading one and emit the remaining d bits, including zeros. Prove agreement with putIndex and justify capacity explicitly before linking any scanner. Check zero, the largest index and powers of two. Loading such a register, writing every root successor, the remaining rows and the total space bound are still open. RootRow.before_successors is the last verified blank-tape halt.
+On the next manual instruction, begin preparing the leading one on tape. Given sufficient room and ClaimInit.Ready with zero counters, load Q with StateCount.load, decrement, use ClockRound.fill_positive on Q minus one and increment to get 2^indexWidth Q in slot 3. Prove silence, exact value, frame, head restoration and peak space. The game has Q greater than one. Separately ensure the blank-tape prefix and marked targets share one sufficiently large bank coefficient. Adding the target, iterating the root moves, the other rows and the total writer bound remain open. RootRow.before_successors is still the last verified blank-tape halt.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
