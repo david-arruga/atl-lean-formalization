@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 432 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 447 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Pair traversal checkpoint
+
+At [264bb6a5](https://github.com/david-arruga/atl-lean-formalization/tree/264bb6a520a81c2069e768e0dda4ddbe09eca9fc), [Pair traversal](docs/transducers.md#pair-traversal) connects the initialized tape to the first halt of the complete pair loop. The coverage and uniqueness statements refer to entries into the loop body. The call count excludes initialization and differs from the number of transducer ticks.
+
+Lean 4.33.1 completed 175 clean build jobs with 13 existing linter warnings. Kernel replay matched all 173 modules including the import root. Audit.lean passed 961 distinct axiom queries and four type checks. The environment scan covered 7,872 constants from 172 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the fifteen new public theorems and repeated five order regressions for horizons 0, 1, 3, 7 and 31.
+
+The [native regression](checks/PairTraversal.lean) used exponent zero and width multipliers 4 and 2 for the empty word and the one-bit word 0 respectively. Both runs compared all 16 body entries to an independent bank layout and checked the final counters, work interval, head positions, silence and unchanged peak space after initialization. The harness refreshed the visited prefix every 32 ticks with a blank suffix. Its concrete widths suffice for these executions. The uniform capacity statement is proved separately by `complete`.
+
+To reproduce the native regression from the repository root on Linux, run
+
+```sh
+lake build ATL:static
+lake env lean -c .lake/PairTraversal.c checks/PairTraversal.lean
+lake env leanc -O2 -o .lake/check-pairs .lake/PairTraversal.c .lake/build/lib/libatl__formalization_ATL.a
+.lake/check-pairs
+```
 
 ## Address boundary checkpoint
 
@@ -328,6 +345,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, prove complete silent traversal of the time and address pairs using [AddressBoundary.next_pair and consecutive](ATL/Complexity/AddressBoundary.lean). Start at [ClaimInit.first_claim](ATL/Complexity/ClaimInit.lean). A suitable loop rank is (H+1)W − (Wi+j). Prove the exact number of body calls, the ordering and coverage of the valid pairs, termination at (H+1,0), preservation of the clock, length, scratch, heads, output and logarithmic space. A pair still represents a full block of cell values. Keep traversal separate from emitting those rows and from the challenge block. The full writer remains necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, refine [PairTraversal.Walk](ATL/Complexity/PairTraversal.lean) into the complete order of claim rows. For each visited pair number q, enumerate the fixed cell codes x in order. Prove the global state index is 3 + Cq + x, where C = cellCount n a, using [ClaimAdvance.claim_number](ATL/Complexity/ClaimAdvance.lean). Relate this order bijectively to the claim interval of [ClaimIndex.states](ATL/Complexity/ClaimIndex.lean), including the exact count and both endpoints. Keep ordering separate from actual bit emission. The challenge block, other fields and complete space-bounded writer remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

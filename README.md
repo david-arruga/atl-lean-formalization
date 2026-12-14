@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| Pair traversal | [Pair traversal](docs/transducers.md#pair-traversal) · [Lean loop](ATL/Complexity/PairTraversal.lean) · [Native check](checks/PairTraversal.lean) |
 | Address boundary | [Address boundary](docs/transducers.md#address-boundary) · [Lean control](ATL/Complexity/AddressBoundary.lean) |
 | Time boundary | [Time boundary](docs/transducers.md#time-boundary) · [Lean comparison](ATL/Complexity/TimeBoundary.lean) |
 | Claim counter advances | [Claim counter advances](docs/transducers.md#claim-counter-advances) · [Lean control](ATL/Complexity/ClaimAdvance.lean) |

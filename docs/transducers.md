@@ -412,4 +412,22 @@ After all cell values at a valid pair have been processed, `nextPair` increments
 | $(i,W-1)$ with $i<H$ | $(i+1,0)$ | False |
 | $(H,W-1)$ | $(H+1,0)$ | True |
 
-The last result is an exit state. It has no row to encode. The theorem `consecutive` proves that the linear index $Wi+j$ increases by exactly one in every case. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs full iteration over the pairs, the cell and challenge rows and the complete space-bounded writer.
+The last result is an exit state. It has no row to encode. The theorem `consecutive` proves that the linear index $Wi+j$ increases by exactly one in every case. The following loop iterates this step.
+
+## Pair traversal
+
+[PairTraversal](../ATL/Complexity/PairTraversal.lean) starts with blank tape, computes the horizon and initializes the counters at $(0,0)$. Write $W=4(H+1)$ and $N=(H+1)W$. At entry number $q$ with $0 \le q<N$, the two counters contain
+
+$$
+(i,j)=(\lfloor q/W\rfloor, q \bmod W).
+$$
+
+For example, at $H=1$ the first eight entries visit addresses 0 through 7 at time zero. The next eight repeat those addresses at time one. The final step reaches $(2,0)$ and exits. There is no seventeenth call.
+
+The proof witness `Walk` records a tape at every call boundary. Its `step` field certifies the actual pair routine at each entry. The history exists only in the proof. Division and remainder describe the counter values mathematically. The transducer uses increment, boundary tests and reset.
+
+- `Walk.trace` gives exactly $N$ body calls, including the final true exit.
+- `Walk.visits` gives each valid pair a unique call index. It uses uniqueness of the stored binary words to rule out two interpretations of the same counters.
+- `complete` links the loop to initialization and proves first halt at $(H+1,0)$. The clock and input length are intact, scratch is zero, the cursor is at the left marker and the work head is home. Space equals the peak already reached during initialization and is logarithmic in input length.
+
+This loop emits no bits. Each pair stands for a block of cell values in the [numbered game](claim-numbering.md#state-and-action-order). The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs those rows, the challenge block and the full writer. See the [verification record](../PROGRESS.md#pair-traversal-checkpoint) for the executable check.
