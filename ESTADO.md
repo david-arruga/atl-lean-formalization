@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after binary register operations.** MC-007 has bounded increment and zero test on a prepared tape. Next on request, compose the routines in one finite control. Both ATL complexity classifications remain open.
+**Status: paused after register composition.** MC-007 has a common finite control with flag-dependent exits and a space bound from any reachable register entry. Next on request, initialize a length register from blank tape. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [c25e60a3](https://github.com/david-arruga/atl-lean-formalization/tree/c25e60a3bb7cd45fbf654440e38cddc97d3e8882) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c25e60a3bb7cd45fbf654440e38cddc97d3e8882/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c25e60a3bb7cd45fbf654440e38cddc97d3e8882/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#register-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [be8e03f9](https://github.com/david-arruga/atl-lean-formalization/tree/be8e03f932c55ec32258eb7280a5d6622ff21329) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/be8e03f932c55ec32258eb7280a5d6622ff21329/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/be8e03f932c55ec32258eb7280a5d6622ff21329/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#control-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twelve Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirteen Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -36,14 +36,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 10. [Log-space transducers](docs/transducers.md) · [7fc34519](https://github.com/david-arruga/atl-lean-formalization/commit/7fc3451977af6630aee6a5cf2cd6b27dee74709d). Equal internal configurations have identical future emissions. The work bound counts all visited cells. Total log-space maps have polynomial running time and output size. The identity map is verified. MC-007 still requires the specific writer in [ClaimSpace](ATL/Complexity/ClaimSpace.lean).
 11. [Sequential game output](docs/claim-numbering.md#sequential-emission) · [74d40a79](https://github.com/david-arruga/atl-lean-formalization/commit/74d40a79ec686d02dd196e375f486093f1931593). Every bit agrees with the canonical encoding. After the horizon is known only time-zero claims need one optional input lookup. State and owner loops have logarithmic counter widths. The abstract stream consumer is not restricted in space.
 12. [Work-tape counters](docs/transducers.md#binary-registers) · [c25e60a3](https://github.com/david-arruga/atl-lean-formalization/commit/c25e60a3bb7cd45fbf654440e38cddc97d3e8882). Increment and zero test return to the left marker without output. Each visits at most the register width plus two cells including the blank end delimiter.
+13. [Register control](docs/transducers.md#register-control) · [be8e03f9](https://github.com/david-arruga/atl-lean-formalization/commit/be8e03f932c55ec32258eb7280a5d6622ff21329). Both operations share eight active states and explicit continuations. A zero test followed by increment preserves the output prefix and reuses the same interval. The bound includes all earlier space usage.
 
-Lean 4.33.1 completed 150 clean build jobs with 13 existing linter warnings. Kernel replay matched all 148 modules including the import root. Audit.lean passed 678 distinct axiom queries and four type checks. The environment scan covered 6,283 constants from 147 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#register-checkpoint).
+Lean 4.33.1 completed 151 clean build jobs with 13 existing linter warnings. Kernel replay matched all 149 modules including the import root. Audit.lean passed 687 distinct axiom queries and four type checks. The environment scan covered 6,334 constants from 148 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#control-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · finite control composition
+### Next block on request · length register initialization
 
-On the next manual instruction, prove a composition rule for bounded silent segments. Embed the two six-state routines into a common finite control with explicit continuations for their result flags. Transfer the tick, tape, input, output and visited-interval guarantees and relate the combined execution to `run` and `space`. Then construct and initialize the register layout from a blank tape. Later combine registers with input scans and bit output for the [verified stream](docs/claim-numbering.md#sequential-emission). The premise of `hard_of_streamed_writer` remains open.
+On the next manual instruction, begin initializing a length register from the blank work tape. Use the fixed control to write the marker, scan the marked input and increment once per bit. On carry, extend the wrapped register by a high one and retain a blank delimiter. Prove the extension step and its visited interval, including width zero. Then prove by a scan invariant that the register represents the number of bits consumed, with logarithmic width, no output and a return to the marker. Charge the full run including initialization. Further registers, navigation and output for the [verified stream](docs/claim-numbering.md#sequential-emission) are still needed for `hard_of_streamed_writer`.
 
 ### What remains after encoding
 

@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 253 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 259 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Control checkpoint
+
+At [be8e03f9](https://github.com/david-arruga/atl-lean-formalization/tree/be8e03f932c55ec32258eb7280a5d6622ff21329), [Register control](docs/transducers.md#register-control) redirects the two flag exits of each routine into a shared transducer. The space theorem assumes a reachable entry with the specified register. General allocation from a blank tape remains open.
+
+Lean 4.33.1 completed 151 clean build jobs with 13 existing linter warnings. Kernel replay matched all 149 modules including the import root. Audit.lean passed 687 distinct axiom queries and four type checks. The environment scan covered 6,334 constants from 148 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all nine new public theorems. Three regressions start from a blank tape, emit one bit, install a one-bit register and verify first halt, output, input position, work tape and space for early return, ordinary increment and overflow.
+
+A separate diagnostic covered all four choices of which test flags trigger increment, for every value at widths 0 through 9 (4,092 runs). The input head was on the right endmarker and the register at offset two had nonblank neighbours. It checked the head interval, input position and silence on each tick up to 4w+6 ticks including frozen ticks, then compared the exit label and tape against an integer calculation.
 
 ## Register checkpoint
 
@@ -138,6 +146,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, prove a composition rule for bounded silent segments. Embed the two six-state routines into a common finite control with explicit continuations for their result flags. Transfer the tick, tape, input, output and visited-interval guarantees and relate the combined execution to `run` and `space`. Then construct and initialize the register layout from a blank tape. Later combine registers with input scans and bit output for the [verified stream](docs/claim-numbering.md#sequential-emission). The premise of `hard_of_streamed_writer` remains open.
+On the next manual instruction, begin initializing a length register from the blank work tape. Use the fixed control to write the marker, scan the marked input and increment once per bit. On carry, extend the wrapped register by a high one and retain a blank delimiter. Prove the extension step and its visited interval, including width zero. Then prove by a scan invariant that the register represents the number of bits consumed, with logarithmic width, no output and a return to the marker. Charge the full run including initialization. Further registers, navigation and output for the [verified stream](docs/claim-numbering.md#sequential-emission) are still needed for `hard_of_streamed_writer`.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

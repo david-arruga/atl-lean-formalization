@@ -45,4 +45,18 @@ Each operation uses six states independent of w. State 0 enters the register. St
 
 The theorem `segment` composes individual ticks. The theorem `halts` gives a finite execution with the specified final tape and input position, no output, and every visited head position in [p, p+w+1]. The bound includes both delimiters. By `width` and `frame`, every cell outside that interval retains its old contents.
 
-This is a local bound of w+2 cells on an initialized register. A complete run starts on a blank tape at position zero and must charge every position visited during allocation, navigation and computation. Composing the finite controls and proving that global bound remain necessary for MC-007.
+This is a local bound of w+2 cells on an initialized register. A complete run starts on a blank tape at position zero and must charge every position visited during allocation, navigation and computation. The global bound remains necessary for MC-007.
+
+## Register control
+
+[CounterControl](../ATL/Complexity/CounterControl.lean) places four active states per operation in one transducer. States 0–3 test for zero and 4–7 increment. The surrounding program supplies n additional states and chooses a destination for each operation and flag. A destination can start another operation immediately.
+
+The simulation preserves every live tick, including the tape update, both head movements and the optional output bit. Local halt states are mapped to continuation labels. A frozen tick after local halt cannot be replayed blindly because the destination may already be executing its next instruction. For distinct local endpoints, `Silent.transfer` removes those repetitions and transfers the remaining nonempty segment.
+
+Suppose a run at time s reaches a width-w register at marker p in the zero-test entry state. If the test result routes to increment, `run_pair` gives a later time u at the increment result label. The tape contains the incremented digits with the same surrounding cells, the input position is unchanged and the work head is back at p. The output prefix is identical and
+
+$$
+S(u) \le \max\{S(s), p+w+2\}.
+$$
+
+Both operations use the same interval. The bound retains earlier visits even when they lie beyond that interval. The entry assumption leaves allocation and its cost to the surrounding program.

@@ -85,7 +85,7 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [OwnerOrder](ATL/Complexity/OwnerOrder.lean) projects joint profiles without losing multiplicity. [ClaimStream](ATL/Complexity/ClaimStream.lean) separates bit consumers from index loops. [ClaimAccess](ATL/Complexity/ClaimAccess.lean) reduces the input dependency of a row to at most one requested position. [ClaimCounters](ATL/Complexity/ClaimCounters.lean) bounds the numeric limits of those loops. The transducer must implement the lookups, counter operations and output without retaining the stream.
 
-[BinaryCounter](ATL/Complexity/BinaryCounter.lean) implements increment and zero test on an existing register. The relation `Transducer.Silent` composes bounded segments within one machine. Combining distinct controls still requires a simulation of their transitions.
+[BinaryCounter](ATL/Complexity/BinaryCounter.lean) implements increment and zero test on an existing register. The relation `Transducer.Silent` composes bounded segments within one machine. [CounterControl](ATL/Complexity/CounterControl.lean) transfers live steps into a shared control, redirects exits and relates bounded segments to the space and output of a reachable run.
 
 ### Executable checks on the numbered game
 
