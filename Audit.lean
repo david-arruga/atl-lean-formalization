@@ -1218,3 +1218,37 @@ private def checkBranch (b stopOnZero out : Bool) (q : Fin 13) (k cells : Nat) :
 #guard checkBranch true true false 12 10 3
 
 end ControlRegression
+
+-- Blank-tape input length computation.
+#print axioms ATL.Complexity.LengthRegister.high_one
+#print axioms ATL.Complexity.LengthRegister.next_value
+#print axioms ATL.Complexity.LengthRegister.bits_value
+#print axioms ATL.Complexity.LengthRegister.width_mono
+#print axioms ATL.Complexity.LengthRegister.width_bound
+#print axioms ATL.Complexity.LengthRegister.extend_body
+#print axioms ATL.Complexity.LengthRegister.extend
+#print axioms ATL.Complexity.LengthRegister.advance_register
+#print axioms ATL.Complexity.LengthRegister.consume
+#print axioms ATL.Complexity.LengthRegister.install_marker
+#print axioms ATL.Complexity.LengthRegister.prefix_run
+#print axioms ATL.Complexity.LengthRegister.result
+#print axioms ATL.Complexity.LengthRegister.length_logspace
+
+section LengthRegression
+open ATL.Complexity ATL.Complexity.LengthRegister
+
+private def checkLength (w bs : List Bool) (k cells : Nat) : Bool :=
+  let y := counter.run w k
+  counter.halt y.control && y.head == 0 && y.input.val == w.length+1 &&
+    y.tape 0 == .work 0 && y.tape (bs.length+1) == .blank &&
+    (List.range bs.length).all (fun j => y.tape (j+1) == .input (bs[j]?.getD false)) &&
+    counter.output w k == [] && counter.space w k == cells &&
+    !(counter.halt (counter.run w (k-1)).control)
+
+#guard checkLength [] [] 2 1
+#guard checkLength [false] [true] 9 2
+#guard checkLength [true,true] [false,true] 20 3
+#guard checkLength [false,true,false] [true,true] 24 3
+#guard checkLength [true,true,false,true] [false,false,true] 39 4
+
+end LengthRegression

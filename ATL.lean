@@ -81,3 +81,4 @@ import ATL.Game.Release
 import ATL.Expressiveness.FiniteRelease
 import ATL.Complexity.BinaryCounter
 import ATL.Complexity.CounterControl
+import ATL.Complexity.LengthRegister
