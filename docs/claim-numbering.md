@@ -21,6 +21,22 @@ Let r count controls, a count extra work symbols and H be the time horizon. Defi
 
 The nonowner has one action. Challenge actions 0, 1 and 2 select the left, center and right premises respectively. Invalid proposals retain their own indices even when they all lead to Lose. At time zero all D proposals go to the same sink, chosen by the initial cell test.
 
+## Ordered claim rows
+
+[ClaimRows](../ATL/Complexity/ClaimRows.lean) refines the [pair traversal](transducers.md#pair-traversal). For time $i$, address $j$ and cell code $x$, let $q=Wi+j$. The claim ID is
+
+$$
+3+Cq+x,\qquad 0\le q<(H+1)W,\quad 0\le x<C.
+$$
+
+The first three IDs belong to Root, Win and Lose. Increasing the cell code first and the pair number second gives exactly $A=(H+1)WC$ rows, from ID 3 through ID $3+A-1$. The inverse numbering recovers both coordinates of the cell block from the local offset. The theorem `claim_iff` characterizes the interval by the existing state decoder. When $H=0$ the interval ends at the end of the game because the challenge block is empty.
+
+For example, one control, no extra work symbols and $H=1$ give eight addresses and six cell values. Pair 0 occupies IDs 3–8. Pair 1 occupies 9–14. The last pair occupies 93–98. The first challenge is 99.
+
+All cell codes at a fixed pair ask for the same optional input symbol. At time zero this is the bit at address $j$, if present. At positive times no read is needed. The theorem `dispatch` connects this common result to the silent lookup routine at each verified pair entry. The theorem `writeBlock_eq` proves that using a single shared probe per pair gives the same consumer result as visiting the canonical claim rows in order. It applies to order-sensitive consumers, including bit accumulation.
+
+The list of IDs and the unrestricted consumer specify the order. The transducer still has to emit the fields within the work-space bound.
+
 ## Why truth is preserved
 
 The generic [bisimulation theorem](../ATL/Complexity/ClaimTable.lean) relates each table index to the state it decodes. Labels agree by construction. Encode a coalition move component by component. Any completing joint action in the table decodes to a compatible joint action in the original game, with related successor. The inverse direction uses the reverse indexing operations. The two inverse laws ensure compatibility before the other agents choose.

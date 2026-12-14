@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after complete silent pair traversal.** MC-007 visits every valid time and address pair exactly once from blank tape. Next on request, refine each pair to the ordered cell values in the claim block. Both ATL complexity classifications remain open.
+**Status: paused after ordering the claim rows.** MC-007 now relates the verified pair traversal and cell codes to the exact claim interval. The abstract row consumer can share one probe per pair. Next on request, order the challenge rows. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [264bb6a5](https://github.com/david-arruga/atl-lean-formalization/tree/264bb6a520a81c2069e768e0dda4ddbe09eca9fc) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/264bb6a520a81c2069e768e0dda4ddbe09eca9fc/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/264bb6a520a81c2069e768e0dda4ddbe09eca9fc/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#pair-traversal-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [5cb95598](https://github.com/david-arruga/atl-lean-formalization/tree/5cb955983a48d44d9694c9b3b78d3db693f14c2a) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5cb955983a48d44d9694c9b3b78d3db693f14c2a/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5cb955983a48d44d9694c9b3b78d3db693f14c2a/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#claim-rows-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-seven Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-eight Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -61,14 +61,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 35. [Time boundary](docs/transducers.md#time-boundary) · [124ad74f](https://github.com/david-arruga/atl-lean-formalization/commit/124ad74f439b4350c8f977b057c88bf0f019602e). The time test returns true exactly at H+1. The linked call preserves the tape, both heads, output and space. The combined routine starts at address W and time i ≤ H and ends at address zero and time i+1, returning true exactly when i = H.
 36. [Address boundary](docs/transducers.md#address-boundary) · [48c59fb5](https://github.com/david-arruga/atl-lean-formalization/commit/48c59fb5c7162a1032a79eb262236a473f09c4f0). The reversible address test compares against 4(H+1). The linked pair step advances the linear index by one and returns true exactly on departure from the last pair. It preserves the clock, length, clear scratch, both heads, output and measured space.
 37. [Pair traversal](docs/transducers.md#pair-traversal) · [264bb6a5](https://github.com/david-arruga/atl-lean-formalization/commit/264bb6a520a81c2069e768e0dda4ddbe09eca9fc). The loop makes exactly (H+1)W body calls, visits each valid pair once in address-first order, and halts at (H+1,0) with the same space usage as initialization. It emits no bits. The [native check](checks/PairTraversal.lean) checks every loop entry on two small inputs.
+38. [Ordered claim rows](docs/claim-numbering.md#ordered-claim-rows) · [5cb95598](https://github.com/david-arruga/atl-lean-formalization/commit/5cb955983a48d44d9694c9b3b78d3db693f14c2a). Pair q and cell code x map to global state 3 + Cq + x. The nested order visits exactly the claim IDs once each. The shared-probe fold agrees with the canonical row fold for any bit consumer. Actual bit emission remains open.
 
-Lean 4.33.1 completed 175 clean build jobs with 13 existing linter warnings. Kernel replay matched all 173 modules including the import root. Audit.lean passed 961 distinct axiom queries and four type checks. The environment scan covered 7,872 constants from 172 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#pair-traversal-checkpoint).
+Lean 4.33.1 completed 176 clean build jobs with 13 existing linter warnings. Kernel replay matched all 174 modules including the import root. Audit.lean passed 977 distinct axiom queries and four type checks. The environment scan covered 7,917 constants from 173 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#claim-rows-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · ordered claim rows
+### Next block on request · ordered challenge rows
 
-On the next manual instruction, refine [PairTraversal.Walk](ATL/Complexity/PairTraversal.lean) into the complete order of claim rows. For each visited pair number q, enumerate the fixed cell codes x in order. Prove the global state index is 3 + Cq + x, where C = cellCount n a, using [ClaimAdvance.claim_number](ATL/Complexity/ClaimAdvance.lean). Relate this order bijectively to the claim interval of [ClaimIndex.states](ATL/Complexity/ClaimIndex.lean), including the exact count and both endpoints. Keep ordering separate from actual bit emission. The challenge block, other fields and complete space-bounded writer remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, handle the challenge rows in [ClaimIndex](ATL/Complexity/ClaimIndex.lean). Their predecessor times range over Fin H. Use H W pairs and D = tripleCount n a codes per pair, starting at global index 3 + claims n a H. Prove the exact interval, inverse laws, order of the three premises, no input request and agreement with the abstract row consumer. Handle H = 0 explicitly without assuming a first challenge. Reuse the generic ordering lemmas from [ClaimRows](ATL/Complexity/ClaimRows.lean) where possible. Keep these specification proofs distinct from transducer emission. The full writer remains necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

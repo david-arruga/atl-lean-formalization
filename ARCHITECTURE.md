@@ -133,6 +133,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [PairTraversal](ATL/Complexity/PairTraversal.lean) iterates the pair step until its final flag. The proof records the tape at each call boundary and derives a trace of the actual loop. The machine retains only its current registers. Each pair still needs the block of possible cell values before moving on.
 
+[ClaimRows](ATL/Complexity/ClaimRows.lean) maps a pair entry and a cell code to a claim ID. The nested consumer agrees with the global order and shares the optional input bit across each cell block. Its dispatch theorem uses the actual entry tape. The row fold still operates on an unrestricted consumer.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

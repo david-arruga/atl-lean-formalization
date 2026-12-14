@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 447 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 463 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Claim rows checkpoint
+
+At [5cb95598](https://github.com/david-arruga/atl-lean-formalization/tree/5cb955983a48d44d9694c9b3b78d3db693f14c2a), [Ordered claim rows](docs/claim-numbering.md#ordered-claim-rows) proves the interval, uniqueness, inverse numbering and order of all claim IDs. The nested fold shares an optional input symbol across the cell codes and agrees with the indexed specification. The link to the silent machine establishes a dispatch at each pair entry.
+
+Lean 4.33.1 completed 176 clean build jobs with 13 existing linter warnings. Kernel replay matched all 174 modules including the import root. Audit.lean passed 977 distinct axiom queries and four type checks. The environment scan covered 7,917 constants from 173 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the sixteen new public theorems and repeated six regressions.
+
+A native diagnostic compared the ordered IDs with an independent filter over all decoded states for 24 parameter combinations (n = 0–2, a = 0–1, H = 0–3). It also compared the complete bit arrays of both abstract folds on all seven binary words of lengths zero through two at horizons 0, 1 and 2, using a single-control halted machine. All 24 order and 21 bit comparisons passed. These small diagnostics include the empty challenge block and do not measure writer space.
 
 ## Pair traversal checkpoint
 
@@ -345,6 +353,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, refine [PairTraversal.Walk](ATL/Complexity/PairTraversal.lean) into the complete order of claim rows. For each visited pair number q, enumerate the fixed cell codes x in order. Prove the global state index is 3 + Cq + x, where C = cellCount n a, using [ClaimAdvance.claim_number](ATL/Complexity/ClaimAdvance.lean). Relate this order bijectively to the claim interval of [ClaimIndex.states](ATL/Complexity/ClaimIndex.lean), including the exact count and both endpoints. Keep ordering separate from actual bit emission. The challenge block, other fields and complete space-bounded writer remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, handle the challenge rows in [ClaimIndex](ATL/Complexity/ClaimIndex.lean). Their predecessor times range over Fin H. Use H W pairs and D = tripleCount n a codes per pair, starting at global index 3 + claims n a H. Prove the exact interval, inverse laws, order of the three premises, no input request and agreement with the abstract row consumer. Handle H = 0 explicitly without assuming a first challenge. Reuse the generic ordering lemmas from [ClaimRows](ATL/Complexity/ClaimRows.lean) where possible. Keep these specification proofs distinct from transducer emission. The full writer remains necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
