@@ -117,6 +117,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ClockRound](ATL/Complexity/ClockRound.lean) turns the budget into the exact horizon used by the game. The target slot is determined by the exponent. The `Holds` invariant preserves all cells outside the target digits relative to the power stage.
 
+[InputLookup](ATL/Complexity/InputLookup.lean) consumes a numeric index. Its control has three halting labels, decoded as an optional input bit. A private two-label view reuses the chaining theorem for the observed exit. The transition function is independent of the expected answer.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

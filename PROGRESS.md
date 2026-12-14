@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 374 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 384 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Lookup checkpoint
+
+At [f3d83345](https://github.com/david-arruga/atl-lean-formalization/tree/f3d83345c744fd9424b7e309f7a7ecc86726da1c), [Indexed input lookup](docs/transducers.md#indexed-input-lookup) connects the actual three halting labels to the stream probe for a prepared time-zero request. No index-loading or row-output cost is included here.
+
+Lean 4.33.1 completed 168 clean build jobs with 13 existing linter warnings. Kernel replay matched all 166 modules including the import root. Audit.lean passed 897 distinct axiom queries and four type checks. The environment scan covered 7,590 constants from 165 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked ten new theorem names and repeated six regressions.
+
+A native diagnostic ran the unmodified tick function on every binary word of lengths zero through four, with the index in each of slots 1, 2 and 3 and every index from zero through the word length plus three. All 666 runs passed. The oracle compared the decoded answer to optional list indexing, checked the work head interval, both final head positions and silence, and compared the allocated tape to a cleared bank with a nonzero sentinel in slot zero.
 
 ## Deadline checkpoint
 
@@ -272,6 +280,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin implementing the optional indexed input lookup in [ClaimAccess.probe](ATL/Complexity/ClaimAccess.lean). A time-zero claim requests a zero-based index j. Read w[j]? from marked input, distinguishing false, true and absence. Cover the empty word, j = 0, the last bit, j = m and larger indices. Restore the left input marker and work home, preserve the deadline and state explicitly which scratch counter is consumed. Check the space bound and silence. Rows with no request need no lookup. The full sequential writer and its space proof are still needed for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, implement dispatch from the three [InputLookup](ATL/Complexity/InputLookup.lean) exits to continuations indexed by Option Bool. The current proof links a prepared request to a first halt. A writer must instead continue with the selected row computation. Prove that the actual control selects the continuation for [probe](ATL/Complexity/ClaimAccess.lean), including a bypass to the none continuation for rows with no request. Keep the distinction between no request and an out-of-range request explicit in the tape preconditions. Preserve the clock, cursor, output prefix and work-space guarantees. Loading the request from the row counters, emitting rows and proving the complete writer bound remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

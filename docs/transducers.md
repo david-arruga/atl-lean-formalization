@@ -308,4 +308,14 @@ The machine walks right to the delimiter of a little-endian register. On the way
 
 The theorem `stream_deadline` starts with blank tape. One width multiplier works for every input word at the fixed stream parameters. At first halt the target stores the exact deadline. All other cells agree with the power stage, including the original length. The input head returns to the left marker and the work head to home. Output is empty and the five-slot logarithmic bound above still applies.
 
-The horizon and register layout implement this proof of [MC-007](../THEOREM_CATALOGUE.md#model-checking). The literature target is P-hardness for a fixed ATL query. The [stream writer](../ATL/Complexity/ClaimAccess.lean) still needs indexed input lookup, row generation and a bound on all cells visited during output.
+The horizon and register layout implement this proof of [MC-007](../THEOREM_CATALOGUE.md#model-checking). The literature target is P-hardness for a fixed ATL query. The [stream writer](../ATL/Complexity/ClaimAccess.lean) requires indexed input lookup, row generation and a bound on all cells visited during output.
+
+## Indexed input lookup
+
+Only claims about time zero need a symbol from the original word. The [stream specification](../ATL/Complexity/ClaimAccess.lean) asks for the bit at a zero-based index. An absent bit represents a blank cell of the simulated input tape. For example, on the word 01 the answers at indices 0, 1 and 2 are respectively `some false`, `some true` and `none`.
+
+[InputLookup](../ATL/Complexity/InputLookup.lean) starts at the left marker with the requested index in a scratch register. For each positive counter value it decrements the register and moves right. At zero it moves right once more to account for the left marker. The input head stays at the right marker if the index is too large. Completing the countdown in that case leaves the same zero register as a successful read.
+
+The control remembers the answer while rewinding to the left marker. Local exit labels 6, 7 and 8 encode absence, false and true respectively. No symbol is emitted. The theorem `lookup` also handles an arbitrary starting input position, with that position added to the requested index. The theorem `chain_lookup` links the routine to a preceding machine and preserves its output and measured work space exactly.
+
+The theorem `requested` specializes this result to a game node whose request matches the value already stored in slot 3. The work head returns to slot 4. Every cell outside the consumed digits agrees with the entry tape, including the deadline for every exponent. This proof assumes the writer has loaded the index. Rows without a request can use the absent result directly. Connecting these cases to the row computation and constructing the complete writer remain open.
