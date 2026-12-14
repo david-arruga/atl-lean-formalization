@@ -705,3 +705,90 @@ private def no := gameBits ++ bits "011010000"
   bits "0000")).isNone
 
 end PointedRegression
+
+-- Deterministic time and complement closure.
+#print axioms ATL.Complexity.Machine.initialTape_get
+#print axioms ATL.Complexity.Machine.initialTape_blank
+#print axioms ATL.Complexity.Machine.tick_halted
+#print axioms ATL.Complexity.Machine.tick_tape
+#print axioms ATL.Complexity.Machine.head_bound
+#print axioms ATL.Complexity.Machine.tape_outside
+#print axioms ATL.Complexity.Machine.run_frozen
+#print axioms ATL.Complexity.Machine.persists
+#print axioms ATL.Complexity.Machine.unique_answer
+#print axioms ATL.Complexity.Machine.firstHalt_zero
+#print axioms ATL.Complexity.Machine.firstHalt_unique
+#print axioms ATL.Complexity.Machine.observe_iff
+#print axioms ATL.Complexity.Machine.decidesWithin_iff
+#print axioms ATL.Complexity.Machine.DecidesWithin.mono
+#print axioms ATL.Complexity.Machine.DecidesWithin.accepts
+#print axioms ATL.Complexity.Machine.DecidesWithin.rejects
+#print axioms ATL.Complexity.Machine.flip_tick
+#print axioms ATL.Complexity.Machine.flip_run
+#print axioms ATL.Complexity.Machine.flip_observe
+#print axioms ATL.Complexity.Machine.flip_firstHalt
+#print axioms ATL.Complexity.Machine.DecidesWithin.flip
+#print axioms ATL.Complexity.DTime.complement_closed
+#print axioms ATL.Complexity.InP.complement_closed
+#print axioms ATL.Complexity.InEXPTIME.complement_closed
+#print axioms ATL.Complexity.DTime.mono
+#print axioms ATL.Complexity.absorb_coefficient
+#print axioms ATL.Complexity.InP.of_bound
+#print axioms ATL.Complexity.InEXPTIME.of_bound
+#print axioms ATL.Complexity.InP.inEXPTIME
+
+namespace MachineRegression
+open ATL.Complexity
+
+-- State 0 reads the first input cell. States 1 and 2 halt.
+private def first : Machine 3 1 where
+  start := 0
+  answer q := if q = 0 then none else some (q = 1)
+  transition _ s := ⟨match s with | .input true => 1 | _ => 2, .work 0, .left⟩
+
+private def startsOne : Language := fun w => w.head? = some true
+
+private theorem first_correct : first.DecidesWithin startsOne (fun _ => 1) := by
+  rw [Machine.decidesWithin_iff]
+  intro w
+  cases w with
+  | nil => exact ⟨false,rfl,by simp [startsOne]⟩
+  | cons b w =>
+    cases b
+    · exact ⟨false,rfl,by simp [startsOne]⟩
+    · exact ⟨true,rfl,by simp [startsOne]⟩
+
+example : first.flip.DecidesWithin (complement startsOne) (fun _ => 1) := first_correct.flip
+
+example : InP startsOne := ⟨0,3,1,first,first_correct⟩
+
+example : first.FirstHalt [] 1 false :=
+  ⟨rfl, fun s h => by simpa only [show s = 0 by omega] using (show first.observe [] 0 = none from rfl)⟩
+
+example : first.observe [] 0 = none := rfl
+example : (first.run [true] 1).head = -1 := rfl
+example : (first.run [true] 1).tape 0 = .work 0 := rfl
+example : (first.run [true] 1).tape (-1) = .blank := rfl
+example : (first.run [true,false] 1).tape 1 = .input false := rfl
+
+private def immediate : Machine 3 1 := { first with start := 1 }
+
+example (w : List Bool) : immediate.FirstHalt w 0 true :=
+  (immediate.firstHalt_zero w true).mpr rfl
+
+example (w : List Bool) (t : Nat) : immediate.run w t = immediate.initial w :=
+  immediate.run_frozen (t := 0) (b := true) rfl (Nat.zero_le _)
+
+private def loop : Machine 1 0 where
+  start := 0
+  answer _ := none
+  transition _ s := ⟨0,s,.right⟩
+
+example (L : Language) (T : Nat → Nat) : ¬ loop.DecidesWithin L T := by
+  intro h
+  obtain ⟨_,_,_,halt,_⟩ := h []
+  have e := halt.1
+  change none = some _ at e
+  contradiction
+
+end MachineRegression
