@@ -1143,3 +1143,39 @@ example : request (.challenge (0 : Fin 1) 0 (blank,blank,blank)) = none := rfl
 #guard stream stopped tally 0 [] 0 == 320527
 
 end StreamRegression
+
+-- Work-tape registers.
+#print axioms ATL.Complexity.Transducer.advance_add
+#print axioms ATL.Complexity.Transducer.Silent.execution
+#print axioms ATL.Complexity.BinaryCounter.width
+#print axioms ATL.Complexity.BinaryCounter.test_digits
+#print axioms ATL.Complexity.BinaryCounter.zero_iff
+#print axioms ATL.Complexity.BinaryCounter.fits
+#print axioms ATL.Complexity.BinaryCounter.increment
+#print axioms ATL.Complexity.BinaryCounter.overflow_iff
+#print axioms ATL.Complexity.BinaryCounter.outside
+#print axioms ATL.Complexity.BinaryCounter.frame
+#print axioms ATL.Complexity.BinaryCounter.succ_of_no_overflow
+#print axioms ATL.Complexity.BinaryCounter.wrap
+#print axioms ATL.Complexity.BinaryCounter.segment
+#print axioms ATL.Complexity.BinaryCounter.halts
+
+section CounterRegression
+open ATL.Complexity ATL.Complexity.BinaryCounter
+
+-- Start two cells from the tape origin, with nonblank neighbours.
+private def checkRegister (inc : Bool) (bs out : List Bool) (f : Bool) (steps : Nat) : Bool :=
+  let t : Tape := fun _ => .input true
+  let i : Transducer.Position [false] := 1
+  let x := cfg i 0 2 (layout 2 bs t)
+  let y := (machine inc).advance x steps
+  y.control == done f && y.head == 2 && y.input == i &&
+    (List.range (bs.length + 6)).all fun j => y.tape j == layout 2 out t j
+
+#guard checkRegister true [] [] true 3
+#guard checkRegister true [true,true,false,true] [false,false,true,true] false 7
+#guard checkRegister true [true,true] [false,false] true 7
+#guard checkRegister false [false,false] [false,false] true 7
+#guard checkRegister false [false,true] [false,true] false 5
+
+end CounterRegression

@@ -79,3 +79,4 @@ import ATL.CTL.Expressiveness
 import ATL.Model.FiniteTurnBased
 import ATL.Game.Release
 import ATL.Expressiveness.FiniteRelease
+import ATL.Complexity.BinaryCounter
