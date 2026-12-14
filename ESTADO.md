@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after sequential emission.** MC-007 has a verified stream and bounds on the numeric loop counters. Next on request: implement binary counters on the work tape. The transducer implementation, its total space bound and both ATL complexity classifications remain open.
+**Status: paused after binary register operations.** MC-007 has bounded increment and zero test on a prepared tape. Next on request, compose the routines in one finite control. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [74d40a79](https://github.com/david-arruga/atl-lean-formalization/tree/74d40a79ec686d02dd196e375f486093f1931593) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/74d40a79ec686d02dd196e375f486093f1931593/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/74d40a79ec686d02dd196e375f486093f1931593/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#stream-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [c25e60a3](https://github.com/david-arruga/atl-lean-formalization/tree/c25e60a3bb7cd45fbf654440e38cddc97d3e8882) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c25e60a3bb7cd45fbf654440e38cddc97d3e8882/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c25e60a3bb7cd45fbf654440e38cddc97d3e8882/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#register-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), eleven Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twelve Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -35,14 +35,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 9. [Numbering and binary transport](docs/claim-numbering.md) · [1c32cdee](https://github.com/david-arruga/atl-lean-formalization/commit/1c32cdee27de054126b97141997eb97bdf9eaf91). States and local actions have invertible indices. Alternating bisimulation transfers all ATL formulas. The fixed query is correct on the generated binary words, with exact state, entry and bit counts. The evaluator stores each round as a vector and the sequence reader splits numeric indices directly.
 10. [Log-space transducers](docs/transducers.md) · [7fc34519](https://github.com/david-arruga/atl-lean-formalization/commit/7fc3451977af6630aee6a5cf2cd6b27dee74709d). Equal internal configurations have identical future emissions. The work bound counts all visited cells. Total log-space maps have polynomial running time and output size. The identity map is verified. MC-007 still requires the specific writer in [ClaimSpace](ATL/Complexity/ClaimSpace.lean).
 11. [Sequential game output](docs/claim-numbering.md#sequential-emission) · [74d40a79](https://github.com/david-arruga/atl-lean-formalization/commit/74d40a79ec686d02dd196e375f486093f1931593). Every bit agrees with the canonical encoding. After the horizon is known only time-zero claims need one optional input lookup. State and owner loops have logarithmic counter widths. The abstract stream consumer is not restricted in space.
+12. [Work-tape counters](docs/transducers.md#binary-registers) · [c25e60a3](https://github.com/david-arruga/atl-lean-formalization/commit/c25e60a3bb7cd45fbf654440e38cddc97d3e8882). Increment and zero test return to the left marker without output. Each visits at most the register width plus two cells including the blank end delimiter.
 
-The 14 December stream verification completed 149 clean jobs, 664 axiom queries and 147 module replays. The scan covered 6,143 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. See the [verification record](PROGRESS.md#stream-checkpoint).
+Lean 4.33.1 completed 150 clean build jobs with 13 existing linter warnings. Kernel replay matched all 148 modules including the import root. Audit.lean passed 678 distinct axiom queries and four type checks. The environment scan covered 6,283 constants from 147 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#register-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · work-tape counters
+### Next block on request · finite control composition
 
-On the next manual instruction, begin implementing binary counters on the [transducer work tape](docs/transducers.md) for MC-007. Start with a delimited least-significant-bit-first counter, a return-to-origin convention and explicit carry handling. Prove increment, zero and overflow behaviour, preservation of unrelated cells, termination and a bound on the visited interval, including blank cells. Keep the finite control independent of the width. Later combine counters, read-only input scans and bit output to implement the [verified stream](docs/claim-numbering.md#sequential-emission) and discharge `hard_of_streamed_writer`. Numeric counter bounds alone do not prove that premise.
+On the next manual instruction, prove a composition rule for bounded silent segments. Embed the two six-state routines into a common finite control with explicit continuations for their result flags. Transfer the tick, tape, input, output and visited-interval guarantees and relate the combined execution to `run` and `space`. Then construct and initialize the register layout from a blank tape. Later combine registers with input scans and bit output for the [verified stream](docs/claim-numbering.md#sequential-emission). The premise of `hard_of_streamed_writer` remains open.
 
 ### What remains after encoding
 

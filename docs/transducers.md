@@ -33,3 +33,16 @@ The alphabet has b = 3+a symbols for a extra work symbols. This counts abstract 
 [Copy](../ATL/Complexity/Copy.lean) reaches its first halt at m+2 ticks, emits the input in order and visits just one work cell. It witnesses reflexivity of logarithmic-space many-one reductions.
 
 [ClaimSpace](../ATL/Complexity/ClaimSpace.lean) defines the restricted target using a positive two-player, one-atom signature and the fixed reachability formula. The theorem `hard_of_writer` is conditional. Its premise requires a logarithmic-space transducer emitting the exact words of `instanceAt` for each fixed source machine and exponent. With that premise, the existing word map proves hardness for both the restricted language and general explicit model checking. [Sequential emission](claim-numbering.md#sequential-emission) has the required output and bounded numeric counters. The specific transducer and its full space bound remain open. Polynomial output length alone cannot establish that premise.
+
+## Binary registers
+
+[BinaryCounter](../ATL/Complexity/BinaryCounter.lean) starts at a marker in cell p. The next w cells store bits in increasing order of significance. Cell p+w+1 is blank. The surrounding tape is arbitrary. The marker is the local origin, so the register can be placed away from cell zero.
+
+Each operation uses six states independent of w. State 0 enters the register. State 1 scans matching bits. States 2 and 3 travel left with the result flag. States 4 and 5 halt on the marker with that flag false or true respectively.
+
+- Increment flips the initial ones and the first zero, if present. For old value v, new value u and carry c, `increment` proves u + c·2ʷ = v + 1. The carry is set exactly when v + 1 = 2ʷ. In that case the result is zero.
+- Zero test scans the initial zeros without changing any digit. It sets the flag exactly when the value is zero. At width zero both operations set their flags and preserve the empty register.
+
+The theorem `segment` composes individual ticks. The theorem `halts` gives a finite execution with the specified final tape and input position, no output, and every visited head position in [p, p+w+1]. The bound includes both delimiters. By `width` and `frame`, every cell outside that interval retains its old contents.
+
+This is a local bound of w+2 cells on an initialized register. A complete run starts on a blank tape at position zero and must charge every position visited during allocation, navigation and computation. Composing the finite controls and proving that global bound remain necessary for MC-007.
