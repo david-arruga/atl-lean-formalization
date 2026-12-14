@@ -2434,3 +2434,51 @@ private def checkAdvance (w : List Bool) (k time addr mode : Nat) : Bool := Id.r
 #guard checkAdvance [true,false] 2 31 0 1
 
 end AdvanceRegression
+
+-- Exact time boundary and the end-of-slice flag.
+#print axioms ATL.Complexity.TimeBoundary.subtract_trace
+#print axioms ATL.Complexity.TimeBoundary.equal_run
+#print axioms ATL.Complexity.TimeBoundary.successor_run
+#print axioms ATL.Complexity.TimeBoundary.time_test
+#print axioms ATL.Complexity.TimeBoundary.chain_test
+#print axioms ATL.Complexity.TimeBoundary.finish_slice
+
+section TimeBoundaryRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- Compare the complete bank with an independent layout by exponent parity.
+private def checkTime (w : List Bool) (k time : Nat) (roll : Bool) : Bool := Id.run do
+  let c := 6
+  let width := widthAt c w
+  let h := ClaimGame.Stream.deadline k w.length
+  let limit := 4*(h+1)
+  if limit >= 2^width || (roll && time > h) || time >= 2^width then return false
+  let clock := if k == 0 then 0 else 1+k%2
+  let timer := if k == 0 then 1 else 0
+  let index := 3-clock-timer
+  let write := fun j (v : Nat) t => layout (offset c j w) ((List.range width).map v.testBit) t
+  let tape := fun i j => write index j (write timer i (write clock h (bank c w 5)))
+  let t := tape time (if roll then limit else limit-1)
+  let expected := if roll then tape (time+1) 0 else t
+  let R := if roll then TimeBoundary.finishSlice k else TimeBoundary.program k
+  let home := offset c 4 w
+  let cursor : Transducer.Position w := ⟨w.length+1,by omega⟩
+  let mut z := { R.runOn.initial w with head := home, input := cursor, tape := t }
+  for _ in [:50*(limit+2)*(home+1)] do
+    if R.runOn.halt z.control then break
+    unless offset c 0 w <= z.head && z.head <= home && z.input == cursor do return false
+    let (u,f) := R.runOn.tick z
+    if f.isSome then return false
+    z := u
+  let answer := if roll then time == h else time == h+1
+  return R.runOn.halt z.control && z.control == R.exit answer && z.input == cursor &&
+    z.head == home && (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+#guard checkTime [] 0 0 false
+#guard checkTime [] 0 1 false
+#guard checkTime [] 0 2 false
+#guard checkTime [] 1 4 false
+#guard checkTime [] 2 8 false
+#guard checkTime [] 0 1 true
+
+end TimeBoundaryRegression

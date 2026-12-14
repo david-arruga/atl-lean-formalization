@@ -102,3 +102,4 @@ import ATL.Complexity.ProbeDispatch
 import ATL.Complexity.ClaimAddress
 import ATL.Complexity.ClaimInit
 import ATL.Complexity.ClaimAdvance
+import ATL.Complexity.TimeBoundary
