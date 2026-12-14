@@ -1179,3 +1179,42 @@ private def checkRegister (inc : Bool) (bs out : List Bool) (f : Bool) (steps : 
 #guard checkRegister false [false,true] [false,true] false 5
 
 end CounterRegression
+
+-- Transfer of silent segments and register exits.
+#print axioms ATL.Complexity.Transducer.Silent.widen
+#print axioms ATL.Complexity.Transducer.Silent.transfer
+#print axioms ATL.Complexity.Transducer.Silent.realize
+#print axioms ATL.Complexity.CounterControl.simulation
+#print axioms ATL.Complexity.CounterControl.call
+#print axioms ATL.Complexity.CounterControl.test
+#print axioms ATL.Complexity.CounterControl.inc
+#print axioms ATL.Complexity.CounterControl.test_then_inc
+#print axioms ATL.Complexity.CounterControl.run_pair
+
+section ControlRegression
+open ATL.Complexity ATL.Complexity.CounterControl
+
+-- From blank tape, emit one bit and prepare a one-bit register.
+-- A true zero flag can either return immediately or start increment.
+private def branchProgram (b stopOnZero : Bool) : Program 5 where
+  start := 8
+  exit inc f := if inc then (if f then 12 else 11)
+                else if f && stopOnZero then 10 else entry true
+  halt q := decide (2 ≤ q.val)
+  instruction q _ _ :=
+    if q = 0 then ⟨9,.stay,.work 0,.right,some b⟩
+    else ⟨entry false,.stay,.input b,.left,none⟩
+
+private def checkBranch (b stopOnZero out : Bool) (q : Fin 13) (k cells : Nat) : Bool :=
+  let M := host (branchProgram b stopOnZero)
+  let y := M.run [true] k
+  y.control == q && M.halt y.control && y.head == 0 && y.input.val == 0 &&
+    y.tape 0 == .work 0 && y.tape 1 == .input out && y.tape 2 == .blank &&
+    M.output [true] k == [b] && M.space [true] k == cells &&
+    (List.range k).all fun j => !(M.halt (M.run [true] j).control)
+
+#guard checkBranch false true false 10 7 3
+#guard checkBranch false false true 11 10 3
+#guard checkBranch true true false 12 10 3
+
+end ControlRegression
