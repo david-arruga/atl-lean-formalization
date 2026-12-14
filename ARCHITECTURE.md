@@ -101,6 +101,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [RegisterBranch](ATL/Complexity/RegisterBranch.lean) routes a Boolean exit to one of two finite continuations with shared result labels. Its conditional increment tests one slot and can update another without exceeding the caller's visited interval.
 
+[RegisterLoop](ATL/Complexity/RegisterLoop.lean) redirects a false exit to the original start state. A decreasing natural rank establishes finite execution. The increment example counts calls until carry and preserves all other registers.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after conditional register operations.** MC-007 has a verified branch on a result bit and a conditional increment. Next on request, implement bounded iteration with an explicit termination proof. Both ATL complexity classifications remain open.
+**Status: paused after terminating register loops.** MC-007 has a decreasing-rank rule and a verified increment loop that exits on carry. Next on request, implement fixed-width decrement with borrow. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [16be5530](https://github.com/david-arruga/atl-lean-formalization/tree/16be55303dd9098ce6620c4376192c968e04a0e2) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/16be55303dd9098ce6620c4376192c968e04a0e2/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/16be55303dd9098ce6620c4376192c968e04a0e2/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#branch-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [cd8875ea](https://github.com/david-arruga/atl-lean-formalization/tree/cd8875ea577bbef6500519809a6fc812542e14f5) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/cd8875ea577bbef6500519809a6fc812542e14f5/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/cd8875ea577bbef6500519809a6fc812542e14f5/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#iteration-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty-one Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty-two Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -45,14 +45,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 19. [Two-way register navigation](docs/transducers.md#two-way-register-navigation) · [b9cb7c34](https://github.com/david-arruga/atl-lean-formalization/commit/b9cb7c34fdf3fd7d5f49f7e9ab63aace747238ae). A visit from the right marker to the left and back preserves the tape, input position, output prefix and accumulated space. A same-width replacement preserves the register layout. Combining a visit with an operation remains pending.
 20. [Fixed-distance register calls](docs/transducers.md#fixed-distance-register-calls) · [2d8310b1](https://github.com/david-arruga/atl-lean-formalization/commit/2d8310b1400860c38953a7f5d687cbd98f6c7331). A call to a slot strictly to the left preserves accumulated space, input position, output and other slots. The distance is fixed in the control. The blank-tape proof includes allocation and the first call.
 21. [Conditional register operations](docs/transducers.md#conditional-register-operations) · [16be5530](https://github.com/david-arruga/atl-lean-formalization/commit/16be55303dd9098ce6620c4376192c968e04a0e2). A zero test can trigger an increment on a different slot. The result bit reports overflow of an executed increment. The combined call preserves the earlier space budget and output prefix.
+22. [Terminating register loops](docs/transducers.md#terminating-register-loops) · [cd8875ea](https://github.com/david-arruga/atl-lean-formalization/commit/cd8875ea577bbef6500519809a6fc812542e14f5). A false exit repeats the body. For a k-bit register initially holding v, the trace to the first carry has 2^k − v increments. It preserves all other slots and the previous space budget. The count measures body calls, not ticks.
 
-Lean 4.33.1 completed 159 clean build jobs with 13 existing linter warnings. Kernel replay matched all 157 modules including the import root. Audit.lean passed 778 distinct axiom queries and four type checks. The environment scan covered 7,012 constants from 156 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#branch-checkpoint).
+Lean 4.33.1 completed 160 clean build jobs with 13 existing linter warnings. Kernel replay matched all 158 modules including the import root. Audit.lean passed 790 distinct axiom queries and four type checks. The environment scan covered 7,060 constants from 157 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#iteration-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · finite-control iteration
+### Next block on request · decrement with borrow
 
-On the next manual instruction, implement a finite-control loop for a [Boolean routine](ATL/Complexity/RegisterBranch.lean) that repeats on false and exits on true. Prove a reusable termination and space rule with a decreasing natural measure. Exercise it by incrementing a remote fixed-width register until carry, proving that it wraps to zero, preserves other slots and returns to the home marker. Include zero width and distinguish the space result from any efficiency claim about reset. The [stream](docs/claim-numbering.md#sequential-emission) still needs further arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, implement fixed-width decrement with a borrow flag. Prove the exact arithmetic law, underflow at zero, unchanged width, preservation of neighbouring cells and return to the marker, including zero width. Reuse the [fixed-distance control](ATL/Complexity/RegisterAccess.lean) for remote decrement. This supports later counted loops and arithmetic on distinct registers. Input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

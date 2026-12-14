@@ -171,3 +171,19 @@ $$
 A skipped increment leaves the tape intact and returns false. A zero-width target holds only zero, so an executed increment returns true and leaves the target at zero. The test reads the original value even if both indices coincide. All other slots retain their digits.
 
 The call returns to the home marker without moving the input head or adding output. The marker has already been visited at entry and bounds the interval on the right. Consequently `Exec.chain_run` preserves accumulated space exactly through the combined machine's first halt. The theorem `allocated` starts with blank tape and applies this to newly initialized registers. The general theorem `conditional` covers both branches on occupied registers.
+
+## Terminating register loops
+
+[RegisterLoop](../ATL/Complexity/RegisterLoop.lean) reuses the body control. A transition to the false exit goes directly to the original start. A transition to the true exit halts. Each completed call must return to the same rightmost marker without output or input movement. A finite trace therefore stays in the same interval. The theorem `Trace.execution` converts that trace to an execution of the loop, and `Exec.chain_run` preserves the output prefix and accumulated space.
+
+The rule `ranked` requires a terminating body call from every state satisfying an invariant. Each false result must reestablish the invariant at a strictly smaller natural rank. A true result must establish the postcondition. The initial rank plus one bounds the number of calls. The rank and elapsed count belong to the proof and take no tape space.
+
+For a remote register of width k and initial value v, use the distance to overflow as the rank. After e increments without carry the current value is v+e, and the rank is
+
+$$
+2^k-(v+e).
+$$
+
+Each false result decreases the rank by one. The final increment returns true and writes zero. The trace in `reset_trace` therefore contains exactly 2^k − v body calls, including the final one. At width zero this takes one call. Starting at zero takes a full cycle, so this construction illustrates bounded-space iteration without claiming an efficient way to clear a register. The formula counts increment calls rather than transducer ticks.
+
+The theorem `allocated_cycle` starts with blank tape and runs the full cycle on a newly allocated slot. The first halt leaves the original bank intact within the allocation bound. This is an implementation lemma for MC-007. The full instance writer remains open.
