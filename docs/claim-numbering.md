@@ -37,6 +37,28 @@ All cell codes at a fixed pair ask for the same optional input symbol. At time z
 
 The list of IDs and the unrestricted consumer specify the order. The transducer still has to emit the fields within the work-space bound.
 
+## Ordered challenge rows
+
+[ChallengeRows](../ATL/Complexity/ChallengeRows.lean) uses the predecessor time already stored in the challenge. There are $H$ such times, $W$ addresses and $D=C^3$ triples per address. For $q=Wi+j$ and triple code $x$, the global ID is
+
+$$
+3+A+Dq+x,\qquad 0\le q<HW,\quad 0\le x<D.
+$$
+
+These $HWD$ IDs fill the rest of the table. At $H=0$ the interval is empty and the row consumer keeps its incoming value. In the preceding example $H=1$, $W=8$ and $D=216$. The 1,728 challenges occupy IDs 99 through 1,826 inclusive.
+
+The label is false and the player menus have sizes 1 and 3. For a stored triple $(l,c,r)$ the owner chooses among three claims in this order.
+
+| Action | Time | Address | Cell |
+|---|---|---|---|
+| 0 | $i$ | Circular predecessor of $j$ | $l$ |
+| 1 | $i$ | $j$ | $c$ |
+| 2 | $i$ | Circular successor of $j$ | $r$ |
+
+Even at predecessor time zero the challenge needs no input read. Its task is to select a premise. The corresponding claim handles the input check.
+
+The theorem `all_indices` concatenates Root, Win and Lose with the two ordered blocks and obtains the full state range. The theorem `writeRows_eq` proves that this traversal produces the canonical consumer result for any initial value and bit consumer. The table excludes the surrounding headers, root index and formula suffix. The abstract fold still needs an implementation on the bounded transducer.
+
 ## Why truth is preserved
 
 The generic [bisimulation theorem](../ATL/Complexity/ClaimTable.lean) relates each table index to the state it decodes. Labels agree by construction. Encode a coalition move component by component. Any completing joint action in the table decodes to a compatible joint action in the original game, with related successor. The inverse direction uses the reverse indexing operations. The two inverse laws ensure compatibility before the other agents choose.

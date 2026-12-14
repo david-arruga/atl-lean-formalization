@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 463 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 489 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Challenge rows checkpoint
+
+At [87c3e0cf](https://github.com/david-arruga/atl-lean-formalization/tree/87c3e0cf4f89b78250b4086e60c60ed27d57b5ba), [Ordered challenge rows](docs/claim-numbering.md#ordered-challenge-rows) proves the last interval, the three premise targets and equality of the complete abstract row traversal. Four ordering helpers in ClaimRows now support both blocks. The writer machine still needs to emit the specified bits.
+
+Lean 4.33.1 completed 177 clean build jobs with 13 existing linter warnings. Kernel replay matched all 175 modules including the import root. Audit.lean passed 1,003 distinct axiom queries and four type checks. The environment scan covered 7,973 constants from 174 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the 26 newly public theorems and repeated seven regressions.
+
+A native diagnostic compared challenge order to the full decoder, checked absence of input requests and compared the concatenation of the three blocks to the complete ID range. All 24 combinations of n = 0–2, a = 0–1 and H = 0–3 passed. A second check compared the complete row bit arrays with a nonempty prefix for a one-control halted machine on every binary word of lengths zero through two at horizons 0, 1 and 2. All 21 comparisons passed. These checks cover the table rows only. The outer encoding headers and formula suffix belong to the surrounding frame.
 
 ## Claim rows checkpoint
 
@@ -353,6 +361,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, handle the challenge rows in [ClaimIndex](ATL/Complexity/ClaimIndex.lean). Their predecessor times range over Fin H. Use H W pairs and D = tripleCount n a codes per pair, starting at global index 3 + claims n a H. Prove the exact interval, inverse laws, order of the three premises, no input request and agreement with the abstract row consumer. Handle H = 0 explicitly without assuming a first challenge. Reuse the generic ordering lemmas from [ClaimRows](ATL/Complexity/ClaimRows.lean) where possible. Keep these specification proofs distinct from transducer emission. The full writer remains necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin actual output on the [transducer](ATL/Complexity/Transducer.lean). Build a composable fixed-word emitter from one-bit steps. Prove that linking it after a first halt appends exactly the chosen word to an arbitrary output prefix, preserves the tape, both heads and measured space, and reaches a first halt. Include the empty word and both bits. Apply it to the two fixed headers for 2 players and 1 atom from [ClaimStream.frame](ATL/Complexity/ClaimStream.lean). Do not assume input-dependent fields are fixed. Variable headers, binary indices, row execution, the suffix and the full writer space bound remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
