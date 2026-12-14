@@ -850,3 +850,67 @@ example :
   omega
 
 end LocalRegression
+
+-- Finite circular simulation and deadlines.
+#print axioms ATL.Complexity.Circular.width_clock
+#print axioms ATL.Complexity.Circular.addr_pos
+#print axioms ATL.Complexity.Circular.pos_injective
+#print axioms ATL.Complexity.Circular.pos_addr
+#print axioms ATL.Complexity.Circular.addr_injective
+#print axioms ATL.Complexity.Circular.left_val
+#print axioms ATL.Complexity.Circular.right_val
+#print axioms ATL.Complexity.Circular.left_right
+#print axioms ATL.Complexity.Circular.right_left
+#print axioms ATL.Complexity.Circular.left_boundary
+#print axioms ATL.Complexity.Circular.right_boundary
+#print axioms ATL.Complexity.Machine.outside_blank
+#print axioms ATL.Complexity.Machine.circle_seed
+#print axioms ATL.Complexity.Machine.circularRun_eq
+#print axioms ATL.Complexity.Machine.circularRun_addr
+#print axioms ATL.Complexity.Machine.circularRun_blank
+#print axioms ATL.Complexity.Machine.circularRun_control
+#print axioms ATL.Complexity.Machine.circle_claim_iff
+#print axioms ATL.Complexity.Machine.circle_line_claim
+#print axioms ATL.Complexity.Machine.circle_reports_iff
+#print axioms ATL.Complexity.Machine.circle_reports_firstHalt
+#print axioms ATL.Complexity.Machine.DecidesWithin.circular_accepts
+#print axioms ATL.Complexity.Machine.DecidesWithin.circular_rejects
+#print axioms ATL.Complexity.Circular.bits_spec
+#print axioms ATL.Complexity.Circular.bits_minimal
+#print axioms ATL.Complexity.Circular.exponential_spec
+#print axioms ATL.Complexity.Machine.DecidesWithin.explicit_reports
+#print axioms ATL.Complexity.Machine.DecidesWithin.exponential_reports
+
+namespace CircularRegression
+open ATL.Complexity ATL.Complexity.Circular
+
+-- Visit -1, return to zero, then halt with the input bit erased.
+private def back : Machine 3 1 where
+  start := 0
+  answer q := if q = 2 then some false else none
+  transition q _ := if q = 0 then ⟨1,.blank,.left⟩ else ⟨2,.work 0,.right⟩
+
+example : left (0 : Index 3) = 15 := by decide
+example : right (15 : Index 3) = 0 := by decide
+example : pos (8 : Index 3) = -8 := by decide
+example : addr 3 (-1) = 15 := by decide
+example : bits 0 0 = 1 ∧ bits 3 4 = 3 ∧ bits 7 3 = 3 := by decide
+example : back.circularRun 0 [] 0 0 = ⟨.blank,some 0⟩ := by decide
+example : back.circularRun 3 [true] 1 15 = ⟨.blank,some 1⟩ := by decide
+example : back.circularRun 3 [true] 2 0 = ⟨.blank,some 2⟩ := by decide
+example : back.circularRun 3 [true] 3 15 = ⟨.work 0,none⟩ := by decide
+example : back.circularRun 3 [true] 3 8 = ⟨.blank,none⟩ := by decide
+example : (back.circle 3 [true]).Reports back 3 false := by
+  rw [back.circle_reports_iff (by decide) (by decide)]
+  rfl
+
+-- Beyond the clock, four right moves wrap a width-four tape back to zero.
+private def walk : Machine 1 0 where
+  start := 0
+  answer _ := none
+  transition _ s := ⟨0,s,.right⟩
+
+#guard (walk.circularRun 0 [] 4 0).control == some 0
+#guard ((walk.run [] 4).row 0).control == none
+
+end CircularRegression
