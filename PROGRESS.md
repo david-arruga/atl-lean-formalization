@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 417 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 423 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Time boundary checkpoint
+
+At [124ad74f](https://github.com/david-arruga/atl-lean-formalization/tree/124ad74f439b4350c8f977b057c88bf0f019602e), [Time boundary](docs/transducers.md#time-boundary) proves a nondestructive successor comparison, specializes it to H+1 and combines it with rollover. The caller still supplies the address boundary.
+
+Lean 4.33.1 completed 173 clean build jobs with 13 existing linter warnings. Kernel replay matched all 171 modules including the import root. Audit.lean passed 937 distinct axiom queries and four type checks. The environment scan covered 7,787 constants from 170 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the six new theorems and repeated six regressions.
+
+A native diagnostic used the empty word, 1 and 01 at exponents 0, 1 and 2. For each combination it tested every time from zero through H+2 and combined rollover at times zero and H. All 116 runs passed. An independent parity calculation placed the counters and clock. The diagnostic checked the exact bank, the Boolean exit, both heads, work interval and silence. Every 32 ticks it copied the bank prefix and retained a blank suffix.
 
 ## Advance checkpoint
 
@@ -312,6 +320,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin implementing a nondestructive boundary test for [ClaimAdvance](ATL/Complexity/ClaimAdvance.lean). Start with time equality to H+1 under the invariant time ≤ H+1. The clock stores H. One possible implementation subtracts H+1 modulo the register capacity, tests zero, then restores the counter while retaining the flag. Prove the flag and exact tape restoration, including the zero and final cases. Keep the other counter, the cleared scratch slot on return, length, both heads, output and space explicit. Address equality to W = 4(H+1), loop control in [numbering order](docs/claim-numbering.md#state-and-action-order), emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin implementing the nondestructive address comparison with W = 4(H+1). Reuse [TimeBoundary.subtract_trace](ATL/Complexity/TimeBoundary.lean) with the address as candidate. One possible approach is to return the scratch value to the clock via Transfer.program, obtaining a source-preserving modular subtraction. Repeat subtraction of H+1 four times, test zero and restore the address using modular additions while retaining the flag. Use the capacity bound to exclude aliasing. Prove exact tape restoration and unchanged heads, output and space. Then connect the address flag to finishSlice. Traversal in [numbering order](docs/claim-numbering.md#state-and-action-order), emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

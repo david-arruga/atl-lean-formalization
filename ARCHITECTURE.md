@@ -127,6 +127,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ClaimAdvance](ATL/Complexity/ClaimAdvance.lean) changes one counter at a time and proves exactness through the first excluded value. At a known last address it composes an address increment, reset and time increment. Comparison against the bounds is a separate control operation.
 
+[TimeBoundary](ATL/Complexity/TimeBoundary.lean) tests equality to the successor of a reference register by reversible modular arithmetic. The time specialization preserves the whole tape. The combined routine advances from the address boundary and returns the end-of-block flag.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

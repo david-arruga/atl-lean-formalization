@@ -386,4 +386,14 @@ The stream capacity covers both excluded values. Each increment from a valid val
 
 At a known final address, `end_slice` first reaches $W$, then counts the address down to zero and advances time. For $H=3$ and $W=16$ the final transition takes $(3,15)$ through $(3,16)$ to $(4,0)$. Time 4 marks the end of the claim block and has no claim row. The traversal must exclude both values before calling the row encoder.
 
-The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still requires the machine to detect those limits, traverse the blocks and emit the complete encoding within the space bound.
+The following comparison detects the time limit.
+
+## Time boundary
+
+[TimeBoundary](../ATL/Complexity/TimeBoundary.lean) tests whether the stored time $i$ equals $H+1$. The last valid time is $H$. For example, with $H=3$ the test is false at 3 and true at 4. It tests equality, so it is false again at 5.
+
+Write $B$ for the capacity of a register, two raised to the number of digits. The routine decrements time once and moves the clock into the cleared scratch register one unit at a time. Each move decrements time again. The resulting time digits represent $(i-1-H) \bmod B$. The theorem `subtract_trace` accounts for each borrow. Since $0 \le i < B$ and $H+1 < B$, zero occurs exactly at $i=H+1$, even when the initial decrement wraps.
+
+The zero test selects a continuation that remembers the answer in finite control. The reverse pass transfers the scratch value back to the clock while adding it to time. One final increment undoes the initial decrement. The theorem `chain_test` proves that every tape cell, both head positions, the output prefix and the space measurement agree with their values before the test.
+
+The combined routine `finishSlice` starts with address $W$ and $i \le H$. It resets the address, advances time and tests the new time. It returns true precisely when the original time was $H$. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs the machine to recognize address $W$, traverse the blocks and emit the complete encoding within the space bound.
