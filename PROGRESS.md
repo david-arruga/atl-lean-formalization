@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 537 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 547 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Root successors checkpoint
+
+At [66fc3192](https://github.com/david-arruga/atl-lean-formalization/tree/66fc31927fcd472c570d5e756a1c2f71f9a0f166), [Ordered root successors](docs/transducers.md#ordered-root-successors) proves move order, endpoints, the numerical target formula, field lengths and agreement with the canonical word through the root row. The nested fold accepts an arbitrary bit consumer. RootRow.before_successors remains the last blank-tape machine theorem. MC-007 remains partial.
+
+Lean 4.33.1 completed 183 clean build jobs with 13 existing linter warnings. Kernel replay matched all 181 modules including the import root. Audit.lean passed 1,061 distinct axiom queries and four type checks. The environment scan covered 8,180 constants from 180 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked ten new theorems and eight regressions.
+
+A separate Lean diagnostic checked 1,440 cases covering 204,480 moves. It varied the number of controls from one to four, extra symbols from zero to two and deadlines from zero to three. It enumerated all assignments of true, false and absent answers for each control set. It recovered coordinates from each linear move number by division and remainder and generated expected bits with testBit from high to low. The result matched the nested encoding, the consumer fold and the canonical successor list on two seed boards. These checks cover word generation only.
 
 ## Root row checkpoint
 
@@ -421,6 +429,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin the binary successors of the root. Use RootRow.split_stream and RootRow.successors. Prove the exact order of the address, symbol and control loops against ClaimGame.choices. Derive the target index for each choice, including the Lose branch for every control without a true answer. Check the first and last choices, the fixed field width and the total length. Distinguish this specification from emitting general padded binary indices on tape. The successor writer, remaining rows and complete space proof remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin a general padded binary index writer for MC-007. For a state count Q and target v < Q, let d be Encoding.indexWidth Q. Investigate storing 2^d + v so that a high-to-low scan can skip the leading one and emit the remaining d bits, including zeros. Prove agreement with putIndex and justify capacity explicitly before linking any scanner. Check zero, the largest index and powers of two. Loading such a register, writing every root successor, the remaining rows and the total space bound are still open. RootRow.before_successors is the last verified blank-tape halt.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

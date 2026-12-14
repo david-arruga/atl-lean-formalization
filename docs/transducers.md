@@ -537,3 +537,29 @@ Q+6+d+(R+4).
 $$
 
 Both head positions, tape contents and peak work space agree with initialization. The first row still requires $R$ successor fields. The constant four here counts the label, the first delimiter and both bits of the second header in this encoding.
+
+## Ordered root successors
+
+[RootSuccessors](../ATL/Complexity/RootSuccessors.lean) identifies the next bits after the root move counts. Write $W=4(H+1)$ for the address count, $A=3+a$ for the alphabet size and $C=A(1+n)$ for the number of cells. Each move picks an address $i$, a symbol number $s$ and a control $q$. All three start at zero.
+
+The [product numbering](../ATL/Complexity/Numbering.lean) assigns the move number
+
+$$
+u=An i + ns + q.
+$$
+
+The control varies fastest. The theorem `ordered` shows that visiting the three coordinates in this order enumerates exactly the increasing list of move numbers. The endpoints are zero and $WAn-1$ for any machine, whose start control witnesses $n>0$.
+
+The [root transition](../ATL/Complexity/ClaimGame.lean) tests the proposed control. An accepting answer points to a claim at time $H$. Its cell has the selected symbol and a present control, so the control code is $1+q$. Code zero is reserved for an absent control. A negative or missing answer points to Lose, state 2. Thus `destination_number` gives
+
+$$
+v(i,s,q)=
+\begin{cases}
+3+WCH+Ci+(1+n)s+1+q & \text{if the answer is true},\\
+2 & \text{otherwise}.
+\end{cases}
+$$
+
+For example, with $H=1$, three controls and one extra symbol, let the answers in order be true, false and absent. The first six target indices are 132, 2, 2, 136, 2, 2. Both repeated entries are required because they represent different moves. With 33,027 states each field occupies 16 bits, giving 1,536 bits for 96 moves.
+
+For $Q$ states and $R$ root moves the successor list has length $R\,\mathrm{indexWidth}(Q)$ bits. The theorem `visit_eq_bits` proves that the nested loops deliver these bits to any consumer in order. The theorem `after_root` identifies the resulting prefix of the canonical word. The machine from [RootRow](#root-row-fields) still halts just before this list. Emitting general indices with leading zeros under the work-space bound remains open.
