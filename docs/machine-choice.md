@@ -79,12 +79,24 @@ The theorem `circle_line_claim` transfers this recurrence. At any time t ≤ H, 
 
 ## Polynomial time to explicit model checking
 
-Take an explicit integer polynomial majorant for the given time bound, for example $c(n+2)^r$ with fixed positive integers c and r. For this polynomial time bound choose the smallest d with $2^d$ strictly larger than the maximum of the bound, n and 1. Then d is logarithmic and both H and W are polynomial. The following fixed two-player game realizes the recurrence.
+Take an explicit integer polynomial majorant for the given time bound, for example $c(n+2)^r$ with fixed positive integers c and r. For this polynomial time bound choose the smallest d with $2^d$ strictly larger than the maximum of the bound, n and 1. Then d is logarithmic and both H and W are polynomial. The [two-player game](../ATL/Complexity/ClaimGame.lean) realizes the recurrence. The game depends on the input. Its query is fixed.
 
 1. An OR root chooses the position and an accepting cell value at time H.
 2. At a positive-time claim, OR chooses a triple yielding its asserted value. A separate AND vertex challenges one of the three predecessor claims. A claim with no available triple goes to Lose.
 3. At time zero send a correct initial claim to Win and a false one to Lose. Both sinks loop. From every positive-time claim, two moves suffice to decrease the time or enter a sink. The AND vertices have exactly three choices.
 4. The player controlling a vertex chooses its outgoing edge. The other player has one move. Mark only Win by p. By induction on t, player 0 can force eventual p at a claim exactly when V holds. Use the same query ⟨⟨{0}⟩⟩F p on every output, expanding F with p as its base atom.
+
+### Verified semantic reduction
+
+The construction uses equal menu shapes for claims at all times. At time zero every choice performs the same initial test. At positive time a wrong local output goes straight to Lose. At the root a proposal carries a position, symbol and control. A nonaccepting control also goes to Lose. Thus even a machine without accepting controls defines a total game. Only the owner has a nontrivial choice at any state. A challenge stores the chosen triple and the predecessor time, so the challenger cannot substitute a different triple.
+
+A claim at t has rank 2t+1. A challenge with stored predecessor time t has rank 2t+2. The root has rank 2H+2 and both sinks have rank zero. Every nonsink step lowers rank. The theorem `sink_by_deadline` applies to every outcome, regardless of strategy. It bounds the time to **either** sink.
+
+[ClaimTruth](../ATL/Complexity/ClaimTruth.lean) unfolds the existing strong-until semantics. Least-fixed-point induction excludes Lose despite its self-loop. At a challenge the predecessor condition requires all three premises. At a claim a single triple must satisfy the local rule and survive every challenge. Induction on time gives `wins_claim` for every cell value, including false claims. For example, on a stopped blank tape a triple can predict the center correctly while reporting a spurious 1 on the left. The left challenge defeats that proposal. See [ClaimRegression](../Audit.lean).
+
+The root therefore satisfies the same formula ⟨⟨{0}⟩⟩F p exactly when the machine reports acceptance by H. The theorem `of_inP` chooses a machine and exponent once per language and quantifies over all words. Its model uses bounded indices and typed choices. It also proves the turn-based condition and the clock width bound.
+
+### Remaining representation and space proof
 
 With a fixed machine the alphabet and possible triples are constant. The number of vertices and table entries is $O((H+1)W)$, including root choices. Enumerate blocks by time, position, cell value and a constant-size triple index. Store a constant number of logarithmic counters, rescan the input for a requested initial symbol, recompute offsets or menu sizes as needed, and stream the [explicit format](implementation-contracts.md#a-reproducible-encoding-proposal). Work space and header generation must be proved against the writer. This is the proposed direct proof of MC-007. The [alternating graph proof](reduction-sources.md#fixed-formula-model-checking) and [compact circuit proof](machine-reductions.md#mc-007-via-the-same-semantic-compiler) are independent alternatives.
 
@@ -106,4 +118,4 @@ With a fixed machine there are constantly many triple alternatives. Explicit car
 
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The formula construction, graph reduction and writer resource bounds remain open. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics for MC-007 are verified. Explicit numbering, the SAT-011 formula construction and both writer resource bounds remain open. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.

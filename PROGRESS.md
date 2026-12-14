@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 54 proved entries, five definitions, nine partial results and two open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 54 proved entries, five definitions, ten partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -15,11 +15,19 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 9 | 2 | 3 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
-| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 4 | 3 | 6 | 13 |
+| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 4 | 4 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
-| **Total** | 5 | 70 | 16 | 27 | 118 |
+| **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 226 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 230 distinct Lean declarations. MC-007 moved from Open to Partial. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Reachability game checkpoint
+
+At [37deabf8](https://github.com/david-arruga/atl-lean-formalization/tree/37deabf8ca1f58524aad77752867eccc781ddcb9), [the fixed reachability query](docs/machine-choice.md#verified-semantic-reduction) expresses acceptance on the two-player claim game for each language in P. MC-007 is partial. Explicit numbering, transport to the binary model-checking language and a log-space writer remain open.
+
+Lean 4.33.1 completed 136 clean build jobs with 13 existing linter warnings. Audit.lean passed 607 distinct axiom queries, four type queries and the game regressions. A standalone import checked all 19 new public theorems and repeated the tests. Replay matched 134 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 5,613 constants from 133 modules below the root. No project axioms or dependencies beyond the standard three were found.
+
+A separate bottom-up evaluation compared 16,416 claim answers and 66 root answers with direct machine execution. For H from 0 through 2 it covered every word of length at most H and six two-state machines. Each machine made one move, then halted with one of two answers. The test varied all three motions, replacing blank with 1 and either input bit with blank. The evaluator searched triples and checked all three challenges. All comparisons agreed.
 
 ## Circular simulation checkpoint
 
@@ -98,6 +106,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin the semantic construction for [MC-007](docs/machine-choice.md#polynomial-time-to-explicit-model-checking). Build the two-player turn-based reachability game for finite cell claims. The proposer must choose a single triple before the challenger selects one of its three premises. Check the initial claims, empty choices, accepting root, both absorbing sinks and the decrease of time over two moves. Prove that forcing eventual Win at the root is equivalent to an accepting report. Keep explicit numbering, binary output and log-space writer bounds separate. SAT-011 will reuse the circular recurrence with a succinct time parameter.
+On the next manual instruction, number the [claim game](ATL/Complexity/ClaimGame.lean) for MC-007. Give the cell alphabet, triples, states and local choices explicit finite indices with inverse laws. Keep H = 0, the root and both sinks, and preserve the multiplicity of moves with equal targets. Derive exact sizes. Connect the numbered table to [of_inP](ATL/Complexity/ClaimTruth.lean) and the existing binary format before claiming a word reduction. A log-space writer and its resource proof remain separate obligations.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
