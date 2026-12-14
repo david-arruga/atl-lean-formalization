@@ -161,8 +161,8 @@ theorem first_phase (p : Positions r a j b h)
   exact ⟨u,trace,post⟩
 
 
-/-- Equal width and equal value determine the entire little-endian word. -/
-private theorem agree_digits {p l : Nat} (old : Stores t p xs) (new : Stores u p xs)
+/-- Two tapes storing the same word agree on all its digits. -/
+theorem agree_digits {p l : Nat} (old : Stores t p xs) (new : Stores u p xs)
     (inside : ¬ Outside p xs.length l) : u l = t l := by
   unfold Outside at inside
   apply Eq.trans (congrFun new.symm l)

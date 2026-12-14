@@ -2272,3 +2272,57 @@ private def checkDispatch (w : List Bool) (x time : Nat) (skip := false) : Bool 
 #guard checkDispatch [true,true] 1 0 true
 
 end DispatchRegression
+
+-- Read the claim address and restore the original tape.
+#print axioms ATL.Complexity.PreservingAdd.agree_digits
+#print axioms ATL.Complexity.ClaimAddress.positions
+#print axioms ATL.Complexity.ClaimAddress.restore
+#print axioms ATL.Complexity.ClaimAddress.copy_lookup
+#print axioms ATL.Complexity.ClaimAddress.execute
+#print axioms ATL.Complexity.ClaimAddress.chain_claim
+#print axioms ATL.Complexity.ClaimAddress.capacity
+
+section AddressRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+open ATL.Complexity.RegisterAccess ATL.Complexity.RegisterBranch
+
+private def addressActions : Option Bool → Routine
+  | none => pureFlag false
+  | some false => pureFlag true
+  | some true => call true 1
+
+-- The layout oracle uses ordinary parity. Slot 3 starts clear.
+private def checkAddress (w : List Bool) (x time k : Nat) : Bool := Id.run do
+  let c := 3
+  let width := widthAt c w
+  let d := ClaimGame.Stream.deadline k w.length
+  if d >= 2^width || x >= 2^width || time > d then return false
+  let write := fun j (v : Nat) t => layout (offset c j w) ((List.range width).map v.testBit) t
+  let clock := if k == 0 then 0 else 1+k%2
+  let timer := if k == 0 then 1 else 0
+  let addr := 3-clock-timer
+  let t := write addr x (write timer time (write clock d (bank c w 5)))
+  let R := ClaimAddress.program k addressActions
+  let home := offset c 4 w
+  let mut z := { R.runOn.initial w with head := home, tape := t }
+  let answer := if time == 0 then w[x]? else none
+  let expected := if answer == some true then write 3 1 t else t
+  for _ in [:100*(x+2)*(home+1)+2*w.length] do
+    if R.runOn.halt z.control then break
+    unless offset c 0 w <= z.head && z.head <= home do return false
+    if time != 0 && z.input.val != 0 then return false
+    let (u,f) := R.runOn.tick z
+    if f.isSome then return false
+    z := u
+  return R.runOn.halt z.control && z.input.val == 0 && z.head == home &&
+    z.control == R.exit (answer == some false) &&
+    (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+#guard checkAddress [] 0 0 0
+#guard checkAddress [false,true] 0 0 1
+#guard checkAddress [false,true] 1 0 2
+#guard checkAddress [true] 2 0 0
+#guard checkAddress [true,false] 1 1 1
+#guard checkAddress [true,true] 1 2 2
+
+end AddressRegression
