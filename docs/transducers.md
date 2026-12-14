@@ -445,7 +445,7 @@ The theorem `split_stream` separates the [canonical output](../ATL/Complexity/Cl
 | Part | Fields | Verified machine behavior |
 |---|---|---|
 | Fixed prefix | Player count and atom count | Emits the first five bits from blank tape |
-| Input-dependent middle | State count, root index and all table rows | State header verified from blank tape. Root index and rows pending |
+| Input-dependent middle | State count, root index and all table rows | State header and root index verified from blank tape. Rows pending |
 | Fixed suffix | Encoded ATL query | Appends the formula if the previous output is exactly the prefix and middle |
 
 The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must implement the middle with one space-bounded machine for every input to the chosen reduction.
@@ -486,4 +486,28 @@ The address slot serves as temporary storage and returns to zero after each oper
 
 The theorem `first_three` starts with blank tape. For one bank coefficient valid for every input, the machine first halts with exactly the first $Q+6$ bits of the canonical word. Both heads, the full work tape and peak space agree with initialization. This is a space guarantee. Repeated addition and unary emission can take many ticks.
 
-This factorization implements the chosen game numbering. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs the root index, rows and the space bound for the complete writer. The root has value zero and occupies $\lfloor\log_2(Q-1)\rfloor+1$ bits.
+This factorization implements the chosen game numbering. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs rows and the space bound for the complete writer. The root has value zero and occupies $\lfloor\log_2(Q-1)\rfloor+1$ bits.
+
+## Binary root index
+
+The [numbering](../ATL/Complexity/ClaimIndex.lean) assigns zero to the root. The [binary field](../ATL/Encoding/Fields.lean) must also accommodate the largest index $Q-1$. The game always has at least three states. For this range the number of significant bits of $Q-1$ is exactly
+
+$$
+d=\lfloor\log_2(Q-1)\rfloor+1.
+$$
+
+| States | Largest index in binary | Root field |
+|---:|---|---|
+| 7 | 110 | 000 |
+| 8 | 111 | 000 |
+| 9 | 1000 | 0000 |
+
+[RootIndex](../ATL/Complexity/RootIndex.lean) uses the following steps.
+
+1. Reload $Q$ into scratch slot 3 and subtract one. The unary header consumed the first copy. Recomputing it lets the two stages use the same scratch slot.
+2. Move left from the home marker past the delimiter. The register stores the least significant digit first, so this direction visits the most significant digit first.
+3. Skip leading zeros. From the first one onward emit one zero per digit, clearing the digits along the way. Return to the home marker without further output.
+
+The theorem `zero_index` identifies the emitted zeros with the canonical encoding of index zero. The theorem `root_prefix` places them immediately after the three headers. Finally `before_rows` proves that one machine for all inputs at the chosen bank coefficient starts from blank tape and first halts with exactly the first $Q+6+d$ bits. Both heads, the entire work tape and peak work space agree with initialization.
+
+Only the root is known to have index zero here. Successor fields in the rows must carry their actual index bits at the same width, including any leading zeros.

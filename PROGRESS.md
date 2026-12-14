@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 517 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 528 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Root index checkpoint
+
+At [9434b609](https://github.com/david-arruga/atl-lean-formalization/tree/9434b6098276f0302d4c108ab5fd64a6b5c5dd1d), [Binary root index](docs/transducers.md#binary-root-index) proves that one transducer emits the whole prefix preceding the rows from blank tape. The state count is recomputed because unary output consumed it. The scan removes the padding and clears the scratch digits. MC-007 remains partial.
+
+Lean 4.33.1 completed 181 clean build jobs with 13 existing linter warnings. Kernel replay matched all 179 modules including the import root. Audit.lean passed 1,042 distinct axiom queries and four type checks. The environment scan covered 8,126 constants from 178 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked eleven new theorems and six regression cases.
+
+A native diagnostic ran the scanner for every width d from 1 through 12 and every Q from 2 through 2^d, for 8,178 cases. It checked the output, halt after 2d + 4 ticks, head positions, tape contents including a sentinel and the upper work boundary. These timing checks are experimental.
+
+The cached transition simulator from the state count checkpoint ran the same three inputs through the root field. It checked the output, halt, heads and equality of the visited tape and peak with the snapshot after the fixed headers. The coefficients here are per-run choices. The proof gives a uniform coefficient. Recomputing Q increases the tick count while preserving the previous peak.
+
+| Input | Exponent | Bank coefficient | States | Root bits | Ticks | Peak cells |
+|---|---:|---:|---:|---:|---:|---:|
+| Empty | 0 | 11 | 1,827 | 11 | 4,246,878 | 67 |
+| One true bit | 1 | 7 | 10,755 | 14 | 21,150,825 | 83 |
+| Empty | 2 | 16 | 49,923 | 16 | 86,897,140 | 92 |
 
 ## State count checkpoint
 
@@ -391,6 +407,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin the binary root field after StateCount.first_three. The root has index zero. Prove that its canonical field consists of exactly Encoding.indexWidth Q zeros, where Q is the state count. Reuse StateCount.load to recover Q on tape. Derive the width from Q minus one, including powers of two, and emit the field with restored registers, heads and unchanged peak space. General binary targets, table emission and the complete space proof remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin the first table row after RootIndex.before_rows. Prove the exact prefix up to the first successor. The root is unlabelled, player zero owns it and player one has one move. Compute rootCount from the deadline with StateCount.affine_run, emit its unary header and append the other fixed bits. Restore the initialized bank and both heads with unchanged peak space. Binary successors, remaining rows and the total writer bound remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
