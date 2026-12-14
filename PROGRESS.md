@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 358 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 363 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Power checkpoint
+
+At [f1a2b2ec](https://github.com/david-arruga/atl-lean-formalization/tree/f1a2b2ec23dc10a7f62d51100e35399fe9e58915), [Fixed power](docs/transducers.md#fixed-power) computes the exact time budget for the source machine. The reduction still requires conversion to the game horizon and generation of the encoded game within the space bound.
+
+Lean 4.33.1 completed 166 clean build jobs with 13 existing linter warnings. Kernel replay matched all 164 modules including the import root. Audit.lean passed 873 distinct axiom queries and four type checks. The environment scan covered 7,412 constants from 163 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all five new public theorems and repeated four regressions. A separate native diagnostic refreshed the tape representation every 32 ticks by copying all visited cells and retaining a blank suffix. It ran all 15 binary words of lengths zero through three at each exponent from zero through two, plus the empty word at exponent three. All 46 checks passed. They compared the allocated cells with direct powers and arithmetic parity, checked both heads, tested silence and compared peak space before and after allocation ended.
 
 ## Base checkpoint
 
@@ -258,6 +264,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin computing the fixed power (m+2)^k from [ClockBase.stream_base](ATL/Complexity/ClockBase.lean). Use five slots with the base preserved, two alternating power slots, one zero workspace and the home marker. Initialize one power slot to one for exponent zero. For each exponent step consume the current power as multiplier, retain the base as multiplicand and write into the other, initially zero slot using [Multiply.exact_product](ATL/Complexity/Multiply.lean). Prove the slot invariant, handle both parities, use the capacity bound for every intermediate exponent and preserve the cursor at the left input marker. The power is the time budget. Conversion to [deadline](ATL/Complexity/ClaimCounters.lean), input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin converting the result of [ClockPower.stream_power](ATL/Complexity/ClockPower.lean) into [deadline](ATL/Complexity/ClaimCounters.lean). For T = (m+2)^k form D = max 1 (max m T), then fill all bits through the highest set bit of D with ones. When k is positive, T already dominates m. For k = 0, use the intact length register or derive m from the base, as T = 1 can be smaller than m. Check empty input and values immediately around powers of two. Keep the stream ceiling, input cursor, work head, output and space guarantees explicit. Input lookup, sequential game output and the complete space proof for [MC-007](THEOREM_CATALOGUE.md#model-checking) remain pending.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

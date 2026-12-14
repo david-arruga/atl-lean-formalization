@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after loading the polynomial clock base.** MC-007 has a blank-tape machine storing m+2 with the input head on the left marker. The stream width accommodates all powers through the fixed exponent. Next on request, compute the power. Both ATL complexity classifications remain open.
+**Status: paused after computing the polynomial time budget.** MC-007 now has a blank-tape machine computing (m+2)^k in logarithmic work space. Next on request, convert this budget to the game deadline. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [4d2b5f20](https://github.com/david-arruga/atl-lean-formalization/tree/4d2b5f20e20644eb4a5ee67c6546e1b3fa8d8bc7) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/4d2b5f20e20644eb4a5ee67c6546e1b3fa8d8bc7/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/4d2b5f20e20644eb4a5ee67c6546e1b3fa8d8bc7/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#base-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [f1a2b2ec](https://github.com/david-arruga/atl-lean-formalization/tree/f1a2b2ec23dc10a7f62d51100e35399fe9e58915) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f1a2b2ec23dc10a7f62d51100e35399fe9e58915/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f1a2b2ec23dc10a7f62d51100e35399fe9e58915/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#power-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty-seven Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty-eight Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -51,14 +51,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 25. [Source-preserving addition and copying](docs/transducers.md#source-preserving-addition-and-copying) · [1c821def](https://github.com/david-arruga/atl-lean-formalization/commit/1c821def82b42801cfc3c96dd23ad91679d3b842). Three distinct slots and a separate home marker suffice. The final destination holds the modular sum, exact when representable. With a zero destination the routine copies the source bit for bit. Only destination digits may differ on return.
 26. [Multiplication and accumulation](docs/transducers.md#multiplication-and-accumulation) · [0b9fc5e8](https://github.com/david-arruga/atl-lean-formalization/commit/0b9fc5e8e5b267fa623f38ee31b91ee8ff62a371). The multiplier is consumed, the multiplicand is preserved and the workspace returns to zero. The accumulator receives Z+XY modulo the register capacity, with an ordinary product when Z is zero and XY fits.
 27. [Polynomial clock base](docs/transducers.md#polynomial-clock-base) · [4d2b5f20](https://github.com/david-arruga/atl-lean-formalization/commit/4d2b5f20e20644eb4a5ee67c6546e1b3fa8d8bc7). The new scan counts both input markers and all bits. The selected full-width slot contains m+2, the length register is intact and the other allocated slots remain zero. The machine returns to the home marker with empty output.
+28. [Fixed power](docs/transducers.md#fixed-power) · [f1a2b2ec](https://github.com/david-arruga/atl-lean-formalization/commit/f1a2b2ec23dc10a7f62d51100e35399fe9e58915). The machine keeps the base and length intact, alternates exact products between two registers and restores the spare and temporary registers to zero. The first halt has empty output and both heads ready for the next routine.
 
-Lean 4.33.1 completed 165 clean build jobs with 13 existing linter warnings. Kernel replay matched all 163 modules including the import root. Audit.lean passed 868 distinct axiom queries and four type checks. The environment scan covered 7,367 constants from 162 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#base-checkpoint).
+Lean 4.33.1 completed 166 clean build jobs with 13 existing linter warnings. Kernel replay matched all 164 modules including the import root. Audit.lean passed 873 distinct axiom queries and four type checks. The environment scan covered 7,412 constants from 163 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#power-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · fixed power of the clock base
+### Next block on request · game deadline
 
-On the next manual instruction, begin computing the fixed power (m+2)^k from [ClockBase.stream_base](ATL/Complexity/ClockBase.lean). Use five slots with the base preserved, two alternating power slots, one zero workspace and the home marker. Initialize one power slot to one for exponent zero. For each exponent step consume the current power as multiplier, retain the base as multiplicand and write into the other, initially zero slot using [Multiply.exact_product](ATL/Complexity/Multiply.lean). Prove the slot invariant, handle both parities, use the capacity bound for every intermediate exponent and preserve the cursor at the left input marker. The power is the time budget. Conversion to [deadline](ATL/Complexity/ClaimCounters.lean), input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin converting the result of [ClockPower.stream_power](ATL/Complexity/ClockPower.lean) into [deadline](ATL/Complexity/ClaimCounters.lean). For T = (m+2)^k form D = max 1 (max m T), then fill all bits through the highest set bit of D with ones. When k is positive, T already dominates m. For k = 0, use the intact length register or derive m from the base, as T = 1 can be smaller than m. Check empty input and values immediately around powers of two. Keep the stream ceiling, input cursor, work head, output and space guarantees explicit. Input lookup, sequential game output and the complete space proof for [MC-007](THEOREM_CATALOGUE.md#model-checking) remain pending.
 
 ### What remains after encoding
 

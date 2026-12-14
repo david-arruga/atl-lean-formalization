@@ -267,3 +267,29 @@ For an input cursor at index i and initial register value v, the theorem `scan` 
 The work head returns to its home marker, the original length and all other slots are preserved, and no output is emitted. The theorem `CursorExec.chain_run` permits the input head to change position while preserving the previous space usage exactly.
 
 For a fixed source machine and exponent k, the stream ceiling bounds m+2 and every power (m+2)^e for 0 ≤ e ≤ k. This follows from the [clock specification](../ATL/Complexity/Clock.lean) and the tape width term in the [stream ceiling](../ATL/Complexity/ClaimCounters.lean). One fixed multiplier therefore suffices for all inputs. The loader computes the base. Exponentiation and conversion of its result into the game deadline remain separate operations.
+
+## Fixed power
+
+The fixed reachability reduction needs a game large enough to check a computation of the source machine. For an input of length $m$ the source time budget is $T=(m+2)^k$. The exponent is fixed when choosing the source machine. [ClockPower](../ATL/Complexity/ClockPower.lean) builds the sequence of calls into finite control. No register stores a variable exponent.
+
+After the scan, incrementing the zero in slot 1 gives the initial power $1$. At stage $e$ the five slots have the following roles.
+
+| Slot | Even stage | Odd stage |
+|---|---|---|
+| 0 | $m+2$ | $m+2$ |
+| 1 | $(m+2)^e$ | 0 |
+| 2 | 0 | $(m+2)^e$ |
+| 3 | 0 | 0 |
+| 4 | Home marker | Home marker |
+
+The theorem `next_power` applies `Multiply.exact_product`. Each call consumes the current power, preserves the base and deposits the product in the zero slot. The consumed slot becomes the next destination. The capacity bound applies at $e+1$, excluding modular wraparound. The original length register remains intact throughout the sequence.
+
+For fixed stream parameters, `stream_power` chooses a width multiplier $c$ before seeing the input. Starting from blank work tape, the machine first halts with the exact budget, empty output, input cursor at the left marker and work head at home. The calls after loading the base preserve the number of visited cells. The resulting bound is
+
+$$
+(4+5(3c+2))\lfloor\log_2(m+2)\rfloor.
+$$
+
+The five slots and the constant in this bound come from this implementation. The [literature target](../THEOREM_CATALOGUE.md#model-checking) concerns the complexity of ATL model checking. The budget limits the simulated computation. It gives no running-time estimate for the multiplication routines.
+
+The next operation must produce the [game deadline](../ATL/Complexity/ClaimCounters.lean). With $D=\max(1,m,T)$ the deadline is $2^{\lfloor\log_2 D\rfloor+1}-1$. For example, $m=2$ and $k=2$ give $T=16$ and a deadline of 31. With $m=5$ and $k=0$ the budget is 1 and the deadline is 7. Both the rounding step and the complete space-bounded writer remain to be verified.

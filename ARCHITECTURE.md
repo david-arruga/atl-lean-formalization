@@ -113,6 +113,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ClockBase](ATL/Complexity/ClockBase.lean) scans the input from right to left to load m+2. The generalized `CursorExec` interface allows a silent call to reposition the input head while retaining the work-space guarantee. Ordinary register calls still preserve the input position.
 
+[ClockPower](ATL/Complexity/ClockPower.lean) chains the loader with one increment and a fixed sequence of multiplications. Its `Ready` invariant exposes the original length, the base and the current power for conversion to the game deadline.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.
