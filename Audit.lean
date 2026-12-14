@@ -1784,3 +1784,83 @@ private def checkUnderflow (w : List Bool) (c j d : Nat) : Bool :=
 #guard checkUnderflow [false] 1 0 2
 
 end DecrementRegression
+
+-- Counted transfer and exact addition under the capacity bound.
+#print axioms ATL.Complexity.RegisterBranch.slot_call
+#print axioms ATL.Complexity.Transfer.outside_write
+#print axioms ATL.Complexity.Transfer.Data.advance
+#print axioms ATL.Complexity.Transfer.Data.frame
+#print axioms ATL.Complexity.Transfer.test_source
+#print axioms ATL.Complexity.Transfer.stop_zero
+#print axioms ATL.Complexity.Transfer.move_positive
+#print axioms ATL.Complexity.Transfer.one_step
+#print axioms ATL.Complexity.Transfer.inv_safe
+#print axioms ATL.Complexity.Transfer.progress
+#print axioms ATL.Complexity.Transfer.counted
+#print axioms ATL.Complexity.Transfer.modular
+#print axioms ATL.Complexity.Transfer.exact_sum
+#print axioms ATL.Complexity.Transfer.chain_sum
+#print axioms ATL.Complexity.Transfer.Unchanged.other
+#print axioms ATL.Complexity.Transfer.zeros
+#print axioms ATL.Complexity.Transfer.allocated_unit
+
+section TransferRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- Compare both physical orders with modular addition and count zero tests.
+private def checkTransfer (k x y : Nat) (reverse : Bool) : Bool := Id.run do
+  let a := if reverse then 1 else 0
+  let j := if reverse then 0 else 1
+  let R := Transfer.program (2-a) (2-j)
+  let pos : Transducer.Position [true,false] := 2
+  let p := 3+a*(k+2)
+  let q := 3+j*(k+2)
+  let home := 3+2*(k+2)
+  let t := layout p ((List.range k).map x.testBit)
+    (layout q ((List.range k).map y.testBit)
+      (layout home (List.replicate k true) (fun _ => .input true)))
+  let mut z := cell pos R.runOn.start home t
+  let mut count := 0
+  for _ in [:24*(k+3)*(x+1)] do
+    if R.runOn.halt z.control then break
+    if z.control == R.runOn.start then count := count+1
+    let (u,b) := R.runOn.tick z
+    unless u.head >= 3 && u.head <= home && u.input == pos && b.isNone do return false
+    z := u
+  let sum := (x+y) % 2^k
+  return R.runOn.halt z.control && z.head == home && R.readFlag z.control && count == x+1 &&
+    (List.range (home+k+3)).all fun l =>
+      if p < l && l <= p+k then z.tape l == .input false
+      else if q < l && l <= q+k then z.tape l == .input (sum.testBit (l-q-1))
+      else z.tape l == t l
+
+#guard checkTransfer 0 0 0 false
+#guard checkTransfer 3 0 7 true
+#guard checkTransfer 3 4 3 false
+#guard checkTransfer 3 5 7 true
+#guard checkTransfer 2 3 1 false
+
+private def checkUnit (w : List Bool) (c : Nat) : Bool := Id.run do
+  let first := (build c 2).chain (RegisterAccess.call true 2).runOn
+  let m := first.chain (Transfer.program 2 1).runOn
+  let lim := offset c 3 w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut before := 0
+  for _ in [:30*w.length+10*lim*lim] do
+    if m.halt z.control then break
+    if z.control.val >= states c 2 + (RegisterAccess.call true 2).n && before == 0 then
+      before := high+1
+    let (u,b) := m.tick z
+    if b.isSome then return false
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.head == offset c 2 w && z.input.val == w.length+1 &&
+    high+1 == before && before <= lim && (List.range (lim+1)).all fun l =>
+      if l == offset c 1 w + 1 then z.tape l == .input true
+      else z.tape l == bank c w 3 l
+
+#guard checkUnit [] 1
+#guard checkUnit [true,false] 2
+
+end TransferRegression

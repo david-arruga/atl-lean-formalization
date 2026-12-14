@@ -156,7 +156,7 @@ theorem carry_iff (xs ys : List Bool) :
 
 variable {c r a j h : Nat} {xs ys : List Bool}
 
-private theorem slot_call (inc : Bool) (valid : Valid c r w t) (lt : j < h)
+theorem slot_call (inc : Bool) (valid : Valid c r w t) (lt : j < h)
     (bound : h < r) (len : ys.length = widthAt c w) (stored : Stores t (offset c j w) ys)
     (low : lo ≤ offset c j w) :
     Exec i lo (offset c h w) (call inc (h-j)) t (updated inc c j w ys t) (flag inc ys) := by
