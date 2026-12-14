@@ -2068,3 +2068,46 @@ private def checkBase (w : List Bool) (c j h : Nat) : Bool := Id.run do
   Transducer.rightLabel (states 1 1) ((ClockBase.loader 1).exit false)
 
 end ClockBaseRegression
+
+-- Exact time budget in the five-slot bank.
+#print axioms ATL.Complexity.ClockPower.positions
+#print axioms ATL.Complexity.ClockPower.unit_power
+#print axioms ATL.Complexity.ClockPower.next_power
+#print axioms ATL.Complexity.ClockPower.powers
+#print axioms ATL.Complexity.ClockPower.stream_power
+
+section ClockPowerRegression
+open ATL.Complexity ATL.Complexity.Adjacent
+
+-- Compare all allocated cells against a direct power and parity oracle.
+private def checkPower (w : List Bool) (c k : Nat) : Bool := Id.run do
+  let m := ClockPower.machine c k
+  let lim := offset c 5 w
+  let width := widthAt c w
+  let base := w.length+2
+  let p := offset c 0 w
+  let q := offset c (1+k%2) w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut old := 0
+  for _ in [:200000] do
+    if m.halt z.control then break
+    if z.control.val >= states c 4 then
+      if old == 0 then old := high+1
+      unless p <= z.head && z.head <= offset c 4 w do return false
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.head == offset c 4 w && z.input.val == 0 &&
+    high+1 == old && old <= lim && (List.range (lim+1)).all fun x =>
+      if p < x && x <= p+width then z.tape x == .input (base.testBit (x-p-1))
+      else if q < x && x <= q+width then z.tape x == .input ((base^k).testBit (x-q-1))
+      else z.tape x == bank c w 5 x
+
+#guard checkPower [] 2 0
+#guard checkPower [] 2 1
+#guard checkPower [] 3 2
+#guard checkPower [true] 2 2
+
+end ClockPowerRegression
