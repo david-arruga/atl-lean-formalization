@@ -87,7 +87,7 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [BinaryCounter](ATL/Complexity/BinaryCounter.lean) implements increment and zero test on an existing register. The relation `Transducer.Silent` composes bounded segments within one machine. [CounterControl](ATL/Complexity/CounterControl.lean) transfers live steps into a shared control, redirects exits and relates bounded segments to the space and output of a reachable run.
 
-[LengthRegister](ATL/Complexity/LengthRegister.lean) uses that control to compute the input length on a blank tape. Its prefix invariant tracks the input cursor, binary value, work head, output and space. The resulting halt still needs to be connected to the rest of the writer.
+[LengthRegister](ATL/Complexity/LengthRegister.lean) uses that control to compute the input length on a blank tape. Its prefix invariant tracks the input cursor, binary value, work head, output and space. [LengthNavigation](ATL/Complexity/LengthNavigation.lean) redirects this halt to any continuation over the same alphabet and verifies a round trip to the next free cell. The measured width determines sufficient capacity for the [stream counters](ATL/Complexity/ClaimCounters.lean).
 
 ### Executable checks on the numbered game
 

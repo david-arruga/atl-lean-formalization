@@ -76,3 +76,17 @@ S \le d+2 \le \lfloor\log_2(m+2)\rfloor+3 \le 4\lfloor\log_2(m+2)\rfloor.
 $$
 
 This includes setup and the final configuration. The empty input visits only cell zero. The result is stored on the work tape. The complete writer still needs to continue from this configuration and emit the game instance.
+
+## Continuation and navigation
+
+[LengthNavigation](../ATL/Complexity/LengthNavigation.lean) defines `Transducer.chain` for two finite controls over the same alphabet. Every local halt of the first control transfers directly to the second start state. The proof of `Simulates.prefix` preserves the internal configuration up to control labels, the output prefix and the exact space used through the first local halt. In particular, `handoff` leaves the input head on the right endmarker and the work head on the length marker.
+
+The four-state continuation crosses d length digits and the blank delimiter, turns at cell d+2 and returns to cell zero. Both legs preserve the entire tape and the input position. The standalone traversal works even if the destination is occupied. For the actual length layout, `unused` proves that this cell is blank.
+
+The combined machine starts with a blank tape. The visit to cell d+2 gives a matching lower bound for the upper bound on both legs. At first halt, `round_trip` and `navigation_logspace` give
+
+$$
+S = d+3 \le 5\lfloor\log_2(m+2)\rfloor.
+$$
+
+For empty input the machine visits the marker, the delimiter and the following cell. The continuation leaves that last cell available for [scratch allocation](claim-numbering.md#counter-bounds-and-proof-boundary).

@@ -58,4 +58,6 @@ The only row-specific dependency on the input contents is the initial-cell test.
 
 Let R be the root menu size, D the number of triples and W the tape width. The [counter proof](../ATL/Complexity/ClaimCounters.lean) bounds the row count, owner loop limit, both menu sizes and requested positions by q+R+D+3+W. For fixed machine and exponent, this ceiling is polynomial in m+2 for input length m. A fixed multiple of floor(log₂(m+2)) bits suffices even for terminal counter values.
 
+The theorem `measured_capacity` relates this budget to the actual digits of the [length register](transducers.md#input-length-from-blank-tape). For d digits, the inequality m < 2ᵈ implies floor(log₂(m+2)) ≤ d+1. Thus c(d+1) bits suffice for each numeric counter, even on empty input. This width is at most 3c floor(log₂(m+2)). The factor c depends only on the source machine sizes and exponent.
+
 These statements describe numeric ranges. The abstract consumer is unrestricted. A lookup can require a rescan of the read-only input. Neither Lean list operations nor arbitrary natural-number arithmetic are unit instructions of the [transducer](transducers.md). The remaining proof must implement the writer, including temporary storage and head movement, and bound every visited work cell.

@@ -59,7 +59,7 @@ Read each row after the groups in its third column. These are grouped planning d
 | Cell values | Interface | Machines | — | Integer simulation, backward claims, finite boundary and clock bounds verified. |
 | Indexed time | Core | Arena, Evaluation, Encoding | MC-005 | Indexed all-states evaluator with charged setup |
 | Polynomial membership | Core | Evaluation, Encoding, Machines | MC-006 | Uniform polynomial membership for explicit model checking |
-| Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Fixed query, numbered table, stream and numeric counter bounds verified. Bounded increment and zero test composed on a prepared tape. Input length computed from blank tape in logarithmic space. Scratch allocation and the complete writer remain pending. |
+| Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Fixed query, numbered table, stream and numeric counter bounds verified. Bounded increment and zero test composed on a prepared tape. Input length computed from blank tape in logarithmic space. Navigation and capacity verified. Scratch allocation and the complete writer remain pending. |
 | Model checking | Core | Polynomial membership, Reachability hardness | MC-008 | P-completeness on the same input language |
 | Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | Uniform exponential-time decision by elimination |
 | CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | EXPTIME-hardness of finite serial AX and AG satisfiability |
