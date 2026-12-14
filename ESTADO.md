@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after indexed input lookup.** Given a request in slot 3, MC-007 now reads the corresponding input symbol or reports absence. Next on request, dispatch to the continuation selected by this result. Both ATL complexity classifications remain open.
+**Status: paused after probe dispatch.** MC-007 routes a prepared input request to the corresponding silent continuation and bypasses lookup when no request exists. Next on request, load the address from the claim counters. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [f3d83345](https://github.com/david-arruga/atl-lean-formalization/tree/f3d83345c744fd9424b7e309f7a7ecc86726da1c) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f3d83345c744fd9424b7e309f7a7ecc86726da1c/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f3d83345c744fd9424b7e309f7a7ecc86726da1c/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#lookup-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [41a34b9a](https://github.com/david-arruga/atl-lean-formalization/tree/41a34b9ac498ff05096b225a7065c0ed9df20a7c) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/41a34b9ac498ff05096b225a7065c0ed9df20a7c/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/41a34b9ac498ff05096b225a7065c0ed9df20a7c/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#dispatch-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-one Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -54,14 +54,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 28. [Fixed power](docs/transducers.md#fixed-power) · [f1a2b2ec](https://github.com/david-arruga/atl-lean-formalization/commit/f1a2b2ec23dc10a7f62d51100e35399fe9e58915). The machine keeps the base and length intact, alternates exact products between two registers and restores the spare and temporary registers to zero. The first halt has empty output and both heads ready for the next routine.
 29. [Game deadline](docs/transducers.md#game-deadline) · [01bb20c5](https://github.com/david-arruga/atl-lean-formalization/commit/01bb20c5aedd2623ba47aee61531f0b00a5adcf4). For k = 0, slot zero replaces the base with the deadline. For positive k the power slot becomes the deadline. Every other cell agrees with the power stage. The input cursor is at the left marker, the work head at home and the output empty.
 30. [Indexed input lookup](docs/transducers.md#indexed-input-lookup) · [f3d83345](https://github.com/david-arruga/atl-lean-formalization/commit/f3d83345c744fd9424b7e309f7a7ecc86726da1c). Three distinct labels represent absence and the two bit values. The routine clears the prepared index, preserves the deadline, returns both heads and leaves output and space unchanged. The theorem `requested` assumes the request has already been loaded.
+31. [Probe dispatch](docs/transducers.md#probe-dispatch) · [41a34b9a](https://github.com/david-arruga/atl-lean-formalization/commit/41a34b9ac498ff05096b225a7065c0ed9df20a7c). The time test preserves its register. At continuation entry the no-request path retains the entire tape, while any requested lookup clears slot 3. Both retain the deadline. The caller must establish the selected continuation's own effects.
 
-Lean 4.33.1 completed 168 clean build jobs with 13 existing linter warnings. Kernel replay matched all 166 modules including the import root. Audit.lean passed 897 distinct axiom queries and four type checks. The environment scan covered 7,590 constants from 165 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#lookup-checkpoint).
+Lean 4.33.1 completed 169 clean build jobs with 13 existing linter warnings. Kernel replay matched all 167 modules including the import root. Audit.lean passed 908 distinct axiom queries and four type checks. The environment scan covered 7,651 constants from 166 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#dispatch-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · lookup continuations
+### Next block on request · loading a claim address
 
-On the next manual instruction, implement dispatch from the three [InputLookup](ATL/Complexity/InputLookup.lean) exits to continuations indexed by Option Bool. The current proof links a prepared request to a first halt. A writer must instead continue with the selected row computation. Prove that the actual control selects the continuation for [probe](ATL/Complexity/ClaimAccess.lean), including a bypass to the none continuation for rows with no request. Keep the distinction between no request and an out-of-range request explicit in the tape preconditions. Preserve the clock, cursor, output prefix and work-space guarantees. Loading the request from the row counters, emitting rows and proving the complete writer bound remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, load the requested address from a preserved claim index into cleared slot 3 before [probe dispatch](ATL/Complexity/ProbeDispatch.lean). Use the two slots among 0, 1, 2 distinct from ClockRound.target k for time and address. Test time first. At time zero, the time register itself can serve as the cleared temporary slot in [PreservingAdd.copy](ATL/Complexity/PreservingAdd.lean). Prove that copying and consuming the index restores the original tape at continuation entry. Skip copying and reading on positive times. Preserve the clock, cursor, output prefix and work-space guarantees. Row enumeration, emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

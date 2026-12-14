@@ -318,4 +318,21 @@ Only claims about time zero need a symbol from the original word. The [stream sp
 
 The control remembers the answer while rewinding to the left marker. Local exit labels 6, 7 and 8 encode absence, false and true respectively. No symbol is emitted. The theorem `lookup` also handles an arbitrary starting input position, with that position added to the requested index. The theorem `chain_lookup` links the routine to a preceding machine and preserves its output and measured work space exactly.
 
-The theorem `requested` specializes this result to a game node whose request matches the value already stored in slot 3. The work head returns to slot 4. Every cell outside the consumed digits agrees with the entry tape, including the deadline for every exponent. This proof assumes the writer has loaded the index. Rows without a request can use the absent result directly. Connecting these cases to the row computation and constructing the complete writer remain open.
+The theorem `requested` specializes this result to a game node whose request matches the value already stored in slot 3. The work head returns to slot 4. Every cell outside the consumed digits agrees with the entry tape, including the deadline for every exponent. This proof assumes the writer has loaded the index. Rows without a request can use the absent result directly. The following control handles both paths.
+
+## Probe dispatch
+
+[ProbeDispatch](../ATL/Complexity/ProbeDispatch.lean) uses a nondestructive zero test on the time register of a claim. A time-zero claim requires a prepared address in slot 3. Other rows can skip the scan. The table describes the tape immediately before the continuation starts.
+
+| Row | Selected continuation | Effect on slot 3 |
+|---|---|---|
+| No request | `none` | Unchanged, with no required initial value |
+| Requested address outside the word | `none` | Cleared |
+| Requested zero bit | `some false` | Cleared |
+| Requested one bit | `some true` | Cleared |
+
+The difference between the first two rows matters for reuse of scratch space. Every other cell is preserved, including the game deadline. The two heads are back at the left input marker and work home.
+
+The theorem `Branch.handoff` identifies where each former lookup exit goes in the combined machine. The lookup control passes directly to the selected continuation. Only the continuation's Boolean result reaches the caller. The theorem `select` relates this choice to [probe](../ATL/Complexity/ClaimAccess.lean).
+
+The theorem `chain_probe` applies to silent continuations with a verified run in the allocated interval. It carries their postcondition to the first halt of the composite machine, preserving the previous output and measured space. The caller proves that the selected continuation retains the clock. Address loading, row enumeration and actual emission are still outstanding.

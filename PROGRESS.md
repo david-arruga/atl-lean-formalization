@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 384 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 395 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Dispatch checkpoint
+
+At [41a34b9a](https://github.com/david-arruga/atl-lean-formalization/tree/41a34b9ac498ff05096b225a7065c0ed9df20a7c), [Probe dispatch](docs/transducers.md#probe-dispatch) links the three lookup exits to silent continuations and skips the scan for rows without a request. The claim gate reads a prepared time register. A requested address must already be in slot 3.
+
+Lean 4.33.1 completed 169 clean build jobs with 13 existing linter warnings. Kernel replay matched all 167 modules including the import root. Audit.lean passed 908 distinct axiom queries and four type checks. The environment scan covered 7,651 constants from 166 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the eleven new theorems and repeated six regressions.
+
+A native diagnostic tested every binary word of lengths zero through four, every index from zero through the length plus two, times 0, 1 and 3, and both the time gate and unconditional bypass. All 1,146 runs passed. The three continuations used distinct combinations of tape updates and Boolean exits. Tests compared the allocated tape, the exit, both final heads, silence and work bounds. They checked that the input cursor stayed at zero throughout skipped scans.
 
 ## Lookup checkpoint
 
@@ -280,6 +288,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, implement dispatch from the three [InputLookup](ATL/Complexity/InputLookup.lean) exits to continuations indexed by Option Bool. The current proof links a prepared request to a first halt. A writer must instead continue with the selected row computation. Prove that the actual control selects the continuation for [probe](ATL/Complexity/ClaimAccess.lean), including a bypass to the none continuation for rows with no request. Keep the distinction between no request and an out-of-range request explicit in the tape preconditions. Preserve the clock, cursor, output prefix and work-space guarantees. Loading the request from the row counters, emitting rows and proving the complete writer bound remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, load the requested address from a preserved claim index into cleared slot 3 before [probe dispatch](ATL/Complexity/ProbeDispatch.lean). Use the two slots among 0, 1, 2 distinct from ClockRound.target k for time and address. Test time first. At time zero, the time register itself can serve as the cleared temporary slot in [PreservingAdd.copy](ATL/Complexity/PreservingAdd.lean). Prove that copying and consuming the index restores the original tape at continuation entry. Skip copying and reading on positive times. Preserve the clock, cursor, output prefix and work-space guarantees. Row enumeration, emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
