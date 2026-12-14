@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 319 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 327 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Decrement checkpoint
+
+At [fb9cf415](https://github.com/david-arruga/atl-lean-formalization/tree/fb9cf415bb8b84ec5f4c47215d6d8a035e666b54), [Decrement with borrow](docs/transducers.md#decrement-with-borrow) recodes the work symbols of the existing increment routine. The proof covers local and fixed-distance calls, other slots, and the composed increment-decrement operation. MC-007 remains partial.
+
+Lean 4.33.1 completed 161 clean build jobs with 13 existing linter warnings. Kernel replay matched all 159 modules including the import root. Audit.lean passed 815 distinct axiom queries and four type checks. The environment scan covered 7,122 constants from 158 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all 25 new public theorem names and repeated nine regressions.
+
+A separate diagnostic covered every integer at widths zero through eight and distances 0, 1, 2 and 4. All 4,088 decrement and round-trip runs matched the expected modular arithmetic, result bit, final tape, head interval, input position and silence. Another 558 runs started from blank tape with all words of lengths zero through four, multipliers 0, 1 and 2, target slots 0 and 1, and distances 1 through 3. Each reported borrow, filled the selected digits with ones and preserved the previously visited space.
 
 ## Iteration checkpoint
 
@@ -218,6 +226,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, implement fixed-width decrement with a borrow flag. Prove the exact arithmetic law, underflow at zero, unchanged width, preservation of neighbouring cells and return to the marker, including zero width. Reuse the [fixed-distance control](ATL/Complexity/RegisterAccess.lean) for remote decrement. This supports later counted loops and arithmetic on distinct registers. Input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, combine [decrement](ATL/Complexity/Decrement.lean), [branching](ATL/Complexity/RegisterBranch.lean) and [ranked iteration](ATL/Complexity/RegisterLoop.lean) to transfer a value between distinct slots. Test the source first. If zero, exit. Otherwise decrement the source, increment the destination and repeat. Prove a one-step invariant and termination using the remaining source value. For a sum that fits, prove the exact sum in the destination and zero in the source. Keep both slots to the left of the home marker and preserve all other cells, input, output and the space budget. Include width zero. Further arithmetic, input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

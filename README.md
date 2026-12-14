@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| Decrement | [Decrement with borrow](docs/transducers.md#decrement-with-borrow) · [Lean routines](ATL/Complexity/Decrement.lean) |
 | Terminating iteration | [Terminating register loops](docs/transducers.md#terminating-register-loops) · [Lean routines](ATL/Complexity/RegisterLoop.lean) |
 | Conditional operations | [Conditional register operations](docs/transducers.md#conditional-register-operations) · [Lean routines](ATL/Complexity/RegisterBranch.lean) |
 | Register access | [Fixed-distance register calls](docs/transducers.md#fixed-distance-register-calls) · [Lean routines](ATL/Complexity/RegisterAccess.lean) |

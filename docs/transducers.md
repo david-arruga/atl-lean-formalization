@@ -187,3 +187,17 @@ $$
 Each false result decreases the rank by one. The final increment returns true and writes zero. The trace in `reset_trace` therefore contains exactly 2^k − v body calls, including the final one. At width zero this takes one call. Starting at zero takes a full cycle, so this construction illustrates bounded-space iteration without claiming an efficient way to clear a register. The formula counts increment calls rather than transducer ticks.
 
 The theorem `allocated_cycle` starts with blank tape and runs the full cycle on a newly allocated slot. The first halt leaves the original bank intact within the allocation bound. This is an implementation lemma for MC-007. The full instance writer remains open.
+
+## Decrement with borrow
+
+[Decrement](../ATL/Complexity/Decrement.lean) uses the identity that complementing a k-bit integer x gives 2^k − 1 − x. Complement the digits, add one at fixed width and complement the result. If y is the final value and b is the borrow bit, then
+
+$$
+y+1=x+b\,2^k,\qquad b=1\iff x=0.
+$$
+
+At zero the result is 2^k − 1. At width zero this is zero and the flag is true. Both orders of increment and decrement restore the original digit string.
+
+The implementation changes the increment transition table. It flips a work-tape digit before interpreting a read and flips the digit written by that instruction. Markers, blanks and the read-only input are unchanged. The theorem `tick_dual` proves that one tick corresponds to one tick on the complemented tape. The complemented tape is a proof device. No extra scan or auxiliary register is allocated.
+
+The local operation returns to its marker. For a positive distance `remote_exec` uses the interval between the target and the home marker, preserves the input position and emits nothing. The theorem `other` preserves other slots. The composed call `round_trip` increments and then decrements the same slot, restoring the tape and reporting the original carry as borrow. The blank-tape theorem `allocated` covers the underflow case after allocation.
