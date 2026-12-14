@@ -42,3 +42,20 @@ $$
 $$
 
 For a single initially halted control, no work symbols and H = 0, these formulas give 27 states, 5,198 entries and 31,357 bits. The [regression cases](../Audit.lean) exercise both answers on that boundary. The automatic polynomial clock for exponent zero on the empty word instead chooses H = 1, giving 1,827 states, 25,946 entries and 320,527 bits.
+
+## Sequential emission
+
+The [stream specification](../ATL/Complexity/ClaimAccess.lean) accepts a consumer that updates its state on each bit. The theorem `stream_eq` quantifies over every consumer and initial state. The result is exactly a left fold over the original encoded word. A counting consumer needs only a running total. The list collector in `streamedWord_eq` deliberately retains the output to state word equality.
+
+1. Compute the horizon from the input length and the fixed exponent. Emit the unary headers for two players, one atom and the state count. Emit the initial index in the fixed state width.
+2. Visit state indices in increasing order. For each state, emit its truth bit followed by both menu sizes in player order.
+3. Visit the owner's choices in increasing order. Each visit emits one successor, most significant bit first. The proof of [owner_order](../ATL/Complexity/OwnerOrder.lean) projects the lexicographic profile list onto the owner's coordinate. When player 0 owns the state, the inner loop is a singleton. When player 1 owns it, the outer loop is a singleton. Neither case removes equal successor values.
+4. Append the fixed 23-bit query. The [field proof](../ATL/Encoding/Fields.lean) relates direct binary emission to the canonical index writer. The [loop proof](../ATL/Complexity/ClaimStream.lean) uses range lists only as specifications.
+
+The only row-specific dependency on the input contents is the initial-cell test. For a time-zero claim at position i, the row can use one lookup of input bit i, with blank on an out-of-range lookup. The initial head is at zero even on empty input. Other rows need no input bits after the length is known. The proof of `step_probe` replaces the whole seed by a board containing the requested value at every position and shows that this row's transition is unchanged. This replacement is local to the row.
+
+### Counter bounds and proof boundary
+
+Let R be the root menu size, D the number of triples and W the tape width. The [counter proof](../ATL/Complexity/ClaimCounters.lean) bounds the row count, owner loop limit, both menu sizes and requested positions by q+R+D+3+W. For fixed machine and exponent, this ceiling is polynomial in m+2 for input length m. A fixed multiple of floor(log₂(m+2)) bits suffices even for terminal counter values.
+
+These statements describe numeric ranges. The abstract consumer is unrestricted. A lookup can require a rescan of the read-only input. Neither Lean list operations nor arbitrary natural-number arithmetic are unit instructions of the [transducer](transducers.md). The remaining proof must implement the writer, including temporary storage and head movement, and bound every visited work cell.

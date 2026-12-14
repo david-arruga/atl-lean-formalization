@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 241 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 246 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Stream checkpoint
+
+At [74d40a79](https://github.com/david-arruga/atl-lean-formalization/tree/74d40a79ec686d02dd196e375f486093f1931593), [sequential emission](docs/claim-numbering.md#sequential-emission) is verified for both owners, all input words, all bit consumers and initial consumer states. The state and move counters have logarithmic width. At most one input position per row is needed once the horizon is known. MC-007 remains partial until the transducer implementation and space proof are complete.
+
+Lean 4.33.1 completed 149 clean jobs with 13 existing linter warnings. Audit.lean passed 664 distinct axiom queries, four type queries and the new regressions. A standalone import checked the 18 new public theorem names and repeated the cases. Replay matched 147 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 6,143 constants from 146 modules below the root. No project axioms or dependencies beyond the standard three were found.
+
+The audit checks time-zero and challenge rows, empty input, an out-of-range probe and a consumer with nonzero initial state. A separate diagnostic used two one-control machines that immediately accept or reject, exponent zero and each of the empty word, 0 and 1. Each of the six 320,527-bit streams agreed with both the original Lean encoder and a Python enumeration of the state blocks, all successors and the literal query bits.
 
 ## Transducer checkpoint
 
@@ -122,6 +130,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin a streaming specification of the [numbered game word](docs/claim-numbering.md) for MC-007. Prove that emitting the global headers, rows in index order and fixed formula payload agrees bit for bit with `encodeGame (instanceAt D k w)`. Within each row reduce joint-profile enumeration to the owner’s move index in increasing order for both owners, preserving duplicate targets and the zero-time case. Isolate the counters and input lookups needed per field. This intermediate stream specification still requires implementation on the [transducer](docs/transducers.md), totality and a logarithmic bound on visited work cells to discharge `hard_of_writer`.
+On the next manual instruction, begin implementing binary counters on the [transducer work tape](docs/transducers.md) for MC-007. Start with a delimited least-significant-bit-first counter, a return-to-origin convention and explicit carry handling. Prove increment, zero and overflow behaviour, preservation of unrelated cells, termination and a bound on the visited interval, including blank cells. Keep the finite control independent of the width. Later combine counters, read-only input scans and bit output to implement the [verified stream](docs/claim-numbering.md#sequential-emission) and discharge `hard_of_streamed_writer`. Numeric counter bounds alone do not prove that premise.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

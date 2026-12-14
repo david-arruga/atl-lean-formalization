@@ -81,6 +81,10 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [Transducer](ATL/Complexity/Transducer.lean) shares the symbol and motion types with the decision machine. Its work tape starts at position zero and extends to the right. The read-only input has two bounded endmarkers. Only a control, the two head positions and the work symbols belong to an internal configuration. [WorkSpace](ATL/Complexity/WorkSpace.lean) charges all visited positions. [ConfigurationBound](ATL/Complexity/ConfigurationBound.lean) bounds halting time by counting snapshots of the visited prefix. The writer itself has no access to the snapshot encoding, the trace of visited positions or the emitted prefix. [ClaimSpace](ATL/Complexity/ClaimSpace.lean) imports the generic model and the numbered game to state the remaining condition for hardness.
 
+### Sequential game output
+
+[OwnerOrder](ATL/Complexity/OwnerOrder.lean) projects joint profiles without losing multiplicity. [ClaimStream](ATL/Complexity/ClaimStream.lean) separates bit consumers from index loops. [ClaimAccess](ATL/Complexity/ClaimAccess.lean) reduces the input dependency of a row to at most one requested position. [ClaimCounters](ATL/Complexity/ClaimCounters.lean) bounds the numeric limits of those loops. The transducer must implement the lookups, counter operations and output without retaining the stream.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.
