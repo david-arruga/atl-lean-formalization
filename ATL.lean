@@ -109,3 +109,4 @@ import ATL.Complexity.ClaimRows
 import ATL.Complexity.ChallengeRows
 import ATL.Complexity.FixedOutput
 import ATL.Complexity.UnaryOutput
+import ATL.Complexity.StateCount

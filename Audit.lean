@@ -2783,3 +2783,20 @@ private def checkLinked (w : List Bool) : Bool := Id.run do
 #guard checkLinked [false,true]
 
 end UnaryOutputRegression
+#print axioms ATL.Complexity.StateCount.count_eq
+#print axioms ATL.Complexity.StateCount.bounds
+#print axioms ATL.Complexity.StateCount.affine_run
+#print axioms ATL.Complexity.StateCount.placement
+#print axioms ATL.Complexity.StateCount.load
+#print axioms ATL.Complexity.StateCount.first_three
+
+namespace StateCountRegression
+open ATL.Complexity ClaimGame StateCount
+
+#guard factor 0 0 0 == 12
+#guard stateCount 0 0 0 == 15
+#guard factor 1 0 2 == 1800
+#guard stateCount 1 0 2 == 5403
+#guard stateCount 2 1 1 == 14019
+
+end StateCountRegression
