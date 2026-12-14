@@ -97,3 +97,4 @@ import ATL.Complexity.Multiply
 import ATL.Complexity.ClockBase
 import ATL.Complexity.ClockPower
 import ATL.Complexity.ClockRound
+import ATL.Complexity.InputLookup

@@ -2171,3 +2171,47 @@ private def checkDeadline (w : List Bool) (c k : Nat) : Bool := Id.run do
 #guard checkDeadline [false,true] 2 1
 
 end ClockRoundRegression
+
+-- Three outcomes for indexed input reads.
+#print axioms ATL.Complexity.InputLookup.Scan.decoded
+#print axioms ATL.Complexity.InputLookup.Scan.simulation
+#print axioms ATL.Complexity.InputLookup.Scan.invoke
+#print axioms ATL.Complexity.InputLookup.Scan.back
+#print axioms ATL.Complexity.InputLookup.Scan.sample
+#print axioms ATL.Complexity.InputLookup.Scan.index
+#print axioms ATL.Complexity.InputLookup.Scan.advance_index
+#print axioms ATL.Complexity.InputLookup.lookup
+#print axioms ATL.Complexity.InputLookup.chain_lookup
+#print axioms ATL.Complexity.InputLookup.requested
+
+section LookupRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- Install a nonzero sentinel outside the selected register.
+private def checkLookup (w : List Bool) (x j : Nat) : Bool := Id.run do
+  let c := 3
+  let width := widthAt c w
+  if x >= 2^width || j == 0 || j >= 4 then return false
+  let expected := layout (offset c 0 w) (List.replicate width true) (bank c w 5)
+  let t := layout (offset c j w) ((List.range width).map x.testBit) expected
+  let m := InputLookup.machine (4-j)
+  let home := offset c 4 w
+  let mut z := { m.initial w with head := home, tape := t }
+  for _ in [:100*(x+1)*(home+1)+2*w.length] do
+    if m.halt z.control then break
+    unless offset c j w <= z.head && z.head <= home do return false
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    z := u
+  return m.halt z.control && z.input.val == 0 && z.head == home &&
+    InputLookup.decode z.control.val == w[x]? &&
+    (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+#guard checkLookup [] 0 3
+#guard checkLookup [] 7 3
+#guard checkLookup [false,true] 0 3
+#guard checkLookup [false,true] 1 3
+#guard checkLookup [true,false] 2 3
+#guard checkLookup [false,true] 5 1
+
+end LookupRegression
