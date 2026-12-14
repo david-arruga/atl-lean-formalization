@@ -1500,3 +1500,80 @@ private def checkVisit (w : List Bool) (c r : Nat) : Bool := Id.run do
 #guard checkVisit [true,false,true] 2 2
 
 end MoveRegression
+
+-- Register calls returning a result bit.
+#print axioms ATL.Complexity.RegisterAccess.Routine.inner_sim
+#print axioms ATL.Complexity.RegisterAccess.Routine.return_sim
+#print axioms ATL.Complexity.RegisterAccess.Routine.distinct
+#print axioms ATL.Complexity.RegisterAccess.wrap
+#print axioms ATL.Complexity.RegisterAccess.valid_update
+#print axioms ATL.Complexity.RegisterAccess.other_slot
+#print axioms ATL.Complexity.RegisterAccess.access
+#print axioms ATL.Complexity.RegisterAccess.remote
+#print axioms ATL.Complexity.RegisterAccess.remote_run
+#print axioms ATL.Complexity.RegisterAccess.bank_slot
+#print axioms ATL.Complexity.RegisterAccess.allocated_call
+
+section AccessRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+open ATL.Complexity.RegisterAccess
+
+private def testCall (inc : Bool) (k v d : Nat) : Bool := Id.run do
+  let R := call inc d
+  let pos : Transducer.Position [true,false] := 2
+  let start := 3
+  let home := start+d*(k+2)
+  let mut t : Tape := fun _ => .input true
+  for a in [:d+1] do
+    let x := if a == 0 then v else a+1
+    t := layout (start+a*(k+2)) ((List.range k).map x.testBit) t
+  let mut y := cell pos R.runOn.start home t
+  for _ in [:2*(d+1)*(k+3)+2] do
+    if R.runOn.halt y.control then break
+    let (z,b) := R.runOn.tick y
+    unless z.head >= start && z.head <= max home (start+k+1) &&
+        z.input == pos && b.isNone do return false
+    y := z
+  let result := if inc then v+1 else v
+  let f := if inc then v+1 == 2^k else v == 0
+  return R.runOn.halt y.control && y.head == home && R.readFlag y.control == f &&
+    (List.range (home+k+3)).all fun x =>
+      if start < x && x <= start+k then y.tape x == .input (result.testBit (x-start-1))
+      else y.tape x == t x
+
+#guard testCall true 0 0 1
+#guard testCall false 0 0 3
+#guard testCall true 4 15 1
+#guard testCall true 4 7 3
+#guard testCall false 3 2 2
+#guard testCall false 3 0 1
+
+private def checkAllocated (w : List Bool) (inc : Bool) (c j d : Nat) : Bool := Id.run do
+  let last := j+d+1
+  let R := call inc (d+1)
+  let m := (build c last).chain R.runOn
+  let k := c*((if w.isEmpty then 0 else w.length.log2+1)+1)
+  let p := offset c j w
+  let limit := offset c (last+1) w
+  let mut y := m.initial w
+  let mut high := 0
+  let mut old := 0
+  for _ in [:30*w.length+10*limit*limit] do
+    if m.halt y.control then break
+    if y.control.val >= states c last && old == 0 then old := high+1
+    let (z,b) := m.tick y
+    if b.isSome then return false
+    high := max high z.head
+    y := z
+  let expected := !inc || k == 0
+  return m.halt y.control && y.control == Transducer.rightLabel (states c last) (R.exit expected) &&
+    y.head == offset c last w && y.input.val == w.length+1 && high+1 == old && old <= limit &&
+    (List.range (limit+1)).all fun x =>
+      if inc && k > 0 && x == p+1 then y.tape x == .input true
+      else y.tape x == bank c w (last+1) x
+
+#guard checkAllocated [] true 0 0 0
+#guard checkAllocated [true,false] true 2 1 1
+#guard checkAllocated [false] false 1 0 2
+
+end AccessRegression
