@@ -1252,3 +1252,36 @@ private def checkLength (w bs : List Bool) (k cells : Nat) : Bool :=
 #guard checkLength [true,true,false,true] [false,false,true] 39 4
 
 end LengthRegression
+
+-- Continuation after length computation.
+#print axioms ATL.Complexity.ClaimGame.Stream.measured_capacity
+#print axioms ATL.Complexity.Transducer.chain_left
+#print axioms ATL.Complexity.Transducer.chain_right
+#print axioms ATL.Complexity.Transducer.Simulates.prefix
+#print axioms ATL.Complexity.LengthNavigation.legs
+#print axioms ATL.Complexity.LengthNavigation.handoff
+#print axioms ATL.Complexity.LengthNavigation.unused
+#print axioms ATL.Complexity.LengthNavigation.round_trip
+#print axioms ATL.Complexity.LengthNavigation.navigation_logspace
+
+section NavigationRegression
+open ATL.Complexity ATL.Complexity.LengthNavigation
+
+private def checkTrip (w : List Bool) (k d : Nat) : Bool :=
+  let s := k+d+2
+  let t := s+d+3
+  let y := machine.run w s
+  let z := machine.run w t
+  y.head == d+2 && y.control == 14 && y.tape (d+2) == .blank &&
+    z.head == 0 && z.control == 16 && machine.halt z.control &&
+    !(machine.halt (machine.run w (t-1)).control) && machine.output w t == [] &&
+    machine.space w t == d+3 && y.input.val == w.length+1 && z.input == y.input &&
+    (List.range (d+3)).all (fun j => z.tape j == y.tape j)
+
+#guard checkTrip [] 2 0
+#guard checkTrip [true] 9 1
+#guard checkTrip [true,false] 20 2
+#guard checkTrip [false,true,true] 24 2
+#guard checkTrip [true,false,false,true] 39 3
+
+end NavigationRegression

@@ -1,4 +1,5 @@
 import ATL.Complexity.ClaimAccess
+import ATL.Complexity.LengthRegister
 
 /-! Uniform bounds for the numeric loop limits in the claim-game stream.
 The transducer implementation must still account for all temporary storage. -/
@@ -94,5 +95,30 @@ theorem counter_bits (n a k : Nat) :
         (Nat.mul_le_mul_left _ (by omega))
     _ ≤ (2^(2*(m+2).log2))^(d+1) := Nat.pow_le_pow_left bound _
     _ = _ := by rw [← Nat.pow_mul]; congr 1; ac_rfl
+
+/-- One padding digit also handles the zero-width encoding of length zero.
+The multiplier depends only on the source machine sizes and exponent. -/
+theorem measured_capacity (n a k : Nat) :
+    ∃ c : Nat, ∀ m, let d := (LengthRegister.bits m).length
+      ceiling n a (deadline k m) < 2^(c * (d+1)) ∧
+      c * (d+1) ≤ (3*c) * (m+2).log2 := by
+  obtain ⟨c,h⟩ := counter_bits n a k
+  refine ⟨c,fun m => ?_⟩
+  let d := (LengthRegister.bits m).length
+  have fit : m < 2^d := by
+    simpa [LengthRegister.bits_value] using BinaryCounter.fits (LengthRegister.bits m)
+  have lower : (m+2).log2 < d+2 := by
+    apply (Nat.log2_lt (by omega : m+2 ≠ 0)).mpr
+    rw [Nat.pow_succ,Nat.pow_succ]
+    omega
+  have pos : 1 ≤ (m+2).log2 := Nat.le_of_not_gt fun h => by
+    have := (Nat.log2_lt (by omega : m+2 ≠ 0)).mp h
+    omega
+  have upper : d ≤ (m+2).log2 + 1 := LengthRegister.width_bound m
+  constructor
+  · exact Nat.lt_of_lt_of_le (h m) (Nat.pow_le_pow_right (by decide)
+      (Nat.mul_le_mul_left c (show (m+2).log2 ≤ d+1 by omega)))
+  · rw [Nat.mul_comm 3 c,Nat.mul_assoc]
+    exact Nat.mul_le_mul_left c (show d+1 ≤ 3*(m+2).log2 by omega)
 
 end ATL.Complexity.ClaimGame.Stream
