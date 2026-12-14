@@ -71,6 +71,6 @@ Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease
 
 ## Machine interfaces
 
-Use the [verified formula words](docs/binary-formulas.md) for both directions of each SAT classification. The [pointed game format](docs/implementation-contracts.md#a-reproducible-encoding-proposal) remains a proposal. The [working choice](docs/machine-choice.md) shares a single tape simulation and cell lemma between the two reductions. The two writers have different resource constraints.
+Use the [verified formula words](docs/binary-formulas.md) for both directions of each SAT classification. The [pointed game format](docs/implementation-contracts.md#a-reproducible-encoding-proposal) is [verified in Lean](docs/binary-games.md). The [working choice](docs/machine-choice.md) shares a single tape simulation and cell lemma between the two reductions. The two writers have different resource constraints.
 
 The [theorem-level comparison](docs/machine-reductions.md) identifies a candidate shared circuit source. For MC-013 the address width must be logarithmic and the table must be streamed within logarithmic work space. For SAT-031 a verified polynomial-time compiler for the compact description would still need a separate formula writer. This alternative keeps the deterministic lower-bound route distinct from CKS81. Neither route changes the semantic core.

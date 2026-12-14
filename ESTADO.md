@@ -2,14 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused between proof blocks.** The binary formula block is complete. The next block is the binary representation of an explicit game, initial state and formula. This update records continuity only. Wait for the next manual instruction to begin that block.
+**Status: paused after explicit game encoding.** The binary model-checking language is verified. Next on request: the common machine interface. No machine complexity classification has been closed.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources | [e26aba0a](https://github.com/david-arruga/atl-lean-formalization/tree/e26aba0ad00642ff5d4d63a3de9eaf3ceea61543) · Lean 4.33.1 |
-| Published baseline before this handoff | [main at e57df2ce](https://github.com/david-arruga/atl-lean-formalization/tree/e57df2ce3a3d7d73baa548e0eff3aa07060d7240) · [documentation changes only](https://github.com/david-arruga/atl-lean-formalization/compare/e26aba0ad00642ff5d4d63a3de9eaf3ceea61543...e57df2ce3a3d7d73baa548e0eff3aa07060d7240) |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/SCOPE.md) · [Proof order](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/ROADMAP.md) |
-| Evidence at this checkpoint | [Catalogue](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/THEOREM_CATALOGUE.md) · [Verification record](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/PROGRESS.md#binary-formula-checkpoint) |
+| Last checked Lean sources and baseline before the documentation update | [58661e9f](https://github.com/david-arruga/atl-lean-formalization/tree/58661e9fc510fbe14da79230c7a8591bc020e7ce) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/58661e9fc510fbe14da79230c7a8591bc020e7ce/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/58661e9fc510fbe14da79230c7a8591bc020e7ce/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#pointed-game-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -23,24 +22,20 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), three Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), four Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
 3. [Binary formulas](docs/binary-formulas.md) · [e26aba0a](https://github.com/david-arruga/atl-lean-formalization/commit/e26aba0a). Canonical parsing with arbitrary suffix, exact standalone consumption, size and support transformations. [Four SAT languages and fixed validity](ATL/Encoding/FormulaLanguages.lean) reject malformed input. Raw complementation would accept parse failures. [Total transfers](ATL/Encoding/Validity.lean) have output length bounds. Their machine time remains open.
+4. [Explicit games](docs/binary-games.md) · [58661e9f](https://github.com/david-arruga/atl-lean-formalization/commit/58661e9fc510fbe14da79230c7a8591bc020e7ce). The model-checking language now accepts exactly the canonical words whose formula holds at the root. The proofs include arbitrary decidable finite inputs, table order, exact size and rejection of malformed words. The existing profile enumeration is now public.
 
-The 13 December record reports 124 build jobs, 13 existing linter warnings, 489 axiom queries, four type queries, replay of 122 modules and inspection of 4,812 constants. No project axioms were found. Dependencies were confined to `propext`, `Classical.choice` and `Quot.sound`. The 14 December review checked sources and records without rerunning Lean.
+The 14 December verification completed 127 clean jobs, 514 axiom queries and 125 module replays. The scan covered 5,020 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. All 6,144 independent finite comparisons agreed. See the [verification record](PROGRESS.md#pointed-game-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 16 partial and 27 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 9 partial and 2 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · explicit pointed game words
+### Next block on request · machine semantics
 
-Follow the [encoding proposal](docs/implementation-contracts.md#a-reproducible-encoding-proposal). It is a repository convention. The game clause is pending. The intended result for every bit string is acceptance exactly when it canonically encodes a game, an initial state and a formula true there.
-
-1. **Start with the row invariant.** Relate one successor index per joint profile to the order in [FinitePredecessor](ATL/Model/FinitePredecessor.lean). The helper `profiles` is private. Establish coverage, uniqueness and order, with the last player varying fastest. For menus of sizes 2 and 3, check the sequence (0,0), (0,1), (0,2), (1,0), (1,1), (1,2). Preserve repeated successor values.
-2. **Use concrete data.** Positive unary headers k, p, q count players, atoms and states. Read an initial index below q. Each state in order carries p truth bits, k positive menu counts and the successor table. Interpret Boolean labels as propositions in [FiniteCGS k q p](ATL/Model/FiniteCGS.lean). Note the different parameter order. Reuse [field readers](ATL/Encoding/Fields.lean) and [readTree k p](ATL/Encoding/Formula.lean) with the shared signature. A second formula header would change the format.
-3. **Bound work before enumeration.** Check products of menu sizes against remaining bits before allocating or visiting the table. Reject impossible products early, zero counts, out-of-range indices, truncation and trailing data. Test a tiny malformed word claiming an enormous table.
-4. **Prove both directions.** Decoding an encoding recovers the concrete data. Every successful standalone parse re-encodes to exactly the input. Connect the Boolean decision through [FiniteCGS.check_correct](ATL/Model/FiniteCheck.lean) to satisfaction at the designated state. Test an independently written bit string and malformed variants. Keep the proof of running time separate.
+Begin the [common machine interface](docs/machine-choice.md#common-machine-interface) on the next manual instruction. Start with a deterministic one-tape machine independent of ATL, binary input including the empty word, a separate blank and absorbing accept and reject controls. Define time to first halt. Prove persistence and exclusivity of the answers and test time zero. Define total time-bounded decision before using it for MC-006 or SAT-009. The log-space writer and indexed evaluator have separate cost models.
 
 ### What remains after encoding
 

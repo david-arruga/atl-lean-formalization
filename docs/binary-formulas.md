@@ -2,7 +2,7 @@
 
 [Scope](../SCOPE.md) · [Player support](player-support.md) · [Encoding contract](implementation-contracts.md#a-reproducible-encoding-proposal) · [Proof roadmap](../ROADMAP.md)
 
-The project uses the following binary representation for its decision languages. This is a repository convention. The mathematical semantics and the classical six-constructor syntax remain unchanged. The proofs below cover arbitrary finite bit strings. The pointed game format and the running time of the readers and writers are separate obligations.
+The project uses the following binary representation for its decision languages. This is a repository convention. The mathematical semantics and the classical six-constructor syntax remain unchanged. The proofs below cover arbitrary finite bit strings. The [pointed game format](binary-games.md) shares this tree encoding. Reader and writer running times remain open.
 
 ## Layout
 

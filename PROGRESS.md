@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-13 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+14 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 16 | 27 | 118 |
 
-The catalogue links to 223 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 225 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Pointed game checkpoint
+
+At [58661e9f](https://github.com/david-arruga/atl-lean-formalization/tree/58661e9fc510fbe14da79230c7a8591bc020e7ce), [explicit games](docs/binary-games.md) have exact prefix and standalone decoding, a preflight capacity test, profile coverage and order, exact size and semantic model checking on all words. The public predecessor enumeration and its membership proof retain their original definitions. MC-006 and MC-008 remain partial.
+
+Lean 4.33.1 completed 127 clean build jobs with 13 pre-existing linter warnings. Audit.lean passed 514 distinct axiom queries, four type queries and the regression cases. A separate public import checked the 25 new encoding theorems queried there. Kernel replay covered all 125 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three additional imports below covered 5,020 constants in 124 modules below the root. No project axioms or dependencies beyond `propext`, `Quot.sound` and `Classical.choice` were found.
+
+An independent finite diagnostic generated the 256 deterministic tables on two states with two binary choices per state. It wrote inputs directly, with p true only at state 1. For each of four coalitions and both roots, let T be the singleton target and P its one-step coalition predecessor. Compare X p with P, G p with the intersection of T and P, and (¬p) U p with their union. These simplifications use the two-state setting. All 6,144 words parsed and agreed. This diagnostic supplements the universal Lean theorems.
 
 ## Binary formula checkpoint
 
@@ -68,6 +76,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, start [explicit pointed game words](docs/implementation-contracts.md#a-reproducible-encoding-proposal). Relate row order to the existing joint profile enumeration and validate products against the remaining input. Establish canonical round trips for data with Boolean labels, then connect the decoded game and formula to finite model checking. Keep parsing costs, indexed operations and word-machine costs separate. See the [dependency map](ROADMAP.md#dependency-map).
+Begin the [common machine interface](docs/machine-choice.md#common-machine-interface) on the next manual instruction. Start with a deterministic one-tape machine independent of ATL, binary input including the empty word, a separate blank and absorbing accept and reject controls. Define time to first halt. Prove persistence and exclusivity of the answers and test time zero. Define total time-bounded decision before using it for MC-006 or SAT-009. The log-space writer and indexed evaluator have separate cost models.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

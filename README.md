@@ -92,7 +92,7 @@ open ATL.Encoding
   -- (8, true, false, false, true)
 ```
 
-[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. Their running times and the format for explicit game tables remain open.
+[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. [Explicit pointed games](docs/binary-games.md) now have a verified encoding, exact size and model-checking decision. Machine running times remain open.
 
 ## Foundations and derived operators
 
