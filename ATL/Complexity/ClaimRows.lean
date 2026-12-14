@@ -44,7 +44,7 @@ def indices (n a H : Nat) : List (StateId n a H) :=
   (List.finRange (count H)).flatMap fun q =>
     (List.finRange (cellCount n a)).map (index q)
 
-private theorem consecutive_map {m : Nat} (s : Nat) :
+theorem consecutive_map {m : Nat} (s : Nat) :
     (List.finRange m).map (fun x => s + x.val) = List.range' s m := by
   induction m with
   | zero => rfl
@@ -54,15 +54,15 @@ private theorem consecutive_map {m : Nat} (s : Nat) :
     rw [ih]
     exact List.range'_append_1 (n := 1)
 
-private theorem blocks (m C : Nat) :
-    (List.finRange m).flatMap (fun q => List.range' (3+C*q.val) C) =
-      List.range' 3 (m*C) := by
+theorem blocks (start m C : Nat) :
+    (List.finRange m).flatMap (fun q => List.range' (start+C*q.val) C) =
+      List.range' start (m*C) := by
   induction m with
   | zero => simp
   | succ m ih =>
     rw [List.finRange_succ_last,List.flatMap_append,List.flatMap_map]
-    change (List.finRange m).flatMap (fun q => List.range' (3+C*q.val) C) ++
-      (List.range' (3+C*m) C ++ []) = _
+    change (List.finRange m).flatMap (fun q => List.range' (start+C*q.val) C) ++
+      (List.range' (start+C*m) C ++ []) = _
     rw [ih,List.append_nil,Nat.succ_mul,Nat.mul_comm C m,List.range'_append_1]
 
 theorem interval (n a H : Nat) :
@@ -70,19 +70,32 @@ theorem interval (n a H : Nat) :
   unfold indices
   rw [List.map_flatMap,block_size]
   simp only [List.map_map,Function.comp_def,number,consecutive_map]
-  exact blocks _ _
+  exact blocks _ _ _
 
 theorem length (n a H : Nat) : (indices n a H).length = claims n a H := by
   simpa using congrArg List.length (interval n a H)
 
-theorem no_duplicates (n a H : Nat) : (indices n a H).Nodup := by
-  have h : ((indices n a H).map Fin.val).Nodup := by rw [interval]; exact List.nodup_range'
-  generalize indices n a H = xs at *
+theorem nodup_ids {m : Nat} {xs : List (Fin m)} (h : (xs.map Fin.val).Nodup) :
+    xs.Nodup := by
   induction xs with
   | nil => simp
   | cons y ys ih =>
     rw [List.map_cons,List.nodup_cons] at h
     exact List.nodup_cons.mpr ⟨fun hy => h.1 (List.mem_map_of_mem hy),ih h.2⟩
+
+theorem same_ids {m : Nat} {xs ys : List (Fin m)} (eq : xs.map Fin.val = ys.map Fin.val) :
+    xs = ys := by
+  apply List.ext_getElem
+  · simpa using congrArg List.length eq
+  · intro l hl hr
+    apply Fin.ext
+    have e := congrArg (fun xs => xs[l]?) eq
+    simpa only [List.getElem?_map,List.getElem?_eq_getElem hl,List.getElem?_eq_getElem hr,Option.map_some,Option.some.injEq] using e
+
+theorem no_duplicates (n a H : Nat) : (indices n a H).Nodup := by
+  apply nodup_ids
+  rw [interval]
+  exact List.nodup_range'
 
 theorem ordered (n a H : Nat) :
     indices n a H = (List.finRange (claims n a H)).map globalId := by
@@ -90,12 +103,7 @@ theorem ordered (n a H : Nat) :
       ((List.finRange (claims n a H)).map globalId).map Fin.val := by
     rw [interval,List.map_map]
     exact (consecutive_map 3).symm
-  apply List.ext_getElem
-  · simp [length]
-  · intro l hl hr
-    apply Fin.ext
-    have e := congrArg (fun xs => xs[l]?) eq
-    simpa only [List.getElem?_map,List.getElem?_eq_getElem hl,List.getElem?_eq_getElem hr,Option.map_some,Option.some.injEq] using e
+  exact same_ids eq
 
 /-- Pair and cell coordinates, with inverse laws supplied by Numbering. -/
 def numbering (n a H : Nat) :

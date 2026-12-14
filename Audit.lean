@@ -2615,3 +2615,64 @@ private def checkBits (h : Nat) (w : List Bool) : Bool :=
 #guard checkBits 1 [false,true]
 
 end ClaimRowsRegression
+
+-- Ordered challenge rows and the complete abstract row traversal.
+#print axioms ATL.Complexity.ClaimRows.consecutive_map
+#print axioms ATL.Complexity.ClaimRows.blocks
+#print axioms ATL.Complexity.ClaimRows.nodup_ids
+#print axioms ATL.Complexity.ClaimRows.same_ids
+#print axioms ATL.Complexity.ChallengeRows.challenge_number
+#print axioms ATL.Complexity.ChallengeRows.decoded
+#print axioms ATL.Complexity.ChallengeRows.number
+#print axioms ATL.Complexity.ChallengeRows.block_size
+#print axioms ATL.Complexity.ChallengeRows.interval
+#print axioms ATL.Complexity.ChallengeRows.length
+#print axioms ATL.Complexity.ChallengeRows.no_duplicates
+#print axioms ATL.Complexity.ChallengeRows.ordered
+#print axioms ATL.Complexity.ChallengeRows.encode
+#print axioms ATL.Complexity.ChallengeRows.decode
+#print axioms ATL.Complexity.ChallengeRows.nested_visit
+#print axioms ATL.Complexity.ChallengeRows.ends_at_state_count
+#print axioms ATL.Complexity.ChallengeRows.empty
+#print axioms ATL.Complexity.ChallengeRows.endpoints
+#print axioms ATL.Complexity.ChallengeRows.challenge_iff
+#print axioms ATL.Complexity.ChallengeRows.no_request
+#print axioms ATL.Complexity.ChallengeRows.premise_order
+#print axioms ATL.Complexity.ChallengeRows.emitRow_eq
+#print axioms ATL.Complexity.ChallengeRows.writeBlock_eq
+#print axioms ATL.Complexity.ChallengeRows.writeBlock_zero
+#print axioms ATL.Complexity.ChallengeRows.all_indices
+#print axioms ATL.Complexity.ChallengeRows.writeRows_eq
+
+namespace ChallengeRowsRegression
+open ATL.Complexity ATL.Complexity.ClaimGame ATL.Complexity.ClaimGame.Stream
+
+private def checkOrder (n a h : Nat) : Bool :=
+  let ids := List.finRange (stateCount n a h)
+  let challengesOnly := ids.filter fun i =>
+    match (states n a h).decode i with
+    | .challenge .. => true
+    | _ => false
+  let c := ChallengeRows.indices n a h
+  c == challengesOnly &&
+    ChallengeRows.initial n a h ++ ClaimRows.indices n a h ++ c == ids &&
+    c.all fun i => (request ((states n a h).decode i)).isNone
+
+#guard checkOrder 0 0 0
+#guard checkOrder 1 0 1
+#guard checkOrder 0 1 2
+#guard (ChallengeRows.indices 1 0 1).map Fin.val == List.range' 99 1728
+
+private def source : Machine 1 0 :=
+  ⟨0,fun _ => some true,fun _ s => ⟨0,s,.stay⟩⟩
+
+private def checkBits (h : Nat) (w : List Bool) : Bool :=
+  let emit := fun (acc : Array Bool) (b : Bool) => acc.push b
+  let direct := visit (stateCount 1 0 h) (row emit source (source.circle h w)) #[true]
+  ChallengeRows.writeRows source emit h w #[true] == direct
+
+#guard ChallengeRows.writeBlock 1 0 0 (fun k _ => k+1) 7 == 7
+#guard checkBits 0 []
+#guard checkBits 1 [false,true]
+
+end ChallengeRowsRegression

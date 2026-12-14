@@ -106,3 +106,4 @@ import ATL.Complexity.TimeBoundary
 import ATL.Complexity.AddressBoundary
 import ATL.Complexity.PairTraversal
 import ATL.Complexity.ClaimRows
+import ATL.Complexity.ChallengeRows
