@@ -87,6 +87,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [BinaryCounter](ATL/Complexity/BinaryCounter.lean) implements increment and zero test on an existing register. The relation `Transducer.Silent` composes bounded segments within one machine. [CounterControl](ATL/Complexity/CounterControl.lean) transfers live steps into a shared control, redirects exits and relates bounded segments to the space and output of a reachable run.
 
+[LengthRegister](ATL/Complexity/LengthRegister.lean) uses that control to compute the input length on a blank tape. Its prefix invariant tracks the input cursor, binary value, work head, output and space. The resulting halt still needs to be connected to the rest of the writer.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

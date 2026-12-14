@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 259 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 265 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Length checkpoint
+
+At [e2d137ef](https://github.com/david-arruga/atl-lean-formalization/tree/e2d137efb8317775adac09f8b9e0d983f06bd7d1), [Input length](docs/transducers.md#input-length-from-blank-tape) is computed from a blank work tape. The bound includes marker installation, carry propagation and extension of the register. MC-007 remains partial because this machine stops before the remaining registers and output are built.
+
+Lean 4.33.1 completed 152 clean build jobs with 13 existing linter warnings. Kernel replay matched all 150 modules including the import root. Audit.lean passed 700 distinct axiom queries and four type checks. The environment scan covered 6,408 constants from 149 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all 13 new public theorems and repeated five examples covering lengths zero through four.
+
+A separate diagnostic ran all binary words of lengths zero through nine and one alternating word per length from 10 through 257, totalling 1,271 runs. It compared the final tape with the bits of the integer length, checked both heads, silence and halt, and counted visited cells and ticks. The expected tick count starts at two for setup and halt. At increment j starting from one, add 4+2r ticks for r trailing zero bits of j and another 3+2r if j is a power of two. This timing check is experimental.
 
 ## Control checkpoint
 
@@ -146,6 +154,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin initializing a length register from the blank work tape. Use the fixed control to write the marker, scan the marked input and increment once per bit. On carry, extend the wrapped register by a high one and retain a blank delimiter. Prove the extension step and its visited interval, including width zero. Then prove by a scan invariant that the register represents the number of bits consumed, with logarithmic width, no output and a return to the marker. Charge the full run including initialization. Further registers, navigation and output for the [verified stream](docs/claim-numbering.md#sequential-emission) are still needed for `hard_of_streamed_writer`.
+On the next manual instruction, make the length computation usable as a prefix of a larger machine. Redirect its halt to a continuation, transfer the run from the blank tape with output and space bounds, and prove a bounded traversal from the marker to the first free cell beyond the delimiter and back. Keep the length digits and input position intact. Then use the measured width plus padding to allocate scratch registers for the [stream bounds](docs/claim-numbering.md#counter-bounds-and-proof-boundary), including the empty input. Arithmetic, input lookups and output for the full [stream](docs/claim-numbering.md#sequential-emission) remain necessary for `hard_of_streamed_writer`.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

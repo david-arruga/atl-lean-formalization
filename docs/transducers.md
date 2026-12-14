@@ -60,3 +60,19 @@ S(u) \le \max\{S(s), p+w+2\}.
 $$
 
 Both operations use the same interval. The bound retains earlier visits even when they lie beyond that interval. The entry assumption leaves allocation and its cost to the surrounding program.
+
+## Input length from blank tape
+
+[LengthRegister](../ATL/Complexity/LengthRegister.lean) uses a fixed 13-state transducer. Cell zero holds the marker. The register starts with no digits, representing zero. The machine advances past the left input marker and increments once for each bit regardless of its value.
+
+On overflow the old digits have wrapped to zero. State 10 crosses them, writes a high one in the old blank delimiter and moves left. State 11 returns to the marker. The unused suffix supplies a new blank delimiter. The proof of `extend_body` records the required blank cell explicitly. This also covers the first increment, when the old register has width zero.
+
+After k bits, `prefix_run` reaches state 9 with the next input symbol under the input head, the work head at zero and empty output. The digits represent k by `bits_value`. Their width never decreases, so the bound for the current prefix also covers all earlier visits. The right input marker leads to the first halt in state 12.
+
+For input length m and final width d, `result` and `length_logspace` give
+
+$$
+S \le d+2 \le \lfloor\log_2(m+2)\rfloor+3 \le 4\lfloor\log_2(m+2)\rfloor.
+$$
+
+This includes setup and the final configuration. The empty input visits only cell zero. The result is stored on the work tape. The complete writer still needs to continue from this configuration and emit the game instance.

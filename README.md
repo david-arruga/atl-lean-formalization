@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| Length computation | [Input length](docs/transducers.md#input-length-from-blank-tape) · [Lean machine and bound](ATL/Complexity/LengthRegister.lean) |
 | Register composition | [Register control](docs/transducers.md#register-control) · [Lean control simulation](ATL/Complexity/CounterControl.lean) |
 | Binary registers | [Work-tape counters](docs/transducers.md#binary-registers) · [Lean routines](ATL/Complexity/BinaryCounter.lean) |
 | Sequential game output | [Emission order and proof boundary](docs/claim-numbering.md#sequential-emission) · [Single-symbol access](ATL/Complexity/ClaimAccess.lean) · [Counter widths](ATL/Complexity/ClaimCounters.lean) |
