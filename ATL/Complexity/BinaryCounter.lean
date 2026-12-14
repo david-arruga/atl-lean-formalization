@@ -135,7 +135,7 @@ theorem frame (p : Nat) (bs : List Bool) (t : Tape) (i : Nat)
   rw [outside _ _ _ _ (by omega)]
   simp [put,show i ≠ p by omega]
 
-private theorem overwrite (j : Nat) (bs : List Bool) (t : Tape) (i : Nat)
+theorem overwrite (j : Nat) (bs : List Bool) (t : Tape) (i : Nat)
     (s r : Symbol 1) (h : i < j) :
     put (body j bs (put t i s)) i r = body j bs (put t i r) := by
   funext k
@@ -180,7 +180,7 @@ variable {w : List Bool} (i : Position w)
 
 def cfg (q : Fin 6) (j : Nat) (t : Tape) : Internal 6 1 w := ⟨q,i,j,t⟩
 
-private theorem same (t : Tape) (j : Nat) (s : Symbol 1) (e : t j = s) :
+theorem same (t : Tape) (j : Nat) (s : Symbol 1) (e : t j = s) :
     put t j s = t := by
   funext k
   by_cases h : k = j <;> simp [put,h,e]
@@ -258,7 +258,7 @@ theorem wrap (bs : List Bool) (h : flag true bs = true) :
   rw [h, Bool.toNat_true, Nat.one_mul, (overflow_iff bs).mp h] at e
   omega
 
-private theorem marker (p : Nat) (bs : List Bool) (t : Tape) :
+theorem marker (p : Nat) (bs : List Bool) (t : Tape) :
     layout p bs t p = .work 0 := by
   unfold layout
   rw [outside _ _ _ _ (.inl (Nat.lt_succ_self _))]

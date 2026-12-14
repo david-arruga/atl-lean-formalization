@@ -2111,3 +2111,63 @@ private def checkPower (w : List Bool) (c k : Nat) : Bool := Id.run do
 #guard checkPower [true] 2 2
 
 end ClockPowerRegression
+
+-- Exact game deadline from the polynomial budget.
+#print axioms ATL.Complexity.BinaryCounter.same
+#print axioms ATL.Complexity.BinaryCounter.marker
+#print axioms ATL.Complexity.BinaryCounter.overwrite
+#print axioms ATL.Complexity.ClockRound.seen_iff
+#print axioms ATL.Complexity.ClockRound.fill_zero
+#print axioms ATL.Complexity.ClockRound.fill_positive
+#print axioms ATL.Complexity.ClockRound.segment
+#print axioms ATL.Complexity.ClockRound.valid_round
+#print axioms ATL.Complexity.ClockRound.access
+#print axioms ATL.Complexity.ClockRound.remote
+#print axioms ATL.Complexity.ClockRound.subtract
+#print axioms ATL.Complexity.ClockRound.normalize_run
+#print axioms ATL.Complexity.ClockRound.convert
+#print axioms ATL.Complexity.ClockRound.stream_deadline
+
+section ClockRoundRegression
+open ATL.Complexity ATL.Complexity.Adjacent
+
+-- Compare all allocated cells against the least all-ones bound.
+private def checkDeadline (w : List Bool) (c k : Nat) : Bool := Id.run do
+  let m := ClockRound.machine c k
+  let lim := offset c 5 w
+  let width := widthAt c w
+  let base := w.length+2
+  let d := max 1 (max w.length (base^k))
+  let mut h := 1
+  for _ in [:width] do
+    if h < d then h := 2*h+1
+  if h < d then return false
+  let left := if k == 0 then h else base
+  let right := if k == 0 then 1 else h
+  let p := offset c 0 w
+  let q := offset c (1+k%2) w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut old := 0
+  for _ in [:200000] do
+    if m.halt z.control then break
+    if z.control.val >= states c 4 then
+      if old == 0 then old := high+1
+      unless p <= z.head && z.head <= offset c 4 w do return false
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.head == offset c 4 w && z.input.val == 0 &&
+    high+1 == old && old <= lim && (List.range (lim+1)).all fun x =>
+      if p < x && x <= p+width then z.tape x == .input (left.testBit (x-p-1))
+      else if q < x && x <= q+width then z.tape x == .input (right.testBit (x-q-1))
+      else z.tape x == bank c w 5 x
+
+#guard checkDeadline [] 2 0
+#guard checkDeadline [] 2 1
+#guard checkDeadline [] 3 2
+#guard checkDeadline [true,false] 2 0
+#guard checkDeadline [false,true] 2 1
+
+end ClockRoundRegression
