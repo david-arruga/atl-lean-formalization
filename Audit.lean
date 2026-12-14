@@ -2567,3 +2567,51 @@ private def checkPairs (h : Nat) : Bool :=
 #guard checkPairs 31
 
 end PairTraversalRegression
+
+-- Claim rows in increasing global state order.
+#print axioms ATL.Complexity.ClaimRows.decoded
+#print axioms ATL.Complexity.ClaimRows.number
+#print axioms ATL.Complexity.ClaimRows.block_size
+#print axioms ATL.Complexity.ClaimRows.positive
+#print axioms ATL.Complexity.ClaimRows.interval
+#print axioms ATL.Complexity.ClaimRows.length
+#print axioms ATL.Complexity.ClaimRows.no_duplicates
+#print axioms ATL.Complexity.ClaimRows.ordered
+#print axioms ATL.Complexity.ClaimRows.encode
+#print axioms ATL.Complexity.ClaimRows.decode
+#print axioms ATL.Complexity.ClaimRows.endpoints
+#print axioms ATL.Complexity.ClaimRows.claim_iff
+#print axioms ATL.Complexity.ClaimRows.nested_visit
+#print axioms ATL.Complexity.ClaimRows.probe_eq
+#print axioms ATL.Complexity.ClaimRows.writeBlock_eq
+#print axioms ATL.Complexity.ClaimRows.dispatch
+
+namespace ClaimRowsRegression
+open ATL.Complexity ATL.Complexity.ClaimGame ATL.Complexity.ClaimGame.Stream
+
+-- Filter the full decoder independently of the nested enumeration.
+private def checkOrder (n a h : Nat) : Bool :=
+  let ids := (List.finRange (stateCount n a h)).filter fun i =>
+    match (states n a h).decode i with
+    | .claim .. => true
+    | _ => false
+  ClaimRows.indices n a h == ids
+
+#guard checkOrder 0 0 0
+#guard checkOrder 1 0 1
+#guard checkOrder 2 1 0
+#guard (ClaimRows.indices 1 0 1).map Fin.val == List.range' 3 96
+
+private def source : Machine 1 0 :=
+  ⟨0,fun _ => some true,fun _ s => ⟨0,s,.stay⟩⟩
+
+private def checkBits (h : Nat) (w : List Bool) : Bool :=
+  let emit := fun (acc : Array Bool) (b : Bool) => acc.push b
+  let direct := visit (claims 1 0 h) (fun acc p =>
+    row emit source (source.circle h w) acc (ClaimRows.globalId p)) #[]
+  ClaimRows.writeBlock source emit h w #[] == direct
+
+#guard checkBits 0 []
+#guard checkBits 1 [false,true]
+
+end ClaimRowsRegression
