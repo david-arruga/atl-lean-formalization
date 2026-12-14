@@ -1,10 +1,64 @@
 # ATL Lean Formalization · Project checkpoint
 
-**Updated 13 December 2026.** English is the official project language. Write new documentation and Lean docstrings in English. Translate the existing Spanish material incrementally, preserving mathematical qualifications, citations, declaration names, and working links.
+## Start here · 14 December 2026
 
-**Current mathematical coverage.** The [English coverage index](docs/coverage.md) records the source, hypotheses and Lean declarations for the main results. See its decision-problems table for open obligations.
+**Status: paused between proof blocks.** The binary formula block is complete. The next block is the binary representation of an explicit game, initial state and formula. This update records continuity only. Wait for the next manual instruction to begin that block.
 
-**Current checkpoint.** [Binary formulas](docs/binary-formulas.md) covers exact parsing, four SAT signatures, validity, support enumeration and size bounds. See the [verification record](PROGRESS.md#binary-formula-checkpoint). On the next manual instruction, start [explicit pointed game words](docs/implementation-contracts.md#a-reproducible-encoding-proposal). The [roadmap](ROADMAP.md) keeps the machine-level obligations separate.
+| Anchor | Revision or evidence |
+|---|---|
+| Last checked Lean sources | [e26aba0a](https://github.com/david-arruga/atl-lean-formalization/tree/e26aba0ad00642ff5d4d63a3de9eaf3ceea61543) · Lean 4.33.1 |
+| Published baseline before this handoff | [main at e57df2ce](https://github.com/david-arruga/atl-lean-formalization/tree/e57df2ce3a3d7d73baa548e0eff3aa07060d7240) · [documentation changes only](https://github.com/david-arruga/atl-lean-formalization/compare/e26aba0ad00642ff5d4d63a3de9eaf3ceea61543...e57df2ce3a3d7d73baa548e0eff3aa07060d7240) |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/SCOPE.md) · [Proof order](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/ROADMAP.md) |
+| Evidence at this checkpoint | [Catalogue](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/THEOREM_CATALOGUE.md) · [Verification record](https://github.com/david-arruga/atl-lean-formalization/blob/e57df2ce3a3d7d73baa548e0eff3aa07060d7240/PROGRESS.md#binary-formula-checkpoint) |
+
+### What we are building
+
+Build a reusable, independently checkable Lean 4 reference for the established mathematics of classical ATL. Cover syntax and semantics, strategic reasoning, equivalences, expressiveness, deduction, model existence, decisions and complexity. Keep the proofs, English explanations, primary references, counterexamples and reproduction instructions together here. Translate earlier Spanish notes incrementally. The two thesis projects (Path1 and Path2) are independent. Cite any specific comparison explicitly.
+
+The [module audit](docs/audit-2026-12-13.md#findings) and four literature reviews support retaining the semantic core. Track claims by source, hypotheses, precise Lean statement and remaining gap. Revisit coverage as new sources or corrections appear. The catalogue is a working inventory. Completing it would still require a coverage review.
+
+- **Reference semantics.** AHK02 original ATL on finite synchronous concurrent games with at least one player, nonempty local menus and a deterministic successor per joint move. Strategies are pure with perfect information and recall of state histories. Each modality binds its own strategy. Strong U requires one strategy for all outcomes, with a possibly different witness time on each. Time zero is allowed. The guard holds strictly before that time.
+- **Language.** Atoms, negation, disjunction, strategic X, G and strong U. F and other Boolean connectives are derived. Constants use a designated atom. Keep strategic release as a path objective and an [expressiveness boundary](ATL/Expressiveness/FiniteRelease.lean). Dual release is definable. Adding strategic R as a primitive would change the reference language. ATL* and other variants enter only for identified boundary results.
+- **Scope of proofs.** Generic games may be infinite. Record finiteness and branching assumptions per theorem. [Finite completeness](ATL/Completeness/FiniteModel.lean) gives `finiteValid_iff_derivable` for individual formulas over finite signatures with a player and a designated atom. Strong completeness for arbitrary premise sets is a separate question.
+
+### Where we stopped
+
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), three Lean blocks landed in order.
+
+1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
+2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
+3. [Binary formulas](docs/binary-formulas.md) · [e26aba0a](https://github.com/david-arruga/atl-lean-formalization/commit/e26aba0a). Canonical parsing with arbitrary suffix, exact standalone consumption, size and support transformations. [Four SAT languages and fixed validity](ATL/Encoding/FormulaLanguages.lean) reject malformed input. Raw complementation would accept parse failures. [Total transfers](ATL/Encoding/Validity.lean) have output length bounds. Their machine time remains open.
+
+The 13 December record reports 124 build jobs, 13 existing linter warnings, 489 axiom queries, four type queries, replay of 122 modules and inspection of 4,812 constants. No project axioms were found. Dependencies were confined to `propext`, `Classical.choice` and `Quot.sound`. The 14 December review checked sources and records without rerunning Lean.
+
+**Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 16 partial and 27 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 9 partial and 2 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+
+### Next block on request · explicit pointed game words
+
+Follow the [encoding proposal](docs/implementation-contracts.md#a-reproducible-encoding-proposal). It is a repository convention. The game clause is pending. The intended result for every bit string is acceptance exactly when it canonically encodes a game, an initial state and a formula true there.
+
+1. **Start with the row invariant.** Relate one successor index per joint profile to the order in [FinitePredecessor](ATL/Model/FinitePredecessor.lean). The helper `profiles` is private. Establish coverage, uniqueness and order, with the last player varying fastest. For menus of sizes 2 and 3, check the sequence (0,0), (0,1), (0,2), (1,0), (1,1), (1,2). Preserve repeated successor values.
+2. **Use concrete data.** Positive unary headers k, p, q count players, atoms and states. Read an initial index below q. Each state in order carries p truth bits, k positive menu counts and the successor table. Interpret Boolean labels as propositions in [FiniteCGS k q p](ATL/Model/FiniteCGS.lean). Note the different parameter order. Reuse [field readers](ATL/Encoding/Fields.lean) and [readTree k p](ATL/Encoding/Formula.lean) with the shared signature. A second formula header would change the format.
+3. **Bound work before enumeration.** Check products of menu sizes against remaining bits before allocating or visiting the table. Reject impossible products early, zero counts, out-of-range indices, truncation and trailing data. Test a tiny malformed word claiming an enormous table.
+4. **Prove both directions.** Decoding an encoding recovers the concrete data. Every successful standalone parse re-encodes to exactly the input. Connect the Boolean decision through [FiniteCGS.check_correct](ATL/Model/FiniteCheck.lean) to satisfaction at the designated state. Test an independently written bit string and malformed variants. Keep the proof of running time separate.
+
+### What remains after encoding
+
+- **MC-005–008.** Prove polynomial time on words and log-space hardness for the same language. Independently prove the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The reference evaluator can tabulate q states for q rounds on a chain. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
+- **SAT-009, 011, 013–014, 017–018, 024.** Charge type elimination on words. Prove hardness via finite serial CTL and polynomial-time writers. Establish EXPTIME-completeness separately for fixed, supplied, tight and general SAT and fixed-player finite validity. Include guarded complementation.
+- **Shared and independent work.** The [machine plan](docs/machine-choice.md) proposes a common local computation lemma for both lower bounds. It remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
+
+### Handoff procedure
+
+At the start of a session, compare the current main tip with the published baseline above. Inspect intervening changes, including any unrecorded Lean edits. Follow the newest explicit user instruction. Treat historical notes below as context only.
+
+At each block boundary, update this opening section as one unit. Record the date, scope and changes to it, checked source revision, last settled claim and assumptions, verification actually run, unfinished work or blockers, and the next concrete action with acceptance criteria. For interrupted work, identify the branch and last safe revision and mark unverified work explicitly. Use Git history to recover earlier pairs of scope and progress.
+
+Before promoting a claim, check the primary source and distinguishing cases, build, replay and inspect dependencies using the [audit instructions](docs/audit-2026-12-13.md#reproduction). Keep [progress](PROGRESS.md), [catalogue](THEOREM_CATALOGUE.md), [roadmap](ROADMAP.md) and [architecture](ARCHITECTURE.md) consistent. Close each manually requested block with evidence and the next pending step.
+
+---
+
+## Earlier project notes
 
 [Short-circuit matching counts](ATL/Satisfiability/MatchingCost.lean) bound the number of compatibility tests per witness cell and per parent next test. Both instrumented Boolean results agree with the executable elimination primitives.
 
