@@ -914,3 +914,68 @@ private def walk : Machine 1 0 where
 #guard ((walk.run [] 4).row 0).control == none
 
 end CircularRegression
+
+-- Fixed-query reachability on finite cell claims.
+#print axioms ATL.Complexity.ClaimGame.inactive
+#print axioms ATL.Complexity.ClaimGame.turnBased
+#print axioms ATL.Complexity.ClaimGame.proposer_step
+#print axioms ATL.Complexity.ClaimGame.challenger_step
+#print axioms ATL.Complexity.ClaimGame.rank_step
+#print axioms ATL.Complexity.ClaimGame.sink_by_deadline
+#print axioms ATL.Complexity.ClaimGame.wins_win
+#print axioms ATL.Complexity.ClaimGame.not_wins_lose
+#print axioms ATL.Complexity.ClaimGame.wins_challenge
+#print axioms ATL.Complexity.ClaimGame.wins_zero
+#print axioms ATL.Complexity.ClaimGame.wins_succ
+#print axioms ATL.Complexity.ClaimGame.wins_claim
+#print axioms ATL.Complexity.ClaimGame.wins_root
+#print axioms ATL.Complexity.ClaimGame.query_iff
+#print axioms ATL.Complexity.ClaimGame.query_root
+#print axioms ATL.Complexity.ClaimGame.machine_iff
+#print axioms ATL.Complexity.ClaimGame.reduction
+#print axioms ATL.Complexity.ClaimGame.impossible_claim
+#print axioms ATL.Complexity.ClaimGame.of_inP
+
+namespace ClaimRegression
+open ATL.Complexity ATL.Complexity.ClaimGame
+
+private def halt (b : Bool) : Machine 1 0 :=
+  ⟨0,fun _ => some b,fun _ s => ⟨0,s,.stay⟩⟩
+
+private def blank : Cell 1 0 := ⟨.blank,none⟩
+private def headCell : Cell 1 0 := ⟨.blank,some 0⟩
+private def wrong : Cell 1 0 := ⟨.input true,none⟩
+private def board := (halt true).circle 1 []
+
+example : (model (halt true) ((halt true).circle 0 [])).Satisfies query .root :=
+  (machine_iff _ _ (by decide)).mpr rfl
+
+example : ¬ (model (halt false) ((halt false).circle 1 [])).Satisfies query .root := by
+  rw [machine_iff _ _ (by decide)]
+  intro h
+  change some false = some true at h
+  contradiction
+
+-- A triple can yield the right center while lying about the left cell.
+example : step (halt true) board (.claim 1 0 headCell) (wrong,headCell,blank) =
+    .challenge 0 0 (wrong,headCell,blank) := by decide
+
+example : ¬ Wins (halt true) board (.challenge 0 0 (wrong,headCell,blank)) := by
+  rw [wins_challenge]
+  intro h
+  have bad := (wins_zero ..).mp h.1
+  exact (by decide : board.seed (board.left 0) ≠ wrong) bad
+
+example : Wins (halt true) board (.challenge 0 0 (blank,headCell,blank)) := by
+  rw [wins_challenge]
+  exact ⟨(wins_zero ..).mpr (by decide), (wins_zero ..).mpr (by decide),
+    (wins_zero ..).mpr (by decide)⟩
+
+example : step (halt true) board (.claim 1 0 headCell) (blank,blank,blank) = .lose := by decide
+
+example : step (halt false) ((halt false).circle 1 []) .root (0,.blank,0) = .lose := by decide
+
+example : step (halt true) board .lose () = .lose ∧
+    step (halt true) board .win () = .win := ⟨rfl,rfl⟩
+
+end ClaimRegression
