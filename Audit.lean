@@ -2893,3 +2893,57 @@ private def dest (i : Circular.Index 1) (s : Fin 4) (q : Fin 3) :=
 #guard (bits sample 1).length == 96 * 16
 
 end RootSuccessorRegression
+#print axioms ATL.Complexity.RootIndex.result_eq
+#print axioms ATL.Complexity.DigitScan.left
+#print axioms ATL.Complexity.DigitScan.right
+#print axioms ATL.Complexity.DigitScan.sweep
+#print axioms ATL.Complexity.DigitScan.Path.run
+#print axioms ATL.Complexity.DigitScan.chain_scan
+#print axioms ATL.Complexity.PaddedIndex.marked_bounds
+#print axioms ATL.Complexity.PaddedIndex.extra_digit
+#print axioms ATL.Complexity.PaddedIndex.capacity
+#print axioms ATL.Complexity.PaddedIndex.index_value
+#print axioms ATL.Complexity.PaddedIndex.representation
+#print axioms ATL.Complexity.PaddedIndex.stored_form
+#print axioms ATL.Complexity.PaddedIndex.skip_padding
+#print axioms ATL.Complexity.PaddedIndex.copy_digits
+#print axioms ATL.Complexity.PaddedIndex.result_eq
+#print axioms ATL.Complexity.PaddedIndex.append_index
+#print axioms ATL.Complexity.PaddedIndex.from_scratch_slot
+
+namespace PaddedIndexRegression
+open ATL.Complexity ATL.Complexity.BinaryCounter ATL.Complexity.PaddedIndex
+
+-- Build the tape from the number, independently of the expected output.
+def check (q v padding : Nat) : Bool := Id.run do
+  if h : v < q then
+    let x : Fin q := ⟨v,h⟩
+    let width := ATL.Encoding.indexWidth q + 1 + padding
+    let home := width+2
+    let old := put (fun _ => .blank) (home+1) (.input true)
+    let t := layout 0 ((List.range width).map (marked x).testBit) old
+    let cleared := layout 0 (List.replicate width false) old
+    let mut z : Transducer.Internal 5 1 [true] :=
+      { scan.initial [true] with tape := t, head := home, input := 2 }
+    let mut out := #[]
+    for _ in [:2*width+4] do
+      if scan.halt z.control || z.head > home then return false
+      let (u,f) := scan.tick z
+      if let some bit := f then out := out.push bit
+      z := u
+    return scan.halt z.control && z.head == home && z.input.val == 2 &&
+      out.toList == ATL.Encoding.putIndex x [] &&
+      (List.range (home+2)).all fun j => z.tape j == cleared j
+  else return false
+
+#guard check 1 0 0
+#guard check 2 1 3
+#guard check 7 6 0
+#guard check 8 0 4
+#guard check 8 7 0
+#guard check 9 2 3
+#guard check 9 8 0
+#guard check 256 255 0
+#guard check 257 256 5
+
+end PaddedIndexRegression
