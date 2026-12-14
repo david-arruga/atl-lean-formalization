@@ -396,4 +396,20 @@ Write $B$ for the capacity of a register, two raised to the number of digits. Th
 
 The zero test selects a continuation that remembers the answer in finite control. The reverse pass transfers the scratch value back to the clock while adding it to time. One final increment undoes the initial decrement. The theorem `chain_test` proves that every tape cell, both head positions, the output prefix and the space measurement agree with their values before the test.
 
-The combined routine `finishSlice` starts with address $W$ and $i \le H$. It resets the address, advances time and tests the new time. It returns true precisely when the original time was $H$. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs the machine to recognize address $W$, traverse the blocks and emit the complete encoding within the space bound.
+The combined routine `finishSlice` starts with address $W$ and $i \le H$. It resets the address, advances time and tests the new time. It returns true precisely when the original time was $H$. The address test below supplies the remaining condition for one advance.
+
+## Address boundary
+
+[AddressBoundary](../ATL/Complexity/AddressBoundary.lean) tests equality to $W=4(H+1)$ without storing a separate copy of $W$. The factor four is fixed in finite control. Each layer decrements the address once, then subtracts the horizon while moving it to scratch. The next layer treats the scratch register as its reference and the cleared clock register as its workspace. The innermost layer tests zero. Returning through the layers undoes every subtraction and preserves the Boolean result.
+
+The theorem `scaled_run` covers any fixed factor whose product fits the register. The stream capacity supplies that hypothesis for four. The test restores the entire work tape, including the time counter. The linked call preserves the cursor, work head, output prefix and measured space.
+
+After all cell values at a valid pair have been processed, `nextPair` increments the address, tests the new address against $W$ and calls the time rollover only on equality.
+
+| Starting pair | Result | End flag |
+|---|---|---|
+| $(i,j)$ with $j+1<W$ | $(i,j+1)$ | False |
+| $(i,W-1)$ with $i<H$ | $(i+1,0)$ | False |
+| $(H,W-1)$ | $(H+1,0)$ | True |
+
+The last result is an exit state. It has no row to encode. The theorem `consecutive` proves that the linear index $Wi+j$ increases by exactly one in every case. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs full iteration over the pairs, the cell and challenge rows and the complete space-bounded writer.

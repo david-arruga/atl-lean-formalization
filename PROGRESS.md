@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 423 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 432 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Address boundary checkpoint
+
+At [48c59fb5](https://github.com/david-arruga/atl-lean-formalization/tree/48c59fb5c7162a1032a79eb262236a473f09c4f0), [Address boundary](docs/transducers.md#address-boundary) generalizes the reversible comparison in TimeBoundary. The time and address comparisons share the same reference subtraction and single decrement proofs. A valid incoming pair and the stream capacity suffice for one automatic step.
+
+Lean 4.33.1 completed 174 clean build jobs with 13 existing linter warnings. Kernel replay matched all 172 modules including the import root. Audit.lean passed 946 distinct axiom queries and four type checks. The environment scan covered 7,827 constants from 171 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the nine new theorems and repeated four regressions.
+
+A native diagnostic on the empty word used exponents 0, 1 and 2, covering all three register layouts. Each layout tested equality at addresses 0, W−1, W and W+1 and automatic advancement at addresses 0 and W−1 at times 0 and H. All 24 runs passed. The oracle independently decoded the next linear index by division and remainder. Tests checked the exit, both heads, work interval, silence and allocated tape. Every 32 ticks the diagnostic copied the bank prefix and retained a blank suffix.
 
 ## Time boundary checkpoint
 
@@ -320,6 +328,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin implementing the nondestructive address comparison with W = 4(H+1). Reuse [TimeBoundary.subtract_trace](ATL/Complexity/TimeBoundary.lean) with the address as candidate. One possible approach is to return the scratch value to the clock via Transfer.program, obtaining a source-preserving modular subtraction. Repeat subtraction of H+1 four times, test zero and restore the address using modular additions while retaining the flag. Use the capacity bound to exclude aliasing. Prove exact tape restoration and unchanged heads, output and space. Then connect the address flag to finishSlice. Traversal in [numbering order](docs/claim-numbering.md#state-and-action-order), emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, prove complete silent traversal of the time and address pairs using [AddressBoundary.next_pair and consecutive](ATL/Complexity/AddressBoundary.lean). Start at [ClaimInit.first_claim](ATL/Complexity/ClaimInit.lean). A suitable loop rank is (H+1)W − (Wi+j). Prove the exact number of body calls, the ordering and coverage of the valid pairs, termination at (H+1,0), preservation of the clock, length, scratch, heads, output and logarithmic space. A pair still represents a full block of cell values. Keep traversal separate from emitting those rows and from the challenge block. The full writer remains necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

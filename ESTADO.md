@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after the time boundary test.** MC-007 detects time H+1 and restores the entire tape. Rollover now reports whether the claim block has ended, given the address boundary. Next on request, test address equality to W. Both ATL complexity classifications remain open.
+**Status: paused after automatic pair advancement.** MC-007 detects address W and selects the next valid pair or the final exit. Next on request, prove full traversal of time and address pairs. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [124ad74f](https://github.com/david-arruga/atl-lean-formalization/tree/124ad74f439b4350c8f977b057c88bf0f019602e) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/124ad74f439b4350c8f977b057c88bf0f019602e/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/124ad74f439b4350c8f977b057c88bf0f019602e/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#time-boundary-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [48c59fb5](https://github.com/david-arruga/atl-lean-formalization/tree/48c59fb5c7162a1032a79eb262236a473f09c4f0) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/48c59fb5c7162a1032a79eb262236a473f09c4f0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/48c59fb5c7162a1032a79eb262236a473f09c4f0/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#address-boundary-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-five Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-six Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -59,14 +59,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 33. [Initial claim counters](docs/transducers.md#initial-claim-counters) · [732e1439](https://github.com/david-arruga/atl-lean-formalization/commit/732e143968f3e47cf73aaf7cfb6158958cc9456c). The machine preserves the horizon and length, clears the residual time value and retains zero address and scratch registers. A first probe distinguishes absence and either bit through any fixed Boolean predicate. The output remains empty.
 34. [Claim counter advances](docs/transducers.md#claim-counter-advances) · [f507091e](https://github.com/david-arruga/atl-lean-formalization/commit/f507091e762e406d10963dfefe1c7966d3894e5e). Each increment changes only the chosen digits. Given the last address, the machine reaches W, clears the address and advances time, preserving the clock, original length, both head positions, prefix and space. The caller still supplies the boundary condition.
 35. [Time boundary](docs/transducers.md#time-boundary) · [124ad74f](https://github.com/david-arruga/atl-lean-formalization/commit/124ad74f439b4350c8f977b057c88bf0f019602e). The time test returns true exactly at H+1. The linked call preserves the tape, both heads, output and space. The combined routine starts at address W and time i ≤ H and ends at address zero and time i+1, returning true exactly when i = H.
+36. [Address boundary](docs/transducers.md#address-boundary) · [48c59fb5](https://github.com/david-arruga/atl-lean-formalization/commit/48c59fb5c7162a1032a79eb262236a473f09c4f0). The reversible address test compares against 4(H+1). The linked pair step advances the linear index by one and returns true exactly on departure from the last pair. It preserves the clock, length, clear scratch, both heads, output and measured space.
 
-Lean 4.33.1 completed 173 clean build jobs with 13 existing linter warnings. Kernel replay matched all 171 modules including the import root. Audit.lean passed 937 distinct axiom queries and four type checks. The environment scan covered 7,787 constants from 170 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#time-boundary-checkpoint).
+Lean 4.33.1 completed 174 clean build jobs with 13 existing linter warnings. Kernel replay matched all 172 modules including the import root. Audit.lean passed 946 distinct axiom queries and four type checks. The environment scan covered 7,827 constants from 171 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#address-boundary-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · address boundary test
+### Next block on request · complete pair traversal
 
-On the next manual instruction, begin implementing the nondestructive address comparison with W = 4(H+1). Reuse [TimeBoundary.subtract_trace](ATL/Complexity/TimeBoundary.lean) with the address as candidate. One possible approach is to return the scratch value to the clock via Transfer.program, obtaining a source-preserving modular subtraction. Repeat subtraction of H+1 four times, test zero and restore the address using modular additions while retaining the flag. Use the capacity bound to exclude aliasing. Prove exact tape restoration and unchanged heads, output and space. Then connect the address flag to finishSlice. Traversal in [numbering order](docs/claim-numbering.md#state-and-action-order), emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, prove complete silent traversal of the time and address pairs using [AddressBoundary.next_pair and consecutive](ATL/Complexity/AddressBoundary.lean). Start at [ClaimInit.first_claim](ATL/Complexity/ClaimInit.lean). A suitable loop rank is (H+1)W − (Wi+j). Prove the exact number of body calls, the ordering and coverage of the valid pairs, termination at (H+1,0), preservation of the clock, length, scratch, heads, output and logarithmic space. A pair still represents a full block of cell values. Keep traversal separate from emitting those rows and from the challenge block. The full writer remains necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 
