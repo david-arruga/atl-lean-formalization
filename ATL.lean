@@ -1,3 +1,4 @@
+import ATL.Complexity.ClaimCounters
 import ATL.Complexity.ClaimSpace
 import ATL.Complexity.ConfigurationBound
 import ATL.Complexity.Copy

@@ -184,4 +184,24 @@ theorem readMask_append {k : Nat} (v : Vector Bool k) (rest : Word) :
     readMask k (v.toList ++ rest) = some (v, rest) :=
   (readMask_iff ..).mpr rfl
 
+/-- Emit a binary field most significant bit first, keeping the remaining
+width and the value still to encode. -/
+def emitBits {σ : Type} (emit : σ → Bool → σ) : Nat → Nat → σ → σ
+  | 0, _, z => z
+  | n+1, x, z =>
+    let p := 2^n
+    if x < p then emitBits emit n x (emit z false)
+    else emitBits emit n (x-p) (emit z true)
+
+theorem emitIndex_eq {σ : Type} (emit : σ → Bool → σ) {q : Nat} (i : Fin q) (z : σ) :
+    emitBits emit (indexWidth q) i.val z = (putIndex i []).foldl emit z := by
+  have aux (n x : Nat) (s : σ) :
+      emitBits emit n x s = (putBits n x []).foldl emit s := by
+    induction n generalizing x s with
+    | zero => rfl
+    | succ n ih =>
+      rw [emitBits,putBits]
+      split <;> simp only [List.foldl_cons,ih]
+  exact aux ..
+
 end ATL.Encoding

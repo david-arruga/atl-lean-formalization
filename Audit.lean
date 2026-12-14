@@ -1099,3 +1099,47 @@ example : loop.run [] 0 = loop.run [] 1 := by
 example : loop.output [] 0 ≠ loop.output [] 1 := by decide
 
 end WriterRegression
+
+-- Streaming the numbered claim game.
+#print axioms ATL.Encoding.emitIndex_eq
+#print axioms ATL.Encoding.owner_order
+#print axioms ATL.Complexity.ClaimGame.ownerCount_eq
+#print axioms ATL.Complexity.ClaimGame.row_targets
+#print axioms ATL.Complexity.ClaimGame.row_fields
+#print axioms ATL.Complexity.ClaimGame.Stream.visit_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.header_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.row_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.write_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.step_probe
+#print axioms ATL.Complexity.ClaimGame.Stream.target_probe
+#print axioms ATL.Complexity.ClaimGame.Stream.singleReadRow_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.stream_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.streamedWord_eq
+#print axioms ATL.Complexity.ClaimGame.Stream.hard_of_streamed_writer
+#print axioms ATL.Complexity.ClaimGame.Stream.limits
+#print axioms ATL.Complexity.ClaimGame.Stream.ceiling_poly
+#print axioms ATL.Complexity.ClaimGame.Stream.counter_bits
+
+namespace StreamRegression
+open ATL.Encoding ATL.Complexity ATL.Complexity.ClaimGame
+open ATL.Complexity.ClaimGame.Stream
+
+private def stopped : Machine 1 0 :=
+  ⟨0,fun _ => some true,fun _ s => ⟨0,s,.stay⟩⟩
+
+private def tally (z : Nat) (_ : Bool) := z+1
+private def blank : Cell 1 0 := ⟨.blank,none⟩
+
+example : probe [false] (.claim (0 : Fin 2) 0 blank) = some false := rfl
+example : probe [true] (.claim (0 : Fin 2) 1 blank) = none := rfl
+example : request (.claim (1 : Fin 2) 0 blank) = none := rfl
+example : request (.challenge (0 : Fin 1) 0 (blank,blank,blank)) = none := rfl
+
+-- At H = 1 state 3 is a time-zero claim, state 99 the first challenge.
+-- The 216 equal targets of the former are all emitted.
+#guard singleReadRow (H := 1) stopped tally [] 0 3 == 4 + 216 * 12
+#guard singleReadRow (H := 1) stopped tally [] 0 99 == 4 + 3 * 12
+#guard write tally stopped (stopped.circle 0 []) 7 == 31357 + 7
+#guard stream stopped tally 0 [] 0 == 320527
+
+end StreamRegression
