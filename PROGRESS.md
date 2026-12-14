@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 236 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 241 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Transducer checkpoint
+
+At [7fc34519](https://github.com/david-arruga/atl-lean-formalization/tree/7fc3451977af6630aee6a5cf2cd6b27dee74709d), [logarithmic-space transducers](docs/transducers.md) have a visited-cell specification and a proof that total logarithmic-space maps have polynomial time and output length in this model. The identity map has a one-cell implementation. The implication from a log-space implementation of the numbered word map to P-hardness is proved. Its premise remains open, so MC-007 stays partial.
+
+Lean 4.33.1 completed 145 clean build jobs with 13 existing linter warnings. Audit.lean passed 646 distinct axiom queries, four type queries and the new regressions. A standalone import checked the 25 new public theorem names and repeated the cases. Replay matched 143 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 6,010 constants from 142 modules below the root. No project axioms or dependencies beyond the standard three were found.
+
+The audit covers both markers on empty input, an immediate halt, movement over blank cells and a loop emitting a bit every tick. A separate diagnostic checked the copier on all 2,047 binary words of lengths zero through ten. For each length m it compared the output prefix, input position, halt flag and work space at every time from zero through m+4. All 28,669 observations agreed.
 
 ## Numbering checkpoint
 
@@ -114,6 +122,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin the [log-space transducer interface](docs/machine-choice.md#common-machine-interface) for MC-007. Give the input endmarkers, a bounded read-only input head, a finite work alphabet and control, a work tape and a write-only output stream. Charge all work cells visited, including visits to blanks. Separate internal configurations from output and prove that equal internal configurations on a fixed input have the same continuation of emitted bits. Include empty input and a halted run. Later prove the space bound and agreement of the claim-game writer with [word_reduction](ATL/Complexity/ClaimTable.lean).
+On the next manual instruction, begin a streaming specification of the [numbered game word](docs/claim-numbering.md) for MC-007. Prove that emitting the global headers, rows in index order and fixed formula payload agrees bit for bit with `encodeGame (instanceAt D k w)`. Within each row reduce joint-profile enumeration to the owner’s move index in increasing order for both owners, preserving duplicate targets and the zero-time case. Isolate the counters and input lookups needed per field. This intermediate stream specification still requires implementation on the [transducer](docs/transducers.md), totality and a logarithmic bound on visited work cells to discharge `hard_of_writer`.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

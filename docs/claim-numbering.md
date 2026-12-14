@@ -4,7 +4,7 @@
 
 For every language L in the repository's deterministic class P, [word_reduction](../ATL/Complexity/ClaimTable.lean) fixes one machine D and exponent k. For every input word w, the game in `instanceAt D k w` is turn-based. Its formula is the same encoding of ⟨⟨{0}⟩⟩F p on every input. Applying `modelCheck` to the encoded instance returns true exactly when w belongs to L.
 
-The theorem specifies a total map on words. The proof that a transducer can produce these bits using logarithmic work space remains open.
+The theorem specifies a total map on words. The [transducer model](transducers.md) and its general resource bounds are verified. A writer producing these particular bits within logarithmic work space remains open.
 
 ## State and action order
 

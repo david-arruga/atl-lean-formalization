@@ -1,0 +1,35 @@
+# Logarithmic work space
+
+[Machine conventions](machine-choice.md#common-machine-interface) · [Numbered games](claim-numbering.md) · [Verification](../PROGRESS.md#transducer-checkpoint)
+
+## Input, work and output
+
+A [transducer](../ATL/Complexity/Transducer.lean) starts on the left endmarker of a read-only input. A word of length m has m+2 possible input positions, including two distinct markers even when m is zero. Outward moves at the markers stay there. The work tape has positions 0, 1, … and starts blank with its head at zero. A left move from zero stays there. Each tick reads the control and the two scanned symbols. The command writes a work symbol, moves each head by at most one position, selects a control and emits zero or one bit. A halted control freezes both the internal configuration and the output.
+
+The output prefix is absent from the transition function. Its list representation records the observable stream. List append in this definition specifies emission order and carries no claim about Lean execution cost. A transducer cannot access emitted bits, stream length, the clock or its space usage.
+
+[WorkSpace](../ATL/Complexity/WorkSpace.lean) charges the initial cell and every distinct work position visited up to and including the first halted configuration. The theorem `visited_iff` proves that the charged cells form exactly the prefix below the recorded space. Moving right onto a blank cell costs space even if no symbol is ever written there. Erasing a mark does not reduce the count.
+
+## Why totality bounds time
+
+Suppose a fixed machine has r controls and b work symbols, and visits at most s cells on a fixed input of length m. The head has at most s positions and all cells beyond the prefix remain blank. The [configuration count](../ATL/Complexity/ConfigurationBound.lean) therefore bounds the number of internal configurations by
+
+$$
+r(m+2)s b^s.
+$$
+
+If the first halt occurs at t then all t+1 internal configurations are distinct. Indeed, equal configurations at two different times replay the same future on this input, including the same suffix of emitted bits. Replaying the segment up to the halt from the earlier configuration would give an earlier halt. The output prefixes need not agree. An endless writer of ones in [WriterRegression](../Audit.lean) illustrates why the first-halt assumption matters.
+
+For a log-space map, a single machine and a single natural c serve all input words. Set $s=c⌊\log_2(m+2)⌋$. Using $2^s≤(m+2)^c$ gives the verified, deliberately loose bound
+
+$$
+|f(w)|≤t<t+1≤r(m+2)s b^s≤(m+2)^{r+1+c+cb}.
+$$
+
+The alphabet has b = 3+a symbols for a extra work symbols. This counts abstract ticks on the transducer. It does not by itself simulate a transducer on the separate one-tape decision model.
+
+## Example and application
+
+[Copy](../ATL/Complexity/Copy.lean) reaches its first halt at m+2 ticks, emits the input in order and visits just one work cell. It witnesses reflexivity of logarithmic-space many-one reductions.
+
+[ClaimSpace](../ATL/Complexity/ClaimSpace.lean) defines the restricted target using a positive two-player, one-atom signature and the fixed reachability formula. The theorem `hard_of_writer` is conditional. Its premise requires a logarithmic-space transducer emitting the exact words of `instanceAt` for each fixed source machine and exponent. With that premise, the existing word map proves hardness for both the restricted language and general explicit model checking. The specific transducer and its space bound remain open. Polynomial output length alone cannot establish that premise.
