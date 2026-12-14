@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 16 | 27 | 118 |
 
-The catalogue links to 225 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 226 distinct Lean declarations. The current checkpoint strengthens evidence for the existing statements without changing any status. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Machine checkpoint
+
+At [5df2dd70](https://github.com/david-arruga/atl-lean-formalization/tree/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8), [deterministic time](docs/machine-choice.md#common-machine-interface) covers all binary words. Observation at a deadline is equivalent to first halting by that deadline. Flipping the final controls preserves the configuration trace and gives complement closure for DTime, P and EXPTIME. SAT-024 remains partial. Polynomial-time writing, composition and SAT-013 are still required.
+
+Lean 4.33.1 completed 129 clean build jobs with 13 existing linter warnings. Audit.lean passed 543 distinct axiom queries, four type queries and the machine examples. A standalone import of ATL checked all 29 new theorem names and repeated the examples. Kernel replay matched all 127 modules including the root and nine examples. The [environment scan](docs/audit-2026-12-13.md#whole-environment-scan) with the three extra example imports in the co-strategy record covered 5,223 constants in the 126 modules below the root. No project axioms or dependencies beyond `propext`, `Quot.sound` and `Classical.choice` were found.
 
 ## Pointed game checkpoint
 
@@ -76,6 +82,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-Begin the [common machine interface](docs/machine-choice.md#common-machine-interface) on the next manual instruction. Start with a deterministic one-tape machine independent of ATL, binary input including the empty word, a separate blank and absorbing accept and reject controls. Define time to first halt. Prove persistence and exclusivity of the answers and test time zero. Define total time-bounded decision before using it for MC-006 or SAT-009. The log-space writer and indexed evaluator have separate cost models.
+On the next manual instruction, begin the [local computation lemma](docs/machine-choice.md#one-local-computation-lemma). Encode the control on the scanned cell. Prove that a simultaneous three-cell update on the integer tape implements one tick, including both moves, a stationary write and frozen halts. Derive preservation of the unique head and the time-indexed recurrence from legal rows. Keep finite circular simulation, resource-bounded writers and reduction composition as explicit subsequent obligations.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

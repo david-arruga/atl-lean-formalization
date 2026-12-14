@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [Earlier candidate libraries](mechanization-review.md) · [Circuit comparison](machine-reductions.md)
 
-**Working decision.** Build a small, independent word-machine interface outside the ATL semantic modules. Use a local computation argument for both hardness results. Keep the external machine-to-circuit solution as a comparison. This selects a proof strategy for planning. No external code was incorporated and no complexity theorem has been added to Lean.
+**Working decision.** The deterministic decision model is now formalized independently of the ATL semantic modules. Use a local computation argument for both hardness results. Keep the external machine-to-circuit solution as a comparison. This selects a proof strategy for planning. No external code was incorporated. Both ATL complexity classifications remain open.
 
 ## Dependency and reuse audit
 
@@ -24,12 +24,24 @@ These are overlapping import sets. The inspected files had no literal proof plac
 
 ## Common machine interface
 
-Proposed decisions use a deterministic one-tape machine with a finite alphabet, a separate blank, two input symbols, a two-way tape and a finite control. One tick reads a cell, writes a symbol and moves at most one position. One machine and its resource constants are fixed before quantifying over the input. The empty word starts with the head on blank. Accept and reject are absorbing halting controls. Time to first halt remains the decision measure.
+[Machine](../ATL/Complexity/Machine.lean) and [Decision](../ATL/Complexity/Decision.lean) use a deterministic one-tape machine with a finite alphabet, a separate blank, two input symbols, a two-way tape and a finite control. One tick reads a cell, writes a symbol and moves at most one position. One machine and its resource constants are fixed before quantifying over the input. The empty word starts with the head on blank. Accept and reject are absorbing halting controls. Time to first halt remains the decision measure.
 
 - P and EXPTIME are classes of binary languages with total deciders bounded respectively by a polynomial or two raised to a polynomial in word length.
 - For P-hardness use deterministic transducers with a read-only input, a separate write-only output, and logarithmic work space. Use endmarkers on the input, count all work cells visited and allow only forward emission on the output. Require halting on every input. Repeating an internal configuration would cause a loop because output cannot be read. The polynomial bound on internal configurations therefore also bounds the output length. For EXPTIME-hardness use total polynomial-time many-one maps. Prove correctness for all source words.
 - Parsing, serialization, resource bounds, composition of reductions and the connection from a costed implementation to actual machine steps are mathematical obligations. Any alternate model must have the needed simulations with resource bounds. A computable map by itself is insufficient.
 - For the two lower bounds below the original decider can be the machine from the class definition. This avoids an additional assumption about a pre-existing hard source language. It does not remove the need to prove the resources of the reduction writers.
+
+### Verified time semantics
+
+A configuration has a finite control, an integer head position and a tape indexed by integers. The initial head is at zero. The word occupies exactly the positions from zero through its length minus one. The blank, the two input symbols and finitely many work symbols are disjoint constructors. The transition can inspect only the control and the scanned symbol. Although the tape is represented by a function, every execution from an input has finite support at every finite time by `initialTape_blank` and `tape_outside`.
+
+The observation is `none` while the machine runs and `some b` once it halts. A control may halt immediately. The theorem `observe_iff` identifies an observation at time t with a first halt at some time at most t. The proof uses persistence of the full configuration and induction on t. Both the first time and the returned bit are unique. In particular a machine that never stops fails the decision requirement even for the empty language.
+
+`DTime T L` quantifies over one machine before all binary inputs. `InP` uses budgets $(n+2)^k$ and `InEXPTIME` uses $2^{(n+2)^k}$ for a fixed natural k. The shift covers constant overhead at length zero. The two `of_bound` lemmas absorb fixed coefficients, using $c ≤ 2^c ≤ (n+2)^c$. These definitions fix the machine convention for this project. A change to a different machine model needs an appropriate simulation.
+
+Changing each final answer to its opposite preserves every tick, including the first halting time. This proves complement closure at the same budget. For SAT-024, complement is taken on **all** words. An invalid word lies in the complement of SAT, while the validity language rejects it. The [total writer](../ATL/Encoding/Validity.lean) handles this distinction. Its polynomial cost and the transfer of machine bounds under composition still need proofs.
+
+The [audit examples](../Audit.lean) include a one-tick decision for words beginning with 1, an initially halted machine and an endless rightward walk. The head displacement and untouched-tape theorems are prerequisites for the simulation below.
 
 ## One local computation lemma
 

@@ -56,7 +56,7 @@ This format gives an explicit instance of the source problem. A theorem advertis
 
 Let W be the well-formed words for the chosen fixed-player language. Define Neg only by adding a negation to a valid formula body while preserving its header. For a valid word x, validity of x is equivalent to failure of satisfiability of Neg(x). For invalid x, both public decision languages answer false. Consequently the word-level validity algorithm must check W first. Raw complementation of a total SAT decider would accept malformed words.
 
-For hardness of fixed-player validity, take any EXPTIME language L, reduce its complement to SAT and negate the resulting well-formed instances. This gives membership in L exactly when the output is valid. For a reduction that might emit invalid words, map those outputs to a fixed valid tautology before concluding the equivalence. [Validity](../ATL/Encoding/Validity.lean) verifies this repair in both directions and bounds the output length. The fallback uses one atom. The time bound and complement closure for the machine class remain open.
+For hardness of fixed-player validity, take any EXPTIME language L, reduce its complement to SAT and negate the resulting well-formed instances. This gives membership in L exactly when the output is valid. For a reduction that might emit invalid words, map those outputs to a fixed valid tautology before concluding the equivalence. [Validity](../ATL/Encoding/Validity.lean) verifies this repair in both directions and bounds the output length. The fallback uses one atom. [Complement closure](../ATL/Complexity/Decision.lean) preserves the exact decision budget. The writer time and resource bounds for composition remain open.
 
 ## Abstract validity and source safeguards
 

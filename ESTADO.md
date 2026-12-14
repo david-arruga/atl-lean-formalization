@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after explicit game encoding.** The binary model-checking language is verified. Next on request: the common machine interface. No machine complexity classification has been closed.
+**Status: paused after deterministic machine semantics.** Time-bounded decision and complement closure are verified. The next block is the local update of tape cells. No ATL complexity classification has been closed.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [58661e9f](https://github.com/david-arruga/atl-lean-formalization/tree/58661e9fc510fbe14da79230c7a8591bc020e7ce) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/58661e9fc510fbe14da79230c7a8591bc020e7ce/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/58661e9fc510fbe14da79230c7a8591bc020e7ce/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#pointed-game-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [5df2dd70](https://github.com/david-arruga/atl-lean-formalization/tree/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#machine-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,20 +22,21 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), four Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), five Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
 3. [Binary formulas](docs/binary-formulas.md) · [e26aba0a](https://github.com/david-arruga/atl-lean-formalization/commit/e26aba0a). Canonical parsing with arbitrary suffix, exact standalone consumption, size and support transformations. [Four SAT languages and fixed validity](ATL/Encoding/FormulaLanguages.lean) reject malformed input. Raw complementation would accept parse failures. [Total transfers](ATL/Encoding/Validity.lean) have output length bounds. Their machine time remains open.
 4. [Explicit games](docs/binary-games.md) · [58661e9f](https://github.com/david-arruga/atl-lean-formalization/commit/58661e9fc510fbe14da79230c7a8591bc020e7ce). The model-checking language now accepts exactly the canonical words whose formula holds at the root. The proofs include arbitrary decidable finite inputs, table order, exact size and rejection of malformed words. The existing profile enumeration is now public.
+5. [Deterministic machines](docs/machine-choice.md#common-machine-interface) · [5df2dd70](https://github.com/david-arruga/atl-lean-formalization/commit/5df2dd7023f08d07cb3c9bc8be2134d41b6dd1f8). The first halting time and answer are unique. The head moves at most one position per tick. Complement preserves the run and its time budget. Fixed machine definitions of P and EXPTIME are in place. SAT-024 still needs the cost of the writer, composition and SAT-013.
 
-The 14 December verification completed 127 clean jobs, 514 axiom queries and 125 module replays. The scan covered 5,020 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. All 6,144 independent finite comparisons agreed. See the [verification record](PROGRESS.md#pointed-game-checkpoint).
+The 14 December machine verification completed 129 clean jobs, 543 axiom queries and 127 module replays. The scan covered 5,223 constants with no project axioms or dependencies outside the standard three. The 13 existing linter warnings remain. See the [verification record](PROGRESS.md#machine-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 16 partial and 27 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 9 partial and 2 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · machine semantics
+### Next block on request · local computation
 
-Begin the [common machine interface](docs/machine-choice.md#common-machine-interface) on the next manual instruction. Start with a deterministic one-tape machine independent of ATL, binary input including the empty word, a separate blank and absorbing accept and reject controls. Define time to first halt. Prove persistence and exclusivity of the answers and test time zero. Define total time-bounded decision before using it for MC-006 or SAT-009. The log-space writer and indexed evaluator have separate cost models.
+On the next manual instruction, begin the [local computation lemma](docs/machine-choice.md#one-local-computation-lemma). Encode the control on the scanned cell. Prove that a simultaneous three-cell update on the integer tape implements one tick, including both moves, a stationary write and frozen halts. Derive preservation of the unique head and the time-indexed recurrence from legal rows. Keep finite circular simulation, resource-bounded writers and reduction composition as explicit subsequent obligations.
 
 ### What remains after encoding
 
