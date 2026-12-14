@@ -1,3 +1,4 @@
+import ATL.Complexity.CellClaim
 import ATL.Complexity.Decision
 import ATL.Encoding.Fields
 import ATL.Encoding.Formula

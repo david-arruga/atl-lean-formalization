@@ -792,3 +792,61 @@ example (L : Language) (T : Nat → Nat) : ¬ loop.DecidesWithin L T := by
   contradiction
 
 end MachineRegression
+
+-- Local simulation and backward cell claims.
+#print axioms ATL.Complexity.Config.row_control
+#print axioms ATL.Complexity.Config.row_legal
+#print axioms ATL.Complexity.Row.legal_iff
+#print axioms ATL.Complexity.Config.row_injective
+#print axioms ATL.Complexity.Machine.update_row
+#print axioms ATL.Complexity.Machine.update_legal
+#print axioms ATL.Complexity.Machine.evolution_eq
+#print axioms ATL.Complexity.Machine.evolution_legal
+#print axioms ATL.Complexity.Machine.update_halted
+#print axioms ATL.Complexity.Layout.claim_iff
+#print axioms ATL.Complexity.Machine.line_claim_iff
+#print axioms ATL.Complexity.Machine.line_claim_unique
+#print axioms ATL.Complexity.Machine.marked_claim_iff
+#print axioms ATL.Complexity.Machine.line_reports_iff
+#print axioms ATL.Complexity.Machine.line_reports_firstHalt
+#print axioms ATL.Complexity.Machine.DecidesWithin.local_accepts
+#print axioms ATL.Complexity.Machine.DecidesWithin.local_rejects
+
+namespace LocalRegression
+open ATL.Complexity
+
+-- On the empty tape write a mark, move in the selected direction and
+-- accept. A second tick would overwrite the target if halting were ignored.
+private def mark (d : Motion) : Machine 2 1 where
+  start := 0
+  answer q := if q = 0 then none else some true
+  transition _ _ := ⟨1,.work 0,d⟩
+
+example : (mark .right).evolution [] 1 0 = ⟨.work 0,none⟩ := rfl
+example : (mark .right).evolution [] 1 1 = ⟨.blank,some 1⟩ := rfl
+example : (mark .left).evolution [] 1 (-1) = ⟨.blank,some 1⟩ := rfl
+example : (mark .stay).evolution [] 1 0 = ⟨.work 0,some 1⟩ := rfl
+example : (mark .right).evolution [false,true] 2 1 = ⟨.input true,some 1⟩ := rfl
+
+example (d : Motion) : ¬ ((mark d).line []).Reports (mark d) 0 false := by
+  rw [Machine.line_reports_iff]
+  intro h
+  change none = some false at h
+  contradiction
+
+example : ((mark .left).line []).Reports (mark .left) 1 true :=
+  (Machine.line_reports_iff ..).mpr rfl
+
+example : ¬ ((mark .right).line []).Claim (mark .right) 1 0 ⟨.work 0,some 1⟩ := by
+  rw [Machine.marked_claim_iff]
+  exact fun h => (by decide : (0 : Int) ≠ 1) h.2.1
+
+-- A row carrying control at every position violates uniqueness.
+example :
+    ¬ Row.Legal (fun _ : Int => (⟨.blank,some 0⟩ : Cell 2 1)) := by
+  rintro ⟨h,q,H⟩
+  have bad := H (h+1)
+  simp at bad
+  omega
+
+end LocalRegression
