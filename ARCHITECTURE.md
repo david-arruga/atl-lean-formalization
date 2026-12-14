@@ -91,6 +91,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ScratchBlock](ATL/Complexity/ScratchBlock.lean) installs a marker beyond the length delimiter and dispatches to a continuation. A block writer appends a fixed number of high zeros and returns to the scratch marker. The padding run composes these operations from blank tape.
 
+[ScratchLoop](ATL/Complexity/ScratchLoop.lean) embeds that block writer in a finite control. Each iteration tags and restores a length digit. The combined run from blank tape reaches the width supplied by the numeric capacity theorem.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

@@ -103,4 +103,18 @@ $$
 S \le d+c+4 \le (c+6)\lfloor\log_2(m+2)\rfloor.
 $$
 
-This counts both markers and both delimiters. The theorem `grow` also handles a scratch register already containing k zeros. To reach the [required capacity](claim-numbering.md#counter-bounds-and-proof-boundary) c(d+1), the machine still needs a loop that invokes the extension once per length digit after padding.
+This counts both markers and both delimiters. The theorem `grow` also handles a scratch register already containing k zeros. To reach the [required capacity](claim-numbering.md#counter-bounds-and-proof-boundary) c(d+1), the loop below invokes the extension once per length digit after padding.
+
+## Dynamic scratch allocation
+
+[ScratchLoop](../ATL/Complexity/ScratchLoop.lean) begins on the scratch marker after padding. It rewinds to the length marker and processes the length digits from low to high. For each digit it temporarily writes a blank for zero or a work marker for one. It travels right to the scratch marker and runs the fixed block writer. On the way back it skips the length delimiter before looking for the tag. This distinction lets it restore a zero even when the digit was adjacent to the blank delimiter.
+
+After j digits, `after_digits` gives c(j+1) zero bits with the length restored and the input head unchanged. At d digits the next symbol is the length delimiter. The machine returns to the scratch marker and halts. When d is zero, the initial padding already supplies the required width.
+
+For a fixed source machine and exponent, `stream_register` chooses a single c before quantifying over input words. The resulting blank-tape run emits nothing and allocates enough bits to represent the [stream ceiling](claim-numbering.md#counter-bounds-and-proof-boundary). Combining the layout bound with the capacity estimate gives
+
+$$
+S \le d+c(d+1)+4 \le (3c+6)\lfloor\log_2(m+2)\rfloor.
+$$
+
+The constants reflect this register layout and the chosen work-space measure. The literature target in [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) is the hardness of model checking even with a fixed formula on turn-based synchronous structures. This allocation lemma supports the construction. The [writer premise](../ATL/Complexity/ClaimSpace.lean) still requires a complete transducer emitting the encoded instance for every input within logarithmic space.

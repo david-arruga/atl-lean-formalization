@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| Dynamic allocation | [Dynamic scratch allocation](docs/transducers.md#dynamic-scratch-allocation) · [Lean loop](ATL/Complexity/ScratchLoop.lean) |
 | Scratch padding | [Scratch marker and padding](docs/transducers.md#scratch-marker-and-padding) · [Lean block writer](ATL/Complexity/ScratchBlock.lean) |
 | Register navigation | [Length continuation and navigation](docs/transducers.md#continuation-and-navigation) · [Lean composition](ATL/Complexity/LengthNavigation.lean) |
 | Length computation | [Input length](docs/transducers.md#input-length-from-blank-tape) · [Lean machine and bound](ATL/Complexity/LengthRegister.lean) |

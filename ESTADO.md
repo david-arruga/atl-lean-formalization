@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after scratch marker installation and padding.** MC-007 has a fixed block writer and an initialized c-bit scratch register from blank tape. Next on request, repeat the extension once per length digit to reach c(d+1) bits. Both ATL complexity classifications remain open.
+**Status: paused after dynamic allocation of one scratch register.** MC-007 has a blank-tape allocator for c(d+1) zero bits with a verified capacity and space bound. Next on request, generalize to adjacent equal-width registers. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [28946f76](https://github.com/david-arruga/atl-lean-formalization/tree/28946f7659de09765c202f2c937d10cf54a5f9bd) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/28946f7659de09765c202f2c937d10cf54a5f9bd/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/28946f7659de09765c202f2c937d10cf54a5f9bd/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#padding-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [714919a3](https://github.com/david-arruga/atl-lean-formalization/tree/714919a3cf026e04f15b8ba2f44f593eb24e6d54) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/714919a3cf026e04f15b8ba2f44f593eb24e6d54/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/714919a3cf026e04f15b8ba2f44f593eb24e6d54/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#allocation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), sixteen Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), seventeen Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -40,14 +40,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 14. [Input length](docs/transducers.md#input-length-from-blank-tape) · [e2d137ef](https://github.com/david-arruga/atl-lean-formalization/commit/e2d137efb8317775adac09f8b9e0d983f06bd7d1). The length machine reaches its first halt at the right input marker with the length in binary, work head at zero and empty output. All visited cells fit within 4 floor(log₂(m+2)) for input length m.
 15. [Length continuation and navigation](docs/transducers.md#continuation-and-navigation) · [a08cfc03](https://github.com/david-arruga/atl-lean-formalization/commit/a08cfc03e471ee04be67cbdd8ecb4ff5af8e299b). The length machine hands off to any compatible continuation. The verified round trip from blank tape uses exactly d+3 cells for d length digits. A fixed multiple of d+1 bits suffices for each stream counter. Allocation remains pending.
 16. [Scratch marker and padding](docs/transducers.md#scratch-marker-and-padding) · [28946f76](https://github.com/david-arruga/atl-lean-formalization/commit/28946f7659de09765c202f2c937d10cf54a5f9bd). A fixed block of c high zeros preserves the old value. From blank tape the first block and both marked registers fit in d+c+4 cells. The loop over d length digits remains pending.
+17. [Dynamic scratch allocation](docs/transducers.md#dynamic-scratch-allocation) · [714919a3](https://github.com/david-arruga/atl-lean-formalization/commit/714919a3cf026e04f15b8ba2f44f593eb24e6d54). The loop restores every length digit and reaches the measured capacity. Its constants describe this implementation. The reference target remains the fixed-formula hardness claim from AHK02, Theorem 5.2.
 
-Lean 4.33.1 completed 154 clean build jobs with 13 existing linter warnings. Kernel replay matched all 152 modules including the import root. Audit.lean passed 718 distinct axiom queries and four type checks. The environment scan covered 6,562 constants from 151 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#padding-checkpoint).
+Lean 4.33.1 completed 155 clean build jobs with 13 existing linter warnings. Kernel replay matched all 153 modules including the import root. Audit.lean passed 725 distinct axiom queries and four type checks. The environment scan covered 6,701 constants from 152 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#allocation-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · repeat the extension per length digit
+### Next block on request · adjacent registers
 
-On the next manual instruction, implement the finite-control loop that appends one more c-bit zero block per length digit. Start from the padding configuration in [ScratchBlock](ATL/Complexity/ScratchBlock.lean). Prove the shuttle between the current digit and the scratch marker, preserving or restoring that digit and the delimiter. Transfer the existing block writer into this loop. After j digits the scratch width should be c(j+1), with the original input position, no output and a bound on every visited cell. Include d = 0, where padding alone suffices. Connect the final width to [measured_capacity](ATL/Complexity/ClaimCounters.lean). Further registers, arithmetic, input lookups and output for the full [stream](docs/claim-numbering.md#sequential-emission) remain necessary for `hard_of_streamed_writer`.
+On the next manual instruction, generalize the digit shuttle to a register whose marker lies at an arbitrary offset. Use it with one zero per source digit and an initially empty target to append an equal-width zero register. Preserve the earlier tape prefix, both delimiters and the input position. Prove a visited-cell bound including the new marker, also for zero width. The goal is a fixed number of bounded registers for the [stream](docs/claim-numbering.md#sequential-emission). Arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer` remain open. Check the target against [MC-007](THEOREM_CATALOGUE.md#model-checking) when connecting these implementation lemmas to the literature.
 
 ### What remains after encoding
 
