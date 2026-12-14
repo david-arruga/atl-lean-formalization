@@ -1577,3 +1577,82 @@ private def checkAllocated (w : List Bool) (inc : Bool) (c j d : Nat) : Bool := 
 #guard checkAllocated [false] false 1 0 2
 
 end AccessRegression
+
+-- Conditional access and overflow.
+#print axioms ATL.Complexity.RegisterBranch.Control.test_sim
+#print axioms ATL.Complexity.RegisterBranch.Control.arm_sim
+#print axioms ATL.Complexity.RegisterBranch.Control.handoff
+#print axioms ATL.Complexity.RegisterBranch.Control.finish
+#print axioms ATL.Complexity.RegisterBranch.Exec.branching
+#print axioms ATL.Complexity.RegisterBranch.Exec.run
+#print axioms ATL.Complexity.RegisterBranch.pure_exec
+#print axioms ATL.Complexity.RegisterBranch.carry_iff
+#print axioms ATL.Complexity.RegisterBranch.conditional
+#print axioms ATL.Complexity.RegisterBranch.effect_valid
+#print axioms ATL.Complexity.RegisterBranch.effect_other
+#print axioms ATL.Complexity.RegisterBranch.effect_target
+#print axioms ATL.Complexity.RegisterBranch.result_value
+#print axioms ATL.Complexity.RegisterBranch.Exec.chain_run
+#print axioms ATL.Complexity.RegisterBranch.allocated
+
+section BranchRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+open ATL.Complexity.RegisterBranch
+
+-- Use a third slot as the home marker and compare with integer arithmetic.
+private def checkGuard (k x y : Nat) (reverse : Bool) : Bool := Id.run do
+  let a := if reverse then 1 else 0
+  let j := if reverse then 0 else 1
+  let R := guarded (2-a) (2-j)
+  let pos : Transducer.Position [true,false] := 2
+  let p := 3+a*(k+2)
+  let q := 3+j*(k+2)
+  let home := 3+2*(k+2)
+  let t := layout p ((List.range k).map x.testBit)
+    (layout q ((List.range k).map y.testBit)
+      (layout home (List.replicate k true) (fun _ => .input true)))
+  let mut z := cell pos R.runOn.start home t
+  for _ in [:16*(k+3)] do
+    if R.runOn.halt z.control then break
+    let (u,b) := R.runOn.tick z
+    unless u.head >= 3 && u.head <= home && u.input == pos && b.isNone do return false
+    z := u
+  let answer := if x == 0 then y+1 else y
+  let overflow := answer == 2^k
+  return R.runOn.halt z.control && z.head == home && R.readFlag z.control == overflow &&
+    (List.range (home+k+3)).all fun l =>
+      if q < l && l <= q+k then z.tape l == .input (answer.testBit (l-q-1))
+      else z.tape l == t l
+
+#guard checkGuard 0 0 0 false
+#guard checkGuard 3 0 7 true
+#guard checkGuard 3 0 3 false
+#guard checkGuard 3 1 7 false
+#guard checkGuard 3 7 0 true
+
+private def checkBlank (w : List Bool) (c a j h : Nat) : Bool := Id.run do
+  let R := guarded (h-a) (h-j)
+  let m := (build c h).chain R.runOn
+  let k := widthAt c w
+  let lim := offset c (h+1) w
+  let mut y := m.initial w
+  let mut high := 0
+  let mut old := 0
+  for _ in [:30*w.length+10*lim*lim] do
+    if m.halt y.control then break
+    if y.control.val >= states c h && old == 0 then old := high+1
+    let (z,b) := m.tick y
+    if b.isSome then return false
+    high := max high z.head
+    y := z
+  return m.halt y.control && y.control == Transducer.rightLabel (states c h) (R.exit (k == 0)) &&
+    y.head == offset c h w && y.input.val == w.length+1 && high+1 == old && old <= lim &&
+    (List.range (lim+1)).all fun l =>
+      if k > 0 && l == offset c j w + 1 then y.tape l == .input true
+      else y.tape l == bank c w (h+1) l
+
+#guard checkBlank [] 0 0 1 2
+#guard checkBlank [true,false] 2 2 0 3
+#guard checkBlank [false] 1 0 2 4
+
+end BranchRegression

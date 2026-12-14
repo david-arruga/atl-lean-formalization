@@ -88,3 +88,4 @@ import ATL.Complexity.ScratchLoop
 import ATL.Complexity.Adjacent
 import ATL.Complexity.RegisterMove
 import ATL.Complexity.RegisterAccess
+import ATL.Complexity.RegisterBranch
