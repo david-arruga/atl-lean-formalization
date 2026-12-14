@@ -137,6 +137,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ChallengeRows](ATL/Complexity/ChallengeRows.lean) enumerates predecessor times, positions and triples. The three targets use circular neighbours and the stored triple. The complete abstract fold concatenates the initial states, claims and challenges in global order. It has no resource bound on its consumer.
 
+[FixedOutput](ATL/Complexity/FixedOutput.lean) stores a fixed bit string in finite control. Linking it preserves the work tape and output prefix. The initialized machine emits the player and atom headers. A second application appends the fixed formula given a writer for all preceding fields.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

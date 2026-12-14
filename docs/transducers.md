@@ -431,3 +431,21 @@ The proof witness `Walk` records a tape at every call boundary. Its `step` field
 - `complete` links the loop to initialization and proves first halt at $(H+1,0)$. The clock and input length are intact, scratch is zero, the cursor is at the left marker and the work head is home. Space equals the peak already reached during initialization and is logarithmic in input length.
 
 This loop emits no bits. Each pair stands for a block of cell values in the [numbered game](claim-numbering.md#state-and-action-order). The [claim row order](claim-numbering.md#ordered-claim-rows) is verified for the abstract consumer. The [challenge row proof](claim-numbering.md#ordered-challenge-rows) completes the abstract table order. [MC-007](../THEOREM_CATALOGUE.md#model-checking) still needs the complete space-bounded writer. See the [verification record](../PROGRESS.md#pair-traversal-checkpoint) for the executable check.
+
+## Fixed-word output
+
+[FixedOutput](../ATL/Complexity/FixedOutput.lean) compiles a fixed sequence of $L$ bits into $L+1$ control states. At each live label the instruction emits one bit and leaves both heads and every work cell unchanged. The last label is halted. The empty sequence starts there.
+
+Suppose a preceding machine first halts at tick $b$ with output $p$. For every $j$ from zero through $L$, `chain_prefix` gives the output at tick $b+j$ as $p$ followed by the first $j$ bits of the fixed word. The theorem `chain_word` proves that the composite machine first halts at $b+L$ with exactly the previous peak space. These ticks belong to the mathematical transducer model.
+
+The [game encoding](../ATL/Encoding/GameInput.lean) writes a positive header as one bit per unit followed by zero. Every instance of this reduction has two players and one atom. The first header is `110`, the second is `10`. The theorem `first_headers` starts with blank tape and reaches the first halt five ticks after [counter initialization](#initial-claim-counters), with output `11010` and the same register invariant and logarithmic space bound.
+
+The theorem `split_stream` separates the [canonical output](../ATL/Complexity/ClaimAccess.lean) into three parts.
+
+| Part | Fields | Verified machine behavior |
+|---|---|---|
+| Fixed prefix | Player count and atom count | Emits the first five bits from blank tape |
+| Input-dependent middle | State count, root index and all table rows | Specification available. Bounded emission still open |
+| Fixed suffix | Encoded ATL query | Appends the formula if the previous output is exactly the prefix and middle |
+
+The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must implement the middle with one space-bounded machine for every input to the chosen reduction.

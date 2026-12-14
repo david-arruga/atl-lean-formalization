@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 489 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 501 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Fixed output checkpoint
+
+At [9bf80c33](https://github.com/david-arruga/atl-lean-formalization/tree/9bf80c33219a41a7139cfda23aa132a8edb04777), [Fixed-word output](docs/transducers.md#fixed-word-output) implements arbitrary fixed words on the transducer. The blank-tape prefix theorem uses the actual counter initializer. The payload theorem assumes that the preceding writer has produced all required fields up to the formula.
+
+Lean 4.33.1 completed 178 clean build jobs with 13 existing linter warnings. Kernel replay matched all 176 modules including the import root. Audit.lean passed 1,015 distinct axiom queries and four type checks. The environment scan covered 8,001 constants from 175 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the twelve new theorems and repeated seven regressions.
+
+A native diagnostic linked a machine that writes a work marker, moves both heads and emits a zero to every binary word of lengths zero through seven on three inputs. All 765 runs checked every intermediate prefix, the halt label condition, heads, marker and space. Another 21 runs started with blank tape on all words of lengths zero through two at exponents 0, 1 and 2. They checked the five header emissions after initialization, silence before them, timing, heads and unchanged peak space. Those runs refreshed the visited tape prefix every 32 ticks with a blank suffix.
 
 ## Challenge rows checkpoint
 
@@ -361,6 +369,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin actual output on the [transducer](ATL/Complexity/Transducer.lean). Build a composable fixed-word emitter from one-bit steps. Prove that linking it after a first halt appends exactly the chosen word to an arbitrary output prefix, preserves the tape, both heads and measured space, and reaches a first halt. Include the empty word and both bits. Apply it to the two fixed headers for 2 players and 1 atom from [ClaimStream.frame](ATL/Complexity/ClaimStream.lean). Do not assume input-dependent fields are fixed. Variable headers, binary indices, row execution, the suffix and the full writer space bound remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin variable unary header emission from a binary register. Build one fixed control for every value in the selected slot. A guarded countdown can emit true on each successful decrement and false on the final zero test. Reuse [ClaimInit.countdown](ATL/Complexity/ClaimInit.lean) and [FixedOutput](ATL/Complexity/FixedOutput.lean) where appropriate. Prove exact append of putHeader v [], including v = 0, to any preceding output, clearing only the consumed counter, restoring both heads and preserving peak space at the first halt. Distinguish the prepared-counter lemma from computing stateCount on tape. The variable state header, binary indices, row execution and the full space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
