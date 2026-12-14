@@ -99,6 +99,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [RegisterAccess](ATL/Complexity/RegisterAccess.lean) wraps a two-exit routine in a leftward scan and a pair of rightward scans. Iterating this construction gives a fixed-distance call. The tape invariant ensures navigation still works after the operation changes digits.
 
+[RegisterBranch](ATL/Complexity/RegisterBranch.lean) routes a Boolean exit to one of two finite continuations with shared result labels. Its conditional increment tests one slot and can update another without exceeding the caller's visited interval.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

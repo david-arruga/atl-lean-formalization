@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 304 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 312 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Branch checkpoint
+
+At [16be5530](https://github.com/david-arruga/atl-lean-formalization/tree/16be55303dd9098ce6620c4376192c968e04a0e2), [Conditional register operations](docs/transducers.md#conditional-register-operations) use a test result to select one of two finite continuations. The branch proof accepts arbitrary stored digits. The blank-tape corollary exercises the true branch because all newly allocated slots are zero. MC-007 remains partial.
+
+Lean 4.33.1 completed 159 clean build jobs with 13 existing linter warnings. Kernel replay matched all 157 modules including the import root. Audit.lean passed 778 distinct axiom queries and four type checks. The environment scan covered 7,012 constants from 156 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked all 15 new public theorem names and repeated eight regressions.
+
+A separate diagnostic tested both physical orders of the test and target slots for every pair of values of widths zero through six. All 10,922 runs matched integer arithmetic, the carry flag, final tape and head position, the visited interval, input position and silence. Another 837 blank-tape runs covered all binary words of lengths zero through four, multipliers 0, 1 and 2, and all ordered choices of test and target among three slots, including identical indices. They checked the final label, marker, tape and unchanged space after allocation.
 
 ## Access checkpoint
 
@@ -202,6 +210,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, use the result bit of a [register call](ATL/Complexity/RegisterAccess.lean) to select between two finite continuations. Prove a reusable simulation rule and exercise it with a conditional operation on a second slot, preserving all other slots, input, output and the visited interval. Keep the home marker to the right of both targets. Include both flag values and zero width. The [stream](docs/claim-numbering.md#sequential-emission) still needs arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, implement a finite-control loop for a [Boolean routine](ATL/Complexity/RegisterBranch.lean) that repeats on false and exits on true. Prove a reusable termination and space rule with a decreasing natural measure. Exercise it by incrementing a remote fixed-width register until carry, proving that it wraps to zero, preserves other slots and returns to the home marker. Include zero width and distinguish the space result from any efficiency claim about reset. The [stream](docs/claim-numbering.md#sequential-emission) still needs further arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

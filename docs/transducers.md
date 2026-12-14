@@ -155,4 +155,19 @@ The proof of `wrap` requires neighbouring markers both before and after the inne
 
 For a positive distance all visits lie between the selected marker and the starting marker. In a host simulating the call, `remote_run` gives the original input position, output prefix and accumulated space at return. A local call may need to visit cells beyond its starting marker and uses the selected register's delimiter as an upper bound instead.
 
-The theorem `allocated_call` starts with blank tape, allocates j+d+2 registers and accesses slot j from the last marker at distance d+1. The first halt has the predicted tape and result label within the allocator's space budget. Conditional operations on a second slot remain a separate step.
+The theorem `allocated_call` starts with blank tape, allocates j+d+2 registers and accesses slot j from the last marker at distance d+1. The first halt has the predicted tape and result label within the allocator's space budget. The following construction uses the result to control a second operation.
+
+## Conditional register operations
+
+[RegisterBranch](../ATL/Complexity/RegisterBranch.lean) routes a test result to one of two finite controls. The selected continuation receives the tape left by the test and returns its own result bit. The two continuations may have different state counts. The theorem `Exec.branching` composes their silent execution proofs inside a common interval.
+
+The example tests slot a and increments slot j only when the test succeeds. Both slots lie strictly to the left of the home marker. For initial values x and y, target width k, final target value z and returned bit b, `result_value` and `carry_iff` give
+
+$$
+z+b\,2^k=y+\mathbf{1}_{x=0},\qquad
+b=1\iff x=0\ \land\ y+1=2^k.
+$$
+
+A skipped increment leaves the tape intact and returns false. A zero-width target holds only zero, so an executed increment returns true and leaves the target at zero. The test reads the original value even if both indices coincide. All other slots retain their digits.
+
+The call returns to the home marker without moving the input head or adding output. The marker has already been visited at entry and bounds the interval on the right. Consequently `Exec.chain_run` preserves accumulated space exactly through the combined machine's first halt. The theorem `allocated` starts with blank tape and applies this to newly initialized registers. The general theorem `conditional` covers both branches on occupied registers.
