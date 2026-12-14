@@ -145,6 +145,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [RootIndex](ATL/Complexity/RootIndex.lean) reloads the count and decrements it. A five-state control scans the predecessor from the high end of slot 3, clearing digits as it emits the root field. The operation recovers the initialized configuration before row emission.
 
+[RootRow](ATL/Complexity/RootRow.lean) links fixed output for the root label, a clock-based computation and unary emission of the owner move count, and fixed output for the inactive player. The resulting halt exposes the initialized bank to the successor writer.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

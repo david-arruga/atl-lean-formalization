@@ -445,7 +445,7 @@ The theorem `split_stream` separates the [canonical output](../ATL/Complexity/Cl
 | Part | Fields | Verified machine behavior |
 |---|---|---|
 | Fixed prefix | Player count and atom count | Emits the first five bits from blank tape |
-| Input-dependent middle | State count, root index and all table rows | State header and root index verified from blank tape. Rows pending |
+| Input-dependent middle | State count, root index and all table rows | Verified through both root move counts. Root successors and remaining rows pending |
 | Fixed suffix | Encoded ATL query | Appends the formula if the previous output is exactly the prefix and middle |
 
 The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must implement the middle with one space-bounded machine for every input to the chosen reduction.
@@ -511,3 +511,29 @@ $$
 The theorem `zero_index` identifies the emitted zeros with the canonical encoding of index zero. The theorem `root_prefix` places them immediately after the three headers. Finally `before_rows` proves that one machine for all inputs at the chosen bank coefficient starts from blank tape and first halts with exactly the first $Q+6+d$ bits. Both heads, the entire work tape and peak work space agree with initialization.
 
 Only the root is known to have index zero here. Successor fields in the rows must carry their actual index bits at the same width, including any leading zeros.
+
+## Root row fields
+
+The [game table](../ATL/Complexity/OwnerOrder.lean) lists states in index order. The first state is the root. Its label bit is zero because only Win carries the query atom. Player 0 chooses a tape address, a symbol and a machine control. Player 1 has one move at the root.
+
+For deadline $H$, $n$ controls and $a$ extra work symbols, the address space has $4(H+1)$ positions. The alphabet includes the blank and both input bits. Hence the number of root choices is
+
+$$
+R=4(H+1)(3+a)n.
+$$
+
+| Field | Encoding | Length |
+|---|---|---:|
+| Label | `0` | 1 |
+| Player 0 move count | $R$ ones followed by a zero | $R+1$ |
+| Player 1 move count | `10` | 2 |
+
+[RootRow](../ATL/Complexity/RootRow.lean) reuses the clock and the affine routine with coefficient $A=4(3+a)n$ to compute $AH+A$ in slot 3. The common ceiling includes $R$. Unary emission clears the slot, so the exact initialized tape is available again after the two move counts.
+
+The theorem `split_stream` identifies the next part of the canonical word as the ordered list of binary successor indices. The theorem `before_successors` verifies the machine from blank tape up to that list. With $Q$ states and index width $d$, the output has length
+
+$$
+Q+6+d+(R+4).
+$$
+
+Both head positions, tape contents and peak work space agree with initialization. The first row still requires $R$ successor fields. The constant four here counts the label, the first delimiter and both bits of the second header in this encoding.

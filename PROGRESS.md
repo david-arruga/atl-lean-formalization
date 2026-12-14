@@ -19,7 +19,21 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 528 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 537 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Root row checkpoint
+
+At [adc87169](https://github.com/david-arruga/atl-lean-formalization/tree/adc8716941447bd1585398e40b25aaf8d5a63cad), [Root row fields](docs/transducers.md#root-row-fields) proves exact emission through both root move counts. The proof factors the canonical word at the first successor and preserves the initial register layout and peak space. MC-007 remains partial.
+
+Lean 4.33.1 completed 182 clean build jobs with 13 existing linter warnings. Kernel replay matched all 180 modules including the import root. Audit.lean passed 1,051 distinct axiom queries and four type checks. The environment scan covered 8,149 constants from 179 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked nine new theorems and six regression cases.
+
+The cached transition simulator from the state count checkpoint ran the same three cases from blank tape. It checked the complete output through the root move counts, first halt, both heads and equality of the visited tape and peak with the snapshot after the fixed headers. The coefficients below are per-run choices. The proof gives a uniform coefficient. Each source has one control and no extra work symbols.
+
+| Input | Exponent | Bank coefficient | States | Owner moves | Added bits | Ticks | Peak cells |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Empty | 0 | 11 | 1,827 | 24 | 28 | 4,258,277 | 67 |
+| One true bit | 1 | 7 | 10,755 | 48 | 52 | 21,178,628 | 83 |
+| Empty | 2 | 16 | 49,923 | 96 | 100 | 86,963,063 | 92 |
 
 ## Root index checkpoint
 
@@ -407,6 +421,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin the first table row after RootIndex.before_rows. Prove the exact prefix up to the first successor. The root is unlabelled, player zero owns it and player one has one move. Compute rootCount from the deadline with StateCount.affine_run, emit its unary header and append the other fixed bits. Restore the initialized bank and both heads with unchanged peak space. Binary successors, remaining rows and the total writer bound remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin the binary successors of the root. Use RootRow.split_stream and RootRow.successors. Prove the exact order of the address, symbol and control loops against ClaimGame.choices. Derive the target index for each choice, including the Lose branch for every control without a true answer. Check the first and last choices, the fixed field width and the total length. Distinguish this specification from emitting general padded binary indices on tape. The successor writer, remaining rows and complete space proof remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

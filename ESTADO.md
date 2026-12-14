@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused immediately before the first table row.** MC-007 emits the three headers and the binary root index from blank tape. The initialized tape, heads and peak space are restored. The root row label and move counts come next. Both ATL complexity classifications remain open.
+**Status: paused before the first binary successor of the root.** MC-007 emits the three headers, root index, root label and both move counts from blank tape. The initialized tape, heads and peak space are restored. The ordered successor fields come next. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [9434b609](https://github.com/david-arruga/atl-lean-formalization/tree/9434b6098276f0302d4c108ab5fd64a6b5c5dd1d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9434b6098276f0302d4c108ab5fd64a6b5c5dd1d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9434b6098276f0302d4c108ab5fd64a6b5c5dd1d/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#root-index-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [adc87169](https://github.com/david-arruga/atl-lean-formalization/tree/adc8716941447bd1585398e40b25aaf8d5a63cad) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/adc8716941447bd1585398e40b25aaf8d5a63cad/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/adc8716941447bd1585398e40b25aaf8d5a63cad/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#root-row-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-three Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-four Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -67,14 +67,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 41. [Unary header output](docs/transducers.md#unary-header-output) · [337e0153](https://github.com/david-arruga/atl-lean-formalization/commit/337e015337f0777bd3db64dc9df08eafbaa4716f). The transducer consumes a binary register, appends its unary header and preserves peak space. With the state count already loaded, the first three headers agree with the canonical prefix.
 42. [State count](docs/transducers.md#state-count) · [030131cf](https://github.com/david-arruga/atl-lean-formalization/commit/030131cf9bbde17fd17a9efdf6ec3e56efeba4ac). A fixed control computes Q from the deadline and machine parameters. Starting from blank tape, the machine emits the canonical first Q + 6 bits and returns to the initialized layout. Scope unchanged.
 43. [Binary root index](docs/transducers.md#binary-root-index) · [9434b609](https://github.com/david-arruga/atl-lean-formalization/commit/9434b6098276f0302d4c108ab5fd64a6b5c5dd1d). The machine reloads Q, subtracts one and scans its significant bits to emit the zero root index at the exact field width. The general successor fields still need a writer. Scope unchanged.
+44. [Root row fields](docs/transducers.md#root-row-fields) · [adc87169](https://github.com/david-arruga/atl-lean-formalization/commit/adc8716941447bd1585398e40b25aaf8d5a63cad). The first row begins with a false label and the two unary move counts. The machine appends exactly rootCount + 4 bits. The successor list is identified in the word and still needs a machine implementation. Scope unchanged.
 
-Lean 4.33.1 completed 181 clean build jobs with 13 existing linter warnings. Kernel replay matched all 179 modules including the import root. Audit.lean passed 1,042 distinct axiom queries and four type checks. The environment scan covered 8,126 constants from 178 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#root-index-checkpoint).
+Lean 4.33.1 completed 182 clean build jobs with 13 existing linter warnings. Kernel replay matched all 180 modules including the import root. Audit.lean passed 1,051 distinct axiom queries and four type checks. The environment scan covered 8,149 constants from 179 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#root-row-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · root row label and menus
+### Next block on request · ordered root successors
 
-On the next manual instruction, begin the first table row after RootIndex.before_rows. Prove the exact prefix up to the first successor. The root is unlabelled, player zero owns it and player one has one move. Compute rootCount from the deadline with StateCount.affine_run, emit its unary header and append the other fixed bits. Restore the initialized bank and both heads with unchanged peak space. Binary successors, remaining rows and the total writer bound remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin the binary successors of the root. Use RootRow.split_stream and RootRow.successors. Prove the exact order of the address, symbol and control loops against ClaimGame.choices. Derive the target index for each choice, including the Lose branch for every control without a true answer. Check the first and last choices, the fixed field width and the total length. Distinguish this specification from emitting general padded binary indices on tape. The successor writer, remaining rows and complete space proof remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 
