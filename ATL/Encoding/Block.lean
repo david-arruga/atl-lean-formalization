@@ -45,6 +45,8 @@ def pair (c : Block α) (d : Block β) : Block (α × β) where
     · rintro rfl
       simp [List.append_assoc, roundTrip]
 
+/-- Split the numeric index directly. Using induction to inspect each successor
+can revisit earlier entries on every recursive lookup. -/
 def seq (c : Block α) : (n : Nat) → Block (Fin n → α)
   | 0 => {
       bits := fun _ => []
@@ -54,7 +56,9 @@ def seq (c : Block α) : (n : Nat) → Block (Fin n → α)
         have h : (fun i : Fin 0 => Fin.elim0 (α := α) i) = a := funext fun i => Fin.elim0 i
         simp [h] }
   | n+1 => (c.pair (c.seq n)).transport
-      (fun f => (f 0, fun i => f i.succ)) (fun x => Fin.cases x.1 x.2)
+      (fun f => (f 0, fun i => f i.succ)) (fun x i => match i with
+        | ⟨0,_⟩ => x.1
+        | ⟨j+1,h⟩ => x.2 ⟨j,Nat.lt_of_succ_lt_succ h⟩)
       (fun _ => funext (Fin.cases rfl (fun _ => rfl))) (fun _ => rfl)
 
 theorem seq_bits (c : Block α) (n : Nat) (f : Fin n → α) :

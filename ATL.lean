@@ -1,3 +1,4 @@
+import ATL.Complexity.ClaimSize
 import ATL.Complexity.ClaimTruth
 import ATL.Complexity.Clock
 import ATL.Complexity.CellClaim

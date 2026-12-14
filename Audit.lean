@@ -979,3 +979,65 @@ example : step (halt true) board .lose () = .lose ∧
     step (halt true) board .win () = .win := ⟨rfl,rfl⟩
 
 end ClaimRegression
+
+-- Numbered claim games and exact sizes.
+#print axioms ATL.Complexity.Numbering.decode_encode
+#print axioms ATL.Complexity.Numbering.encode_decode
+#print axioms ATL.Complexity.Numbering.bisimulation
+#print axioms ATL.Complexity.ClaimGame.numbered_turnBased
+#print axioms ATL.Complexity.ClaimGame.numbered_satisfies
+#print axioms ATL.Complexity.ClaimGame.input_game
+#print axioms ATL.Complexity.ClaimGame.word_iff
+#print axioms ATL.Complexity.ClaimGame.word_reduction
+#print axioms ATL.Complexity.Numbering.weight_const
+#print axioms ATL.Complexity.Numbering.weight_sum
+#print axioms ATL.Complexity.ClaimGame.row_product
+#print axioms ATL.Complexity.ClaimGame.transition_count
+#print axioms ATL.Complexity.ClaimGame.row_size
+#print axioms ATL.Complexity.ClaimGame.word_length
+
+namespace NumberingRegression
+open ATL.Complexity ATL.Complexity.ClaimGame ATL.Encoding
+
+private def immediate (b : Bool) : Machine 1 0 :=
+  ⟨0,fun _ => some b,fun _ s => ⟨0,s,.stay⟩⟩
+
+private def emptyWord (b : Bool) :=
+  encodeGame (input (immediate b) ((immediate b).circle 0 []))
+
+-- Three special states, 24 initial claims and no challenges.
+example : stateCount 1 0 0 = 27 ∧ entryCount 1 0 0 = 5198 := by decide
+example : (states 1 0 0).encode .root = 0 := by decide
+example : (states 1 0 0).decode 1 = .win := by decide
+example : (states 1 0 0).decode 2 = .lose := by decide
+example : (states 1 0 0).decode 26 = .claim 0 3 ⟨.input true,some 0⟩ := by decide
+
+-- At H = 1 the challenge block starts at 3 + 2 * 8 * 6.
+private def blank : Cell 1 0 := ⟨.blank,none⟩
+example : (states 1 0 1).decode 99 = .challenge 0 0 (blank,blank,blank) := by decide
+example : (states 1 0 1).encode (.challenge 0 0 (blank,blank,blank)) = 99 := by decide
+example : (symbols 2).decode 4 = .work 1 := by decide
+example : branches.decode 2 = .right := by decide
+
+-- Different joint moves at time zero have the same target.
+private def S := numbered (immediate true) ((immediate true).circle 0 [])
+example : S.moveCount 3 0 = 216 ∧ S.moveCount 3 1 = 1 := by decide
+example : S.transition 3 (fun _ => ⟨0,by apply S.moves_pos⟩) =
+    S.transition 3 (fun i => ⟨S.moveCount 3 i - 1,Nat.sub_lt (S.moves_pos ..) (by decide)⟩) := by
+  rfl
+
+#guard (emptyWord true).length == 31357
+#guard (decodeGame (emptyWord false)).isSome
+#guard modelCheck (emptyWord true)
+#guard !(modelCheck (emptyWord false))
+
+example (b : Bool) : modelCheck (emptyWord b) = true ↔ b = true := by
+  unfold emptyWord
+  rw [word_iff, (immediate b).circle_reports_iff (w := []) (H := 0) (t := 0) (by decide) (by decide)]
+  change some b = some true ↔ _
+  simp
+
+#guard (List.finRange (stateCount 1 1 1)).all fun i =>
+  (states 1 1 1).encode ((states 1 1 1).decode i) == i
+
+end NumberingRegression
