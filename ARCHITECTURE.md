@@ -121,6 +121,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ProbeDispatch](ATL/Complexity/ProbeDispatch.lean) maps each halting lookup label directly to the entry of a silent continuation. An outer Boolean gate bypasses the scan when there is no request. The continuation supplies the final Boolean exit and its own tape guarantee.
 
+[ClaimAddress](ATL/Complexity/ClaimAddress.lean) copies the preserved index only on time-zero claims. The time slot then supplies the zero workspace for copying. The continuation starts on the original tape in both branches.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

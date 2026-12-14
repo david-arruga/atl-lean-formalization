@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| Claim address | [Claim address](docs/transducers.md#claim-address) · [Lean control](ATL/Complexity/ClaimAddress.lean) |
 | Probe dispatch | [Probe dispatch](docs/transducers.md#probe-dispatch) · [Lean control](ATL/Complexity/ProbeDispatch.lean) |
 | Input lookup | [Indexed input lookup](docs/transducers.md#indexed-input-lookup) · [Lean lookup](ATL/Complexity/InputLookup.lean) |
 | Polynomial clock | [Polynomial clock base](docs/transducers.md#polynomial-clock-base) · [Lean scan](ATL/Complexity/ClockBase.lean) · [Fixed power](docs/transducers.md#fixed-power) · [Lean power](ATL/Complexity/ClockPower.lean) · [Game deadline](docs/transducers.md#game-deadline) · [Lean deadline](ATL/Complexity/ClockRound.lean) |

@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 395 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 401 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Address checkpoint
+
+At [321489f6](https://github.com/david-arruga/atl-lean-formalization/tree/321489f6e4f3370cd2e06e195970c68ac2826982), [Claim address](docs/transducers.md#claim-address) reads the preserved index using the zero time register as workspace, restores the incoming tape and selects the continuation for the claim. The proof reuses the newly public lemma `PreservingAdd.agree_digits`.
+
+Lean 4.33.1 completed 170 clean build jobs with 13 existing linter warnings. Kernel replay matched all 168 modules including the import root. Audit.lean passed 915 distinct axiom queries and four type checks. The environment scan covered 7,676 constants from 167 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the six new theorems and the exposed helper and repeated six regressions.
+
+A native diagnostic covered all 15 binary words of lengths zero through three, exponents 0, 1 and 2, times 0 and 1 and every index from zero through the length plus two. All 474 runs passed. An independent parity calculation placed the deadline and counters. The oracle compared the final tape, continuation flag, head positions, work interval and silence. The positive-time runs also checked that the input head never moved.
 
 ## Dispatch checkpoint
 
@@ -288,6 +296,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, load the requested address from a preserved claim index into cleared slot 3 before [probe dispatch](ATL/Complexity/ProbeDispatch.lean). Use the two slots among 0, 1, 2 distinct from ClockRound.target k for time and address. Test time first. At time zero, the time register itself can serve as the cleared temporary slot in [PreservingAdd.copy](ATL/Complexity/PreservingAdd.lean). Prove that copying and consuming the index restores the original tape at continuation entry. Skip copying and reading on positive times. Preserve the clock, cursor, output prefix and work-space guarantees. Row enumeration, emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, initialize both claim counters at zero from [ClockRound.stream_deadline](ATL/Complexity/ClockRound.lean). The time slot still holds the old base for positive exponents or the unit power for exponent zero. The address and scratch slots should already be clear. Verify this from the frame and [ClockPower.Ready](ATL/Complexity/ClockPower.lean). Clear the time slot, for example by iterating the guarded decrement in InputLookup.step until zero. Preserve the exact deadline, length, heads, output and logarithmic bound. Establish [ClaimAddress.Counters](ATL/Complexity/ClaimAddress.lean) for the first time and address. Counter enumeration, row emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

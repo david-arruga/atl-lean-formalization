@@ -335,4 +335,22 @@ The difference between the first two rows matters for reuse of scratch space. Ev
 
 The theorem `Branch.handoff` identifies where each former lookup exit goes in the combined machine. The lookup control passes directly to the selected continuation. Only the continuation's Boolean result reaches the caller. The theorem `select` relates this choice to [probe](../ATL/Complexity/ClaimAccess.lean).
 
-The theorem `chain_probe` applies to silent continuations with a verified run in the allocated interval. It carries their postcondition to the first halt of the composite machine, preserving the previous output and measured space. The caller proves that the selected continuation retains the clock. Address loading, row enumeration and actual emission are still outstanding.
+The theorem `chain_probe` applies to silent continuations with a verified run in the allocated interval. It carries their postcondition to the first halt of the composite machine, preserving the previous output and measured space. The caller proves that the selected continuation retains the clock. The next layer supplies the requested address.
+
+## Claim address
+
+[ClaimAddress](../ATL/Complexity/ClaimAddress.lean) keeps a persistent time and address for the current claim. The exponent fixes the register layout at construction time.
+
+| Exponent | Deadline | Time | Address | Scratch | Home |
+|---|---|---|---|---|---|
+| Zero | 0 | 1 | 2 | 3 | 4 |
+| Positive and odd | 2 | 0 | 1 | 3 | 4 |
+| Positive and even | 1 | 0 | 2 | 3 | 4 |
+
+The numbers in the table are slot indices. The theorem `capacity` shows that the existing stream width accommodates even the first values beyond the time and address ranges. The `Counters` hypothesis requires a valid bank, the two counter values and a zero scratch register.
+
+The machine first tests time. A positive time selects the absent continuation directly. At time zero, the test establishes exactly the condition needed to borrow the time register as the temporary zero register in source-preserving addition. Copying leaves the address intact and restores time to zero. The input scan consumes the copy in slot 3, including for addresses beyond the word.
+
+The theorem `copy_lookup` proves equality of the whole tape at the end of the scan. The two operations preserve every cell outside the scratch digits. Inside them, the initial and final zero words agree digit by digit. Thus `execute` needs the selected continuation to run only on the original tape. The deadline is preserved through entry. The continuation determines any subsequent changes.
+
+The theorem `chain_claim` carries the continuation's final tape and flag to the first halt, preserving cursor positions, the output prefix and measured space for silent calls. Initializing and enumerating the claim counters and emitting the rows remain open parts of [MC-007](../THEOREM_CATALOGUE.md#model-checking).
