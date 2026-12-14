@@ -118,3 +118,17 @@ S \le d+c(d+1)+4 \le (3c+6)\lfloor\log_2(m+2)\rfloor.
 $$
 
 The constants reflect this register layout and the chosen work-space measure. The literature target in [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) is the hardness of model checking even with a fixed formula on turn-based synchronous structures. This allocation lemma supports the construction. The [writer premise](../ATL/Complexity/ClaimSpace.lean) still requires a complete transducer emitting the encoded instance for every input within logarithmic space.
+
+## Adjacent registers
+
+[Adjacent](../ATL/Complexity/Adjacent.lean) generalizes allocation to any source marker p. With w source digits and a blank suffix, the installer writes the next marker at p+w+2. The loop starts with an empty target and adds one zero per source digit. It restores the source even when the digits encode a nonzero value. The entire interval of visits lies between p and p+2w+3 inclusive, preserving the earlier prefix. At width zero the two markers remain separated by a blank delimiter.
+
+Starting with the length register and one scratch register, each extension uses the last scratch register as its source. The theorem `ready_bank` gives the first halt on the last marker with unchanged input position relative to the end of length measurement, empty output and a tape described by `bank`. The theorem `stable` preserves earlier cells under further extensions.
+
+Write R = r+1 for the fixed positive number of scratch registers and w = c(d+1) for their common width. The theorem `stream_bank` selects a multiplier before receiving any input word. Each register can hold the stream ceiling. The total space bound from blank tape is
+
+$$
+S \le d+2+R(w+2) \le (4+R(3c+2))\lfloor\log_2(m+2)\rfloor.
+$$
+
+The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The model-checking reduction still needs navigation, arithmetic, input scans and output on this tape.

@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 283 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 290 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Adjacent checkpoint
+
+At [633a69da](https://github.com/david-arruga/atl-lean-formalization/tree/633a69dac174a337ec13fb0334d7847f6f86549b), [Adjacent registers](docs/transducers.md#adjacent-registers) generalize the digit loop to arbitrary offsets and initial target widths. The blank-tape construction handles any fixed positive register count. The complete writer for MC-007 is still pending.
+
+Lean 4.33.1 completed 156 clean build jobs with 13 existing linter warnings. Kernel replay matched all 154 modules including the import root. Audit.lean passed 740 distinct axiom queries and four type checks. The environment scan covered 6,793 constants from 153 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the 15 newly public theorem names and repeated six regressions, including a nonzero source at offset three with nonblank preceding cells.
+
+A separate diagnostic exercised 1, 2, 3 and 5 registers with multipliers 0, 1, 2 and 4. Each combination covered every binary word of lengths zero through six and all-zero words immediately below, at and above lengths 8, 16 and 32. All 2,176 runs passed after correcting the expected visited-cell count in the zero-width case. When an extra zero-width register is appended the final blank delimiter remains unvisited. This saves one cell relative to the upper bound. The formal theorem uses the upper bound throughout.
 
 ## Allocation checkpoint
 
@@ -178,6 +186,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, generalize the digit shuttle to a register whose marker lies at an arbitrary offset. Use it with one zero per source digit and an initially empty target to append an equal-width zero register. Preserve the earlier tape prefix, both delimiters and the input position. Prove a visited-cell bound including the new marker, also for zero width. The goal is a fixed number of bounded registers for the [stream](docs/claim-numbering.md#sequential-emission). Arithmetic, lookups, output and the full space proof for `hard_of_streamed_writer` remain open. Check the target against [MC-007](THEOREM_CATALOGUE.md#model-checking) when connecting these implementation lemmas to the literature.
+On the next manual instruction, implement non-destructive navigation between neighbouring register markers in both directions. Generalize the tape invariant to arbitrary digit contents of the same width, including width zero. Prove the exact destination, preservation of all cells, unchanged input and output, and a visited interval between the two markers. Then combine movement and counter operations on a chosen register while preserving the others. The [stream](docs/claim-numbering.md#sequential-emission) still needs arithmetic, input lookups, output and the full space proof for `hard_of_streamed_writer`. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
