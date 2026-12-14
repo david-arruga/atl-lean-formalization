@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after initializing the claim counters.** MC-007 reaches time and address zero from blank tape and evaluates a predicate on the first input cell. Next on request, implement exact counter advances. Both ATL complexity classifications remain open.
+**Status: paused after exact counter advances.** MC-007 advances time or address through the first out-of-range value and rolls over at a known address boundary. Next on request, test the time boundary on tape. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [732e1439](https://github.com/david-arruga/atl-lean-formalization/tree/732e143968f3e47cf73aaf7cfb6158958cc9456c) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/732e143968f3e47cf73aaf7cfb6158958cc9456c/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/732e143968f3e47cf73aaf7cfb6158958cc9456c/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#initialization-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [f507091e](https://github.com/david-arruga/atl-lean-formalization/tree/f507091e762e406d10963dfefe1c7966d3894e5e) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f507091e762e406d10963dfefe1c7966d3894e5e/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f507091e762e406d10963dfefe1c7966d3894e5e/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#advance-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-three Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), thirty-four Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -57,14 +57,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 31. [Probe dispatch](docs/transducers.md#probe-dispatch) · [41a34b9a](https://github.com/david-arruga/atl-lean-formalization/commit/41a34b9ac498ff05096b225a7065c0ed9df20a7c). The time test preserves its register. At continuation entry the no-request path retains the entire tape, while any requested lookup clears slot 3. Both retain the deadline. The caller must establish the selected continuation's own effects.
 32. [Claim address](docs/transducers.md#claim-address) · [321489f6](https://github.com/david-arruga/atl-lean-formalization/commit/321489f6e4f3370cd2e06e195970c68ac2826982). At time zero the time register serves as temporary space while copying the address to slot 3. Lookup consumes the copy. At positive times the machine bypasses both operations. The counters and a cleared scratch slot are still assumed on entry.
 33. [Initial claim counters](docs/transducers.md#initial-claim-counters) · [732e1439](https://github.com/david-arruga/atl-lean-formalization/commit/732e143968f3e47cf73aaf7cfb6158958cc9456c). The machine preserves the horizon and length, clears the residual time value and retains zero address and scratch registers. A first probe distinguishes absence and either bit through any fixed Boolean predicate. The output remains empty.
+34. [Claim counter advances](docs/transducers.md#claim-counter-advances) · [f507091e](https://github.com/david-arruga/atl-lean-formalization/commit/f507091e762e406d10963dfefe1c7966d3894e5e). Each increment changes only the chosen digits. Given the last address, the machine reaches W, clears the address and advances time, preserving the clock, original length, both head positions, prefix and space. The caller still supplies the boundary condition.
 
-Lean 4.33.1 completed 171 clean build jobs with 13 existing linter warnings. Kernel replay matched all 169 modules including the import root. Audit.lean passed 921 distinct axiom queries and four type checks. The environment scan covered 7,707 constants from 168 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#initialization-checkpoint).
+Lean 4.33.1 completed 172 clean build jobs with 13 existing linter warnings. Kernel replay matched all 170 modules including the import root. Audit.lean passed 931 distinct axiom queries and four type checks. The environment scan covered 7,751 constants from 169 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#advance-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · exact counter advances
+### Next block on request · time boundary test
 
-On the next manual instruction, begin claim enumeration with exact address and time increments from [ClaimInit.Ready](ATL/Complexity/ClaimInit.lean). Prove that incrementing one counter preserves the other, the deadline, original length, scratch zero, both heads, output and space. Use [ClaimAddress.capacity](ATL/Complexity/ClaimAddress.lean) for the one-past limits W = 4(H+1) and H+1. Keep the order in [ClaimIndex](ATL/Complexity/ClaimIndex.lean) explicit. Cell varies fastest, then address, then time. Reaching a numerical limit does not by itself implement its detection. Boundary tests, loop control, row emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin implementing a nondestructive boundary test for [ClaimAdvance](ATL/Complexity/ClaimAdvance.lean). Start with time equality to H+1 under the invariant time ≤ H+1. The clock stores H. One possible implementation subtracts H+1 modulo the register capacity, tests zero, then restores the counter while retaining the flag. Prove the flag and exact tape restoration, including the zero and final cases. Keep the other counter, the cleared scratch slot on return, length, both heads, output and space explicit. Address equality to W = 4(H+1), loop control in [numbering order](docs/claim-numbering.md#state-and-action-order), emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

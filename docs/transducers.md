@@ -365,4 +365,25 @@ The guarded countdown leaves the input cursor fixed and stops when the time slot
 
 The theorem `first_claim` starts with blank tape and reaches the first halt with both counters zero, the input head on the left marker and the work head at home. The five-slot space bound and stream capacity still hold. The theorem `first_probe` additionally runs the claim reader with a fixed Boolean predicate on the optional symbol at index zero. It handles the empty word and returns with the same register invariant.
 
-The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must enumerate the rows in the prescribed order, emit the complete encoding and bound space throughout that execution.
+The following operations advance these counters in preparation for enumeration.
+
+## Claim counter advances
+
+For horizon $H$, write $W=4(H+1)$ for the address range and $C$ for the number of cell values. In [ClaimAdvance](../ATL/Complexity/ClaimAdvance.lean), `claim_number` unfolds the existing [numbering](claim-numbering.md#state-and-action-order). A claim at time $i$, address $j$ and cell code $x$ has state index
+
+$$
+3 + WCi + Cj + x.
+$$
+
+Root, Win and Lose account for the first three indices. All cell values at one address must be visited before advancing the address. Time advances after all addresses.
+
+| Counter | Valid values | First excluded value |
+|---|---|---|
+| Address | $0$ through $W-1$ | $W$ |
+| Time | $0$ through $H$ | $H+1$ |
+
+The stream capacity covers both excluded values. Each increment from a valid value therefore returns without carry, including the last increment. The false carry flag alone cannot tell the caller whether a limit was reached. The theorem `advance` preserves every work cell outside the selected digits. The linked call also preserves the input position, work home, previously emitted bits and measured work space.
+
+At a known final address, `end_slice` first reaches $W$, then counts the address down to zero and advances time. For $H=3$ and $W=16$ the final transition takes $(3,15)$ through $(3,16)$ to $(4,0)$. Time 4 marks the end of the claim block and has no claim row. The traversal must exclude both values before calling the row encoder.
+
+The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still requires the machine to detect those limits, traverse the blocks and emit the complete encoding within the space bound.
