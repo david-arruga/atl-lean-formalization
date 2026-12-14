@@ -2840,3 +2840,24 @@ def check (q width : Nat) : Bool := Id.run do
 #guard check 257 12
 
 end RootIndexRegression
+#print axioms ATL.Complexity.RootRow.count_eq
+#print axioms ATL.Complexity.RootRow.fields_length
+#print axioms ATL.Complexity.RootRow.row_split
+#print axioms ATL.Complexity.RootRow.table_split
+#print axioms ATL.Complexity.RootRow.split_stream
+#print axioms ATL.Complexity.RootRow.prefix_eq
+#print axioms ATL.Complexity.RootRow.load
+#print axioms ATL.Complexity.RootRow.count_run
+#print axioms ATL.Complexity.RootRow.before_successors
+
+namespace RootRowRegression
+open ATL.Complexity ClaimGame RootRow
+
+#guard rootCount 1 0 0 == 12
+#guard rootCount 1 0 1 == 24
+#guard rootCount 2 1 1 == 64
+#guard fields 1 0 1 == [false] ++ List.replicate 24 true ++ [false,true,false]
+#guard fields 2 1 3 == [false] ++ List.replicate 128 true ++ [false,true,false]
+#guard (fields 1 0 7).length == 100
+
+end RootRowRegression
