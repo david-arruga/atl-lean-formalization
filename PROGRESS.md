@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 363 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 374 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Deadline checkpoint
+
+At [01bb20c5](https://github.com/david-arruga/atl-lean-formalization/tree/01bb20c5aedd2623ba47aee61531f0b00a5adcf4), [Game deadline](docs/transducers.md#game-deadline) computes the precise horizon used by the numbered game. The existing binary tape lemmas `same`, `marker` and `overwrite` are now public for reuse. Their statements and proofs are unchanged.
+
+Lean 4.33.1 completed 167 clean build jobs with 13 existing linter warnings. Kernel replay matched all 165 modules including the import root. Audit.lean passed 887 distinct axiom queries and four type checks. The environment scan covered 7,517 constants from 164 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the 11 new theorems and three exposed helpers and repeated five regressions.
+
+A native diagnostic checked all 15 binary words of lengths zero through three at exponents zero through two, the empty word at exponent three and all-true words of lengths 4–9 and 13–17 at exponents zero and one. All 68 runs passed. Every 32 ticks it copied the visited tape prefix and retained a blank suffix. The oracle iterated h ↦ 2h+1 from 1 to the first value covering the length and budget. It checked the allocated tape, both heads, silence and peak space after allocation.
 
 ## Power checkpoint
 
@@ -264,6 +272,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin converting the result of [ClockPower.stream_power](ATL/Complexity/ClockPower.lean) into [deadline](ATL/Complexity/ClaimCounters.lean). For T = (m+2)^k form D = max 1 (max m T), then fill all bits through the highest set bit of D with ones. When k is positive, T already dominates m. For k = 0, use the intact length register or derive m from the base, as T = 1 can be smaller than m. Check empty input and values immediately around powers of two. Keep the stream ceiling, input cursor, work head, output and space guarantees explicit. Input lookup, sequential game output and the complete space proof for [MC-007](THEOREM_CATALOGUE.md#model-checking) remain pending.
+On the next manual instruction, begin implementing the optional indexed input lookup in [ClaimAccess.probe](ATL/Complexity/ClaimAccess.lean). A time-zero claim requests a zero-based index j. Read w[j]? from marked input, distinguishing false, true and absence. Cover the empty word, j = 0, the last bit, j = m and larger indices. Restore the left input marker and work home, preserve the deadline and state explicitly which scratch counter is consumed. Check the space bound and silence. Rows with no request need no lookup. The full sequential writer and its space proof are still needed for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

@@ -115,6 +115,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [ClockPower](ATL/Complexity/ClockPower.lean) chains the loader with one increment and a fixed sequence of multiplications. Its `Ready` invariant exposes the original length, the base and the current power for conversion to the game deadline.
 
+[ClockRound](ATL/Complexity/ClockRound.lean) turns the budget into the exact horizon used by the game. The target slot is determined by the exponent. The `Holds` invariant preserves all cells outside the target digits relative to the power stage.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

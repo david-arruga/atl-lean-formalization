@@ -292,4 +292,20 @@ $$
 
 The five slots and the constant in this bound come from this implementation. The [literature target](../THEOREM_CATALOGUE.md#model-checking) concerns the complexity of ATL model checking. The budget limits the simulated computation. It gives no running-time estimate for the multiplication routines.
 
-The next operation must produce the [game deadline](../ATL/Complexity/ClaimCounters.lean). With $D=\max(1,m,T)$ the deadline is $2^{\lfloor\log_2 D\rfloor+1}-1$. For example, $m=2$ and $k=2$ give $T=16$ and a deadline of 31. With $m=5$ and $k=0$ the budget is 1 and the deadline is 7. Both the rounding step and the complete space-bounded writer remain to be verified.
+The next operation produces the [game deadline](../ATL/Complexity/ClaimCounters.lean). With $D=\max(1,m,T)$ the deadline is $2^{\lfloor\log_2 D\rfloor+1}-1$. For example, $m=2$ and $k=2$ give $T=16$ and a deadline of 31. With $m=5$ and $k=0$ the budget is 1 and the deadline is 7. The following step implements this rounding.
+
+## Game deadline
+
+[ClockRound](../ATL/Complexity/ClockRound.lean) computes the least number of the form $2^d-1$ that covers the input length, the source time budget and 1. This is the horizon used by the existing circular simulation. Choosing the right source register matters.
+
+| Exponent | Register replaced | Reason |
+|---|---|---|
+| Zero | Base in slot 0 | Subtract both markers to recover $m$. The budget is 1. |
+| Positive and odd | Power in slot 2 | The power already dominates $m$. |
+| Positive and even | Power in slot 1 | The same inequality holds after an even number of products. |
+
+The machine walks right to the delimiter of a little-endian register. On the way back it remembers whether it has seen a one. Each digit from the first one onward becomes one. For example, a register holding 8 becomes 15, while 7 stays 7. A zero register remains zero during the sweep. The caller increments it once to enforce the minimum horizon of 1. This covers the empty input with exponent zero.
+
+The theorem `stream_deadline` starts with blank tape. One width multiplier works for every input word at the fixed stream parameters. At first halt the target stores the exact deadline. All other cells agree with the power stage, including the original length. The input head returns to the left marker and the work head to home. Output is empty and the five-slot logarithmic bound above still applies.
+
+The horizon and register layout implement this proof of [MC-007](../THEOREM_CATALOGUE.md#model-checking). The literature target is P-hardness for a fixed ATL query. The [stream writer](../ATL/Complexity/ClaimAccess.lean) still needs indexed input lookup, row generation and a bound on all cells visited during output.
