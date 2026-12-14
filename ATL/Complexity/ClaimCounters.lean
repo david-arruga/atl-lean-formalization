@@ -41,9 +41,10 @@ private theorem width_poly (k : Nat) : Poly (fun m => width (deadline k m)) := b
   omega
 
 /-- A common ceiling for the state and move loops, unary fields and
-potential input positions. All three special states are included. -/
+potential input positions. The second copy of the state count reserves
+room for a high marker bit in fixed-width successor fields. -/
 def ceiling (n a H : Nat) :=
-  stateCount n a H + rootCount n a H + tripleCount n a + 3 + width H
+  2 * stateCount n a H + rootCount n a H + tripleCount n a + 3 + width H
 
 theorem limits {n a H : Nat} (s : Node n a H) :
     stateCount n a H ≤ ceiling n a H ∧ ownerCount s ≤ ceiling n a H ∧
@@ -74,7 +75,7 @@ theorem ceiling_poly (n a k : Nat) : ∃ d : Nat, ∀ m, ceiling n a (deadline k
   have j := times h (times w (constant (tripleCount n a)))
   have q := plus (constant 3) (plus c j)
   have r := times w (constant ((3+a)*n))
-  exact plus (plus (plus (plus q r) (constant (tripleCount n a))) (constant 3)) w
+  exact plus (plus (plus (plus (times (constant 2) q) r) (constant (tripleCount n a))) (constant 3)) w
 
 /-- The extra bit allows the counter to reach its terminal value. -/
 theorem counter_bits (n a k : Nat) :

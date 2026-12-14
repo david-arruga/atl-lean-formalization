@@ -2947,3 +2947,43 @@ def check (q v padding : Nat) : Bool := Id.run do
 #guard check 257 256 5
 
 end PaddedIndexRegression
+#print axioms ATL.Complexity.IndexMarker.marked_fit
+#print axioms ATL.Complexity.IndexMarker.marker_fit
+#print axioms ATL.Complexity.IndexMarker.bump_run
+#print axioms ATL.Complexity.IndexMarker.load
+#print axioms ATL.Complexity.IndexMarker.chain_load
+#print axioms ATL.Complexity.IndexMarker.before_target
+
+namespace IndexMarkerRegression
+open ATL.Complexity Adjacent BinaryCounter IndexMarker
+
+-- Start with Q minus one in the scratch slot and the cursor on the right marker.
+def check (q pad : Nat) : Bool := Id.run do
+  let d := ATL.Encoding.indexWidth q
+  let c := d+1+pad
+  let w : List Bool := []
+  let home := offset c 4 w
+  let old := layout (offset c 0 w) (List.replicate c true) (bank c w 5)
+  let setSlot := fun (x : Nat) => layout (offset c 3 w) ((List.range c).map x.testBit) old
+  let expected := setSlot (2^d)
+  let m := bump.runOn
+  let mut z : Transducer.Internal bump.n 1 [] :=
+    { m.initial [] with tape := setSlot (q-1), head := home, input := 1 }
+  for _ in [:50*(home+1)] do
+    if m.halt z.control then break
+    if z.head > home || z.input.val != 1 then return false
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    z := u
+  return m.halt z.control && z.head == home && z.input.val == 1 &&
+    (List.range (offset c 5 w + 1)).all fun j => z.tape j == expected j
+
+#guard check 2 0
+#guard check 7 3
+#guard check 8 0
+#guard check 9 2
+#guard check 255 1
+#guard check 256 0
+#guard check 257 4
+
+end IndexMarkerRegression
