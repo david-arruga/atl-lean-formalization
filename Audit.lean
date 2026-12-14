@@ -2532,3 +2532,38 @@ private def checkBoundary (w : List Bool) (k time addr : Nat) (advance : Bool) :
 #guard checkBoundary [] 0 1 7 true
 
 end AddressBoundaryRegression
+
+-- Complete silent traversal of claim time and address pairs.
+#print axioms ATL.Complexity.PairTraversal.width_pos
+#print axioms ATL.Complexity.PairTraversal.count_pos
+#print axioms ATL.Complexity.PairTraversal.coords_index
+#print axioms ATL.Complexity.PairTraversal.index_coords
+#print axioms ATL.Complexity.PairTraversal.valid
+#print axioms ATL.Complexity.PairTraversal.terminal
+#print axioms ATL.Complexity.PairTraversal.exactly_once
+#print axioms ATL.Complexity.PairTraversal.step_coords
+#print axioms ATL.Complexity.PairTraversal.prefix_walk
+#print axioms ATL.Complexity.PairTraversal.Walk.trace
+#print axioms ATL.Complexity.PairTraversal.Walk.final
+#print axioms ATL.Complexity.PairTraversal.stored_unique
+#print axioms ATL.Complexity.PairTraversal.ready_unique
+#print axioms ATL.Complexity.PairTraversal.Walk.visits
+#print axioms ATL.Complexity.PairTraversal.complete
+
+section PairTraversalRegression
+open ATL.Complexity.PairTraversal
+
+-- Compare the quotient/remainder order to nested time and address loops.
+private def checkPairs (h : Nat) : Bool :=
+  let expected := (List.range (h+1)).flatMap fun i =>
+    (List.range (4*(h+1))).map fun j => (i,j)
+  (List.range (count h)).map (coords h) == expected &&
+    coords h (count h) == (h+1,0)
+
+#guard checkPairs 0
+#guard checkPairs 1
+#guard checkPairs 3
+#guard checkPairs 7
+#guard checkPairs 31
+
+end PairTraversalRegression
