@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 401 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 407 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Initialization checkpoint
+
+At [732e1439](https://github.com/david-arruga/atl-lean-formalization/tree/732e143968f3e47cf73aaf7cfb6158958cc9456c), [Initial claim counters](docs/transducers.md#initial-claim-counters) links the deadline machine to a guarded countdown and the first claim probe. The public result starts from blank tape. No rows have been emitted.
+
+Lean 4.33.1 completed 171 clean build jobs with 13 existing linter warnings. Kernel replay matched all 169 modules including the import root. Audit.lean passed 921 distinct axiom queries and four type checks. The environment scan covered 7,707 constants from 168 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the six new theorems and repeated five regressions.
+
+A native diagnostic checked the entire run through the first probe. All seven binary words of lengths zero through two were tested at exponents 0, 1 and 2 against each of the three possible first-cell values. All-true words of lengths 3–5, 7–9 and 15–17 were tested at exponents 0 and 1, plus the empty word at exponent 3. All 82 runs passed. The diagnostic copied the visited tape prefix every 32 ticks with a blank suffix. It compared the exit label, both heads, allocated tape, silence and peak space against an oracle using a repeated all-ones bound and ordinary parity.
 
 ## Address checkpoint
 
@@ -296,6 +304,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, initialize both claim counters at zero from [ClockRound.stream_deadline](ATL/Complexity/ClockRound.lean). The time slot still holds the old base for positive exponents or the unit power for exponent zero. The address and scratch slots should already be clear. Verify this from the frame and [ClockPower.Ready](ATL/Complexity/ClockPower.lean). Clear the time slot, for example by iterating the guarded decrement in InputLookup.step until zero. Preserve the exact deadline, length, heads, output and logarithmic bound. Establish [ClaimAddress.Counters](ATL/Complexity/ClaimAddress.lean) for the first time and address. Counter enumeration, row emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin claim enumeration with exact address and time increments from [ClaimInit.Ready](ATL/Complexity/ClaimInit.lean). Prove that incrementing one counter preserves the other, the deadline, original length, scratch zero, both heads, output and space. Use [ClaimAddress.capacity](ATL/Complexity/ClaimAddress.lean) for the one-past limits W = 4(H+1) and H+1. Keep the order in [ClaimIndex](ATL/Complexity/ClaimIndex.lean) explicit. Cell varies fastest, then address, then time. Reaching a numerical limit does not by itself implement its detection. Boundary tests, loop control, row emission and the complete space proof remain necessary for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

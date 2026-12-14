@@ -353,4 +353,16 @@ The machine first tests time. A positive time selects the absent continuation di
 
 The theorem `copy_lookup` proves equality of the whole tape at the end of the scan. The two operations preserve every cell outside the scratch digits. Inside them, the initial and final zero words agree digit by digit. Thus `execute` needs the selected continuation to run only on the original tape. The deadline is preserved through entry. The continuation determines any subsequent changes.
 
-The theorem `chain_claim` carries the continuation's final tape and flag to the first halt, preserving cursor positions, the output prefix and measured space for silent calls. Initializing and enumerating the claim counters and emitting the rows remain open parts of [MC-007](../THEOREM_CATALOGUE.md#model-checking).
+The theorem `chain_claim` carries the continuation's final tape and flag to the first halt, preserving cursor positions, the output prefix and measured space for silent calls. The next stage establishes the initial counter values from the deadline tape.
+
+## Initial claim counters
+
+[ClaimInit](../ATL/Complexity/ClaimInit.lean) prepares the first time and address pair for the [claim block](claim-numbering.md#state-and-action-order). The root and sink rows precede this block in the encoded game. This initialization emits no output.
+
+At exponent zero the deadline replaces the base, leaving the unit power in the time slot. At positive exponents the deadline replaces the power, leaving the marked length $m+2$ in the time slot. The address and scratch slots already contain zero. The proofs `inherited` and `after_deadline` establish these facts for all three layouts.
+
+The guarded countdown leaves the input cursor fixed and stops when the time slot reads zero. From value $v$ it performs exactly $v+1$ calls to the loop body, including the last test. A call may take multiple transducer ticks. The theorem `clear` also applies at later addresses and preserves the address, length, deadline and clear scratch slot.
+
+The theorem `first_claim` starts with blank tape and reaches the first halt with both counters zero, the input head on the left marker and the work head at home. The five-slot space bound and stream capacity still hold. The theorem `first_probe` additionally runs the claim reader with a fixed Boolean predicate on the optional symbol at index zero. It handles the empty word and returns with the same register invariant.
+
+The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must enumerate the rows in the prescribed order, emit the complete encoding and bound space throughout that execution.
