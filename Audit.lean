@@ -2215,3 +2215,60 @@ private def checkLookup (w : List Bool) (x j : Nat) : Bool := Id.run do
 #guard checkLookup [false,true] 5 1
 
 end LookupRegression
+
+-- Probe dispatch and silent row continuations.
+#print axioms ATL.Complexity.ProbeDispatch.Branch.scan_sim
+#print axioms ATL.Complexity.ProbeDispatch.Branch.arm_sim
+#print axioms ATL.Complexity.ProbeDispatch.Branch.live
+#print axioms ATL.Complexity.ProbeDispatch.Branch.handoff
+#print axioms ATL.Complexity.ProbeDispatch.Branch.finish
+#print axioms ATL.Complexity.ProbeDispatch.Branch.execute
+#print axioms ATL.Complexity.ProbeDispatch.Entry.clock
+#print axioms ATL.Complexity.ProbeDispatch.select
+#print axioms ATL.Complexity.ProbeDispatch.chain_probe
+#print axioms ATL.Complexity.ProbeDispatch.claim_gate
+#print axioms ATL.Complexity.ProbeDispatch.bypass
+
+section DispatchRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+open ATL.Complexity.RegisterAccess ATL.Complexity.RegisterBranch
+
+-- Distinguish the three continuations by their exit flag and tape effect.
+private def actions : Option Bool → Routine
+  | none => pureFlag false
+  | some false => pureFlag true
+  | some true => call true 3
+
+private def checkDispatch (w : List Bool) (x time : Nat) (skip := false) : Bool := Id.run do
+  let c := 3
+  let width := widthAt c w
+  if x >= 2^width || time >= 2^width then return false
+  let write := fun j (v : Nat) t => layout (offset c j w) ((List.range width).map v.testBit) t
+  let common := write 2 time (write 0 (2^width-1) (bank c w 5))
+  let t := write 3 x common
+  let gate := if skip then pureFlag false else call false 2
+  let R := ProbeDispatch.program gate actions
+  let home := offset c 4 w
+  let mut z := { R.runOn.initial w with head := home, tape := t }
+  let read := !skip && time == 0
+  let answer := if read then w[x]? else none
+  let expected := write 1 (if answer == some true then 1 else 0) (if read then common else t)
+  for _ in [:100*(x+2)*(home+1)+2*w.length] do
+    if R.runOn.halt z.control then break
+    unless offset c 0 w <= z.head && z.head <= home do return false
+    if !read && z.input.val != 0 then return false
+    let (u,f) := R.runOn.tick z
+    if f.isSome then return false
+    z := u
+  return R.runOn.halt z.control && z.input.val == 0 && z.head == home &&
+    z.control == R.exit (answer == some false) &&
+    (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+#guard checkDispatch [] 0 0
+#guard checkDispatch [false,true] 0 0
+#guard checkDispatch [false,true] 1 0
+#guard checkDispatch [true] 3 0
+#guard checkDispatch [true,false] 1 1
+#guard checkDispatch [true,true] 1 0 true
+
+end DispatchRegression
