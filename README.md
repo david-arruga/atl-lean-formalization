@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| State count | [State count](docs/transducers.md#state-count) · [Lean computation](ATL/Complexity/StateCount.lean) |
 | Unary header output | [Unary header output](docs/transducers.md#unary-header-output) · [Lean emitter](ATL/Complexity/UnaryOutput.lean) |
 | Fixed-word output | [Fixed-word output](docs/transducers.md#fixed-word-output) · [Lean emitter](ATL/Complexity/FixedOutput.lean) |
 | Ordered challenge rows | [Ordered challenge rows](docs/claim-numbering.md#ordered-challenge-rows) · [Lean enumeration](ATL/Complexity/ChallengeRows.lean) |

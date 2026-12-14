@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after verifying unary output from a prepared register.** MC-007 emits 11010 from blank tape. Given the state count in slot 3, the next header recovers the initialized tape exactly. Computing this count on tape is next. Both ATL complexity classifications remain open.
+**Status: paused after verifying all three headers from blank tape.** MC-007 computes the state count on tape, emits its unary header and restores the initialized tape with unchanged peak space. The binary root index comes next. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [337e0153](https://github.com/david-arruga/atl-lean-formalization/tree/337e015337f0777bd3db64dc9df08eafbaa4716f) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/337e015337f0777bd3db64dc9df08eafbaa4716f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/337e015337f0777bd3db64dc9df08eafbaa4716f/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#unary-output-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [030131cf](https://github.com/david-arruga/atl-lean-formalization/tree/030131cf9bbde17fd17a9efdf6ec3e56efeba4ac) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/030131cf9bbde17fd17a9efdf6ec3e56efeba4ac/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/030131cf9bbde17fd17a9efdf6ec3e56efeba4ac/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#state-count-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-one Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), forty-two Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -65,14 +65,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 39. [Ordered challenge rows](docs/claim-numbering.md#ordered-challenge-rows) · [87c3e0cf](https://github.com/david-arruga/atl-lean-formalization/commit/87c3e0cf4f89b78250b4086e60c60ed27d57b5ba). Challenges occupy the last H W D IDs and need no input probe. Their three targets follow left, center and right order. The empty block preserves the consumer at H = 0. The ordered abstract table agrees with the canonical row traversal for every consumer.
 40. [Fixed-word output](docs/transducers.md#fixed-word-output) · [9bf80c33](https://github.com/david-arruga/atl-lean-formalization/commit/9bf80c33219a41a7139cfda23aa132a8edb04777). A fixed word takes one tick per bit and preserves the incoming tape, heads, output prefix and measured space. The first two headers match the first five bits of the canonical word. The state count, root index and complete table still need an actual bounded writer.
 41. [Unary header output](docs/transducers.md#unary-header-output) · [337e0153](https://github.com/david-arruga/atl-lean-formalization/commit/337e015337f0777bd3db64dc9df08eafbaa4716f). The transducer consumes a binary register, appends its unary header and preserves peak space. With the state count already loaded, the first three headers agree with the canonical prefix.
+42. [State count](docs/transducers.md#state-count) · [030131cf](https://github.com/david-arruga/atl-lean-formalization/commit/030131cf9bbde17fd17a9efdf6ec3e56efeba4ac). A fixed control computes Q from the deadline and machine parameters. Starting from blank tape, the machine emits the canonical first Q + 6 bits and returns to the initialized layout. Scope unchanged.
 
-Lean 4.33.1 completed 179 clean build jobs with 13 existing linter warnings. Kernel replay matched all 177 modules including the import root. Audit.lean passed 1,025 distinct axiom queries and four type checks. The environment scan covered 8,019 constants from 176 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#unary-output-checkpoint).
+Lean 4.33.1 completed 180 clean build jobs with 13 existing linter warnings. Kernel replay matched all 178 modules including the import root. Audit.lean passed 1,031 distinct axiom queries and four type checks. The environment scan covered 8,067 constants from 177 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#state-count-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · computing the state count
+### Next block on request · binary root index
 
-On the next manual instruction, begin computing the state count Q on tape after FixedOutput.first_headers. Factor the count in terms of the deadline and fixed machine parameters. Prove intermediate values fit before implementing the arithmetic. The target is to load slot 3 silently, restoring every other cell and both heads with unchanged peak space, then apply UnaryOutput.state_header. Binary indices, table emission and the complete space proof still remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin the binary root field after StateCount.first_three. The root has index zero. Prove that its canonical field consists of exactly Encoding.indexWidth Q zeros, where Q is the state count. Reuse StateCount.load to recover Q on tape. Derive the width from Q minus one, including powers of two, and emit the field with restored registers, heads and unchanged peak space. General binary targets, table emission and the complete space proof remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

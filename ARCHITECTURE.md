@@ -141,6 +141,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [UnaryOutput](ATL/Complexity/UnaryOutput.lean) extends the silent countdown with an output instruction after each test and guarded decrement. Only the register distance enters the control. For the third header, a preceding stage must supply the state count in slot 3. Emission then restores the initialized tape and preserves peak space.
 
+[StateCount](ATL/Complexity/StateCount.lean) supplies the count by reusing the time slot as a multiplier and the address slot as temporary storage. The clock stays intact. The proof links initialization, fixed output, silent arithmetic and unary output to give the first three headers from blank tape.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

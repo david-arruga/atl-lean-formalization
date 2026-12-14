@@ -445,7 +445,7 @@ The theorem `split_stream` separates the [canonical output](../ATL/Complexity/Cl
 | Part | Fields | Verified machine behavior |
 |---|---|---|
 | Fixed prefix | Player count and atom count | Emits the first five bits from blank tape |
-| Input-dependent middle | State count, root index and all table rows | State header verified given a prepared count. Full bounded emission still open |
+| Input-dependent middle | State count, root index and all table rows | State header verified from blank tape. Root index and rows pending |
 | Fixed suffix | Encoded ATL query | Appends the formula if the previous output is exactly the prefix and middle |
 
 The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must implement the middle with one space-bounded machine for every input to the chosen reduction.
@@ -458,4 +458,32 @@ The [countdown](../ATL/Complexity/ClaimInit.lean) tests the register and decreme
 
 Given a valid tape, a full-width register to the left of the home marker and a preceding first halt at home, `header_run` proves that the next first halt has the old output followed by `putHeader v []`. The input cursor is unchanged, the work head returns home and peak work space stays equal. The register is cleared. By `clear_frame`, every cell outside its digits is unchanged.
 
-For the reduction let $Q$ be the number of game states. The theorem `state_prefix` identifies the first $5+(Q+1)$ bits of the canonical word as `11010` followed by the unary header for $Q$. The machine theorem `state_header` requires exactly that five-bit starting output and a tape obtained by loading $Q$ in slot 3 of the initialized layout with time and address zero. Clearing slot 3 restores that original tape exactly. Computing and loading $Q$ from the initialized tape remains the next step toward [MC-007](../THEOREM_CATALOGUE.md#model-checking).
+For the reduction let $Q$ be the number of game states. The theorem `state_prefix` identifies the first $5+(Q+1)$ bits of the canonical word as `11010` followed by the unary header for $Q$. The machine theorem `state_header` requires exactly that five-bit starting output and a tape obtained by loading $Q$ in slot 3 of the initialized layout with time and address zero. Clearing slot 3 restores that original tape exactly. The [state count computation](#state-count) below supplies this input.
+
+## State count
+
+[StateCount](../ATL/Complexity/StateCount.lean) computes the third header from the existing clock. Let $H$ be the deadline, $C$ the number of possible cells and $D=C^3$ the number of triples. The [numbering](../ATL/Complexity/ClaimIndex.lean) reserves three special states, then lists claims and challenges over a circular tape of width $4(H+1)$. Thus
+
+$$
+Q=3+4(H+1)^2C+4H(H+1)D.
+$$
+
+The theorem `count_eq` factors this expression so that a single multiply-and-accumulate suffices after two affine operations.
+
+$$
+M=4(C+D)H+4C,\qquad Q=(M+3)+MH.
+$$
+
+| Operation | Time slot | Slot 3 | Deadline slot |
+|---|---:|---:|---:|
+| After the fixed headers | 0 | 0 | $H$ |
+| Prepare the multiplier | $M$ | 0 | $H$ |
+| Seed the accumulator | $M$ | $M+3$ | $H$ |
+| Multiply and accumulate | 0 | $Q$ | $H$ |
+| Emit the unary header | 0 | 0 | $H$ |
+
+The address slot serves as temporary storage and returns to zero after each operation. The coefficients depend only on the source machine. The routine `affine_run` uses repeated increments and source-preserving additions. The bound $M\le M+3\le Q$ and the existing ceiling guarantee exact arithmetic. The theorem `load` proves that only the digits of slot 3 differ at the end of the silent computation.
+
+The theorem `first_three` starts with blank tape. For one bank coefficient valid for every input, the machine first halts with exactly the first $Q+6$ bits of the canonical word. Both heads, the full work tape and peak space agree with initialization. This is a space guarantee. Repeated addition and unary emission can take many ticks.
+
+This factorization implements the chosen game numbering. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs the root index, rows and the space bound for the complete writer. The root has value zero and occupies $\lfloor\log_2(Q-1)\rfloor+1$ bits.

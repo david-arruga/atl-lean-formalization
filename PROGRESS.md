@@ -19,7 +19,21 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 511 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 517 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## State count checkpoint
+
+At [030131cf](https://github.com/david-arruga/atl-lean-formalization/tree/030131cf9bbde17fd17a9efdf6ec3e56efeba4ac), [State count](docs/transducers.md#state-count) discharges the prepared-count assumption for the third header. One machine per source size, alphabet size, bank coefficient and exponent writes the three headers on every input for the chosen coefficient. The peak work space equals the initializer's peak. MC-007 remains partial.
+
+Lean 4.33.1 completed 180 clean build jobs with 13 existing linter warnings. Kernel replay matched all 178 modules including the import root. Audit.lean passed 1,031 distinct axiom queries and four type checks. The environment scan covered 8,067 constants from 177 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the six new public theorems and five arithmetic regressions.
+
+A native diagnostic simulated the transition function with a cache keyed by control, input position and work symbol. For one control state and no extra source symbols it checked exact header bits, halt, both heads and equality of the entire visited tape and peak with the snapshot after five output bits. The cache and array belong to the simulator. The coefficients below were chosen for individual runs. The uniform coefficient is existential in the proof.
+
+| Input | Exponent | Bank coefficient | States | Ticks | Peak cells |
+|---|---:|---:|---:|---:|---:|
+| Empty | 0 | 11 | 1,827 | 2,185,957 | 67 |
+| One true bit | 1 | 7 | 10,755 | 11,003,414 | 83 |
+| Empty | 2 | 16 | 49,923 | 45,625,263 | 92 |
 
 ## Unary output checkpoint
 
@@ -377,6 +391,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin computing the state count Q on tape after FixedOutput.first_headers. Factor the count in terms of the deadline and fixed machine parameters. Prove intermediate values fit before implementing the arithmetic. The target is to load slot 3 silently, restoring every other cell and both heads with unchanged peak space, then apply UnaryOutput.state_header. Binary indices, table emission and the complete space proof still remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin the binary root field after StateCount.first_three. The root has index zero. Prove that its canonical field consists of exactly Encoding.indexWidth Q zeros, where Q is the state count. Reuse StateCount.load to recover Q on tape. Derive the width from Q minus one, including powers of two, and emit the field with restored registers, heads and unchanged peak space. General binary targets, table emission and the complete space proof remain for [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
