@@ -103,3 +103,4 @@ import ATL.Complexity.ClaimAddress
 import ATL.Complexity.ClaimInit
 import ATL.Complexity.ClaimAdvance
 import ATL.Complexity.TimeBoundary
+import ATL.Complexity.AddressBoundary

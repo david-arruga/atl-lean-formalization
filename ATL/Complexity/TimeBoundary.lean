@@ -89,11 +89,6 @@ theorem subtract_trace (p : Positions r a j b h)
 def restore (src tmp candidate : Nat) :=
   untilTrue (PreservingAdd.bodyCall tmp candidate src)
 
-def compare (src tmp candidate : Nat) :=
-  Control.branch (untilTrue (bodyCall src tmp candidate)) (fun _ =>
-    Control.branch (call false candidate) (fun result =>
-      Control.branch (restore src tmp candidate) (fun _ => pureFlag result)))
-
 private theorem same_tape (s : Triple c r a j b w t xs ys zs)
     (endState : Triple c r j b a w u ys zs xs)
     (fr : Frame c a j b w t u) : u = t := by
@@ -106,64 +101,136 @@ private theorem same_tape (s : Triple c r a j b w t xs ys zs)
     · exact agree_digits s.target endState.source (by rwa [s.targetWidth])
   · exact agree_digits s.source endState.tmp (by rwa [s.sourceWidth])
 
+/-- Subtract the reference, run the inner test with reference and
+scratch interchanged, then undo the move and retain the answer. -/
+def addReference (src tmp candidate : Nat) (inner : Routine) :=
+  Control.branch (untilTrue (bodyCall src tmp candidate)) (fun _ =>
+    Control.branch inner (fun result =>
+      Control.branch (restore src tmp candidate) (fun _ => pureFlag result)))
+
+def addUnit (candidate : Nat) (inner : Routine) :=
+  Control.branch (Decrement.dec candidate) (fun _ =>
+    Control.branch inner (fun result =>
+      Control.branch (call true candidate) (fun _ => pureFlag result)))
+
+theorem shift_eq {x y z d B : Nat} (fit : d+x < B) (small : z < B)
+    (eq : (x+z) % B = y) : z = d ↔ y = d+x := by
+  constructor
+  · intro h
+    rw [h,Nat.add_comm,Nat.mod_eq_of_lt fit] at eq
+    exact eq.symm
+  · intro h
+    rw [h] at eq
+    by_cases lt : x+z < B
+    · rw [Nat.mod_eq_of_lt lt] at eq
+      omega
+    · rw [Nat.mod_eq_sub_mod (by omega),Nat.mod_eq_of_lt (by omega)] at eq
+      omega
+
+theorem reference_run {d : Nat} {inner : Routine}
+    (p : Positions r a j b h)
+    (s : Triple c r a j b w t xs (Multiply.cleared c w) zs)
+    (fit : d + value xs < 2^widthAt c w)
+    (test : ∀ u ts, Triple c r j a b w u xs (Multiply.cleared c w) ts →
+      Exec i (offset c 0 w) (offset c h w) inner u u (decide (value ts = d))) :
+    Exec i (offset c 0 w) (offset c h w) (addReference (h-a) (h-j) (h-b) inner) t t
+      (decide (value zs = d + value xs)) := by
+  have small := fits zs
+  rw [s.tmpWidth] at small
+  have zero : value (Multiply.cleared c w) = 0 := zeros _
+  obtain ⟨u,ds,ts,trace,fr,mid,total,q,eq⟩ :=
+    subtract_trace i p s (by omega)
+  rw [zero,Nat.add_zero] at total
+  have same := unique_bits (mid.targetWidth.trans s.sourceWidth.symm) total
+  subst ds
+  have modEq : (value xs + value ts) % 2^widthAt c w = value zs := by
+    rw [Nat.add_comm,eq,Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt small]
+  have lt := fits ts
+  rw [mid.tmpWidth] at lt
+  have innerRun := test u ts
+    ⟨⟨mid.valid,mid.targetWidth,mid.sourceWidth,mid.target,mid.source⟩,mid.tmpWidth,mid.tmp⟩
+  simp only [shift_eq fit lt modEq] at innerRun
+  have rev : Positions r j b a h :=
+    ⟨⟨p.tmpTarget.symm,p.target,p.tmpLeft,p.home⟩,p.distinct,p.tmpSource.symm,p.source⟩
+  have back : Triple c r j b a w u xs ts (Multiply.cleared c w) :=
+    ⟨⟨mid.valid,mid.targetWidth,mid.tmpWidth,mid.target,mid.tmp⟩,mid.sourceWidth,mid.source⟩
+  obtain ⟨v,run,_,fr',ys,bs,final,src,dst⟩ := first_phase i rev back
+  have orig := unique_bits (final.tmpWidth.trans s.sourceWidth.symm) src
+  have orig' := unique_bits (final.targetWidth.trans s.tmpWidth.symm) (dst.trans modEq)
+  subst bs ys
+  have restored : v = t := same_tape s final (fun x ha hj hb =>
+    (fr' x hj hb ha).trans (fr x ha hj hb))
+  subst v
+  have ret : Exec i (offset c 0 w) (offset c h w) (restore (h-a) (h-j) (h-b)) u t true :=
+    Silent.widen run.execution (by unfold leftEnd low offset; omega) (Nat.le_refl _)
+  unfold addReference
+  apply Exec.branching _ trace.execution
+  apply Exec.branching _ innerRun
+  exact Exec.branching _ ret (pure_exec _ (lower _ _ _))
+
+theorem unit_run {d : Nat} {inner : Routine}
+    (p : Positions r a j b h)
+    (s : Triple c r a j b w t xs (Multiply.cleared c w) zs)
+    (fit : d + 1 < 2^widthAt c w)
+    (test : ∀ u ts, Triple c r a j b w u xs (Multiply.cleared c w) ts →
+      Exec i (offset c 0 w) (offset c h w) inner u u (decide (value ts = d))) :
+    Exec i (offset c 0 w) (offset c h w) (addUnit (h-b) inner) t t
+      (decide (value zs = d + 1)) := by
+  let u := Decrement.changeAt c b w zs t
+  have dec := dec_at i s.valid p.tmpLeft p.home s.tmpWidth s.tmp
+  have mid : Triple c r a j b w u xs (Multiply.cleared c w) (Decrement.predBits zs) :=
+    ⟨⟨Decrement.valid_after s.valid (Nat.lt_trans p.tmpLeft p.home) s.tmpWidth,
+      s.sourceWidth,s.targetWidth,
+      Decrement.other p.tmpSource.symm s.tmpWidth s.sourceWidth s.source,
+      Decrement.other p.tmpTarget.symm s.tmpWidth s.targetWidth s.target⟩,
+      (Decrement.length_pred zs).trans s.tmpWidth,Decrement.target⟩
+  have run := test _ _ mid
+  have eq : value (Decrement.predBits zs) = d ↔ value zs = d + 1 := by
+    by_cases zero : value zs = 0
+    · have bad := (Decrement.underflow zs zero).2
+      rw [s.tmpWidth] at bad
+      omega
+    · have sub := (Decrement.positive zs (by omega)).2
+      omega
+  simp only [eq] at run
+  have inc := slot_call (i := i) true mid.valid p.tmpLeft p.home mid.tmpWidth mid.tmp
+    (lower _ _ _)
+  have old : layout (offset c b w) zs t = t := s.tmp
+  unfold updated u Decrement.changeAt at inc
+  rw [Decrement.inc_pred,overwrite _ _ _ _ (Decrement.length_pred zs),old] at inc
+  unfold addUnit
+  apply Exec.branching _ dec
+  apply Exec.branching _ run
+  exact Exec.branching _ inc (pure_exec _ (lower _ _ _))
+
+def compare (src tmp candidate : Nat) :=
+  addReference src tmp candidate (call false candidate)
+
 theorem equal_run (p : Positions r a j b h)
     (s : Triple c r a j b w t xs (Multiply.cleared c w) zs) :
     Exec i (offset c 0 w) (offset c h w) (compare (h-a) (h-j) (h-b)) t t
       (decide (value zs = value xs)) := by
   have fit := fits xs
   rw [s.sourceWidth] at fit
-  have small := fits zs
-  rw [s.tmpWidth] at small
-  have zero : value (Multiply.cleared c w) = 0 := zeros _
-  obtain ⟨u,ds,ts,trace,fr,mid,total,q,eq⟩ :=
-    subtract_trace i p s (by rwa [zero,Nat.add_zero])
-  rw [zero,Nat.add_zero] at total
-  have modEq : (value ds + value ts) % 2^widthAt c w = value zs := by
-    rw [total,Nat.add_comm,eq,Nat.add_mul_mod_self_right,Nat.mod_eq_of_lt small]
-  have test := slot_call (i := i) false mid.valid p.tmpLeft p.home mid.tmpWidth mid.tmp
-    (lower _ _ _)
-  have old : layout (offset c b w) ts u = u := mid.tmp
-  unfold updated at test
-  rw [test_digits,old] at test
-  have flagEq : flag false ts = decide (value zs = value xs) := by
-    apply Bool.eq_iff_iff.mpr
-    rw [zero_iff,decide_eq_true_eq]
-    constructor
-    · intro z
-      rw [z,total,Nat.add_zero,Nat.mod_eq_of_lt fit] at modEq
-      exact modEq.symm
-    · intro same
-      have lt := fits ts
-      rw [mid.tmpWidth] at lt
-      have mult : value ts = q * 2^widthAt c w := by omega
-      by_cases hq : q = 0
-      · simp [mult,hq]
-      · have := Nat.mul_le_mul_right (2^widthAt c w) (show 1 ≤ q by omega)
-        rw [Nat.one_mul] at this
-        omega
-  rw [flagEq] at test
-  have rev : Positions r j b a h :=
-    ⟨⟨p.tmpTarget.symm,p.target,p.tmpLeft,p.home⟩,p.distinct,p.tmpSource.symm,p.source⟩
-  have back : Triple c r j b a w u ds ts (Multiply.cleared c w) :=
-    ⟨⟨mid.valid,mid.targetWidth,mid.tmpWidth,mid.target,mid.tmp⟩,mid.sourceWidth,mid.source⟩
-  obtain ⟨v,run,_,fr',ys,bs,final,src,dst⟩ := first_phase i rev back
-  have orig := unique_bits (final.tmpWidth.trans s.sourceWidth.symm) (src.trans total)
-  have orig' := unique_bits (final.targetWidth.trans s.tmpWidth.symm) (dst.trans modEq)
-  subst bs ys
-  have same : v = t := same_tape s final (fun x ha hj hb =>
-    (fr' x hj hb ha).trans (fr x ha hj hb))
-  subst v
-  have ret : Exec i (offset c 0 w) (offset c h w) (restore (h-a) (h-j) (h-b)) u t true :=
-    Silent.widen run.execution (by unfold leftEnd low offset; omega) (Nat.le_refl _)
-  unfold compare
-  apply Exec.branching _ trace.execution
-  apply Exec.branching _ test
-  exact Exec.branching _ ret (pure_exec _ (lower _ _ _))
+  have run : Exec i (offset c 0 w) (offset c h w)
+      (addReference (h-a) (h-j) (h-b) (call false (h-b))) t t
+      (decide (value zs = 0 + value xs)) := by
+    apply reference_run i p s (by omega)
+    intro u ts mid
+    have test := slot_call (i := i) false mid.valid p.tmpLeft p.home mid.tmpWidth mid.tmp
+      (lower _ _ _)
+    have old : layout (offset c b w) ts u = u := mid.tmp
+    have flagEq : flag false ts = decide (value ts = 0) := by
+      apply Bool.eq_iff_iff.mpr
+      rw [zero_iff,decide_eq_true_eq]
+    unfold updated at test
+    rw [test_digits,old,flagEq] at test
+    exact test
+  rw [Nat.zero_add] at run
+  exact run
 
 def successor (src tmp candidate : Nat) :=
-  Control.branch (Decrement.dec candidate) (fun _ =>
-    Control.branch (compare src tmp candidate) (fun result =>
-      Control.branch (call true candidate) (fun _ => pureFlag result)))
+  addUnit candidate (compare src tmp candidate)
 
 /-- The extra decrement implements equality to the successor of the
 reference. If the candidate is zero, wraparound cannot match the
@@ -173,32 +240,7 @@ theorem successor_run (p : Positions r a j b h)
     (fit : value xs + 1 < 2^widthAt c w) :
     Exec i (offset c 0 w) (offset c h w) (successor (h-a) (h-j) (h-b)) t t
       (decide (value zs = value xs + 1)) := by
-  let u := Decrement.changeAt c b w zs t
-  have dec := dec_at i s.valid p.tmpLeft p.home s.tmpWidth s.tmp
-  have mid : Triple c r a j b w u xs (Multiply.cleared c w) (Decrement.predBits zs) :=
-    ⟨⟨Decrement.valid_after s.valid (Nat.lt_trans p.tmpLeft p.home) s.tmpWidth,
-      s.sourceWidth,s.targetWidth,
-      Decrement.other p.tmpSource.symm s.tmpWidth s.sourceWidth s.source,
-      Decrement.other p.tmpTarget.symm s.tmpWidth s.targetWidth s.target⟩,
-      (Decrement.length_pred zs).trans s.tmpWidth,Decrement.target⟩
-  have test := equal_run i p mid
-  have eq : value (Decrement.predBits zs) = value xs ↔ value zs = value xs + 1 := by
-    by_cases zero : value zs = 0
-    · have bad := (Decrement.underflow zs zero).2
-      rw [s.tmpWidth] at bad
-      omega
-    · have sub := (Decrement.positive zs (by omega)).2
-      omega
-  simp only [eq] at test
-  have inc := slot_call (i := i) true mid.valid p.tmpLeft p.home mid.tmpWidth mid.tmp
-    (lower _ _ _)
-  have old : layout (offset c b w) zs t = t := s.tmp
-  unfold updated u Decrement.changeAt at inc
-  rw [Decrement.inc_pred,overwrite _ _ _ _ (Decrement.length_pred zs),old] at inc
-  unfold successor
-  apply Exec.branching _ dec
-  apply Exec.branching _ test
-  exact Exec.branching _ inc (pure_exec _ (lower _ _ _))
+  exact unit_run i p s fit (fun _ _ mid => equal_run i p mid)
 
 open ClaimAddress ClaimInit ClaimGame.Stream
 

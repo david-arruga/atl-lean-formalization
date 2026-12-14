@@ -2482,3 +2482,53 @@ private def checkTime (w : List Bool) (k time : Nat) (roll : Bool) : Bool := Id.
 #guard checkTime [] 0 1 true
 
 end TimeBoundaryRegression
+
+-- Scaled equality and automatic claim counter advancement.
+#print axioms ATL.Complexity.TimeBoundary.shift_eq
+#print axioms ATL.Complexity.TimeBoundary.reference_run
+#print axioms ATL.Complexity.TimeBoundary.unit_run
+#print axioms ATL.Complexity.AddressBoundary.scaled_run
+#print axioms ATL.Complexity.AddressBoundary.address_test
+#print axioms ATL.Complexity.AddressBoundary.chain_test
+#print axioms ATL.Complexity.AddressBoundary.next_pair
+#print axioms ATL.Complexity.AddressBoundary.consecutive
+#print axioms ATL.Complexity.AddressBoundary.chain_pair
+
+section AddressBoundaryRegression
+open ATL.Complexity ATL.Complexity.Adjacent ATL.Complexity.BinaryCounter
+
+-- Direct comparison or one complete step after the last cell at an address.
+private def checkBoundary (w : List Bool) (k time addr : Nat) (advance : Bool) : Bool := Id.run do
+  let c := 6
+  let width := widthAt c w
+  let h := ClaimGame.Stream.deadline k w.length
+  let limit := 4*(h+1)
+  if limit >= 2^width || time > h || addr >= 2^width || (advance && addr >= limit) then return false
+  let clock := if k == 0 then 0 else 1+k%2
+  let timer := if k == 0 then 1 else 0
+  let index := 3-clock-timer
+  let write := fun j (v : Nat) t => layout (offset c j w) ((List.range width).map v.testBit) t
+  let tape := fun i j => write index j (write timer i (write clock h (bank c w 5)))
+  let t := tape time addr
+  let next := limit*time+addr+1
+  let expected := if advance then tape (next/limit) (next%limit) else t
+  let R := if advance then AddressBoundary.nextPair k else AddressBoundary.program k
+  let home := offset c 4 w
+  let cursor : Transducer.Position w := ⟨w.length+1,by omega⟩
+  let mut z := { R.runOn.initial w with head := home, input := cursor, tape := t }
+  for _ in [:100*(limit+2)*(home+1)] do
+    if R.runOn.halt z.control then break
+    unless offset c 0 w <= z.head && z.head <= home && z.input == cursor do return false
+    let (u,f) := R.runOn.tick z
+    if f.isSome then return false
+    z := u
+  let answer := if advance then next == limit*(h+1) else addr == limit
+  return R.runOn.halt z.control && z.control == R.exit answer && z.input == cursor &&
+    z.head == home && (List.range (offset c 5 w + 1)).all fun i => z.tape i == expected i
+
+#guard checkBoundary [] 0 0 8 false
+#guard checkBoundary [] 0 1 0 false
+#guard checkBoundary [] 0 0 7 true
+#guard checkBoundary [] 0 1 7 true
+
+end AddressBoundaryRegression
