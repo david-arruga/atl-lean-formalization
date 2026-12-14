@@ -1285,3 +1285,47 @@ private def checkTrip (w : List Bool) (k d : Nat) : Bool :=
 #guard checkTrip [true,false,false,true] 39 3
 
 end NavigationRegression
+
+-- Fixed-width extensions on a blank suffix.
+#print axioms ATL.Complexity.ScratchBlock.append_block
+#print axioms ATL.Complexity.ScratchBlock.append_value
+#print axioms ATL.Complexity.ScratchBlock.tail_blank
+#print axioms ATL.Complexity.ScratchBlock.preserve
+#print axioms ATL.Complexity.ScratchBlock.prepare
+#print axioms ATL.Complexity.ScratchBlock.grow
+#print axioms ATL.Complexity.ScratchBlock.dispatch
+#print axioms ATL.Complexity.ScratchBlock.padding_run
+#print axioms ATL.Complexity.ScratchBlock.padding_logspace
+
+section ScratchRegression
+open ATL.Complexity ATL.Complexity.ScratchBlock ATL.Complexity.BinaryCounter
+
+private def checkPadding (w : List Bool) (k d c : Nat) : Bool :=
+  let m := padding c
+  let t := k+d+2*c+7
+  let y := m.run w t
+  m.halt y.control && !(m.halt (m.run w (t-1)).control) &&
+    y.head == d+2 && y.input.val == w.length+1 && m.output w t == [] &&
+    m.space w t == d+c+4 && y.tape 0 == .work 0 && y.tape (d+1) == .blank &&
+    y.tape (d+2) == .work 0 && y.tape (d+c+3) == .blank &&
+    (List.range d).all (fun j => y.tape (j+1) == .input (w.length.testBit j)) &&
+    (List.range c).all (fun j => y.tape (d+3+j) == .input false)
+
+#guard checkPadding [] 2 0 0
+#guard checkPadding [] 2 0 3
+#guard checkPadding [true] 9 1 1
+#guard checkPadding [true,false,false,true] 39 3 5
+
+private def checkAppend (bs : List Bool) (c : Nat) : Bool :=
+  let i : Transducer.Position [false] := 2
+  let t : Tape := fun j => if j < 3 then .input true else .blank
+  let x := atCell i c 0 3 (layout 3 bs t)
+  let y := (writer c).advance x (2*(bs.length+c)+4)
+  let expected := layout 3 (bs ++ List.replicate c false) t
+  y.head == 3 && y.input == i && (writer c).halt y.control &&
+    (List.range (bs.length+c+6)).all fun j => y.tape j == expected j
+
+#guard checkAppend [true,false,true] 0
+#guard checkAppend [true,false,true] 4
+
+end ScratchRegression

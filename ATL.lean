@@ -83,3 +83,4 @@ import ATL.Complexity.BinaryCounter
 import ATL.Complexity.CounterControl
 import ATL.Complexity.LengthRegister
 import ATL.Complexity.LengthNavigation
+import ATL.Complexity.ScratchBlock
