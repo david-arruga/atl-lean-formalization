@@ -2,13 +2,13 @@
 
 ## Start here · 14 December 2026
 
-**Status: paused after decrement with borrow.** MC-007 has verified local and remote decrement, including underflow. Next on request, transfer a value between distinct registers using a counted loop. Both ATL complexity classifications remain open.
+**Status: paused after counted transfer.** MC-007 has verified addition that clears the source, with an exact result when the sum fits and modular behaviour otherwise. Next on request, preserve the source using a third slot. Both ATL complexity classifications remain open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [fb9cf415](https://github.com/david-arruga/atl-lean-formalization/tree/fb9cf415bb8b84ec5f4c47215d6d8a035e666b54) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/fb9cf415bb8b84ec5f4c47215d6d8a035e666b54/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/fb9cf415bb8b84ec5f4c47215d6d8a035e666b54/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#decrement-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [2760f30f](https://github.com/david-arruga/atl-lean-formalization/tree/2760f30f1dd5a9712f1113fc01ade8a3c104c0a0) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/2760f30f1dd5a9712f1113fc01ade8a3c104c0a0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/2760f30f1dd5a9712f1113fc01ade8a3c104c0a0/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#transfer-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -22,7 +22,7 @@ The [module audit](docs/audit-2026-12-13.md#findings) and four literature review
 
 ### Where we stopped
 
-After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty-three Lean blocks landed in order.
+After the [review synthesis](https://github.com/david-arruga/atl-lean-formalization/commit/e6473cbf), twenty-four Lean blocks landed in order.
 
 1. [Agreement and support](docs/player-support.md) · [cee3373f](https://github.com/david-arruga/atl-lean-formalization/commit/cee3373f). Certificate search agrees with the negation of the elimination rejection test for positive player signatures. The zero-player exception matters. Empty support fails positive tight SAT, while general SAT permits one fresh player. An empty coalition remains legal.
 2. [Co-strategies](docs/co-strategies.md) · [0298cddc](https://github.com/david-arruga/atl-lean-formalization/commit/0298cddc). Dual witnesses for failed G and U, and equality of positional and perfect-recall truth on image-finite games. A response depending on a proposal differs from one uniform opposing strategy.
@@ -47,14 +47,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 21. [Conditional register operations](docs/transducers.md#conditional-register-operations) · [16be5530](https://github.com/david-arruga/atl-lean-formalization/commit/16be55303dd9098ce6620c4376192c968e04a0e2). A zero test can trigger an increment on a different slot. The result bit reports overflow of an executed increment. The combined call preserves the earlier space budget and output prefix.
 22. [Terminating register loops](docs/transducers.md#terminating-register-loops) · [cd8875ea](https://github.com/david-arruga/atl-lean-formalization/commit/cd8875ea577bbef6500519809a6fc812542e14f5). A false exit repeats the body. For a k-bit register initially holding v, the trace to the first carry has 2^k − v increments. It preserves all other slots and the previous space budget. The count measures body calls, not ticks.
 23. [Decrement with borrow](docs/transducers.md#decrement-with-borrow) · [fb9cf415](https://github.com/david-arruga/atl-lean-formalization/commit/fb9cf415bb8b84ec5f4c47215d6d8a035e666b54). Recoding work bits transfers the increment proof to decrement. Borrow occurs exactly at zero. An increment followed by decrement restores the original tape and returns the original carry, including width zero.
+24. [Counted register transfer](docs/transducers.md#counted-register-transfer) · [2760f30f](https://github.com/david-arruga/atl-lean-formalization/commit/2760f30f1dd5a9712f1113fc01ade8a3c104c0a0). The loop performs X unit moves and one final zero test. It leaves the source at zero and the destination at (X+Y) modulo 2^k, with no wrap if X+Y fits in k bits. The two slots must be distinct.
 
-Lean 4.33.1 completed 161 clean build jobs with 13 existing linter warnings. Kernel replay matched all 159 modules including the import root. Audit.lean passed 815 distinct axiom queries and four type checks. The environment scan covered 7,122 constants from 158 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#decrement-checkpoint).
+Lean 4.33.1 completed 162 clean build jobs with 13 existing linter warnings. Kernel replay matched all 160 modules including the import root. Audit.lean passed 832 distinct axiom queries and four type checks. The environment scan covered 7,197 constants from 159 modules below the root, with no project axioms or dependencies outside the standard three. See the [verification record](PROGRESS.md#transfer-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block on request · counted transfer
+### Next block on request · source-preserving addition and copying
 
-On the next manual instruction, combine [decrement](ATL/Complexity/Decrement.lean), [branching](ATL/Complexity/RegisterBranch.lean) and [ranked iteration](ATL/Complexity/RegisterLoop.lean) to transfer a value between distinct slots. Test the source first. If zero, exit. Otherwise decrement the source, increment the destination and repeat. Prove a one-step invariant and termination using the remaining source value. For a sum that fits, prove the exact sum in the destination and zero in the source. Keep both slots to the left of the home marker and preserve all other cells, input, output and the space budget. Include width zero. Further arithmetic, input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin source-preserving addition using a third, initially zero slot. In each positive iteration decrement the source, increment the destination and increment the temporary slot. Restore the source with the [counted transfer](ATL/Complexity/Transfer.lean) from the temporary slot. Prove the final values (X, X+Y, 0) when the sum fits and derive copying by setting Y to zero. Require three distinct slots strictly left of the home marker. Preserve all unrelated cells, input, output and the space budget, including width zero. Further arithmetic, input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 ### What remains after encoding
 

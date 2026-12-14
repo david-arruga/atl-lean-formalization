@@ -105,6 +105,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [Decrement](ATL/Complexity/Decrement.lean) reinterprets work bits on reads and writes. The tick correspondence transfers the increment execution to subtraction of one with the same control and head interval.
 
+[Transfer](ATL/Complexity/Transfer.lean) moves one unit at a time between two distinct registers. The source value is the decreasing rank. The proof records destination wraps and derives exact addition when the sum fits.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

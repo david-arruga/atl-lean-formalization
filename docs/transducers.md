@@ -201,3 +201,23 @@ At zero the result is 2^k − 1. At width zero this is zero and the flag is true
 The implementation changes the increment transition table. It flips a work-tape digit before interpreting a read and flips the digit written by that instruction. Markers, blanks and the read-only input are unchanged. The theorem `tick_dual` proves that one tick corresponds to one tick on the complemented tape. The complemented tape is a proof device. No extra scan or auxiliary register is allocated.
 
 The local operation returns to its marker. For a positive distance `remote_exec` uses the interval between the target and the home marker, preserves the input position and emits nothing. The theorem `other` preserves other slots. The composed call `round_trip` increments and then decrements the same slot, restoring the tape and reporting the original carry as borrow. The blank-tape theorem `allocated` covers the underflow case after allocation.
+
+## Counted register transfer
+
+[Transfer](../ATL/Complexity/Transfer.lean) uses two distinct k-bit slots to the left of the home marker. The source initially holds X and the destination holds Y. A zero test ends the loop when the source is empty. Otherwise the routine decrements the source, increments the destination and repeats. Both possible increment flags lead back to the test, so overflow cannot stop the transfer early.
+
+After e positive iterations, let x and y be the current values and b the cumulative number of destination wraps. The invariant is
+
+$$
+x+e=X,\qquad y+b\,2^k=Y+e.
+$$
+
+The rank x drops by one on every positive iteration. The trace has X+1 body calls, including the final zero test. The counter b exists only in the proof. If X+Y is below 2^k, then b remains zero and the sum is conserved at every iteration boundary. In general the final pair is
+
+$$
+\bigl(0,(X+Y)\bmod 2^k\bigr).
+$$
+
+At width zero the first test succeeds. All cells outside the two digit ranges retain their contents, including markers and delimiters. The routine returns to the home marker with the same input position. The theorem `chain_sum` preserves prior output and accumulated space exactly under the capacity assumption. The blank-tape theorem `allocated_unit` allocates three registers, sets the first to one and transfers the unit into the second.
+
+This construction consumes the source value. The full instance writer will also need operations that retain operands for later use.

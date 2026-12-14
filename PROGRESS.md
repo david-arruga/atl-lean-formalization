@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 327 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 335 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Transfer checkpoint
+
+At [2760f30f](https://github.com/david-arruga/atl-lean-formalization/tree/2760f30f1dd5a9712f1113fc01ade8a3c104c0a0), [Counted register transfer](docs/transducers.md#counted-register-transfer) combines the zero test, decrement, increment and ranked iteration. The exact-sum theorem requires a representable sum. The modular theorem also covers overflow. The complete writer for MC-007 remains pending.
+
+Lean 4.33.1 completed 162 clean build jobs with 13 existing linter warnings. Kernel replay matched all 160 modules including the import root. Audit.lean passed 832 distinct axiom queries and four type checks. The environment scan covered 7,197 constants from 159 modules below the root, with no project axioms or dependencies outside the standard three. A standalone import checked the 17 newly public theorem names and repeated seven regressions.
+
+A separate diagnostic covered every pair of values at widths zero through four with both physical orders of the source and destination. All 682 runs, including 310 sums exceeding capacity, matched modular arithmetic, the number of zero tests, the head interval, the input position, silence and the expected final tape. Another 93 runs started from blank tape with all words of lengths zero through four and multipliers 1, 2 and 3. They allocated three slots, incremented the first and transferred its unit to the second without increasing space during transfer.
 
 ## Decrement checkpoint
 
@@ -226,6 +234,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, combine [decrement](ATL/Complexity/Decrement.lean), [branching](ATL/Complexity/RegisterBranch.lean) and [ranked iteration](ATL/Complexity/RegisterLoop.lean) to transfer a value between distinct slots. Test the source first. If zero, exit. Otherwise decrement the source, increment the destination and repeat. Prove a one-step invariant and termination using the remaining source value. For a sum that fits, prove the exact sum in the destination and zero in the source. Keep both slots to the left of the home marker and preserve all other cells, input, output and the space budget. Include width zero. Further arithmetic, input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
+On the next manual instruction, begin source-preserving addition using a third, initially zero slot. In each positive iteration decrement the source, increment the destination and increment the temporary slot. Restore the source with the [counted transfer](ATL/Complexity/Transfer.lean) from the temporary slot. Prove the final values (X, X+Y, 0) when the sum fits and derive copying by setting Y to zero. Require three distinct slots strictly left of the home marker. Preserve all unrelated cells, input, output and the space budget, including width zero. Further arithmetic, input lookups, output and the full space proof for the [stream](docs/claim-numbering.md#sequential-emission) remain open. Keep implementation bounds separate from the literature target [MC-007](THEOREM_CATALOGUE.md#model-checking).
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
