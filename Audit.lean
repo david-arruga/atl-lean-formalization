@@ -2012,3 +2012,59 @@ private def checkProductUnit (w : List Bool) (c : Nat) : Bool := Id.run do
 #guard checkProductUnit [true,false] 2
 
 end MultiplyRegression
+
+-- Compute the polynomial clock base from marked input.
+#print axioms ATL.Complexity.RegisterBranch.CursorExec.run
+#print axioms ATL.Complexity.RegisterBranch.CursorExec.chain_run
+#print axioms ATL.Complexity.ClockBase.Scan.simulation
+#print axioms ATL.Complexity.ClockBase.Scan.invoke
+#print axioms ATL.Complexity.ClockBase.Scan.check
+#print axioms ATL.Complexity.ClockBase.scan
+#print axioms ATL.Complexity.ClockBase.Prepared.other
+#print axioms ATL.Complexity.ClockBase.Prepared.length_cells
+#print axioms ATL.Complexity.ClockBase.loaded
+#print axioms ATL.Complexity.ClockBase.capacity
+#print axioms ATL.Complexity.ClockBase.stream_base
+
+section ClockBaseRegression
+open ATL.Complexity ATL.Complexity.Adjacent
+
+-- Check the complete backward scan, including both markers.
+private def checkBase (w : List Bool) (c j h : Nat) : Bool := Id.run do
+  let m := ClockBase.machine c j h
+  let R := ClockBase.loader (h-j)
+  let lim := offset c (h+1) w
+  let width := widthAt c w
+  let p := offset c j w
+  let mut z := m.initial w
+  let mut high := 0
+  let mut old := 0
+  let mut count := 0
+  for _ in [:30*w.length+10*lim*lim+10*(w.length+2)*lim] do
+    if m.halt z.control then break
+    if z.control.val >= states c h then
+      if old == 0 then old := high+1
+      unless p <= z.head && z.head <= offset c h w do return false
+      if z.control == Transducer.rightLabel (states c h) R.runOn.start then
+        unless z.input.val+count == w.length+1 do return false
+        count := count+1
+    let (u,f) := m.tick z
+    if f.isSome then return false
+    high := max high u.head
+    z := u
+  return m.halt z.control && z.control == Transducer.rightLabel (states c h) (R.exit true) &&
+    z.head == offset c h w && z.input.val == 0 && high+1 == old && old <= lim &&
+    count == w.length+2 && (List.range (lim+1)).all fun x =>
+      if p < x && x <= p+width then z.tape x == .input ((w.length+2).testBit (x-p-1))
+      else z.tape x == bank c w (h+1) x
+
+#guard checkBase [] 2 0 1
+#guard checkBase [false] 1 1 2
+#guard checkBase [true,false] 2 0 3
+#guard checkBase [true,true,false,true,false,false] 2 1 3
+
+-- A one-bit empty-input slot cannot hold two. The carry exit reports failure.
+#guard ((ClockBase.machine 1 0 1).run [] 200).control ==
+  Transducer.rightLabel (states 1 1) ((ClockBase.loader 1).exit false)
+
+end ClockBaseRegression

@@ -74,10 +74,15 @@ end Control
 open Control
 
 
-/-- A silent call that returns to the rightmost marker in its interval. -/
-def Exec {w : List Bool} (i : Position w) (lo home : Nat) (R : Routine)
+/-- A silent call that may reposition the input cursor while returning
+the work head to the rightmost marker in its interval. -/
+def CursorExec {w : List Bool} (i j : Position w) (lo home : Nat) (R : Routine)
     (t u : Tape) (f : Bool) : Prop :=
-  Silent R.runOn lo home (cell i R.runOn.start home t) (cell i (R.exit f) home u)
+  Silent R.runOn lo home (cell i R.runOn.start home t) (cell j (R.exit f) home u)
+
+/-- A silent register call preserves the input position. -/
+def Exec {w : List Bool} (i : Position w) (lo home : Nat) (R : Routine)
+    (t u : Tape) (f : Bool) : Prop := CursorExec i i lo home R t u f
 
 variable {w : List Bool} {i : Position w} {lo home : Nat} {t u v : Tape}
   {R : Routine} {b f : Bool}
@@ -102,11 +107,11 @@ theorem Exec.branching (K : Bool → Routine) (test : Exec i lo home R t u b)
   rw [finish] at last
   exact first.trans last
 
-theorem Exec.run (h : Exec i lo home R t u f)
+theorem CursorExec.run {dest : Position w} (h : CursorExec i dest lo home R t u f)
     {n : Nat} {M : Transducer n 1} {g : Fin R.n → Fin n}
     (sim : M.Simulates R.runOn g) {s : Nat}
     (start : M.run w s = cell i (g R.runOn.start) home t) :
-    ∃ a > s, M.run w a = cell i (g (R.exit f)) home u ∧
+    ∃ a > s, M.run w a = cell dest (g (R.exit f)) home u ∧
       M.output w a = M.output w s ∧ M.space w a = M.space w s := by
   have z := Silent.transfer h sim (by
     intro e
@@ -117,6 +122,14 @@ theorem Exec.run (h : Exec i lo home R t u f)
   change home < M.space w s at bound
   have := M.space_mono (w := w) (Nat.le_of_lt lt)
   exact ⟨a,lt,e,o,by omega⟩
+
+theorem Exec.run (h : Exec i lo home R t u f)
+    {n : Nat} {M : Transducer n 1} {g : Fin R.n → Fin n}
+    (sim : M.Simulates R.runOn g) {s : Nat}
+    (start : M.run w s = cell i (g R.runOn.start) home t) :
+    ∃ a > s, M.run w a = cell i (g (R.exit f)) home u ∧
+      M.output w a = M.output w s ∧ M.space w a = M.space w s :=
+  CursorExec.run h sim start
 
 /-- Return a constant bit without touching either head. -/
 def pureFlag (f : Bool) : Routine where
@@ -227,12 +240,12 @@ theorem result_value (xs ys : List Bool) :
 
 /-- Link any verified call to a preceding machine. Only the first halt
 of the preceding machine is used to establish the call's entry. -/
-theorem Exec.chain_run {n : Nat} {M : Transducer n 1} {s : Nat}
-    (callProof : Exec i lo home R t u f) (first : M.FirstHalt w s)
+theorem CursorExec.chain_run {dest : Position w} {n : Nat} {M : Transducer n 1} {s : Nat}
+    (callProof : CursorExec i dest lo home R t u f) (first : M.FirstHalt w s)
     (input : (M.run w s).input = i) (head : (M.run w s).head = home)
     (tape : (M.run w s).tape = t) :
     let N := M.chain R.runOn
-    ∃ v, N.FirstHalt w v ∧ N.run w v = cell i (rightLabel n (R.exit f)) home u ∧
+    ∃ v, N.FirstHalt w v ∧ N.run w v = cell dest (rightLabel n (R.exit f)) home u ∧
       N.output w v = M.output w s ∧ N.space w v = M.space w s := by
   obtain ⟨eq,oe,sz⟩ := Simulates.prefix (chain_left M R.runOn) rfl first s (Nat.le_refl _)
   have entry : (M.chain R.runOn).run w s =
@@ -264,6 +277,15 @@ theorem Exec.chain_run {n : Nat} {M : Transducer n 1} {s : Nat}
   have mono := (M.chain R.runOn).space_mono (w := w) sv
   have upper := (M.chain R.runOn).space_mono (w := w) le
   exact ⟨v,firstV,fr.symm.trans last,fo.symm.trans (o.trans oe),by omega⟩
+
+theorem Exec.chain_run {n : Nat} {M : Transducer n 1} {s : Nat}
+    (callProof : Exec i lo home R t u f) (first : M.FirstHalt w s)
+    (input : (M.run w s).input = i) (head : (M.run w s).head = home)
+    (tape : (M.run w s).tape = t) :
+    let N := M.chain R.runOn
+    ∃ v, N.FirstHalt w v ∧ N.run w v = cell i (rightLabel n (R.exit f)) home u ∧
+      N.output w v = M.output w s ∧ N.space w v = M.space w s :=
+  CursorExec.chain_run callProof first input head tape
 
 /-- On a newly allocated bank all test slots are zero. -/
 theorem allocated (c a j h : Nat) (atLeft : a < h) (targetLeft : j < h) (w : List Bool) :
