@@ -4623,3 +4623,152 @@ end PrefixRegression
 #print axioms ATL.Complexity.HitSchedule.addressEq
 #print axioms ATL.Complexity.HitSchedule.field
 #print axioms ATL.Complexity.HitSchedule.each
+
+#print axioms ATL.Complexity.FieldMotion.left
+#print axioms ATL.Complexity.FieldMotion.right
+#print axioms ATL.Complexity.FieldMotion.descend
+#print axioms ATL.Complexity.FieldMotion.ascend
+
+#print axioms ATL.Complexity.FieldCell.limit
+#print axioms ATL.Complexity.FieldCell.back
+#print axioms ATL.Complexity.FieldCell.small
+#print axioms ATL.Complexity.FieldCell.unpack
+
+#print axioms ATL.Complexity.FieldLift.tick
+#print axioms ATL.Complexity.FieldLift.path
+#print axioms ATL.Complexity.FieldLift.call
+#print axioms ATL.Complexity.FieldLift.write
+
+#print axioms ATL.Complexity.FieldBoundary.atSite
+#print axioms ATL.Complexity.FieldBoundary.outside
+#print axioms ATL.Complexity.FieldBoundary.undo
+#print axioms ATL.Complexity.FieldBoundary.raw
+
+#print axioms ATL.Complexity.FieldPlan.width
+#print axioms ATL.Complexity.FieldPlan.sep
+#print axioms ATL.Complexity.FieldPlan.tagHalf
+#print axioms ATL.Complexity.FieldPlan.leftUndo
+#print axioms ATL.Complexity.FieldPlan.rightUndo
+#print axioms ATL.Complexity.FieldPlan.away
+#print axioms ATL.Complexity.FieldPlan.plain
+#print axioms ATL.Complexity.FieldPlan.dense
+#print axioms ATL.Complexity.FieldPlan.vacant
+
+#print axioms ATL.Complexity.FenceEntry.outward
+#print axioms ATL.Complexity.FenceEntry.inward
+
+#print axioms ATL.Complexity.FenceLookup.seek
+#print axioms ATL.Complexity.FenceLookup.enter
+#print axioms ATL.Complexity.FenceLookup.call
+
+#print axioms ATL.Complexity.FenceExit.toLeft
+#print axioms ATL.Complexity.FenceExit.toRight
+#print axioms ATL.Complexity.FenceExit.call
+
+#print axioms ATL.Complexity.SuccessorStep.call
+#print axioms ATL.Complexity.SuccessorStep.bound
+#print axioms ATL.Complexity.SuccessorStep.encoded
+
+#print axioms ATL.Complexity.FieldDirectory.stride
+#print axioms ATL.Complexity.FieldDirectory.strict
+#print axioms ATL.Complexity.FieldDirectory.room
+#print axioms ATL.Complexity.FieldDirectory.range
+#print axioms ATL.Complexity.FieldDirectory.first
+#print axioms ATL.Complexity.FieldDirectory.atStart
+#print axioms ATL.Complexity.FieldDirectory.endTag
+#print axioms ATL.Complexity.FieldDirectory.next
+#print axioms ATL.Complexity.FieldDirectory.inside
+
+#print axioms ATL.Complexity.HitPrefix.window
+#print axioms ATL.Complexity.HitPrefix.full
+#print axioms ATL.Complexity.HitPrefix.vacant
+#print axioms ATL.Complexity.HitPrefix.update
+#print axioms ATL.Complexity.HitPrefix.elsewhere
+
+#print axioms ATL.Complexity.AppendCursor.view
+#print axioms ATL.Complexity.AppendCursor.seek
+
+#print axioms ATL.Complexity.AppendHit.write
+#print axioms ATL.Complexity.AppendHit.release
+#print axioms ATL.Complexity.AppendHit.call
+
+#print axioms ATL.Complexity.StreamLoop.iterate
+#print axioms ATL.Complexity.StreamLoop.rewind
+#print axioms ATL.Complexity.StreamLoop.run
+
+#print axioms ATL.Complexity.GameStream.size
+#print axioms ATL.Complexity.GameStream.endBound
+#print axioms ATL.Complexity.GameStream.step
+#print axioms ATL.Complexity.GameStream.call
+
+#print axioms ATL.Complexity.StrideTape.beyond
+#print axioms ATL.Complexity.StrideTape.terminal
+#print axioms ATL.Complexity.StrideTape.outside
+#print axioms ATL.Complexity.StrideTape.lastTag
+#print axioms ATL.Complexity.StrideTape.initial
+#print axioms ATL.Complexity.StrideTape.advance
+
+#print axioms ATL.Complexity.StrideControl.pin
+#print axioms ATL.Complexity.StrideControl.seek
+#print axioms ATL.Complexity.StrideControl.reach
+
+#print axioms ATL.Complexity.StrideClock.elsewhere
+#print axioms ATL.Complexity.StrideClock.grow
+#print axioms ATL.Complexity.StrideClock.shrink
+#print axioms ATL.Complexity.StrideClock.clear
+#print axioms ATL.Complexity.StrideClock.wrap
+
+#print axioms ATL.Complexity.StrideBack.returnTo
+#print axioms ATL.Complexity.StrideBack.stamp
+
+#print axioms ATL.Complexity.StrideStep.reindex
+#print axioms ATL.Complexity.StrideStep.call
+#print axioms ATL.Complexity.StrideStep.cap
+
+#print axioms ATL.Complexity.StrideLoop.progress
+#print axioms ATL.Complexity.StrideLoop.run
+#print axioms ATL.Complexity.StrideLoop.full
+
+#print axioms ATL.Complexity.StrideHandoff.finalStage
+#print axioms ATL.Complexity.StrideHandoff.clock
+#print axioms ATL.Complexity.StrideHandoff.call
+
+#print axioms ATL.Complexity.StrideCleanup.erase
+#print axioms ATL.Complexity.StrideCleanup.descend
+#print axioms ATL.Complexity.StrideCleanup.call
+
+#print axioms ATL.Complexity.CompactStream.same
+#print axioms ATL.Complexity.CompactStream.budget
+#print axioms ATL.Complexity.CompactStream.call
+#print axioms ATL.Complexity.CompactStream.output
+
+#print axioms ATL.Complexity.DistanceTape.shrink
+#print axioms ATL.Complexity.DistanceTape.move
+
+#print axioms ATL.Complexity.DistanceMove.shift
+#print axioms ATL.Complexity.DistanceMove.travel
+#print axioms ATL.Complexity.DistanceMove.call
+
+#print axioms ATL.Complexity.DistanceLoop.run
+#print axioms ATL.Complexity.DistanceLoop.reach
+
+#print axioms ATL.Complexity.DistanceStream.room
+#print axioms ATL.Complexity.DistanceStream.tagStart
+#print axioms ATL.Complexity.DistanceStream.bridge
+#print axioms ATL.Complexity.DistanceStream.setup
+#print axioms ATL.Complexity.DistanceStream.call
+
+#print axioms ATL.Complexity.DistanceErase.unused
+#print axioms ATL.Complexity.DistanceErase.same
+#print axioms ATL.Complexity.DistanceErase.erase
+#print axioms ATL.Complexity.DistanceErase.call
+
+#print axioms ATL.Complexity.SuccessorStream.call
+#print axioms ATL.Complexity.SuccessorStream.data
+#print axioms ATL.Complexity.SuccessorStream.bit
+#print axioms ATL.Complexity.SuccessorStream.outside
+
+#print axioms ATL.Complexity.StreamTransfer.exactBits
+#print axioms ATL.Complexity.StreamTransfer.complete
+#print axioms ATL.Complexity.StreamTransfer.frame
+#print axioms ATL.Complexity.StreamTransfer.query

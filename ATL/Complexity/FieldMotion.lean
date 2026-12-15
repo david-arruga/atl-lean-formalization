@@ -1,0 +1,44 @@
+import ATL.Complexity.HitSchedule
+
+/-! Sweeps on an absolute interval, independent of all exterior cells. -/
+namespace ATL.Complexity.FieldMotion
+open DecisionLink TickPath
+
+variable {n a : Nat} {M : Machine n a} {p q : Fin n} {s : Tape a} {i : Int}
+
+theorem left (j : Int) (len : Nat) (live : M.answer p = none)
+    (cmd : ∀ k, j < k → k ≤ j+len → M.transition p (s k) = ⟨p,s k,.left⟩) :
+    Path M ⟨p,j+len,s⟩ len ⟨p,j,s⟩ := by
+  induction len with
+  | zero => simp; exact .refl _
+  | succ len ih =>
+    have h := InputCursor.unchanged live rfl (cmd (j+((len+1 : Nat) : Int)) (by omega) (by omega))
+    rw [show j+((len+1 : Nat) : Int)+Motion.left.offset = j+len by
+      simp [Motion.offset]; omega] at h
+    simpa only [Nat.add_comm 1 len] using join h (ih (fun k a b => cmd k a (by omega)))
+
+theorem right (j : Int) (len : Nat) (live : M.answer p = none)
+    (cmd : ∀ k, j ≤ k → k < j+len → M.transition p (s k) = ⟨p,s k,.right⟩) :
+    Path M ⟨p,j,s⟩ len ⟨p,j+len,s⟩ := by
+  induction len with
+  | zero => simp; exact .refl _
+  | succ len ih =>
+    have h := InputCursor.unchanged live rfl (cmd (j+len) (by omega) (by omega))
+    rw [show j+((len+1 : Nat) : Int) = j+len+Motion.right.offset by
+      simp [Motion.offset]; omega]
+    exact join (ih (fun k a b => cmd k a (by omega))) h
+
+
+theorem descend (i j : Int) (le : j ≤ i) (live : M.answer p = none)
+    (cmd : ∀ k, j < k → k ≤ i → M.transition p (s k) = ⟨p,s k,.left⟩) :
+    Path M ⟨p,i,s⟩ (i-j).toNat ⟨p,j,s⟩ := by
+  have h := left j (i-j).toNat live (fun k a b => cmd k a (by omega))
+  rwa [show j+(↑(i-j).toNat : Int) = i by omega] at h
+
+theorem ascend (i j : Int) (le : i ≤ j) (live : M.answer p = none)
+    (cmd : ∀ k, i ≤ k → k < j → M.transition p (s k) = ⟨p,s k,.right⟩) :
+    Path M ⟨p,i,s⟩ (j-i).toNat ⟨p,j,s⟩ := by
+  have h := right i (j-i).toNat live (fun k a b => cmd k a (by omega))
+  rwa [show i+(↑(j-i).toNat : Int) = j by omega] at h
+
+end ATL.Complexity.FieldMotion
