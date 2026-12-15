@@ -6,6 +6,14 @@ This record explains the mathematical purpose of the implementation choices. The
 
 ## Explicit model checking
 
+### Why keep the successor stream contiguous
+
+The earlier lookup left the head near the selected truth bit on an already fenced tape. A separate caller supplied those fences and collected the answers. On adjacent fields each temporary fence can hide a bit needed by the next call. The [reversible step](../ATL/Complexity/SuccessorStep.lean) therefore saves the old symbol inside the same finite cell. A second component distinguishes an absent output from a false answer. Starting the result at the first table entry keeps the first free slot strictly before the next field, even when every field has width one.
+
+Giving the machine a mark at every successor would hide the cost of finding fields. The [width transfer](../ATL/Complexity/DistanceStream.lean) exploits an invariant of the original encoding. The initial state and each transition destination use exactly the same number of bits. The [unary clock](../ATL/Complexity/StrideLoop.lean) then pays for generating all interior cuts and the return sweep removes them. This leaves a constant number of input marks per selected table, whose placement remains an explicit obligation.
+
+The [interface proof](successor-stream.md) checks equality before discarding absent cells. Otherwise an extraction that silently skipped missing values could obscure an alignment error. The experiment lays out the next tape in Lean code. The physical transfer, including its cursor movements, is still pending.
+
 ### Why compare aligned menus
 
 The pure two-counter algorithm left two costs unspecified. Each pair needs a comparison of the coalition digits and a truth bit for the reply. Moving a head repeatedly between two disjoint copies would require preserving two cursors. The [packed alphabet](../ATL/Complexity/PairCell.lean) instead puts two digit cells under one head. Their widths agree because the second menu is physically copied from the first. A bit at the delimiter tells the control whether to check that digit. Installing these bits from a contiguous reversed mask and clearing them are both charged.

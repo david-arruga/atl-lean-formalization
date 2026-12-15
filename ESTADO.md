@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 334.** Scope unchanged from [block 297](https://github.com/david-arruga/atl-lean-formalization/commit/c2aa6f1219fe36bb921fe7c37cbc400a85a5c9c8). [GameQuery.semantic](ATL/Complexity/GameQuery.lean) decides one predecessor bit on a prepared row and restores the frame. [HitSchedule.each](ATL/Complexity/HitSchedule.lean) supplies separate field lookups. Sequential stream construction, frame transport and the three physical strategic stack replacements remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 365.** Scope unchanged from [block 334](https://github.com/david-arruga/atl-lean-formalization/commit/27f844fd24f96f3db4ce18a38546baad1cb6e3be). [SuccessorStream.call](ATL/Complexity/SuccessorStream.lean) generates a complete row of hits from the canonical word with an adjacent report and marked endpoints. [StreamTransfer.frame](ATL/Complexity/StreamTransfer.lean) identifies the required predecessor frame as data. Physical frame transport, preparation from the indexed stack and strategic stack updates remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [98206c0e](https://github.com/david-arruga/atl-lean-formalization/tree/98206c0e9c0fc4a5f76a355f561b2f5950c84521) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/98206c0e9c0fc4a5f76a355f561b2f5950c84521/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/98206c0e9c0fc4a5f76a355f561b2f5950c84521/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#predecessor-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [cf7c4f7c](https://github.com/david-arruga/atl-lean-formalization/tree/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#successor-stream-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -386,15 +386,49 @@ Blocks 268–297 · [3c32ba0d](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 298–334 · [98206c0e](https://github.com/david-arruga/atl-lean-formalization/commit/98206c0e9c0fc4a5f76a355f561b2f5950c84521). [MaskRound.compare](ATL/Complexity/MaskRound.lean) compares aligned counters in 2D+2 ticks. [FoldExecution.run](ATL/Complexity/FoldExecution.lean) realizes each eager fold with changing tape contents. [GameQuery.call](ATL/Complexity/GameQuery.lean) includes the second menu copy, reversed mask distribution, search and cleanup within 21(N+2)³ ticks. [HitCall.bound](ATL/Complexity/HitCall.lean) gives 8(N+2)² ticks per fenced successor lookup. The two estimates concern different initial tapes.
 
-Lean 4.33.1 completed 471 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 469 ATL modules including the import root. Audit.lean passed 2,339 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 14,179 constants across 468 modules, including the example imports. The direct dependency walk from those roots visited 19,556 declarations. Both checks found only propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#predecessor-checkpoint).
+335. Generalized interval traversal to any finite work alphabet.
+336. Verified a finite code for the lookup symbol, row position class, temporary saved bit and optional stream bit.
+337. Lifted every 21-work-symbol path to the decorated tape and verified one-cell replacements.
+338. Proved local reversibility for input bits and blank, with all other cells fixed.
+339. Identified the exact two-fence tape and proved both undo laws without restrictions on adjacent tags.
+340. Proved exact outward and return passes, each of width plus one ticks, with both neighbours saved.
+341. Reached the vector without external positioning and performed the lookup with all auxiliary data preserved.
+342. Restored both neighbours in the correct order and halted at the next field for true and false.
+343. Proved an autonomous successor call with exact restoration and 10(N+2)^2 tick bound from one tag to the next.
+344. Proved exact successor cuts and the unique initial and terminal positions of a regular row.
+345. Represented contiguous output independently of field width and proved the exact one-cell extension.
+346. Pinned the return address and found the first free output slot without a numeric counter.
+347. Proved one compact write in twice the distance to the table start plus two ticks, including cleanup and continuation.
+348. Proved physical iteration for a bounded step and a final rewind to the unique first tag.
+349. Built the complete contiguous hit stream in table order from an explicit tag directory, restoring input and head within 14(N+2)^3 ticks.
+350. Specified a partial directory from endpoint tags and one distance marker beyond the table.
+351. Verified the outward stroke to the first unused unary clock cell and the temporary return pin.
+352. Proved one-cell increments and exact clock erasure at the distance marker including unit width.
+353. Verified pin removal and the priority of the terminal tag over a new interior cut.
+354. One bit round takes exactly twice the remaining table length plus twice the spent clock count plus four ticks.
+355. Proved directory construction from endpoints and a single width marker with exact counter reset at table exhaustion.
+356. Generalized the stream proof to retain a width marker and verified the rewind from the constructed directory.
+357. Erased interior tags in exactly twice the table length plus one ticks, retaining endpoints, width marker and output.
+358. Built the complete stream without interior tags within 17(N+2)^3 ticks, preserving the original vector, word and three markers.
+359. Moved a header boundary one cell left while distinguishing the last remaining bit.
+360. Proved an exact two-way transfer of one width unit, including consumption of the final header pin.
+361. Verified transfer of the full distance, consuming both source pins and stopping at the first table entry.
+362. Transferred width from the initial-state index and produced all hits within 20(N+2)^3 ticks using only endpoint information.
+363. Removed the external marker without mistaking any true hit for it and returned to the first successor.
+364. Proved the complete 21(N+2)^3 tick local call, every result bit, no external outputs and preservation of data.
+365. Proved every extracted option is present and the resulting frame exactly equals the predecessor input. The transfer remains a specification.
+
+Blocks 335–365 · [cf7c4f7c](https://github.com/david-arruga/atl-lean-formalization/commit/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9). [SuccessorStep.call](ATL/Complexity/SuccessorStep.lean) saves and restores adjacent bits while reading a field. [GameStream.call](ATL/Complexity/GameStream.lean) builds compact results in order. [StrideLoop](ATL/Complexity/StrideLoop.lean) installs interior tags from the width. [DistanceStream](ATL/Complexity/DistanceStream.lean) obtains that width from the two boundaries of the initial-state index. [SuccessorStream](ATL/Complexity/SuccessorStream.lean) removes transient marks and returns to the first table entry in at most 21(N+2)³ ticks. [StreamTransfer.exactBits](ATL/Complexity/StreamTransfer.lean) checks every output option before extracting values.
+
+Lean 4.33.1 completed 502 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 500 ATL modules including the import root. Audit.lean passed 2,457 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 14,909 constants across 499 modules, including the example imports. The direct dependency walk from those roots visited 20,302 declarations. Both checks found only propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#successor-stream-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 335 · MC-006. Turn [HitSchedule.each](ATL/Complexity/HitSchedule.lean) into a reusable physical step. Start with the head at the first bit of a successor field and an explicit width resource. Install the two [HitField](ATL/Complexity/HitField.lean) boundaries while saving both original symbols. Recover the selected bit, return to the field, restore the adjacent symbols and finish at the next field on either output. Include one-bit indices, first and last entries, repeated successors, the transition to the next row or formula, and a polynomial bound on all live ticks. Then append each result in order and reset the traversal at row exhaustion. The required stream is [GameQuery.hits](ATL/Complexity/GameQuery.lean).
+Block 366 · MC-006. Implement physical transport from [SuccessorStream.output](ATL/Complexity/SuccessorStream.lean) to the [local query](ATL/Complexity/FrameQuery.lean). Begin with the reply strip. The compact hits start at the first table cell A. The local stop cell occupies A and the first reply bit must follow it. Prove a one-cell shift or a projected equivalent with a blank terminator. Preserve the word and report. Test a one-bit field, a single successor, repeated destinations, all false hits and the maximal case E equal to the full table length. Do not lose the following row or the formula when the terminator lies beyond B. Charge cleanup and the return head on both answers.
 
-Frame preparation also needs the reversed mask and physical transfer between the truth-vector layout, the packed row tape and the indexed region stack. Keep the three [CounterCriterion](ATL/Complexity/CounterCriterion.lean) obligations open until X, G and strong U have complete timed handlers.
+Next connect the original unary menu and reversed coalition mask. Use a finite alphabet simulation or an explicitly paid copy. The initial pins, table endpoints, accessible report and surrounding stack still need preparation and restoration. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met. The two local cubic bounds do not include the transport.
 
 ### What remains after encoding
 

@@ -195,6 +195,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [GameQuery](ATL/Complexity/GameQuery.lean) implements a local predecessor call on a packed tape. [FrameQuery](ATL/Complexity/FrameQuery.lean) copies and clears the second menu. [RowQuery](ATL/Complexity/RowQuery.lean) installs and erases delimiter flags around the [nested physical search](ATL/Complexity/SearchMachine.lean). [HitSchedule](ATL/Complexity/HitSchedule.lean) gives each isolated field lookup. The [input boundaries](docs/predecessor-machine.md) explain the separate transfer, framing and iteration obligations.
 
+[SuccessorStream](ATL/Complexity/SuccessorStream.lean) connects the isolated reads on an 864-work-symbol tape. [DistanceStream](ATL/Complexity/DistanceStream.lean) derives field width from the initial-state index. [StrideLoop](ATL/Complexity/StrideLoop.lean) builds temporary cuts. [GameStream](ATL/Complexity/GameStream.lean) performs the reads and appends the hits. [StreamTransfer](ATL/Complexity/StreamTransfer.lean) identifies the resulting data with the required frame. The [transfer itself](docs/successor-stream.md#accounting-and-limitations) still needs a machine.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

@@ -19,7 +19,42 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,828 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,946 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Successor stream checkpoint
+
+At [cf7c4f7c](https://github.com/david-arruga/atl-lean-formalization/commit/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9), blocks 335–365 prove [physical successor stream generation](docs/successor-stream.md) from an adjacent vector and endpoint markers. The [rationale](docs/research-decisions.md#why-keep-the-successor-stream-contiguous) records the costs of recovering field positions and preserving neighbouring symbols. This is a local contribution toward the explicit-game classification in [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, §3.1](BIBLIOGRAPHY.md#lmo08). Physical transport and full strategic handlers remain open. No catalogue ID changes status.
+
+**Verification.** Lean 4.33.1 completed 502 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 500 ATL modules including the import root. Audit.lean passed 2,457 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 14,909 constants across 499 modules, including the example imports. The direct dependency walk from those roots visited 20,302 declarations. Both checks found only propext, Classical.choice and Quot.sound. All 118 new theorem queries passed separately. The [successor diagnostic](checks/SuccessorMachine.lean) compiled and replayed separately. Its dependency walk visited 2,693 declarations from 10 roots with the same three axioms. The interpreter and native executable produced identical output. Both earlier predecessor diagnostics replayed and reproduced their output. RootEmission and both ValidationMachine modes passed. All 199 cuts rejected and 44 of 199 bit flips remained canonical.
+
+**Finite experiments.** The harness independently constructs the binary inputs, the initial marker coordinates and the expected streams. Each local read checks its exact duration, result, head and restored neighbourhood. The whole stream check includes the data, both endpoint tags, every output and the erased temporary positions.
+
+| Test | Cases | Observation |
+|---|---:|---|
+| Isolated reads with automatic fence installation and removal | 432 | Maximum 577 ticks. Both return values, both neighbouring bits and a terminal blank. |
+| Streams for complete encoded rows | 128 | 320 hits. Maximum 8,536 ticks. |
+| Downstream row queries with experimental transfer | 512 | 253 true, 259 false. All agreed with RegionPass.next. |
+
+The isolated reads use every legal index at state counts 1, 2, 3, 4, 5, 7, 8, 9, 16 and 17. These short synthetic fields test exact lookup time. The polynomial bound with respect to the whole game length uses the additional encoded-game size inequalities. The encoded series uses 1, 2, 3, 4, 5, 8 and 9 states with unequal row sizes, repeated successors and four truth-vector patterns. All four coalitions on two players were tested. The last experiment uses host code to form the query tape from the generated values. It cannot certify the tick cost of that transfer.
+
+A separate native stress run restricted the harness to the final row of games with 16, 17, 31, 32, 33, 64 and 65 states. The successor at ordinal n was q−1−⌊n/2⌋. This puts the truth-vector cursor near its far end. For widths above four the distance marker lies beyond the four-bit formula. All 28 stream runs restored the expected tape, producing 80 hits. The largest observed stream duration was 1,143,328 ticks. All 112 downstream calls matched, 54 positive. This was an additional temporary variant, outside the interpreter comparison.
+
+```sh
+lake clean
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v ATL
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/SuccessorMachine.olean checks/SuccessorMachine.lean
+lake env leanchecker -v checks.SuccessorMachine
+lake env lean --run checks/SuccessorMachine.lean
+lake env lean --run checks/PredecessorMachine.lean
+lake env lean --run checks/PredecessorTransfer.lean
+lake env lean checks/RootEmission.lean
+lake env lean --run checks/ValidationMachine.lean
+lake env lean --run checks/ValidationMachine.lean --mutate
+```
 
 ## Predecessor checkpoint
 
