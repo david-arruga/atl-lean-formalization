@@ -2,7 +2,7 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 365.** Scope unchanged from [block 334](https://github.com/david-arruga/atl-lean-formalization/commit/27f844fd24f96f3db4ce18a38546baad1cb6e3be). [SuccessorStream.call](ATL/Complexity/SuccessorStream.lean) generates a complete row of hits from the canonical word with an adjacent report and marked endpoints. [StreamTransfer.frame](ATL/Complexity/StreamTransfer.lean) identifies the required predecessor frame as data. Physical frame transport, preparation from the indexed stack and strategic stack updates remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 371.** Scope unchanged from [block 334](https://github.com/david-arruga/atl-lean-formalization/commit/27f844fd24f96f3db4ce18a38546baad1cb6e3be). [SuccessorStream.call](ATL/Complexity/SuccessorStream.lean) generates a complete row of hits from the canonical word with an adjacent report and marked endpoints. [ResponseShift.prepared](ATL/Complexity/ResponseShift.lean) physically shifts that stream behind a stop cell, retains a blank terminator and preserves the entire data track. [StreamTransfer.frame](ATL/Complexity/StreamTransfer.lean) still identifies the complete predecessor frame only as data. Physical menu and mask transport, projection to the query alphabet, preparation from the indexed stack and strategic stack updates remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
@@ -420,15 +420,24 @@ Blocks 298–334 · [98206c0e](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 335–365 · [cf7c4f7c](https://github.com/david-arruga/atl-lean-formalization/commit/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9). [SuccessorStep.call](ATL/Complexity/SuccessorStep.lean) saves and restores adjacent bits while reading a field. [GameStream.call](ATL/Complexity/GameStream.lean) builds compact results in order. [StrideLoop](ATL/Complexity/StrideLoop.lean) installs interior tags from the width. [DistanceStream](ATL/Complexity/DistanceStream.lean) obtains that width from the two boundaries of the initial-state index. [SuccessorStream](ATL/Complexity/SuccessorStream.lean) removes transient marks and returns to the first table entry in at most 21(N+2)³ ticks. [StreamTransfer.exactBits](ATL/Complexity/StreamTransfer.lean) checks every output option before extracting values.
 
-Lean 4.33.1 completed 502 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 500 ATL modules including the import root. Audit.lean passed 2,457 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 14,909 constants across 499 modules, including the example imports. The direct dependency walk from those roots visited 20,302 declarations. Both checks found only propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#successor-stream-checkpoint).
+366. Defined the physical reply layout with a stop at A, shifted answers at A+1 through A+E and a blank terminator at A+E+1.
+367. Implemented the fixed finite-control carry which moves each optional answer without moving the data symbol below it.
+368. Proved the exact forward and return paths and a 2E+3 tick call ending with the head at A.
+369. Preserved either incoming Boolean answer through the same cleanup and proved that every saved component is clear.
+370. Specialized the shift to SuccessorStream.output and composed both machines within 22(N+2)³ ticks.
+371. Proved every shifted bit, the blank terminator, absence outside the strip and preservation of the word/report track at every integer cell. Checked a unique successor, all-false answers and the D=1 boundary E=B−A.
+
+Blocks 366–371 · [ResponseShift](ATL/Complexity/ResponseShift.lean). The new machine changes only the optional answer component. In particular a terminator beyond the exclusive table end cannot overwrite the following row or formula because their data symbols remain pointwise equal. The [diagnostic](checks/ResponseShift.lean) exercises both returned answers and the one-bit maximal placement. Repeated destinations are retained because `stream_bit` is indexed by profile ordinal, not destination identity.
+
+Lean 4.33.1 completed 503 clean build jobs. `Audit.lean` and replay of the `ATL` import root passed. The direct dependency walk covered 15,010 roots and visited 20,403 declarations; it found only `propext`, `Classical.choice` and `Quot.sound`. The new diagnostic compiled and replayed separately. Successor, predecessor, predecessor-transfer, root-emission and both validation regressions passed; the successor fixture includes repeated destinations. See [verification and experiments](PROGRESS.md#successor-stream-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 366 · MC-006. Implement physical transport from [SuccessorStream.output](ATL/Complexity/SuccessorStream.lean) to the [local query](ATL/Complexity/FrameQuery.lean). Begin with the reply strip. The compact hits start at the first table cell A. The local stop cell occupies A and the first reply bit must follow it. Prove a one-cell shift or a projected equivalent with a blank terminator. Preserve the word and report. Test a one-bit field, a single successor, repeated destinations, all false hits and the maximal case E equal to the full table length. Do not lose the following row or the formula when the terminator lies beyond B. Charge cleanup and the return head on both answers.
+Block 372 · MC-006. Connect the original unary menu and reversed coalition mask to the shifted reply strip. Prove a finite alphabet projection from the 864-symbol representation to the two 3-symbol tracks used by [FrameQuery](ATL/Complexity/FrameQuery.lean), or pay for a physical copy. The proof must identify the stop, menu window, mask order and every shifted answer on one executed tape; equality of `StreamTransfer.frame` alone is not execution.
 
-Next connect the original unary menu and reversed coalition mask. Use a finite alphabet simulation or an explicitly paid copy. The initial pins, table endpoints, accessible report and surrounding stack still need preparation and restoration. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met. The two local cubic bounds do not include the transport.
+Then prepare the initial pins, table endpoints and accessible report from the indexed stack and restore the surrounding stack. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met. The 22(N+2)³ bound covers stream generation and reply shifting only; it does not include menu/mask construction, the query or stack update.
 
 ### What remains after encoding
 

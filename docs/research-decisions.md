@@ -136,3 +136,9 @@ The same mechanism can select the designated state in the final report. This sec
 The width scan had previously started with an empty negative half-tape. The new proof exposes its finite left context. A passive track preserves the instruction marks and the special atom fence while the six-symbol reader sees ordinary data. This avoids charging for recomputing the index or assuming the stack disappears during header access.
 
 Descending row traversal preserves the existing stack layout. Repeated rescanning from the first row is a plausible way to locate predecessors within polynomial time, but the marker discipline and its time cost must be proved. The current row links specify the required calls and have no implementations yet. The design is directed at MC-006 only.
+
+## Why shift only the answer component
+
+Block 366 starts physical frame transport without moving the canonical word. Inserting a complete tape cell at A would also translate the remainder of the selected row, every later row and the formula. Their verified absolute addresses would then cease to apply. The 864-symbol stream representation already separates the original data symbol from an optional answer, so [ResponseShift](../ATL/Complexity/ResponseShift.lean) carries only that option.
+
+The first row tag doubles as the future stop under projection. Absence at A is therefore enough; no new marker is needed in the data alphabet. The shift crosses one additional absent output before rewinding. This proves that the terminator remains clear instead of merely assuming space after B. Pointwise preservation of the data component covers the boundary case D=1, where the final answer reaches B and the terminator is at B+1. The construction is an implementation lemma for MC-006. It is not the equality `StreamTransfer.frame`, and it does not yet supply the menu, mask or 72-symbol query tape.

@@ -431,3 +431,4 @@ import ATL.Complexity.DistanceStream
 import ATL.Complexity.DistanceErase
 import ATL.Complexity.SuccessorStream
 import ATL.Complexity.StreamTransfer
+import ATL.Complexity.ResponseShift

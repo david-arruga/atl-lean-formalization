@@ -16,6 +16,19 @@ The starting tape is [DistanceStream.input](../ATL/Complexity/DistanceStream.lea
 
 At completion the head is at A. The original word and vector are preserved at every integer position. The two table tags remain. The header pins and temporary width marker are consumed. Exactly E output cells beginning at A contain a value. [StreamTransfer.exactBits](../ATL/Complexity/StreamTransfer.lean) proves option-valued equality with the required hit sequence before any filtering. Repeated destinations occupy distinct cells.
 
+## Executed reply shift
+
+[ResponseShift](../ATL/Complexity/ResponseShift.lean) supplies the first physical transport step. A six-state machine carries the optional answer at A+n in finite control, clears A, and writes that answer at A+n+1. It continues through false values because `some false` is distinct from absence. At the first absent output it writes the final answer, crosses the still-blank terminator and rewinds to the unique first tag at A.
+
+The exact cost is 2E+3 ticks, including the return and stationary halt at A. The terminal control returns either Boolean answer with the same path and cost; this permits later cleanup to preserve a query result. `prepared` composes generation and shifting within 22(N+2)³ ticks. The resulting auxiliary layout is:
+
+- no answer at A, which is the projected stop;
+- answer n at A+n+1 for every n<E;
+- no answer at A+E+1;
+- no answer outside that interval.
+
+The data component is pointwise identical at every integer address. This is stronger than preserving the selected table: the report, complete encoded word, following rows and formula are unchanged even when A+E or its terminator lies beyond B. Since D≥1, A+E≤B. For D=1 equality is possible and the last answer occupies B; B+1 remains a blank terminator. `projected_stop`, `projected_bit` and `projected_terminator` identify these executed cells with the blank/input symbols used by the three-work-symbol `FrameQuery` reply track. They do not yet project the other track or implement a whole-alphabet simulation. A single successor and an all-false stream use the same theorem. Repeated destinations retain separate cells because the shift is by profile ordinal.
+
 ## Why this computes the required sequence
 
 The explicit encoding enumerates joint profiles with the last player varying fastest. [GameQuery.stream](../ATL/Complexity/GameQuery.lean) identifies their truth values with the indexed reads. [HitSchedule](../ATL/Complexity/HitSchedule.lean) locates every such field. The new control realizes a sequence of the physical reads on a common tape.
@@ -39,7 +52,7 @@ The explicit encoding enumerates joint profiles with the last player varying fas
 
 The last four bounds are cumulative. The [auxiliary representation](../ATL/Complexity/FieldCell.lean) uses 864 work symbols to retain the active lookup symbol, the tag, an optional saved neighbour and an optional output. The three values of an optional bit distinguish absence from both Boolean values.
 
-[StreamTransfer.frame](../ATL/Complexity/StreamTransfer.lean) gives exactly the input expected by the previous 72-work-symbol row query when a specification extracts the generated stream and arranges the frame. The extraction and layout operations still need a physical implementation. In particular that frame starts its reply bits after a stop cell, while the stream begins at the first table entry. The current proof also assumes row endpoints, two header pins and the adjacent vector. A full strategic instruction must prepare them from the indexed stack, preserve the surrounding data, write the region and charge all iterations.
+[StreamTransfer.frame](../ATL/Complexity/StreamTransfer.lean) gives exactly the input expected by the previous 72-work-symbol row query when a specification extracts the generated stream and arranges the frame. The stop and reply spacing now have a physical implementation. The unary menu, reversed mask, blank reply menu and 864-to-72 symbol projection still do not. The current proof also assumes row endpoints, two header pins and the adjacent vector. A full strategic instruction must prepare them from the indexed stack, preserve the surrounding data, write the region and charge all iterations.
 
 These are local implementation bounds toward MC-006. The explicit-game classification in [LMO08, §3.1](../BIBLIOGRAPHY.md#lmo08) and the indexed time target in [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) remain distinct from these bounds.
 
@@ -50,4 +63,5 @@ import ATL
 open ATL.Complexity
 example : Machine 28 864 := SuccessorStep.machine
 example : Machine 81 864 := SuccessorStream.machine
+example : Machine 6 864 := ResponseShift.machine true
 ```
