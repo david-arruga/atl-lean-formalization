@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 267.** Scope unchanged from [block 238](https://github.com/david-arruga/atl-lean-formalization/commit/24f7bb1fc78f81a9108a9352ebfb33f2d5844674). [Final readout](docs/atom-selection.md) works at every initial state within 20(N+2)² ticks. A marked atom now yields the first state's label. Any known row start suffices for autonomous label selection and copying. Navigation between variable-length rows, X, G and strong U remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 297.** Scope unchanged from [block 267](https://github.com/david-arruga/atl-lean-formalization/commit/8373e581449bb20ead0ded189f3f4d10c2ec9ad4). [BooleanDecision.membership](ATL/Complexity/BooleanDecision.lean) proves membership in P for the propositional fragment on arbitrary games. The [strategic algorithm](docs/row-index.md) produces the correct vectors for X, G and strong U. The three physical stack replacements are pending. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [ba7717de](https://github.com/david-arruga/atl-lean-formalization/tree/ba7717de2a5fbd973dc74e895ec396a72fca9a39) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/ba7717de2a5fbd973dc74e895ec396a72fca9a39/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/ba7717de2a5fbd973dc74e895ec396a72fca9a39/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#selection-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [3c32ba0d](https://github.com/david-arruga/atl-lean-formalization/tree/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#row-index-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -313,13 +313,46 @@ Blocks 210–238 · [e7789775](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 239–267 · [ba7717de](https://github.com/david-arruga/atl-lean-formalization/commit/ba7717de2a5fbd973dc74e895ec396a72fca9a39). [LabelLookup.exactCost](ATL/Complexity/LabelLookup.lean) measures each register selection. [FirstAtom.sample](ATL/Complexity/FirstAtom.lean) includes tag entry, first-row navigation, sampling and exact return. [RegionAnswer.readout](ATL/Complexity/RegionAnswer.lean) supplies the final decision on a singleton region. [NavigationCriterion.sufficient](ATL/Complexity/NavigationCriterion.lean) still requires [row links](ATL/Complexity/RowNavigation.lean) and the strategic handlers.
 
-Lean 4.33.1 completed 404 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 402 ATL modules including the import root. Audit.lean passed 2,095 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 12,857 constants across the 401 modules below the root, including the example imports. The direct dependency walk from the same roots visited 18,133 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#selection-checkpoint).
+268. A single extra bit per symbol preserves all existing calls tick for tick and is clear on ordinary input. A stationary write sets one row mark.
+269. The specification of row marks agrees with the exact flattened offsets of all states, including unequal row lengths.
+270. Every label lies strictly before the next row cut. Row starts increase strictly and no mark lies in the interior.
+271. A one-tick stamp precedes each WideRow call. The original countdown and its removal preserve the extra bit even on the final row.
+272. The uniform countdown loop marks every row start, stops at the exact formula cursor and removes the entire counter.
+273. Prefix processing and bank construction start from the original tape. The entire row stage costs at most 50(N+5)^6+N after prefix processing.
+274. One promised finite machine produces both independent mark tracks in at most 113(N+5)^6 ticks. It finishes at the right blank.
+275. Verified read-only sweeps and polarity reversal on the enlarged alphabet, preserving every live tick.
+276. The shared left scan lands exactly on the previous row start in its encoded length, independently of the stack and fence.
+277. The last row is reached by crossing the game to the first program mark and backing up one row. The exhaustion case reaches the delimiter at −3.
+278. A linear backward scan finds the preceding start. At row zero the control restores the selected label cursor through the measured prefix and lookup routines, returning false.
+279. The three row-link obligations hold on the stamped representation in 20(N+2)^2 ticks per call. The representation-independent contract specializes exactly to the former one at identity.
+280. The measured reverse loop carries the row-start bit through every sample and produces a complete atom vector in state order.
+281. Proved an unconditional atom handler with exact stack output and cubic tick bound.
+282. Implemented bit selection and rewind on row-marked symbols.
+283. Verified six-way dispatch with six overhead ticks and either return value.
+284. Proved bounded reverse execution with early rejection and exact stack on success.
+285. Composed validation, preparation, early exit and readout on every word.
+286. Bounded all-word time by a polynomial of degree max 6 (d+1) for degree d handlers.
+287. Reduced the remaining sufficient condition to uniform X, G and strong U implementations.
+288. Proved an unconditional all-word propositional decider in P on arbitrary games with a sextic bound.
+289. Proved reverse mixed-radix comparison of ranks, including singleton menus and empty masks.
+290. Proved an exact predecessor search on absolute successor fields via two table ranks.
+291. Compared two odometers digit by digit without division and proved agreement with the rank test.
+292. Verified complete sequential folds with final overflow, reset and no rank arithmetic in the loop.
+293. Proved the two nested scans return the exact next bit and reset each odometer.
+294. Matched all X, G and strong U truth vectors at arbitrary depth without assigning the old probe counts to the new search.
+295. Related each eager fold to its ordered visits and every carry event to a local tape call.
+296. Proved lexicographic pair order and the sum of squared row sizes bound by the squared transition count.
+297. Reduced MC-006 to three uniform polynomial-time stack replacements for the two-counter vectors.
+
+Blocks 268–297 · [3c32ba0d](https://github.com/david-arruga/atl-lean-formalization/commit/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31). [DualIndex.call](ATL/Complexity/DualIndex.lean) prepares both indices from ordinary input. [IndexedAtom.atom](ATL/Complexity/IndexedAtom.lean) visits all variable-length rows on the enlarged alphabet. [BooleanDecision.bounded](ATL/Complexity/BooleanDecision.lean) gives 300(N+5)⁶ ticks on every word. [CounterPairs.sweep](ATL/Complexity/CounterPairs.lean) counts candidate and reply pairs. [CounterCriterion.sufficient](ATL/Complexity/CounterCriterion.lean) isolates the three remaining machine hypotheses.
+
+Lean 4.33.1 completed 434 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 432 ATL modules including the import root. Audit.lean passed 2,214 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 13,549 constants across 431 modules, including the example imports. The direct dependency walk from those roots visited 18,852 declarations. Both checks found only propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#row-index-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 268. Implement forward skipping of one variable-length row on the fenced, indexed tape with an arbitrary partial stack. Reuse WideRow.reads after proving a compatible simulation. Then find the last row from row zero and the preceding row from a selected label using explicit markers, charging all ticks and removing the marks. Discharge RowNavigation.Links before claiming full atom execution. Keep X, G and U separate.
+Block 298 · MC-006. Implement the [masked digit comparison](ATL/Complexity/DigitAgreement.lean) on two framed copies of the same menu shape. First prove an aligned unary-symbol comparison lemma for equal-width digits and the spent suffix convention of [MenuCarry](ATL/Complexity/MenuCarry.lean). Then consume the mask last player first. Require both counters and all unrelated tape cells unchanged, exact head positions on both Boolean outcomes and a polynomial tick bound. Test a singleton menu, empty and full coalitions and nonadjacent selected players. Connect the result to [the pair schedule](ATL/Complexity/CounterPairs.lean). Still needed are frame preparation, successor and truth lookup, stack replacement and bounded iteration for G and strong U.
 
 ### What remains after encoding
 

@@ -19,7 +19,41 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,584 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,703 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Row index checkpoint
+
+At [3c32ba0d](https://github.com/david-arruga/atl-lean-formalization/commit/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31), blocks 268–297 prove [row indexing, total Boolean decision and strategic vector refinement](docs/row-index.md). The [rationale](docs/research-decisions.md#why-index-rows-before-execution) records why the physical alphabet changed and why the two-profile search has a different cost measure. No catalogue ID changes status. The [AHK02](BIBLIOGRAPHY.md#ahk02) indexed bound and the full explicit-game upper bound in [LMO08](BIBLIOGRAPHY.md#lmo08) remain distinct obligations.
+
+**Verification.** Lean 4.33.1 completed 434 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 432 ATL modules including the import root. Audit.lean passed 2,214 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 13,549 constants across 431 modules, including the example imports. The direct dependency walk from those roots visited 18,852 declarations. Both checks found only propext, Classical.choice and Quot.sound. All 119 new theorem queries passed separately. The [new diagnostic](checks/IndexedMachine.lean) compiled and replayed separately. Its dependency walk visited 4,697 declarations from 12 roots with the same three axioms. The interpreter and native executable produced identical output. The previous AtomMachine diagnostic replayed and reproduced its previous output. RootEmission and both ValidationMachine modes passed. All 199 cuts rejected and 44 of 199 bit flips remained canonical.
+
+**Finite experiments.** The binary fixtures use independent hand-built fields. Only the first three rows below time the physical machine. Maxima describe this sample.
+
+| Experiment | Cases | Result |
+|---|---:|---|
+| Propositional formulas, 1–5 states, 1, 3 or 5 atoms, all initial states and varying row lengths | 180 | 98 yes and 82 no. Maximum 142,661 ticks. |
+| True strategic formulas, including nested occurrences | 5 | All rejected by the fragment decider. |
+| Proper prefixes and malformed fields or trailing data | 30 | All rejected. Maximum over these and the five strategic words was 7,075 ticks. |
+| Two-counter predecessor against RegionPass.next | 4,096 | 2,000 true and 2,096 false. Every returned outer counter reset. |
+| G and strong U vector pairs at depths 0–3 | 1,024 | All matched the old sweeps. |
+
+For the predecessor experiment, the first row has menus 2, 1, 3 and the second 1, 2, 1. The test enumerates all 64 binary successor tables for the first row, all eight coalitions and all four targets. Each sweep has 36 + 4 candidate and reply pairs. The layer comparison uses eight of these tables. The guards and goals are complementary in this diagnostic. A separate temporary test varied guard and goal independently. It checked strong U on two-state games with rows of shapes (2,2) and (1,1), first-row tables ranging over all 16 binary choices and second-row destination 1. All four coalitions, 16 guard and goal combinations and four depths gave 4,096 matching vectors. An independent grouping of joint profiles by their coalition projection also reproduced the aggregate of 2,000 positive predecessor results. These are experiments. The theorems permit arbitrary vectors.
+
+```sh
+lake clean
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v ATL
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/IndexedMachine.olean checks/IndexedMachine.lean
+lake env leanchecker -v checks.IndexedMachine
+lake env lean --run checks/IndexedMachine.lean
+lake env lean --run checks/AtomMachine.lean
+lake env lean checks/RootEmission.lean
+lake env lean --run checks/ValidationMachine.lean
+lake env lean --run checks/ValidationMachine.lean --mutate
+```
 
 ## Selection checkpoint
 

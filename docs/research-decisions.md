@@ -6,6 +6,20 @@ This record explains the mathematical purpose of the implementation choices. The
 
 ## Explicit model checking
 
+### Why index rows before execution
+
+Atom sampling originally assumed the head was already at each row. Returning to the preceding row from an arbitrary label requires information about variable-length action tables. The binary encoding has no reserved row separator. Rescanning with a live stack would also require proving that the validator's scratch cells coexist with a partial vector and a tag fence.
+
+The [row index](row-index.md) records positions while the row reader already knows them. A second bit on the same tape doubles the alphabet and avoids sharing the scratch area. The new proof pays for preparation from ordinary input and lifts earlier calls without changing their duration. Keeping the old contract and proving its identity specialization distinguishes a representation change from removing a hypothesis.
+
+Testing the full system on a fragment required a choice about unsupported tags. Returning false on strategic instructions gives a precise independent language. It also exercises early exit after an arbitrary stack prefix. Interpreting an unsupported subformula as a false atom would be incorrect under negation.
+
+### Why use two full profiles
+
+Polynomial membership allows redundant comparisons when the entire transition table is explicit. Completing a coalition choice to a full candidate lets two identical menu counters enumerate candidates and replies. The [rank argument](../ATL/Complexity/RankAgreement.lean) explains why reversing the order of the mask bits is necessary. The [digit comparison](../ATL/Complexity/DigitAgreement.lean) then removes division from the implementation plan. This route deliberately pays for repeated candidates. Its squared row counts would be unsuitable evidence for the indexed linear-time target.
+
+The new search agrees with the old sweeps on truth vectors. Reusing the old search's probe counts would conflate two algorithms. [CounterRegions](../ATL/Complexity/CounterRegions.lean) uses only the equality that the physical stack needs. [CounterCriterion](../ATL/Complexity/CounterCriterion.lean) leaves the costs of access, comparison, repeated rounds and restoration explicit in the machine hypotheses.
+
 The targets come from [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](../BIBLIOGRAPHY.md#lmo08). AHK gives a linear-in-transitions treatment of individual strategic objectives via game algorithms. The project makes two upper-bound questions explicit because the representation and the charged operations differ.
 
 | Target | Question | What would settle it here? |

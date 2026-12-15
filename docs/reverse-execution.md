@@ -8,7 +8,7 @@ Given any input word, [IndexedCall.complete](../ATL/Complexity/IndexedCall.lean)
 
 Given a valid indexed tape and the appropriate stack, [MarkedNeg.handles](../ATL/Complexity/MarkedNeg.lean) and [StackDisj.handles](../ATL/Complexity/StackDisj.lean) implement the negation and disjunction steps. They start and end on the same instruction. Each produces exactly the tape specified by the corresponding successful step of [RegionStack](../ATL/Encoding/RegionStack.lean).
 
-[BooleanCore.sufficient](../ATL/Complexity/BooleanCore.lean) is conditional. The [readout proof](atom-selection.md) supplies its last premise. Uniform polynomial-time handlers for atoms, X, G and strong U are still required. The machines and polynomial must work across all canonical inputs. The theorem does not establish MC-006 by itself.
+[BooleanCore.sufficient](../ATL/Complexity/BooleanCore.lean) is conditional. The [readout proof](atom-selection.md) supplies its last premise. The [extended alphabet](row-index.md) supplies an atom handler. X, G and strong U remain open. The machines and polynomial must work across all canonical inputs. The theorem does not establish MC-006 by itself.
 
 ## Why the walk is linear
 
@@ -41,7 +41,7 @@ The distances sum to $N+3$. There are $L+1$ searches. The read-only loop pays on
 
 [LabelAddress](../ATL/Complexity/LabelAddress.lean) locates the bit at the length of the headers and initial index, plus the total length of preceding rows, plus the atom number. The proof uses the actual variable-length rows. All those positions are unmarked. [CopyLabel](../ATL/Complexity/CopyLabel.lean) reads the bit at a supplied address $j$, pushes it and returns to $j$ in $2S+2j+13$ ticks for a current strip of length $S$.
 
-[AtomCopies.assemble](../ATL/Complexity/AtomCopies.lean) first pushes a separator. Copying in descending state order then places state zero at the leftmost end. Its inductive schedule links output tapes to input tapes. It does **not** link successive head positions. Computing the address in a proof is insufficient to move the machine there. The [within-row control](atom-selection.md) now locates the selected label. The first state is accessible from the operator cursor. A traversal across variable-length rows still needs machine proofs.
+[AtomCopies.assemble](../ATL/Complexity/AtomCopies.lean) first pushes a separator. Copying in descending state order then places state zero at the leftmost end. Its inductive schedule links output tapes to input tapes. It does **not** link successive head positions. Computing the address in a proof is insufficient to move the machine there. The [within-row control](atom-selection.md) now locates the selected label. The first state is accessible from the operator cursor. The [row bit](row-index.md) supports traversal across variable-length rows.
 
 ## Composition with validation
 

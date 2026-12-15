@@ -191,6 +191,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [LabelLookup](ATL/Complexity/LabelLookup.lean) uses an in-place binary counter. [RowSample](ATL/Complexity/RowSample.lean) applies it inside any row. [RegionAnswer](ATL/Complexity/RegionAnswer.lean) applies the same control to a complete truth region. The [machine contracts](docs/atom-selection.md) distinguish the unconditional readout from the conditional traversal in [NavigationCriterion](ATL/Complexity/NavigationCriterion.lean).
 
+[DualIndex](ATL/Complexity/DualIndex.lean) adds one persistent bit per symbol. [IndexedAtom](ATL/Complexity/IndexedAtom.lean) uses it to visit variable-length rows. [IndexedDecision](ATL/Complexity/IndexedDecision.lean) allows a tag handler to reject early. [BooleanDecision](ATL/Complexity/BooleanDecision.lean) instantiates a total language decider. The [strategic search](docs/row-index.md#two-counters-for-a-predecessor) reuses the menu odometer for each of two profile positions. [CounterCriterion](ATL/Complexity/CounterCriterion.lean) specifies the three remaining tape operations.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.
