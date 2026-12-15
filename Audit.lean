@@ -4038,3 +4038,136 @@ end PrefixRegression
 #guard ATL.Encoding.TreeScan.valid 1 3 [false,false,false,true,false]
 #guard !ATL.Encoding.TreeScan.valid 2 1 [false,true,true,false]
 #guard ATL.Encoding.TreeScan.valid 1 1 [false,true,false,false,false,false,false,false,false,false,false]
+
+#print axioms ATL.Complexity.PreviousMark.move
+#print axioms ATL.Complexity.PreviousMark.sweep
+#print axioms ATL.Complexity.PreviousMark.seek
+
+#print axioms ATL.Complexity.RemainingMarks.frame
+#print axioms ATL.Complexity.RemainingMarks.done
+#print axioms ATL.Complexity.RemainingMarks.step
+#print axioms ATL.Complexity.RemainingMarks.initial
+
+#print axioms ATL.Complexity.ReverseRoute.trace
+#print axioms ATL.Complexity.ReverseRoute.realize
+#print axioms ATL.Complexity.ReverseRoute.size
+#print axioms ATL.Complexity.ReverseRoute.program
+
+#print axioms ATL.Complexity.IndexedCall.prepared
+#print axioms ATL.Complexity.IndexedCall.complete
+
+#print axioms ATL.Complexity.MarkedLoop.iterate
+#print axioms ATL.Complexity.MarkedLoop.execute
+
+#print axioms ATL.Complexity.RegionTape.outside
+#print axioms ATL.Complexity.RegionTape.append
+#print axioms ATL.Complexity.RegionTape.length
+#print axioms ATL.Complexity.RegionTape.keep
+#print axioms ATL.Complexity.RegionTape.push
+#print axioms ATL.Complexity.RegionTape.vacant
+#print axioms ATL.Complexity.RegionTape.footprint
+
+#print axioms ATL.Complexity.LocatedOps.snoc
+#print axioms ATL.Complexity.LocatedOps.reversed
+#print axioms ATL.Complexity.LocatedOps.program
+#print axioms ATL.Complexity.LocatedOps.nonempty
+
+#print axioms ATL.Complexity.StackDriver.simulate
+#print axioms ATL.Complexity.StackDriver.compiled
+
+#print axioms ATL.Complexity.StackCriterion.correct
+#print axioms ATL.Complexity.StackCriterion.budget
+#print axioms ATL.Complexity.StackCriterion.sufficient
+
+#print axioms ATL.Complexity.CellSweep.left
+#print axioms ATL.Complexity.CellSweep.right
+#print axioms ATL.Complexity.CellSweep.changeCell
+#print axioms ATL.Complexity.CellSweep.through
+#print axioms ATL.Complexity.CellSweep.dense
+#print axioms ATL.Complexity.CellSweep.occupied
+
+#print axioms ATL.Complexity.StackTravel.indexed
+#print axioms ATL.Complexity.StackTravel.delimiter
+#print axioms ATL.Complexity.StackTravel.top
+#print axioms ATL.Complexity.StackTravel.back
+
+#print axioms ATL.Complexity.StackMap.commute
+#print axioms ATL.Complexity.StackMap.update
+#print axioms ATL.Complexity.StackMap.call
+
+#print axioms ATL.Complexity.StackNeg.split
+#print axioms ATL.Complexity.StackNeg.rewriteTop
+#print axioms ATL.Complexity.StackNeg.call
+
+#print axioms ATL.Complexity.ReturnMark.clearPark
+#print axioms ATL.Complexity.ReturnMark.valid
+#print axioms ATL.Complexity.ReturnMark.safe
+#print axioms ATL.Complexity.ReturnMark.marked
+#print axioms ATL.Complexity.ReturnMark.commute
+#print axioms ATL.Complexity.ReturnMark.restore
+
+#print axioms ATL.Complexity.StackTrip.outbound
+#print axioms ATL.Complexity.StackTrip.inboundCell
+#print axioms ATL.Complexity.StackTrip.inbound
+#print axioms ATL.Complexity.StackTrip.roundTrip
+
+#print axioms ATL.Complexity.MarkedNeg.cursor
+#print axioms ATL.Complexity.MarkedNeg.bit
+#print axioms ATL.Complexity.MarkedNeg.exactTime
+#print axioms ATL.Complexity.MarkedNeg.handles
+
+#print axioms ATL.Complexity.MarkedBit.leftEmbed
+#print axioms ATL.Complexity.MarkedBit.rightEmbed
+#print axioms ATL.Complexity.MarkedBit.zero
+#print axioms ATL.Complexity.MarkedBit.one
+#print axioms ATL.Complexity.MarkedBit.back
+
+#print axioms ATL.Complexity.OperatorSwitch.dispatch
+#print axioms ATL.Complexity.OperatorSwitch.handler
+#print axioms ATL.Complexity.OperatorSwitch.negation
+
+#print axioms ATL.Complexity.StripCursor.cons
+#print axioms ATL.Complexity.StripCursor.before
+#print axioms ATL.Complexity.StripCursor.point
+#print axioms ATL.Complexity.StripCursor.replace
+#print axioms ATL.Complexity.StripCursor.erase
+#print axioms ATL.Complexity.StripCursor.range
+#print axioms ATL.Complexity.StripCursor.forward
+#print axioms ATL.Complexity.StripCursor.backward
+
+#print axioms ATL.Complexity.PairSweep.remove
+#print axioms ATL.Complexity.PairSweep.across
+
+#print axioms ATL.Complexity.PairRound.gapLength
+#print axioms ATL.Complexity.PairRound.writePair
+#print axioms ATL.Complexity.PairRound.returnLeft
+#print axioms ATL.Complexity.PairRound.round
+
+#print axioms ATL.Complexity.PairFinish.clean
+#print axioms ATL.Complexity.PairFinish.finish
+#print axioms ATL.Complexity.PairFinish.loop
+
+#print axioms ATL.Complexity.StackDisj.vector
+#print axioms ATL.Complexity.StackDisj.merge
+#print axioms ATL.Complexity.StackDisj.call
+#print axioms ATL.Complexity.StackDisj.handles
+
+#print axioms ATL.Complexity.BooleanCore.mono
+#print axioms ATL.Complexity.BooleanCore.localSteps
+#print axioms ATL.Complexity.BooleanCore.bound
+#print axioms ATL.Complexity.BooleanCore.sufficient
+
+#print axioms ATL.Complexity.StackPush.call
+#print axioms ATL.Complexity.StackPush.partialDense
+#print axioms ATL.Complexity.StackPush.partialSize
+
+#print axioms ATL.Complexity.CopyLabel.selected
+#print axioms ATL.Complexity.CopyLabel.copy
+
+#print axioms ATL.Complexity.LabelAddress.row
+#print axioms ATL.Complexity.LabelAddress.value
+#print axioms ATL.Complexity.LabelAddress.source
+
+#print axioms ATL.Complexity.AtomCopies.schedule
+#print axioms ATL.Complexity.AtomCopies.vector
+#print axioms ATL.Complexity.AtomCopies.assemble
