@@ -4461,3 +4461,165 @@ end PrefixRegression
 #print axioms ATL.Complexity.CounterCriterion.always
 #print axioms ATL.Complexity.CounterCriterion.reach
 #print axioms ATL.Complexity.CounterCriterion.sufficient
+
+#print axioms ATL.Complexity.UnaryAgreement.split
+#print axioms ATL.Complexity.UnaryAgreement.width
+#print axioms ATL.Complexity.UnaryAgreement.alphabet
+#print axioms ATL.Complexity.UnaryAgreement.count
+#print axioms ATL.Complexity.UnaryAgreement.same
+#print axioms ATL.Complexity.UnaryAgreement.masked
+
+#print axioms ATL.Complexity.PairCell.limit
+#print axioms ATL.Complexity.PairCell.back
+#print axioms ATL.Complexity.PairCell.unpack
+
+#print axioms ATL.Complexity.MaskControl.empty
+#print axioms ATL.Complexity.MaskControl.append
+#print axioms ATL.Complexity.MaskControl.cell
+#print axioms ATL.Complexity.MaskControl.delimiter
+#print axioms ATL.Complexity.MaskControl.unit
+
+#print axioms ATL.Complexity.LeftWindow.append
+#print axioms ATL.Complexity.LeftWindow.framed
+#print axioms ATL.Complexity.LeftWindow.menu
+
+#print axioms ATL.Complexity.MaskDigit.unitsScan
+#print axioms ATL.Complexity.MaskDigit.digitScan
+
+#print axioms ATL.Complexity.MaskStream.stable
+#print axioms ATL.Complexity.MaskStream.fixed
+#print axioms ATL.Complexity.MaskStream.run
+
+#print axioms ATL.Complexity.MaskRound.finish
+#print axioms ATL.Complexity.MaskRound.window
+#print axioms ATL.Complexity.MaskRound.compare
+
+#print axioms ATL.Complexity.PairLift.inverse
+#print axioms ATL.Complexity.PairLift.tick
+#print axioms ATL.Complexity.PairLift.path
+#print axioms ATL.Complexity.PairLift.call
+
+#print axioms ATL.Complexity.PairAdvance.returnHead
+#print axioms ATL.Complexity.PairAdvance.candidate
+#print axioms ATL.Complexity.PairAdvance.reply
+
+#print axioms ATL.Complexity.FoldState.inverse
+#print axioms ATL.Complexity.FoldState.unpack
+#print axioms ATL.Complexity.FoldState.body
+#print axioms ATL.Complexity.FoldState.counter
+
+#print axioms ATL.Complexity.FoldCall.handoff
+#print axioms ATL.Complexity.FoldCall.done
+#print axioms ATL.Complexity.FoldCall.again
+
+#print axioms ATL.Complexity.FoldExecution.conjunction
+#print axioms ATL.Complexity.FoldExecution.disjunction
+#print axioms ATL.Complexity.FoldExecution.iterate
+#print axioms ATL.Complexity.FoldExecution.run
+
+#print axioms ATL.Complexity.WheelControl.seek
+#print axioms ATL.Complexity.WheelControl.cross
+
+#print axioms ATL.Complexity.WheelRead.read
+#print axioms ATL.Complexity.WheelRead.call
+
+#print axioms ATL.Complexity.WheelIndex.start
+#print axioms ATL.Complexity.WheelIndex.cursor
+#print axioms ATL.Complexity.WheelIndex.call
+
+#print axioms ATL.Complexity.BooleanLink.embed
+#print axioms ATL.Complexity.BooleanLink.result
+#print axioms ATL.Complexity.BooleanLink.call
+
+#print axioms ATL.Complexity.SearchTape.compare
+#print axioms ATL.Complexity.SearchTape.visit
+#print axioms ATL.Complexity.SearchTape.reply
+#print axioms ATL.Complexity.SearchTape.candidate
+
+#print axioms ATL.Complexity.SearchMachine.replies
+#print axioms ATL.Complexity.SearchMachine.candidates
+#print axioms ATL.Complexity.SearchMachine.search
+
+#print axioms ATL.Complexity.SearchBounds.limit
+#print axioms ATL.Complexity.SearchBounds.fits
+#print axioms ATL.Complexity.SearchBounds.prepared
+#print axioms ATL.Complexity.SearchBounds.scheduled
+
+#print axioms ATL.Complexity.PairMotion.left
+#print axioms ATL.Complexity.PairMotion.right
+#print axioms ATL.Complexity.PairMotion.descend
+#print axioms ATL.Complexity.PairMotion.ascend
+
+#print axioms ATL.Complexity.MenuGeometry.member
+#print axioms ATL.Complexity.MenuGeometry.binary
+#print axioms ATL.Complexity.MenuGeometry.same
+#print axioms ATL.Complexity.MenuGeometry.gap
+#print axioms ATL.Complexity.MenuGeometry.length
+
+#print axioms ATL.Complexity.PaintCell.projection
+#print axioms ATL.Complexity.PaintCell.write
+
+#print axioms ATL.Complexity.PaintRound.call
+
+#print axioms ATL.Complexity.PaintLink.embed
+#print axioms ATL.Complexity.PaintLink.result
+#print axioms ATL.Complexity.PaintLink.call
+#print axioms ATL.Complexity.PaintLink.lift
+
+#print axioms ATL.Complexity.PaintBoard.ready
+#print axioms ATL.Complexity.PaintBoard.size
+#print axioms ATL.Complexity.PaintBoard.full
+#print axioms ATL.Complexity.PaintBoard.binary
+#print axioms ATL.Complexity.PaintBoard.equal
+#print axioms ATL.Complexity.PaintBoard.first
+#print axioms ATL.Complexity.PaintBoard.step
+
+#print axioms ATL.Complexity.PaintLoop.run
+#print axioms ATL.Complexity.PaintLoop.fullPass
+
+#print axioms ATL.Complexity.MaskStencil.congruent
+#print axioms ATL.Complexity.MaskStencil.covers
+#print axioms ATL.Complexity.MaskStencil.clean
+#print axioms ATL.Complexity.MaskStencil.support
+
+#print axioms ATL.Complexity.MaskPass.run
+#print axioms ATL.Complexity.MaskPass.untouched
+#print axioms ATL.Complexity.MaskPass.install
+#print axioms ATL.Complexity.MaskPass.erase
+
+#print axioms ATL.Complexity.RowQuery.size
+#print axioms ATL.Complexity.RowQuery.entered
+#print axioms ATL.Complexity.RowQuery.call
+#print axioms ATL.Complexity.RowQuery.maskCost
+#print axioms ATL.Complexity.RowQuery.bound
+
+#print axioms ATL.Complexity.MenuClone.projection
+#print axioms ATL.Complexity.MenuClone.step
+#print axioms ATL.Complexity.MenuClone.down
+
+#print axioms ATL.Complexity.CloneCall.call
+
+#print axioms ATL.Complexity.FrameQuery.copy
+#print axioms ATL.Complexity.FrameQuery.search
+#print axioms ATL.Complexity.FrameQuery.bound
+
+#print axioms ATL.Complexity.FrameLayout.erase
+#print axioms ATL.Complexity.FrameLayout.original
+#print axioms ATL.Complexity.FrameLayout.rawInput
+
+#print axioms ATL.Complexity.GameQuery.length
+#print axioms ATL.Complexity.GameQuery.stream
+#print axioms ATL.Complexity.GameQuery.maskOrder
+#print axioms ATL.Complexity.GameQuery.call
+#print axioms ATL.Complexity.GameQuery.semantic
+
+#print axioms ATL.Complexity.HitField.bit
+#print axioms ATL.Complexity.HitField.clear
+#print axioms ATL.Complexity.HitField.digits
+
+#print axioms ATL.Complexity.HitCall.call
+#print axioms ATL.Complexity.HitCall.bound
+
+#print axioms ATL.Complexity.HitSchedule.addressEq
+#print axioms ATL.Complexity.HitSchedule.field
+#print axioms ATL.Complexity.HitSchedule.each
