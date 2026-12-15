@@ -40,11 +40,11 @@ abbrev Data (c x y z : Nat) (w : Word) (t : Tape) (xs ys : Word) :=
 abbrev Run (c : Nat) {w : Word} (i : Position w) (R : Routine) (t u : Tape) (f : Bool) :=
   Exec i (offset c 0 w) (offset c 4 w) R t u f
 
-theorem affine_run (i : Position w) (p : PreservingAdd.Positions 5 x y z 4)
-    (s : Data c x y z w t xs ys) (a b : Nat)
+theorem affine_at {r home : Nat} (i : Position w) (p : PreservingAdd.Positions r x y z home)
+    (s : PreservingAdd.Triple c r x y z w t xs ys (cleared c w)) (a b : Nat)
     (fit : value ys + a * value xs + b < 2^widthAt c w) :
-    ∃ u ds f, Run c i (affine (4-x) (4-y) (4-z) a b) t u f ∧
-      Data c x y z w u xs ds ∧ value ds = value ys + a * value xs + b ∧
+    ∃ u ds f, Exec i (offset c 0 w) (offset c home w) (affine (home-x) (home-y) (home-z) a b) t u f ∧
+      PreservingAdd.Triple c r x y z w u xs ds (cleared c w) ∧ value ds = value ys + a * value xs + b ∧
       Transfer.Unchanged c y y w t u := by
   induction a with
   | zero =>
@@ -69,7 +69,7 @@ theorem affine_run (i : Position w) (p : PreservingAdd.Positions 5 x y z 4)
         intro j away _
         exact Transfer.outside_write d.target (width true ds) (by rwa [d.targetWidth])
       rw [affine]
-      refine ⟨_,digits true ds,false,Exec.branching (fun _ => call true (4-y)) run inc,
+      refine ⟨_,digits true ds,false,Exec.branching (fun _ => call true (home-y)) run inc,
         ⟨⟨valid_update true d.valid (Nat.lt_trans p.target p.home) d.targetWidth,
         d.sourceWidth,(width true ds).trans d.targetWidth,
         step.other p.distinct p.distinct d.sourceWidth d.source,
@@ -82,9 +82,17 @@ theorem affine_run (i : Position w) (p : PreservingAdd.Positions 5 x y z 4)
     obtain ⟨v,ds,f,run,d,val,frame⟩ := ih (by omega)
     obtain ⟨u,es,add,e,eq,last⟩ := PreservingAdd.exact_sum i p d (by omega)
     rw [affine]
-    exact ⟨u,es,true,Exec.branching (fun _ => PreservingAdd.program (4-x) (4-y) (4-z))
+    exact ⟨u,es,true,Exec.branching (fun _ => PreservingAdd.program (home-x) (home-y) (home-z))
       run (Silent.widen add (by unfold PreservingAdd.leftEnd Transfer.low offset; omega)
         (Nat.le_refl _)),e,by omega,fun j h g => (last j h g).trans (frame j h g)⟩
+
+theorem affine_run (i : Position w) (p : PreservingAdd.Positions 5 x y z 4)
+    (s : Data c x y z w t xs ys) (a b : Nat)
+    (fit : value ys + a * value xs + b < 2^widthAt c w) :
+    ∃ u ds f, Run c i (affine (4-x) (4-y) (4-z) a b) t u f ∧
+      Data c x y z w u xs ds ∧ value ds = value ys + a * value xs + b ∧
+      Transfer.Unchanged c y y w t u := by
+  exact affine_at i p s a b fit
 
 theorem placement (k : Nat) :
     PreservingAdd.Positions 5 (ClockRound.target k) (timeSlot k) (addressSlot k) 4 ∧

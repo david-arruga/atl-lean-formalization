@@ -2987,3 +2987,116 @@ def check (q pad : Nat) : Bool := Id.run do
 #guard check 257 4
 
 end IndexMarkerRegression
+
+#print axioms ATL.Complexity.StateCount.affine_at
+#print axioms ATL.Complexity.RootTarget.zero_slot
+#print axioms ATL.Complexity.RootTarget.frame
+#print axioms ATL.Complexity.RootTarget.recover
+#print axioms ATL.Complexity.RootTarget.add_run
+#print axioms ATL.Complexity.RootTarget.lose
+#print axioms ATL.Complexity.RootTarget.append
+#print axioms ATL.Complexity.RootTarget.split_zero
+#print axioms ATL.Complexity.RootTarget.first_bits
+#print axioms ATL.Complexity.RootTarget.prefix_of_split
+#print axioms ATL.Complexity.RootTarget.first_prefix
+#print axioms ATL.Complexity.RootTarget.first_field
+#print axioms ATL.Complexity.RootTarget.first_lose
+#print axioms ATL.Complexity.RootChoice.scale_eq
+#print axioms ATL.Complexity.RootChoice.scale_fit
+#print axioms ATL.Complexity.RootChoice.product_run
+#print axioms ATL.Complexity.RootChoice.accepting
+#print axioms ATL.Complexity.RootChoice.writes
+#print axioms ATL.Complexity.RootChoice.first
+#print axioms ATL.Complexity.RootBatch.single
+#print axioms ATL.Complexity.RootBatch.sequence_run
+#print axioms ATL.Complexity.RootBatch.schedule_eq
+#print axioms ATL.Complexity.RootBatch.fields_eq
+#print axioms ATL.Complexity.RootBatch.length_fixed
+#print axioms ATL.Complexity.RootBatch.fields_length
+#print axioms ATL.Complexity.RootBatch.exact_prefix
+#print axioms ATL.Complexity.RootBatch.ordered_prefix
+#print axioms ATL.Complexity.RootBatch.eight_groups
+#print axioms ATL.Complexity.OutputLoop.silent
+#print axioms ATL.Complexity.OutputLoop.Segment.transfer
+#print axioms ATL.Complexity.OutputLoop.Segment.realize
+#print axioms ATL.Complexity.OutputLoop.quiet
+#print axioms ATL.Complexity.OutputLoop.branch
+#print axioms ATL.Complexity.OutputLoop.redirect
+#print axioms ATL.Complexity.OutputLoop.last
+#print axioms ATL.Complexity.OutputLoop.more
+#print axioms ATL.Complexity.OutputLoop.chain_run
+#print axioms ATL.Complexity.OutputLoop.Segment.widen
+#print axioms ATL.Complexity.OutputLoop.farther
+#print axioms ATL.Complexity.LiveTarget.scan_segment
+#print axioms ATL.Complexity.LiveTarget.emit_index
+#print axioms ATL.Complexity.LiveTarget.split_value
+#print axioms ATL.Complexity.LiveTarget.series_run
+#print axioms ATL.Complexity.LiveTarget.prepared
+#print axioms ATL.Complexity.LiveTarget.finish_run
+#print axioms ATL.Complexity.LiveTarget.field_run
+#print axioms ATL.Complexity.LiveTarget.group_run
+#print axioms ATL.Complexity.RootLoop.ready_below
+#print axioms ATL.Complexity.RootLoop.replace
+#print axioms ATL.Complexity.RootLoop.test_run
+#print axioms ATL.Complexity.RootLoop.step
+#print axioms ATL.Complexity.RootLoop.suffix_run
+#print axioms ATL.Complexity.RootLoop.clearing
+#print axioms ATL.Complexity.RootLoop.run
+#print axioms ATL.Complexity.RootLoop.start_run
+#print axioms ATL.Complexity.RootComplete.init_bound
+#print axioms ATL.Complexity.RootComplete.extended
+#print axioms ATL.Complexity.RootComplete.allocate
+#print axioms ATL.Complexity.RootComplete.space_bound
+#print axioms ATL.Complexity.RootComplete.after_row
+#print axioms ATL.Complexity.RootComplete.prefix_lengths
+#print axioms ATL.Complexity.RootComplete.logSpace_prefix
+
+namespace RootEmissionRegression
+open ATL.Complexity Adjacent BinaryCounter ClaimGame
+
+private def sample (answer : Option Bool) : Machine 2 0 where
+  start := 1
+  answer q := if q == 0 then answer else some true
+  transition q b := ⟨q,b,.stay⟩
+
+-- The initial machine control is deliberately different from the first move's control.
+#guard (RootTarget.firstTarget (sample none) 1).val == 2
+#guard (RootTarget.firstTarget (sample (some false)) 1).val == 2
+#guard (RootTarget.firstTarget (sample (some true)) 1).val == 76
+#guard (RootTarget.firstTarget (sample (some true)) 0).val == 4
+#guard RootChoice.lowPart (a := 0) 7 (2 : Fin 3) (1 : Fin 2) == 74
+#guard (RootBatch.schedule (sample none) 0 0).isEmpty
+#guard (RootBatch.initialMoves 2 0 1 8).length == 48
+#guard (RootBatch.initialMoves 2 0 1 9).length == 48
+#guard (List.finRange 8).flatMap (LiveTarget.groupBits (H := 1) (sample none)) ==
+  RootSuccessors.bits (sample none) 1
+
+-- The first increment sets bit zero. The second must carry into bit one.
+-- Inspect the entire bank, a sentinel beyond it, the input cursor and every head bound.
+private def checkLose (d padding : Nat) : Bool := Id.run do
+  let c := d + 1 + padding
+  let w : List Bool := []
+  let home := offset c 4 w
+  let stop := offset c 5 w
+  let old := put (bank c w 5) stop (.input true)
+  let t := layout (offset c 3 w) ((List.range c).map (2^d : Nat).testBit) old
+  let m := (RootTarget.add 0 2).runOn.chain PaddedIndex.scan
+  let mut z : Transducer.Internal ((RootTarget.add 0 2).n + 5) 1 [] := { m.initial w with tape := t, head := home, input := 1 }
+  let mut out := #[]
+  for _ in [:100*(home+1)] do
+    if m.halt z.control then break
+    if z.head > home || z.input.val != 1 then return false
+    let (u,f) := m.tick z
+    if let some bit := f then out := out.push bit
+    z := u
+  return m.halt z.control && z.head == home && z.input.val == 1 &&
+    out.toList == List.replicate (d-2) false ++ [true,false] &&
+    (List.range (stop+1)).all fun j => z.tape j == old j
+
+#guard checkLose 2 0
+#guard checkLose 3 2
+#guard checkLose 4 0
+#guard checkLose 11 0
+#guard checkLose 16 5
+
+end RootEmissionRegression

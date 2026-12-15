@@ -115,3 +115,10 @@ import ATL.Complexity.RootRow
 import ATL.Complexity.RootSuccessors
 import ATL.Complexity.PaddedIndex
 import ATL.Complexity.IndexMarker
+import ATL.Complexity.RootTarget
+import ATL.Complexity.RootChoice
+import ATL.Complexity.RootBatch
+import ATL.Complexity.OutputLoop
+import ATL.Complexity.LiveTarget
+import ATL.Complexity.RootLoop
+import ATL.Complexity.RootComplete
