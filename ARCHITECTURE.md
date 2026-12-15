@@ -161,6 +161,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [SinkRows](ATL/Complexity/SinkRows.lean) uses fixed output for the five leading bits and a neighbour call for the padded self-loop index. Each sink preserves the extended bank, both heads and peak space. The suffix in before_claims exposes the remaining two state blocks and formula in order.
 
+[FirstClaim](ATL/Complexity/FirstClaim.lean) reuses the sink index writer once per triple. The repeated fields are compiled into finite control because the source machine signature is fixed. The first claim is settled by the initial head position. Selecting a sink for arbitrary time-zero cells still requires a seed comparison.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

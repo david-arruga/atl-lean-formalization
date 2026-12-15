@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 641 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 651 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## First claim checkpoint
+
+At [30172f88](https://github.com/david-arruga/atl-lean-formalization/commit/30172f88fec6d58f649d84612b0895e03a912fdf), [FirstClaim](docs/transducers.md#first-claim) identifies the first proposal and proves a uniform prefix through ID 3. The general time-zero identity covers both sinks. The specialized writer does not need an input test because the control component already disagrees. This is a local implementation result towards MC-007. The fixed-query lower bound in [AHK02 Thm. 5.2](BIBLIOGRAPHY.md#ahk02) does not specify these fields.
+
+**Verification.** Lean 4.33.1 completed 195 clean build jobs with 13 existing linter warnings. Kernel replay matched all 193 modules including the import root. Audit.lean passed 1,165 distinct axiom queries and four type checks. The environment scan covered 8,505 constants from 192 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. A standalone import checked the ten new theorems and ten guards.
+
+**Experiment.** For one control and no extra symbols, the empty word and both one-bit words were checked at horizon one. An independent integer calculation enumerated IDs 3 through 50, with six proposals at each of eight addresses. At address zero the expected cell codes were 1, 3 and 5 for empty, false and true respectively. At other addresses the code was zero. All 144 encoded rows agreed bit for bit, including 24 Win rows and 120 Lose rows. Each retained 216 successors. This compares the encoding with explicit bit lists. The full transducer execution is covered by the proof.
 
 ## Absorbing rows checkpoint
 
@@ -618,6 +626,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-Start with the first time-zero claim (ID 3). Determine its label, menus and target from the decoded cell and the initial board. Prove the exact number of repeated successor fields, retaining all triple choices. Link this row to SinkRows.before_claims with the bank at marker five. The remaining claims, challenges, formula linkage and total writer are open.
+Handle state 4, the second claim. Prove that its proposed cell at address zero is blank with control zero. It matches precisely for empty input and start control zero. Use a bounded input test and restore the cursor before dispatching to the repeated index writer. Preserve the bank and peak, and identify the remaining suffix. The rest of the table and formula linkage remain open.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

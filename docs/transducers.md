@@ -661,3 +661,21 @@ Here $d$ is the same index width used for all states. Each menu encodes one in u
 The proof of `canonical` uses the actual row encoder. The theorem `split_stream` expands the ordered state list and exhibits the entire suffix, including the formula. Thus `exact_prefix` identifies both the take and the drop at the new cut. The remaining list starts with [claim ID 3](../ATL/Complexity/ClaimRows.lean), even at horizon zero.
 
 For $Q=1827$ the root ends at bit count 2136. Each absorbing row adds 16 bits, giving a prefix of 2168 bits. In general `before_claims` adds $2(5+d)$ bits to the root cut and proves equality with the root tape and peak space. The input cursor remains at zero. The [resource predicate](../ATL/Complexity/WorkSpace.lean) now applies through both absorbing rows. The remaining table and formula still have to be emitted before applying `hard_of_writer`.
+
+## First claim
+
+[FirstClaim](../ATL/Complexity/FirstClaim.lean) starts at state ID 3. By the state numbering this is the claim at time zero and address zero proposing the cell with blank symbol and absent control. At address zero the initial machine has its head and thus a present start control. Even on the empty word, agreement on the symbol cannot compensate for disagreement on the control. This particular claim always goes to Lose. The next proposal, blank with control zero, can succeed if the input is empty and the start control is zero.
+
+### Specification and implementation
+
+The general time-zero identity `canonical` allows any board, address and proposed cell. Its label is false, its menus have sizes $T=C^3$ and 1, and all $T$ choices lead to the same sink. The choice of sink depends on equality with the seed. Keeping each occurrence matters because the binary format has one field per joint action. If $d$ is the state index width, the row contributes
+
+$$
+1+(T+1)+2+Td = T+4+Td
+$$
+
+bits. For one control, no extra work symbols and horizon one, $T=216$ and $d=11$. The 2,596 bits of state 3 extend the prefix from 2,168 to 4,764 bits.
+
+The machine fixes the two menu headers and the label in finite control. The number of repetitions depends only on the source machine signature. It invokes the padded index routine separately for each successor, preserving the bank at marker five. The proof of `append_row` accepts either sink as a fixed parameter. The blank-tape theorem `after_first` supplies Lose using `mismatch` and leaves the tail of the claim list, all challenges and the formula. Its space peak equals that of the sink prefix.
+
+The map `logSpace_prefix` covers the canonical word through ID 3. Later proposals need an actual decision about seed equality or the local rule. This construction establishes no running-time bound for a host-language simulation.

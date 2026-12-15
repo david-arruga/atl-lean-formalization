@@ -27,6 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
 | Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
+| First claim | [Time-zero proposals](docs/transducers.md#first-claim) · [Prefix through ID 3](ATL/Complexity/FirstClaim.lean) |
 | Absorbing rows | [Win and Lose](docs/transducers.md#absorbing-rows) · [Prefix up to claim ID 3](ATL/Complexity/SinkRows.lean) |
 | Complete root row | [Complete root row](docs/transducers.md#complete-root-row) · [Uniform prefix map](ATL/Complexity/RootComplete.lean) · [Native experiment](checks/RootEmission.lean) |
 | First successor | [Destination arithmetic](docs/transducers.md#first-successor-from-blank-tape) · [Lose](ATL/Complexity/RootTarget.lean) · [Both branches](ATL/Complexity/RootChoice.lean) |
