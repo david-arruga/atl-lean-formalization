@@ -43,6 +43,8 @@ Changing each final answer to its opposite preserves every tick, including the f
 
 The [audit examples](../Audit.lean) include a one-tick decision for words beginning with 1, an initially halted machine and an endless rightward walk. The head displacement and untouched-tape theorems are prerequisites for the simulation below.
 
+The [one-tape input prefix](decision-prefix.md) now applies these conventions directly. The composition rule adds the live ticks of the selected branches. Rejection can end a run before allocation. The [decision record](research-decisions.md) explains how this work relates to MC-005 and MC-006.
+
 ## One local computation lemma
 
 The proof of [CKS81 Thm. 3.4](../BIBLIOGRAPHY.md#cks81) reasons backwards from a claim about a cell at a time. Its representation uses a four-symbol neighborhood. The following project adaptation stores the control on the scanned cell, so a triple suffices. The construction is independent of the external circuit code. It specializes the local-checking idea directly to the two target languages.

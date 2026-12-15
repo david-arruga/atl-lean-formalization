@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 871 distinct Lean declarations, including two results in a separate diagnostic. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,004 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Decision prefix checkpoint
+
+At [7d1f32cf](https://github.com/david-arruga/atl-lean-formalization/commit/7d1f32cfc6c63ad2a264cae982781f60488057c8), blocks 90–113 prove a quadratic first-halt bound on the actual decision machine through the start index. [The proof](docs/decision-prefix.md) checks the three positive unary headers, verifies the full binary field and its numeric range, and restores the tape on success. The [decision record](docs/research-decisions.md) explains why the project keeps separate proofs for polynomial membership and the fine upper bound. [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) concern the complete model-checking problem. The prefix language, marks and tick budget are local implementation results. No catalogue status changes.
+
+**Verification.** Lean 4.33.1 completed 253 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 251 ATL modules including the import root. Audit.lean passed 1,515 distinct axiom queries, four type checks and 320 guards. The per-declaration scan covered 10,212 constants across the 250 modules below the root. The direct dependency walk from the same roots visited 15,117 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. The 132 new queries and 21 new guards also ran separately. [RowCursor.promised](checks/RowCursor.lean) was compiled and replayed separately and depends only on the same three axioms. On a valid game querying atom zero at state zero, one further tick suffices to read the correct answer. The diagnostic does not check the promise.
+
+**Finite experiments.** [PrefixMachine](checks/PrefixMachine.lean) runs the actual tick function to its first answer. All 4,095 words of lengths zero through eleven agreed with the prefix parser. Of these, 202 passed. An independent width table for q from 1 through 17 supplied 306 valid and 102 out-of-range complete cases, with and without trailing bits, plus 187 truncated cases. All matched. Complete fields also restored every cell in the visited interval, even on numeric rejection. The longest observed complete-field run for q through 17 took 786 ticks. Another 22 cases bracketed 32 and 64 states, covering complete and short inputs. The largest observed run in this second set took 3,435 ticks for q = 65. These experiments do not establish the universal bound.
+
+```sh
+lake env lean --run checks/PrefixMachine.lean
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/RowCursor.olean checks/RowCursor.lean
+lake env leanchecker -v checks.RowCursor
+```
 
 ## Word evaluation checkpoint
 

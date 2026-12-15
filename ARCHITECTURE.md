@@ -175,6 +175,12 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [WordBounds](ATL/Encoding/WordBounds.lean) charges region sweeps and transition tests. [ProbeBudget](ATL/Encoding/ProbeBudget.lean) and [SweepSchedule](ATL/Encoding/SweepSchedule.lean) give additional bounds on forward distances and generated profile lists. The [cost summary](docs/word-evaluation.md) separates these quantities from machine ticks and the indexed worklist target.
 
+### One-tape prefix execution
+
+[TickPath](ATL/Complexity/TickPath.lean) records live segments of the existing decision machine. [DecisionLink](ATL/Complexity/DecisionLink.lean) routes exits without a reset or extra tick. [GameHeaders](ATL/Complexity/GameHeaders.lean) preserves the three sizes in unary. [TapeView](ATL/Complexity/TapeView.lean) and [TapeSweep](ATL/Complexity/TapeSweep.lean) establish the cost of individual moves and complete traversals on the integer tape.
+
+[WidthCheck](ATL/Complexity/WidthCheck.lean) marks exactly the required field width. [CompareLoop](ATL/Complexity/CompareLoop.lean) reads those marks in reverse to decide the numeric bound. [RowHandoff](ATL/Complexity/RowHandoff.lean) combines first halt with a continuation theorem. The [machine contract](docs/decision-prefix.md) distinguishes prefix acceptance from a valid instance. The [decision record](docs/research-decisions.md) explains why the prefix uses repeated scans.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

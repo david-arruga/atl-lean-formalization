@@ -2,13 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 89.** Scope unchanged from [block 66](https://github.com/david-arruga/atl-lean-formalization/commit/86662b01ae4177fcfa8a166a2fa1b9fe8ad9d994). The [validated evaluator](docs/word-evaluation.md) agrees with modelCheck on all words and has polynomial bounds for specified events. A polynomial first-halt time on the decision machine remains open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 113.** Scope unchanged from [block 89](https://github.com/david-arruga/atl-lean-formalization/commit/9bf77651fcaaf4c3bbf993d75481176f6e12fce4). The [one-tape machine](docs/decision-prefix.md) checks the prefix through the start index within 16(N+2)² ticks on every word. Successful runs restore the tape and stop at the row cursor. The continuation is open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [a8492b92](https://github.com/david-arruga/atl-lean-formalization/tree/a8492b92c0faacd75c8522db359d1cc55e31b29d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a8492b92c0faacd75c8522db359d1cc55e31b29d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a8492b92c0faacd75c8522db359d1cc55e31b29d/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#word-evaluation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [7d1f32cf](https://github.com/david-arruga/atl-lean-formalization/tree/7d1f32cfc6c63ad2a264cae982781f60488057c8) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/7d1f32cfc6c63ad2a264cae982781f60488057c8/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/7d1f32cfc6c63ad2a264cae982781f60488057c8/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Prefix contract](docs/decision-prefix.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#decision-prefix-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -116,13 +117,40 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 
 Blocks 67–89 · [a8492b92](https://github.com/david-arruga/atl-lean-formalization/commit/a8492b92c0faacd75c8522db359d1cc55e31b29d). [FlatEval.cost](ATL/Encoding/FlatEval.lean) covers arbitrary inputs, including failed validation. For N bits there are at most N+1 validation attempts. A successful evaluation uses at most N²/3 predecessor sweeps and N³/3 transition probes. The separate [sweep diagnostic](checks/SweepSeparation.lean) exhibits q² probes on q self-loops for a fixed two-node formula. These bounds do not establish MC-005 or MC-006.
 
-Lean 4.33.1 completed 230 clean build jobs with 13 existing linter warnings in unchanged files. Kernel replay matched all 228 ATL modules including the import root. Audit.lean passed 1,383 distinct axiom queries, four type checks and 299 guards. The per-declaration scan covered 9,690 constants in the 227 modules below the root. A second walk from those roots visited 14,554 checked declarations without consulting imported axiom summaries. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#word-evaluation-checkpoint).
+90. Define exact live segments from arbitrary configurations. Relate them to first halt and compose by adding ticks.
+91. Route both exits of a local machine to chosen controls, preserving all live steps. Initial calls imply first halt.
+92. Compose checks with rejection on failure, adding no transfer tick. Handle immediate exits explicitly.
+93. A local suffix and its end blank suffice for unchanged-tape scans even with unrelated data elsewhere.
+94. A four-control scanner consumes d+1 ticks on success. A zero or missing header rejects at the offending cell within the remaining length plus one.
+95. Any fixed header count has a first halt within N+1 ticks on every word. Success leaves the exact suffix, failure stops at the offending cell.
+96. Recognize the exact three-field game prefix. Early rejection agrees with modelCheck and is independent of the continuation.
+97. Isolate the uniform continuation on all suffixes and prove that its polynomial tick bound suffices for MC-006.
+98. Translate two finite lists around the head to the integer tape. Prove exact one-tick left, right and stationary writes.
+99. Prove forward and reverse scans with one tick per cell, including exact writes and a trailing blank representation.
+100. Use four phases to halve the active unary count, preserving field length and detecting when another round is needed.
+101. Each successful round marks one more input digit, preserving its value. A missing digit stops at the blank.
+102. Prove tick-exact rewinding, restoring the unary field and unmarking the processed digits without moving past the suffix.
+103. Prove the logarithmic round count with a bit-length budget, including interrupted scans at every short suffix.
+104. Relate the loop representation to the literal initial tape and absolute cursor after the three headers.
+105. A uniform decision machine checks all three headers and availability of the start field in quadratic time. Failure implies modelCheck is false.
+106. Separate the marked field from cleanup. The same availability theorem holds, and comparison can now consume the marked field.
+107. Prove the low-end comparison recurrence and equivalence between the numeric test and readIndex at the prescribed width.
+108. Encode the comparison flag, halving states, tag search, pop and cleanup as a fixed finite control.
+109. Second sweep halves the bound and unmarks the lowest outstanding digit. Its update preserves ordered comparison.
+110. An induction from the right proves the comparison flag, a quadratic tick bound and full restoration for either numeric outcome.
+111. Compose width, comparison and advance. Any complete start field yields the same answer as readIndex and restores the tape.
+112. Decide the three positive headers and numeric start field together, with exact restored tape and row cursor on success and bounded failure.
+113. Prove first halt within 16(N+2)^2 ticks on all words, exact continuation at the first row, and polynomial closure conditional on the remaining computation.
+
+Blocks 90–113 · [7d1f32cf](https://github.com/david-arruga/atl-lean-formalization/commit/7d1f32cfc6c63ad2a264cae982781f60488057c8). [RowHandoff.complete](ATL/Complexity/RowHandoff.lean) proves a first-halt time for a necessary prefix condition. A positive result leaves an arbitrary suffix, which may be empty or malformed. [The next implication](docs/decision-prefix.md#tick-accounting-and-remaining-work) requires a single continuation over all signatures and suffixes. The [row-cursor check](checks/RowCursor.lean) verifies one extra tick only under an explicit promise about the input.
+
+Lean 4.33.1 completed 253 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 251 ATL modules including the import root. Audit.lean passed 1,515 distinct axiom queries, four type checks and 320 guards. The per-declaration scan covered 10,212 constants across the 250 modules below the root. The direct dependency walk from the same roots visited 15,117 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#decision-prefix-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 90. Start the one-tape implementation for MC-006. Define composable bounded runs from arbitrary configurations of [Machine](ATL/Complexity/Machine.lean). Prove the tick count and tape frame for a positive unary header scan from a known cursor. On success leave the head at the suffix and agree with `Block.positive.read`. Reject an initial zero, empty input and an unterminated run of ones within the remaining length plus one tick. Keep the success exit linkable to the next header without an intermediate halt in the composed machine. The transducer used for hardness has a different tape interface.
+Block 114. Implement the first valuation mask at the [row cursor](ATL/Complexity/RowHandoff.lean) for arbitrary positive k, p and q. Start with a reversible mark on the first row bit and a return to the unary atom count. Do not locate the previous delimiter by searching backwards for a zero in a binary index. Prove a one-tape run that consumes exactly p bits, restores the tape and reaches the first menu. Reject any shorter suffix, including empty input at the row cursor. Relate the result to `RowScan.mask` and give a uniform polynomial bound before composing with the prefix. Keep the distinction between syntactic validation and evaluation.
 
 ### What remains after encoding
 
@@ -134,7 +162,7 @@ Block 90. Start the one-tape implementation for MC-006. Define composable bounde
 
 At the start of a session, compare the current main tip with the published baseline above. Inspect intervening changes, including any unrecorded Lean edits. Follow the newest explicit user instruction. Treat historical notes below as context only.
 
-At each block boundary, update this opening section as one unit. Record the date, scope and changes to it, checked source revision, last settled claim and assumptions, verification actually run, unfinished work or blockers, and the next concrete action with acceptance criteria. For interrupted work, identify the branch and last safe revision and mark unverified work explicitly. Use Git history to recover earlier pairs of scope and progress.
+At each block boundary, update this opening section as one unit. For substantive proof choices, keep [the rationale](docs/research-decisions.md) current with the motivating gap, reusable results and limitations. Record the date, scope and changes to it, checked source revision, last settled claim and assumptions, verification actually run, unfinished work or blockers, and the next concrete action with acceptance criteria. For interrupted work, identify the branch and last safe revision and mark unverified work explicitly. Use Git history to recover earlier pairs of scope and progress.
 
 Before promoting a claim, check the primary source and distinguishing cases, build, replay and inspect dependencies using the [audit instructions](docs/audit-2026-12-13.md#reproduction). Keep [progress](PROGRESS.md), [catalogue](THEOREM_CATALOGUE.md), [roadmap](ROADMAP.md) and [architecture](ARCHITECTURE.md) consistent. Close each manually requested block with evidence and the next pending step.
 

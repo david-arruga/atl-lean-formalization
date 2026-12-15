@@ -12,6 +12,8 @@ This is a proposed order for the next proofs. The catalogue records what has act
 
 ## Proof order and acceptance criteria
 
+The [decision record](docs/research-decisions.md) explains the distinct upper-bound routes, the direct lower bound and when to revisit the proof strategy.
+
 1. **Agreement and support.** The semantic results are verified, including arbitrary strict extensions and empty support. The typed general decision uses one extra mask position. [Tight support enumeration](ATL/Satisfiability/Tight.lean) is also verified. Running times remain open.
 2. **Strategic duals.** The [two forms of co-strategy](docs/co-strategies.md), the dual fixed points and the positional result on image-finite games are verified. The timing counterexample is also checked. The comparison with clocked semantic games remains independent.
 3. **Common inputs and machines.** [Formula words](docs/binary-formulas.md) have verified readers, size bounds, SAT and validity specifications. The [explicit pointed game format](docs/binary-games.md) has verified round trips, exact length and a semantic decision on arbitrary words. Deterministic time and complement closure are verified. The finite boundary is verified. The [transducer interface](docs/transducers.md) includes general time and output bounds. Prove concrete writer resource bounds and reduction composition. Keep [machine definitions](docs/machine-choice.md#common-machine-interface) independent of ATL.
@@ -58,7 +60,7 @@ Read each row after the groups in its third column. These are grouped planning d
 | Machines | Interface | — | — | Deterministic time, complement closure, transducer semantics and configuration bounds verified. Concrete writers and composition pending. |
 | Cell values | Interface | Machines | — | Integer simulation, backward claims, finite boundary and clock bounds verified. |
 | Indexed time | Core | Arena, Evaluation, Encoding | MC-005 | Indexed all-states evaluator with charged setup |
-| Polynomial membership | Core | Evaluation, Encoding, Machines | MC-006 | [Word evaluator](docs/word-evaluation.md) verified with polynomial event counts. Realize these operations on the decision machine and prove a uniform polynomial first-halt bound. |
+| Polynomial membership | Core | Evaluation, Encoding, Machines | MC-006 | [Word evaluator](docs/word-evaluation.md) verified with polynomial event counts. [The prefix machine](docs/decision-prefix.md) reaches the rows. Establish a uniform polynomial first-halt bound from that cursor on all suffixes. |
 | Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Proved by [ChallengeBlock.hard](ATL/Complexity/ChallengeBlock.lean) for the fixed-query restriction and the general explicit language. |
 | Model checking | Core | Polynomial membership, Reachability hardness | MC-008 | P-completeness on the same input language |
 | Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | Uniform exponential-time decision by elimination |
