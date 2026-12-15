@@ -92,3 +92,13 @@ In blocks 210–238 the variable instruction widths made a forward index useful.
 The [stack representation](reverse-execution.md) puts the top at the left edge. Growth and removal then leave every lower report in place. The tradeoff is a traversal to reach the top. Disjunction consumes the first vector progressively, so the first blank on each return is a moving boundary. Temporary tags on the second vector identify the next pair without a second numeric counter. A final sweep clears the tags. This choice exposes an exact quadratic term in the one-tape implementation.
 
 Pushing bits at the left edge also fixes an order for collecting an atom. Visiting the rows backwards gives the required state order immediately. Rows have variable length, so this order needs a navigation proof of its own. A forward scan followed by an explicit rearrangement remains an alternative. The [copy schedule](../ATL/Complexity/AtomCopies.lean) isolates what either construction must achieve. The independent indexed algorithm for MC-005 has no obligation to use this storage discipline.
+
+## Why reuse the index as a temporary counter
+
+Blocks 239–267 address a limitation of the earlier copy experiment. Supplying an exact label address in a proof leaves the physical movement to that address unpaid. The new [selector](atom-selection.md) starts at the beginning of a vector and advances one cell per successful debit. Each digit has only four possible pairs of original and current values. Recording that pair allows recovery after underflow without allocating another register or reconstructing the original value from the distance travelled. The eight-state control does not receive the atom number or the index width as a parameter.
+
+The same mechanism can select the designated state in the final report. This second use permits a destructive end marker because no further evaluation follows the decision. In contrast an atom may occur inside a larger formula. Its handler must restore all instruction marks, leave the input unchanged and return to the exact calling position.
+
+The width scan had previously started with an empty negative half-tape. The new proof exposes its finite left context. A passive track preserves the instruction marks and the special atom fence while the six-symbol reader sees ordinary data. This avoids charging for recomputing the index or assuming the stack disappears during header access.
+
+Descending row traversal preserves the existing stack layout. Repeated rescanning from the first row is a plausible way to locate predecessors within polynomial time, but the marker discipline and its time cost must be proved. The current row links specify the required calls and have no implementations yet. The design is directed at MC-006 only.

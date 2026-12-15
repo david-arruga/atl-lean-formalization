@@ -19,7 +19,41 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,472 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,584 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Selection checkpoint
+
+At [ba7717de](https://github.com/david-arruga/atl-lean-formalization/commit/ba7717de2a5fbd973dc74e895ec396a72fca9a39), blocks 239–267 prove [within-row selection and final readout](docs/atom-selection.md). The selector reuses the binary field as a reversible counter. The [research decisions](docs/research-decisions.md#why-reuse-the-index-as-a-temporary-counter) explain the two different restoration requirements. These are local results for MC-006. The full model-checking classification in [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) and the indexed time target still require their respective outstanding proofs.
+
+**Verification.** Lean 4.33.1 completed 404 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 402 ATL modules including the import root. Audit.lean passed 2,095 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 12,857 constants across the 401 modules below the root, including the example imports. The direct dependency walk from the same roots visited 18,133 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. All 112 new theorem queries also passed separately. The [atom diagnostic](checks/AtomMachine.lean) compiled and replayed independently. A dependency walk from its 17 declarations visited 4,544 declarations and found only the same three axioms. The interpreter and native executable agreed on the results. The previous reverse execution diagnostic replayed and reproduced its output exactly. RootEmission and both ValidationMachine modes passed. All 199 cuts rejected and 44 of 199 bit flips remained canonical.
+
+**Finite experiments.** The field tests used counts 1, 2, 3, 4, 5, 8, 9, 16 and 17. All positions were exercised for each count, including the largest legal index for non-powers of two. The three rows had one, three and two available actions. The harness independently constructed the indexed tape and the expected stack.
+
+| Experiment | Trials | Observations |
+|---|---:|---|
+| First-state sample from the tag | 130 | Both an internal and a final atom. Maximum 3,379 ticks. |
+| Lookup only | 195 | Exact register cost, tape and selected position checked. |
+| Lookup and copy | 195 | Three calls per field, at most 5,880 ticks in total excluding inter-row navigation. |
+| Final readout | 130 | Each initial position with both possible truth values. Maximum 1,771 ticks. |
+| End-to-end singleton games | 60 | 36 true and 24 false. Maximum 21,593 ticks. |
+
+The last test starts at cell zero with the ordinary binary word. It runs validation, indexing, the reverse driver, Boolean and singleton atom handlers and readout. It uses only one state and three query shapes, an atom, a negated atom and a disjunction with a negated left operand. Strategic branches are unused. The trial count includes repeated inputs when the first and last atoms coincide. The multi-row copy test still supplies the starts of the rows. No experiment replaces the missing general navigation proof.
+
+**Additional native stress test.** A separate run reused fixture p (p−1) and readout p (p−1) with a vector of p−1 false bits followed by true. For p equal to 32, 33, 64 and 65 the readouts took 4,681, 5,073, 15,675 and 16,393 ticks. The first-state routines for the two tag positions at p = 65 took at most 28,435 ticks. These runs exercise changes in width and a borrow across six zeros. They are outside the default diagnostic counts.
+
+After a clean build and the [standard audit](docs/audit-2026-12-13.md#reproduction), run
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/AtomMachine.olean checks/AtomMachine.lean
+lake env leanchecker -v checks.AtomMachine
+lake env lean --run checks/AtomMachine.lean
+lake env lean --run checks/ReverseMachine.lean
+lake env lean checks/KernelDependencies.lean
+lake env lean checks/RootEmission.lean
+lake env lean --run checks/ValidationMachine.lean
+lake env lean --run checks/ValidationMachine.lean --mutate
+```
 
 ## Reverse execution checkpoint
 

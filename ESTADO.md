@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 238.** Scope unchanged from [block 209](https://github.com/david-arruga/atl-lean-formalization/commit/e4ef5e028894f24ec26e1002d19c73864ccbe881). [Reverse execution](docs/reverse-execution.md) has a physical instruction driver, stack representation and verified negation and disjunction. Atom copies are verified at supplied positions. Navigation to those positions, X, G, strong U and final readout are open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 267.** Scope unchanged from [block 238](https://github.com/david-arruga/atl-lean-formalization/commit/24f7bb1fc78f81a9108a9352ebfb33f2d5844674). [Final readout](docs/atom-selection.md) works at every initial state within 20(N+2)² ticks. A marked atom now yields the first state's label. Any known row start suffices for autonomous label selection and copying. Navigation between variable-length rows, X, G and strong U remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [e7789775](https://github.com/david-arruga/atl-lean-formalization/tree/e77897754b94a28763b7f84e9b06c483f2c7a13b) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e77897754b94a28763b7f84e9b06c483f2c7a13b/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e77897754b94a28763b7f84e9b06c483f2c7a13b/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#reverse-execution-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [ba7717de](https://github.com/david-arruga/atl-lean-formalization/tree/ba7717de2a5fbd973dc74e895ec396a72fca9a39) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/ba7717de2a5fbd973dc74e895ec396a72fca9a39/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/ba7717de2a5fbd973dc74e895ec396a72fca9a39/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#selection-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -281,13 +281,45 @@ Blocks 178–209 · [0826c3ff](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 210–238 · [e7789775](https://github.com/david-arruga/atl-lean-formalization/commit/e77897754b94a28763b7f84e9b06c483f2c7a13b). [IndexedCall.complete](ATL/Complexity/IndexedCall.lean) appends a read-only traversal to validation and indexing. [StackDriver.compiled](ATL/Complexity/StackDriver.lean) links returning handlers to the exact singleton evaluation tape. [BooleanCore.sufficient](ATL/Complexity/BooleanCore.lean) states the remaining uniform hypotheses. [AtomCopies.assemble](ATL/Complexity/AtomCopies.lean) links the output tapes of the copies without claiming any head movement between them.
 
-Lean 4.33.1 completed 376 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 374 ATL modules including the import root. Audit.lean passed 1,983 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 12,299 constants across the 373 modules below the root, including the example imports. The direct dependency walk from the same roots visited 17,461 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#reverse-execution-checkpoint).
+239. A temporary field representation stores the current and original index on the same cells. Reversing the field for arithmetic preserves its numeric value.
+240. An eight-state control traverses the encoded register exactly to the low bit, using the next mark or right blank as boundary.
+241. The low-to-high pass implements fixed-width subtraction exactly, with a different final control for underflow. High digits after the first one are unchanged.
+242. The underflow branch restores every original binary digit and returns to the tag fence in exactly twice the width plus two ticks.
+243. The label pin records both possible values. The control restores it on either return, moving one position only on a successful debit.
+244. One positive round moves the row cursor by one and decrements the same-width counter. The terminal round restores every digit and stays at the selected bit.
+245. Lookup from the beginning of a label vector now has a first-halt call with exact distance-sensitive tick count and complete tape restoration, assuming a fenced register.
+246. Every marked instruction ends at a mark or the right boundary. There is no intervening mark, even for variable widths.
+247. Each atom has exactly the original unmarked payload digits under the index projection, including the last atom. The next cell stops the register scan.
+248. From any actual row start the fixed control selects the correct label in quadratic time, restoring the tape and the entire partial stack. It assumes the temporary tag fence.
+249. Generalized the existing copy proof to bases with an intact prefix and arbitrary suffix, preserving all prior interfaces. An outstanding tag fence can coexist with the return symbol.
+250. A single machine now reads the atom index and copies the selected value from any genuine row, preserving both the tag fence and the lower stack.
+251. A passive three-valued track simulates a six-symbol reader tick for tick and distinguishes both kinds of marks.
+252. The original width machine works with any finite strip before cell zero, with the original quadratic time bound independent of that strip.
+253. A finite projection reader crosses all three headers and the binary initial-state field on a tape with arbitrary finite left storage.
+254. On the real fenced program with any stack of truth bits and separators the prefix reader reaches the first label and restores the entire tape.
+255. From an atom at j the control marks the final tag zero and rewinds to −3 in j+8 ticks without touching any stored region.
+256. The rightward exit finds the fence, restores the exact original zero, and resumes at j. The new stack height is unconstrained.
+257. A complete machine starts at the marked atom, constructs the first truth bit with its separator and returns to the tag with the input intact. This is the entire atom step for one state.
+258. The projected reader also works at final readout. From −3 it reaches the first cell after the start index, with the singleton stack intact.
+259. A destructive right stop isolates exactly the headers and start bits for the last operation. Three ordinary header scans return to the first start digit.
+260. The tape setup now exposes the designated-state index at its exact original width. The atom register can read every digit between the new fence and stop.
+261. The same selector crosses the separator and negative blank and lands at the bit of any singleton region indexed by the initial state, including both endpoints.
+262. A uniform readout now returns the correct answer for any singleton report and any initial state, including false, within 20(N+2)^2 ticks.
+263. The new sufficient condition for MC-006 assumes only uniform polynomial handlers for atom, X, G and strong U. Final readout is supplied by the library.
+264. A bounded per-row sample on any partial stack now has an explicit polynomial budget. Defined uniform contracts for reaching the last row, the preceding row and exhaustion.
+265. Given the two navigation controls, one finite loop visits all rows backwards and produces exactly the atom report. The proof charges every handoff and preserves the lower stack.
+266. Under explicit polynomial last-row and previous-row navigation contracts the atom control satisfies Handles with a derived polynomial, including setup and return.
+267. A uniform polynomial pair of row-navigation machines and three strategic handlers suffice for MC-006. No existence of those controls is claimed.
+
+Blocks 239–267 · [ba7717de](https://github.com/david-arruga/atl-lean-formalization/commit/ba7717de2a5fbd973dc74e895ec396a72fca9a39). [LabelLookup.exactCost](ATL/Complexity/LabelLookup.lean) measures each register selection. [FirstAtom.sample](ATL/Complexity/FirstAtom.lean) includes tag entry, first-row navigation, sampling and exact return. [RegionAnswer.readout](ATL/Complexity/RegionAnswer.lean) supplies the final decision on a singleton region. [NavigationCriterion.sufficient](ATL/Complexity/NavigationCriterion.lean) still requires [row links](ATL/Complexity/RowNavigation.lean) and the strategic handlers.
+
+Lean 4.33.1 completed 404 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 402 ATL modules including the import root. Audit.lean passed 2,095 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 12,857 constants across the 401 modules below the root, including the example imports. The direct dependency walk from the same roots visited 18,133 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#selection-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 239. Construct a finite traversal to the label addresses or an equivalent forward pass. Account for locating the atom field, selecting rows and returning to the marked tag. Compose the calls into Handles for the atom case. First expose the atom index at the tag and preserve it across one row lookup. Check the singleton case, first and last labels, index-width changes and unequal row lengths. Keep the exact partial stack through every cursor change. The existing CopyLabel call assumes the original indexed base, so prove compatibility with any extra return marker before using it.
+Block 268. Implement forward skipping of one variable-length row on the fenced, indexed tape with an arbitrary partial stack. Reuse WideRow.reads after proving a compatible simulation. Then find the last row from row zero and the preceding row from a selected label using explicit markers, charging all ticks and removing the marks. Discharge RowNavigation.Links before claiming full atom execution. Keep X, G and U separate.
 
 ### What remains after encoding
 

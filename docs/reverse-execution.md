@@ -8,7 +8,7 @@ Given any input word, [IndexedCall.complete](../ATL/Complexity/IndexedCall.lean)
 
 Given a valid indexed tape and the appropriate stack, [MarkedNeg.handles](../ATL/Complexity/MarkedNeg.lean) and [StackDisj.handles](../ATL/Complexity/StackDisj.lean) implement the negation and disjunction steps. They start and end on the same instruction. Each produces exactly the tape specified by the corresponding successful step of [RegionStack](../ATL/Encoding/RegionStack.lean).
 
-[BooleanCore.sufficient](../ATL/Complexity/BooleanCore.lean) is conditional. To apply it one still needs uniform polynomial-time handlers for atoms, X, G and strong U, and a final readout. The machines and polynomial must work across all canonical inputs. The theorem does not establish MC-006 by itself.
+[BooleanCore.sufficient](../ATL/Complexity/BooleanCore.lean) is conditional. The [readout proof](atom-selection.md) supplies its last premise. Uniform polynomial-time handlers for atoms, X, G and strong U are still required. The machines and polynomial must work across all canonical inputs. The theorem does not establish MC-006 by itself.
 
 ## Why the walk is linear
 
@@ -41,10 +41,10 @@ The distances sum to $N+3$. There are $L+1$ searches. The read-only loop pays on
 
 [LabelAddress](../ATL/Complexity/LabelAddress.lean) locates the bit at the length of the headers and initial index, plus the total length of preceding rows, plus the atom number. The proof uses the actual variable-length rows. All those positions are unmarked. [CopyLabel](../ATL/Complexity/CopyLabel.lean) reads the bit at a supplied address $j$, pushes it and returns to $j$ in $2S+2j+13$ ticks for a current strip of length $S$.
 
-[AtomCopies.assemble](../ATL/Complexity/AtomCopies.lean) first pushes a separator. Copying in descending state order then places state zero at the leftmost end. Its inductive schedule links output tapes to input tapes. It does **not** link successive head positions. Computing the address in a proof is insufficient to move the machine there. The next construction must locate the selected label and visit all rows while preserving the operator cursor, or prove another order of traversal with the same final layout.
+[AtomCopies.assemble](../ATL/Complexity/AtomCopies.lean) first pushes a separator. Copying in descending state order then places state zero at the leftmost end. Its inductive schedule links output tapes to input tapes. It does **not** link successive head positions. Computing the address in a proof is insufficient to move the machine there. The [within-row control](atom-selection.md) now locates the selected label. The first state is accessible from the operator cursor. A traversal across variable-length rows still needs machine proofs.
 
 ## Composition with validation
 
-[StackDriver.simulate](../ATL/Complexity/StackDriver.lean) uses the bound on stack growth and the correctness of reversed code. It requires a successful handler only on a matching marked instruction, an input stack of height below $L$ and a defined semantic step. Under these premises [StackCriterion](../ATL/Complexity/StackCriterion.lean) composes indexing, execution and readout on the canonical image. Readout must work on every singleton report at −3. The previously proved validation equivalence then pays for rejection of malformed inputs.
+[StackDriver.simulate](../ATL/Complexity/StackDriver.lean) uses the bound on stack growth and the correctness of reversed code. It requires a successful handler only on a matching marked instruction, an input stack of height below $L$ and a defined semantic step. Under these premises [StackCriterion](../ATL/Complexity/StackCriterion.lean) composes indexing, execution and readout on the canonical image. [RegionAnswer.readout](../ATL/Complexity/RegionAnswer.lean) works on every singleton report at −3. The previously proved validation equivalence then pays for rejection of malformed inputs.
 
 These are implementation lemmas for the binary language. They do not address the separate [indexed worklist bound](model-checking-plan.md) in terms of transition entries and formula length.
