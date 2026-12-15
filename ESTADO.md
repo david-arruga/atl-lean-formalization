@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 209.** Scope unchanged from [block 177](https://github.com/david-arruga/atl-lean-formalization/commit/f0da43dc7bf6854b0d994843fc2b6adc1083ef32). [Validation](docs/validation-machine.md) recognizes the full canonical image on every binary input within 111(N+5)⁶ ticks. Preparation marks instruction starts within 223(N+5)⁶ ticks including validation. Polynomial semantic execution on canonical words remains open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 238.** Scope unchanged from [block 209](https://github.com/david-arruga/atl-lean-formalization/commit/e4ef5e028894f24ec26e1002d19c73864ccbe881). [Reverse execution](docs/reverse-execution.md) has a physical instruction driver, stack representation and verified negation and disjunction. Atom copies are verified at supplied positions. Navigation to those positions, X, G, strong U and final readout are open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [0826c3ff](https://github.com/david-arruga/atl-lean-formalization/tree/0826c3ff65b7906b1099a21747433fdf7cce4f9b) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/0826c3ff65b7906b1099a21747433fdf7cce4f9b/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/0826c3ff65b7906b1099a21747433fdf7cce4f9b/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#validation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [e7789775](https://github.com/david-arruga/atl-lean-formalization/tree/e77897754b94a28763b7f84e9b06c483f2c7a13b) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e77897754b94a28763b7f84e9b06c483f2c7a13b/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e77897754b94a28763b7f84e9b06c483f2c7a13b/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#reverse-execution-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -249,13 +249,45 @@ Blocks 139–177 · [233df4bb](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 178–209 · [0826c3ff](https://github.com/david-arruga/atl-lean-formalization/commit/0826c3ff65b7906b1099a21747433fdf7cce4f9b). [WordValidator](ATL/Complexity/WordValidator.lean) checks every row and exactly one formula, restoring the initial configuration data on success. [EvalContract.membership_iff](ATL/Complexity/EvalContract.lean) leaves a uniform polynomial machine for the unguarded computation on canonical inputs. [ProgramMarks](ATL/Complexity/ProgramMarks.lean) gives first halt, exact marks and original nonnegative symbols. [ProgramIndex.loaded](ATL/Complexity/ProgramIndex.lean) identifies the abstract reverse order with the loader.
 
-Lean 4.33.1 completed 348 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 346 ATL modules including the import root. Audit.lean passed 1,878 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 11,737 constants across the 345 modules below the root. The direct dependency walk from the same roots visited 16,739 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#validation-checkpoint).
+210. A four-state predecessor machine moves strictly left, stops at the next mark or the blank delimiter, and preserves every cell in distance plus one ticks.
+211. The actual indexed tape satisfies a descending-address invariant. Each call consumes one address or reaches the delimiter at −3. Arbitrary storage below −3 is allowed.
+212. The exact descending trace visits the loader addresses. A finite loop with an empty body reaches −3 in N+5+3L ticks for L syntax nodes, with no tape changes.
+213. A single machine validates, indexes and traverses all marked starts on every valid word. Invalid words halt in preparation. The walk adds at most 2N+5 ticks.
+214. For a nonempty schedule, a finite driver executes returning bodies with exactly N+3+3L additional ticks. Each body may update the stack below the delimiter.
+215. Each vector uses q truth cells and one separator, with the top furthest left. At most L live entries fit in N(N+1) cells. The program and delimiter stay unchanged.
+216. Each reversed address exposes exactly the encoded operator followed by its actual remaining suffix, including variable-width payloads.
+217. A uniform body implementing each successful bounded stack step produces the exact singleton evaluation tape. The local hypothesis is still open.
+218. Polynomial uniform step and readout machines suffice for MC-006. The theorem includes loader, driver, all-word validation and first halt. Neither remaining machine is assumed to exist unconditionally.
+219. Absolute sweeps preserve arbitrary exterior cells. Every stored cell between the top and the delimiter is occupied.
+220. A finite entry scan reaches the top in stack length plus two ticks, including empty stacks. The return scan stops at the delimiter.
+221. The finite map control changes each bit in one tick and consumes the following separator in one tick. Exterior cells are arbitrary.
+222. At the delimiter negation implements the semantic top update in exactly 2S+3 ticks for S stored cells, returning to the delimiter.
+223. The stack scans and negation now work over any base blank at and below −3. This permits a temporary return marker in the program.
+224. A spare symbol is disjoint from all ordinary and marked data bits. Saving and restoring an instruction commutes with replacing the stack.
+225. A return marker lets any delimiter routine resume at its own marked address j in exactly 2j+8 extra ticks, even when stack height changes.
+226. The negation handler satisfies Handles on the actual indexed tape. Its exact time is 2S+2j+11 for S stack cells and address j.
+227. Finite branches read the projected bit without losing marks. A three-tick rewind restores the original instruction cursor.
+228. Three projected branches plus rewind select the appropriate operator in six ticks. The negation proof holds for arbitrary other branches.
+229. Measured prefix sweeps and point updates address an arbitrary stored suffix without reconstructing the lower stack.
+230. A fixed eight-state control erases one upper bit, carries its value across the remaining upper bits and skips the processed lower prefix.
+231. One bit pair is combined and marked. A left sweep to the first blank returns to the next upper cell in a total of 2q+3 ticks per round.
+232. The full binary loop writes exactly zipWith on equal-width lists. It erases one separator, clears every temporary mark and ends beyond the surviving vector.
+233. Disjunction satisfies Handles with a polynomial bound, merging exactly two reports at the physical tag and preserving the lower stack.
+234. For all six tags a single switch now needs only atom, X, G and U handlers and a final readout. The conditional polynomial criterion incorporates both verified Boolean branches.
+235. The delimiter machine pushes one bit or separator on any dense stack in 2S+3 ticks. Partial vectors need no padding.
+236. A uniform control reads an unmarked data bit at address j and pushes that value without changing the source. It costs 2S+2j+13 ticks and returns to j.
+237. The encoded state row starts after exactly the earlier flattened rows. At the specified atom offset the indexed tape contains the ordinary label bit, never an instruction mark.
+238. A separator call and q copies at the specified label cells build exactly the semantic atom vector. The schedule bounds copy ticks only and excludes navigation.
+
+Blocks 210–238 · [e7789775](https://github.com/david-arruga/atl-lean-formalization/commit/e77897754b94a28763b7f84e9b06c483f2c7a13b). [IndexedCall.complete](ATL/Complexity/IndexedCall.lean) appends a read-only traversal to validation and indexing. [StackDriver.compiled](ATL/Complexity/StackDriver.lean) links returning handlers to the exact singleton evaluation tape. [BooleanCore.sufficient](ATL/Complexity/BooleanCore.lean) states the remaining uniform hypotheses. [AtomCopies.assemble](ATL/Complexity/AtomCopies.lean) links the output tapes of the copies without claiming any head movement between them.
+
+Lean 4.33.1 completed 376 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 374 ATL modules including the import root. Audit.lean passed 1,983 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 12,299 constants across the 373 modules below the root, including the example imports. The direct dependency walk from the same roots visited 17,461 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#reverse-execution-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 210. Start at the right blank of ProgramIndex.result or at a marked address. Move strictly left to the previous marked start. Prove a finite control, a linear tick bound, exact tape preservation and an exhaustion branch that cannot mistake a zero bit for a blank. Initially the left blank is at −3 beyond the auxiliary header. Keep a delimiter available when adding stack storage. Relate repeated calls to the descending list in ProgramIndex.loaded, including one atom and unequal instruction widths. Then implement decoding, region stack operations, game access and the final initial-state test. Bound all physical work on the canonical image before applying EvalContract.membership_iff.
+Block 239. Construct a finite traversal to the label addresses or an equivalent forward pass. Account for locating the atom field, selecting rows and returning to the marked tag. Compose the calls into Handles for the atom case. First expose the atom index at the tag and preserve it across one row lookup. Check the singleton case, first and last labels, index-width changes and unequal row lengths. Keep the exact partial stack through every cursor change. The existing CopyLabel call assumes the original indexed base, so prove compatibility with any extra return marker before using it.
 
 ### What remains after encoding
 

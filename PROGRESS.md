@@ -19,7 +19,38 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,367 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,472 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Reverse execution checkpoint
+
+At [e7789775](https://github.com/david-arruga/atl-lean-formalization/commit/e77897754b94a28763b7f84e9b06c483f2c7a13b), blocks 210–238 implement [reverse navigation and Boolean stack operations](docs/reverse-execution.md). The physical driver charges every transfer between bodies. The uniform polynomial criterion still assumes four cases and readout. The atom schedule counts the copies at specified label addresses. These local implementation results leave the full targets in [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) open in the same respects as before. See the [stack design rationale](docs/research-decisions.md#why-place-the-stack-beyond-a-blank).
+
+**Verification.** Lean 4.33.1 completed 376 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 374 ATL modules including the import root. Audit.lean passed 1,983 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 12,299 constants across the 373 modules below the root, including the example imports. The direct dependency walk from the same roots visited 17,461 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. All 105 new theorem queries also passed separately. The [new diagnostic](checks/ReverseMachine.lean) compiled and replayed independently. A separate dependency walk from its 19 declarations visited 4,492 declarations and found only the same three axioms. The interpreter and native executable produced identical output. RootEmission and the default ValidationMachine regression passed.
+
+**Finite experiments.** The empty-body traversal matched the proved time on all four fixtures below. Each predecessor call was also run individually, including the final miss. A separate driver test used six immediate-return handlers and checked the six extra ticks per dispatch. Five malformed fixtures rejected.
+
+| Input bits | Nodes | Preparation | Read-only loop | Total ticks |
+|---:|---:|---:|---:|---:|
+| 15 | 1 | 3,023 | 23 | 3,046 |
+| 25 | 4 | 6,204 | 42 | 6,246 |
+| 30 | 5 | 7,574 | 50 | 7,624 |
+| 38 | 2 | 18,643 | 49 | 18,692 |
+
+The Boolean test used synthetic stacks with a lower sentinel. It exhausted the 126 vectors of widths one through six and the 340 ordered pairs of equal widths one through four. It checked the returned cursor, tick count and tape interval. Separate label-copy fixtures covered 1, 2, 3, 4, 5, 8, 9, 16 and 17 states. The last used 3,624 ticks for the separator and copies only. A three-state game with one, three and two actions had rows of 7, 13 and 10 bits. All nine label locations agreed with literal offsets and produced the expected copies.
+
+For ¬a ∨ b the harness chained the actual output tapes of individual calls. It supplied row positions, moved between calls and inspected the final vector externally. All 21 start states across games of sizes one through six matched the expected region and reference answer, with eleven true and ten false. This experiment supplies no end-to-end machine-time bound.
+
+After a clean build and the [standard audit](docs/audit-2026-12-13.md#reproduction), run
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/ReverseMachine.olean checks/ReverseMachine.lean
+lake env leanchecker -v checks.ReverseMachine
+lake env lean --run checks/ReverseMachine.lean
+lake env lean checks/KernelDependencies.lean
+lake env lean checks/RootEmission.lean
+lake env lean --run checks/ValidationMachine.lean
+```
 
 ## Validation checkpoint
 

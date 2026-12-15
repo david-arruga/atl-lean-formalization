@@ -187,6 +187,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [GameData](ATL/Complexity/GameData.lean) loops over all rows. [WordValidator](ATL/Complexity/WordValidator.lean) adds the pending-tree check and restores the initial tape on success. [ProgramMarks](ATL/Complexity/ProgramMarks.lean) marks the program for reverse traversal. The [machine contracts](docs/validation-machine.md) distinguish recognition of encodings from semantic evaluation.
 
+[MarkedLoop](ATL/Complexity/MarkedLoop.lean) drives a returning instruction body. [StackDriver](ATL/Complexity/StackDriver.lean) connects this loop to the stack semantics. [BooleanCore](ATL/Complexity/BooleanCore.lean) supplies the two Boolean handlers and states the remaining uniform hypotheses. The [physical layout](docs/reverse-execution.md) separates the stack and program at −3. [AtomCopies](ATL/Complexity/AtomCopies.lean) supplies the value writes at known row positions.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.
