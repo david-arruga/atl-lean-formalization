@@ -6,6 +6,18 @@ This record explains the mathematical purpose of the implementation choices. The
 
 ## Explicit model checking
 
+### Why compare aligned menus
+
+The pure two-counter algorithm left two costs unspecified. Each pair needs a comparison of the coalition digits and a truth bit for the reply. Moving a head repeatedly between two disjoint copies would require preserving two cursors. The [packed alphabet](../ATL/Complexity/PairCell.lean) instead puts two digit cells under one head. Their widths agree because the second menu is physically copied from the first. A bit at the delimiter tells the control whether to check that digit. Installing these bits from a contiguous reversed mask and clearing them are both charged.
+
+### Why consume even a disagreeing reply
+
+Short-circuiting the Boolean computation would leave the truth stream at an unknown offset when a new candidate starts. [FoldExecution](../ATL/Complexity/FoldExecution.lean) retains the accumulated answer in finite control and runs the remaining iterations. [WheelIndex](../ATL/Complexity/WheelIndex.lean) proves that the last read resets the stream exactly when the reply counter overflows. Both outcomes restore the same frame. The price is a quadratic number of pairs per row in its entry count.
+
+### Why split successor lookup from the row query
+
+The semantic target is a set of states, while the [local query](predecessor-machine.md) needs one bit per transition. The two sequences need not have the same length or order. Duplicates are essential because several choices may have the same successor. [GameQuery.stream](../ATL/Complexity/GameQuery.lean) identifies the required order. [HitSchedule.each](../ATL/Complexity/HitSchedule.lean) verifies one lookup per index on a separately fenced tape. Joining the calls requires physical transfers and preservation of the symbols under the fences, especially between adjacent fields. The two local costs cannot yet be quoted as the cost of a complete strategic instruction.
+
 ### Why index rows before execution
 
 Atom sampling originally assumed the head was already at each row. Returning to the preceding row from an arbitrary label requires information about variable-length action tables. The binary encoding has no reserved row separator. Rescanning with a live stack would also require proving that the validator's scratch cells coexist with a partial vector and a tag fence.

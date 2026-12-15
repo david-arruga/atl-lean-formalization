@@ -19,7 +19,44 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,703 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,828 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Predecessor checkpoint
+
+At [98206c0e](https://github.com/david-arruga/atl-lean-formalization/commit/98206c0e9c0fc4a5f76a355f561b2f5950c84521), blocks 298–334 prove [one physical predecessor query](docs/predecessor-machine.md). The [design rationale](docs/research-decisions.md#why-compare-aligned-menus) explains the packed comparison, eager stream access and separation of the two machine interfaces. Our formalization of the full classification in [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, §3.1](BIBLIOGRAPHY.md#lmo08) still needs membership on all words. The indexed upper bound is a separate target. No catalogue ID changes status.
+
+**Verification.** Lean 4.33.1 completed 471 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 469 ATL modules including the import root. Audit.lean passed 2,339 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 14,179 constants across 468 modules, including the example imports. The direct dependency walk from those roots visited 19,556 declarations. Both checks found only propext, Classical.choice and Quot.sound. All 125 new theorem queries passed separately. The [predecessor diagnostic](checks/PredecessorMachine.lean) compiled and replayed separately. Its dependency walk visited 2,238 declarations from 19 roots and found the same three axioms. The [transfer diagnostic](checks/PredecessorTransfer.lean) replayed separately with 10 roots and 2,533 reachable declarations and the same three axioms. The interpreter and native executable produced identical output on both new diagnostics. The previous IndexedMachine diagnostic replayed and reproduced its previous native output. RootEmission, RowMachine and both ValidationMachine modes passed. All 199 cuts rejected and 44 of 199 bit flips remained canonical.
+
+**Finite experiments.** The harness independently lists action tuples in player order. Each run checks the first answer, head and full visited tape interval, including on false. The comparator and isolated lookup also check exact times.
+
+| Test | Cases | Observation |
+|---|---:|---|
+| Aligned digit comparisons | 874 | All masks and profile pairs. Non-delimiter mask cells deliberately set. |
+| One-row search with cleanup | 660 | 291 positive and 369 negative. Maximum 3,417 ticks. |
+| Isolated successor lookup | 288 | Both truth values, short and long prefixes, internal and final fields. Maximum 812 ticks. |
+
+The menu shapes were (1), (1,1,1), (2,2), (2,1,3) and (2,2,2). All masks were tried, including nonadjacent players. Every truth sequence was used through six entries. The eight-entry case used eight patterns. Lookup sizes were 1, 2, 3, 4, 5, 7, 8, 9, 16 and 17 with all valid indices. These maxima describe local samples only.
+
+A second experiment used the actual encoded fields of a three-state game with 6, 1 and 4 entries per row, including repeated destinations. The 88 physical lookups for the eight possible target sets yielded 24 streams. Using these streams with all eight coalitions produced 192 physical queries, 96 positive. Every result agreed with RegionPass.next. The diagnostic itself prepared the field boundaries, collected the bits and laid out the local query frames. It does not measure those transfers or establish composition on a single tape.
+
+```sh
+lake clean
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v ATL
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/PredecessorMachine.olean checks/PredecessorMachine.lean
+lake env leanchecker -v checks.PredecessorMachine
+lake env lean --run checks/PredecessorMachine.lean
+lake env lean -o .lake/build/lib/lean/checks/PredecessorTransfer.olean checks/PredecessorTransfer.lean
+lake env leanchecker -v checks.PredecessorTransfer
+lake env lean --run checks/PredecessorTransfer.lean
+lake env lean checks/RootEmission.lean
+lake env lean --run checks/RowMachine.lean
+lake env lean --run checks/ValidationMachine.lean
+lake env lean --run checks/ValidationMachine.lean --mutate
+```
 
 ## Row index checkpoint
 

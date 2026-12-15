@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 297.** Scope unchanged from [block 267](https://github.com/david-arruga/atl-lean-formalization/commit/8373e581449bb20ead0ded189f3f4d10c2ec9ad4). [BooleanDecision.membership](ATL/Complexity/BooleanDecision.lean) proves membership in P for the propositional fragment on arbitrary games. The [strategic algorithm](docs/row-index.md) produces the correct vectors for X, G and strong U. The three physical stack replacements are pending. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 334.** Scope unchanged from [block 297](https://github.com/david-arruga/atl-lean-formalization/commit/c2aa6f1219fe36bb921fe7c37cbc400a85a5c9c8). [GameQuery.semantic](ATL/Complexity/GameQuery.lean) decides one predecessor bit on a prepared row and restores the frame. [HitSchedule.each](ATL/Complexity/HitSchedule.lean) supplies separate field lookups. Sequential stream construction, frame transport and the three physical strategic stack replacements remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [3c32ba0d](https://github.com/david-arruga/atl-lean-formalization/tree/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#row-index-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [98206c0e](https://github.com/david-arruga/atl-lean-formalization/tree/98206c0e9c0fc4a5f76a355f561b2f5950c84521) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/98206c0e9c0fc4a5f76a355f561b2f5950c84521/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/98206c0e9c0fc4a5f76a355f561b2f5950c84521/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#predecessor-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -346,13 +346,55 @@ Blocks 239–267 · [ba7717de](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 268–297 · [3c32ba0d](https://github.com/david-arruga/atl-lean-formalization/commit/3c32ba0d4e8c5fb80f83dd4a74d618bcdecfce31). [DualIndex.call](ATL/Complexity/DualIndex.lean) prepares both indices from ordinary input. [IndexedAtom.atom](ATL/Complexity/IndexedAtom.lean) visits all variable-length rows on the enlarged alphabet. [BooleanDecision.bounded](ATL/Complexity/BooleanDecision.lean) gives 300(N+5)⁶ ticks on every word. [CounterPairs.sweep](ATL/Complexity/CounterPairs.lean) counts candidate and reply pairs. [CounterCriterion.sufficient](ATL/Complexity/CounterCriterion.lean) isolates the three remaining machine hypotheses.
 
-Lean 4.33.1 completed 434 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 432 ATL modules including the import root. Audit.lean passed 2,214 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 13,549 constants across 431 modules, including the example imports. The direct dependency walk from those roots visited 18,852 declarations. Both checks found only propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#row-index-checkpoint).
+298. Proved that equal-width unary digits agree precisely when the spent suffixes encode the same count.
+299. Verified finite packing and projection of two menu symbols and a mask bit per cell.
+300. Implemented an eight-state comparison control and verified single-cell paths in both directions.
+301. Located the full reversed menu including its left guard and right stop in arbitrary list contexts.
+302. Verified cell-by-cell masked digit comparison for every equal-width pair, ignoring mask bits outside delimiters.
+303. Verified the whole right-to-left comparison and stability of mask locations under equal-shape changes.
+304. Proved the framed rank-agreement call in exactly twice the menu width plus two ticks with full head and tape restoration.
+305. Lifted either counter machine to the common tape without changing the other track or mask.
+306. Both carry controls return to the comparison cursor and preserve the other counter in at most twice the width plus three ticks.
+307. Verified both embedded phases of a finite accumulator loop independent of row size.
+308. Counted stationary handoffs and proved return of the final accumulated value on counter overflow.
+309. Compiled the eager Boolean folds with a changing tape invariant, exact final tape and a linear number of bounded rounds.
+310. Implemented a truth-bit reader with a reversible spent prefix and proved the outward and return sweeps.
+311. Proved exact circular reads in 2j+6 ticks at offset j, including full reset at the last bit.
+312. Synchronized the cyclic truth stream with the reply rank and the overflow reset of MenuCarry.
+313. Verified eager composition with a finite saved bit and no hidden transfer ticks.
+314. Proved physical comparison, synchronized truth read and both advances on the same pair of framed tracks.
+315. Proved an unconditional finite predecessor search and reset on prepared frames using nested loops.
+316. Connected every scheduled pair and proved the exact strategic bit and reset within 10(N+2)^3 ticks for a prepared row.
+317. Proved bounded left and right traversals on arbitrary intervals of the packed tape.
+318. Located each gap of unary units between consecutive delimiters and the left guard.
+319. Verified writing one delimiter and updating the temporary visited interval without touching exterior cells.
+320. Proved an exact two-way sweep that writes one mask bit and detects the next delimiter or guard.
+321. Lifted the reader through a partially written overlay and verified finite dispatch from the read bit.
+322. Verified one synchronized read-and-paint step on fresh frames, detecting the next player from the tape.
+323. Verified one sweep per player from the physical guard condition, including reset of the contiguous mask wheel.
+324. Proved an exact mask specification supported only on delimiters and verified stream order.
+325. Distributed or erased the mask with two physical passes, preserving both menu tracks and the source stream.
+326. Composed installation, search and erasure in 20(N+2)^3 ticks with all mask bits initially and finally clear.
+327. Implemented creation and erasure of the second menu and verified the downward writing sweep.
+328. Verified filling and vacating the second menu in exactly twice its width plus two steps on each call.
+329. Proved physical search from one menu and a blank reply window with restored tape in 21(N+2)^3 ticks.
+330. Reduced the local input to raw menu, reversed mask, successor bits, guards and a blank reply window.
+331. Proved physical predecessor correctness for the raw frame by matching the hit bits to table order including multiplicities.
+332. Located the truth vector and the actual successor digits under two explicit temporary boundary cells.
+333. Proved physical one-bit lookup in 8(N+2)^2 ticks on a fenced field, returning one cell beyond the selected bit.
+334. Linked all hit ordinals to actual encoded successor fields and locally bounded truth lookups.
+
+Blocks 298–334 · [98206c0e](https://github.com/david-arruga/atl-lean-formalization/commit/98206c0e9c0fc4a5f76a355f561b2f5950c84521). [MaskRound.compare](ATL/Complexity/MaskRound.lean) compares aligned counters in 2D+2 ticks. [FoldExecution.run](ATL/Complexity/FoldExecution.lean) realizes each eager fold with changing tape contents. [GameQuery.call](ATL/Complexity/GameQuery.lean) includes the second menu copy, reversed mask distribution, search and cleanup within 21(N+2)³ ticks. [HitCall.bound](ATL/Complexity/HitCall.lean) gives 8(N+2)² ticks per fenced successor lookup. The two estimates concern different initial tapes.
+
+Lean 4.33.1 completed 471 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 469 ATL modules including the import root. Audit.lean passed 2,339 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 14,179 constants across 468 modules, including the example imports. The direct dependency walk from those roots visited 19,556 declarations. Both checks found only propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#predecessor-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 298 · MC-006. Implement the [masked digit comparison](ATL/Complexity/DigitAgreement.lean) on two framed copies of the same menu shape. First prove an aligned unary-symbol comparison lemma for equal-width digits and the spent suffix convention of [MenuCarry](ATL/Complexity/MenuCarry.lean). Then consume the mask last player first. Require both counters and all unrelated tape cells unchanged, exact head positions on both Boolean outcomes and a polynomial tick bound. Test a singleton menu, empty and full coalitions and nonadjacent selected players. Connect the result to [the pair schedule](ATL/Complexity/CounterPairs.lean). Still needed are frame preparation, successor and truth lookup, stack replacement and bounded iteration for G and strong U.
+Block 335 · MC-006. Turn [HitSchedule.each](ATL/Complexity/HitSchedule.lean) into a reusable physical step. Start with the head at the first bit of a successor field and an explicit width resource. Install the two [HitField](ATL/Complexity/HitField.lean) boundaries while saving both original symbols. Recover the selected bit, return to the field, restore the adjacent symbols and finish at the next field on either output. Include one-bit indices, first and last entries, repeated successors, the transition to the next row or formula, and a polynomial bound on all live ticks. Then append each result in order and reset the traversal at row exhaustion. The required stream is [GameQuery.hits](ATL/Complexity/GameQuery.lean).
+
+Frame preparation also needs the reversed mask and physical transfer between the truth-vector layout, the packed row tape and the indexed region stack. Keep the three [CounterCriterion](ATL/Complexity/CounterCriterion.lean) obligations open until X, G and strong U have complete timed handlers.
 
 ### What remains after encoding
 
