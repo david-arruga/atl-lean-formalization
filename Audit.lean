@@ -4768,6 +4768,36 @@ end PrefixRegression
 #print axioms ATL.Complexity.SuccessorStream.bit
 #print axioms ATL.Complexity.SuccessorStream.outside
 
+#print axioms ATL.Complexity.ResponseShift.stage_one
+#print axioms ATL.Complexity.ResponseShift.stage_next
+#print axioms ATL.Complexity.ResponseShift.start_step
+#print axioms ATL.Complexity.ResponseShift.carry_step
+#print axioms ATL.Complexity.ResponseShift.carry_last
+#print axioms ATL.Complexity.ResponseShift.carry_path
+#print axioms ATL.Complexity.ResponseShift.shifted
+#print axioms ATL.Complexity.ResponseShift.return_path
+#print axioms ATL.Complexity.ResponseShift.halt
+#print axioms ATL.Complexity.ResponseShift.call
+#print axioms ATL.Complexity.ResponseShift.data
+#print axioms ATL.Complexity.ResponseShift.clean
+#print axioms ATL.Complexity.ResponseShift.stop
+#print axioms ATL.Complexity.ResponseShift.bit
+#print axioms ATL.Complexity.ResponseShift.terminator
+#print axioms ATL.Complexity.ResponseShift.outside
+#print axioms ATL.Complexity.ResponseShift.projected_stop
+#print axioms ATL.Complexity.ResponseShift.projected_bit
+#print axioms ATL.Complexity.ResponseShift.projected_terminator
+#print axioms ATL.Complexity.ResponseShift.last_le_finish
+#print axioms ATL.Complexity.ResponseShift.last_eq_finish_of_one_bit
+#print axioms ATL.Complexity.ResponseShift.stream_call
+#print axioms ATL.Complexity.ResponseShift.stream_bit
+#print axioms ATL.Complexity.ResponseShift.stream_data
+#print axioms ATL.Complexity.ResponseShift.stream_terminator
+#print axioms ATL.Complexity.ResponseShift.stream_projected_stop
+#print axioms ATL.Complexity.ResponseShift.stream_projected_bit
+#print axioms ATL.Complexity.ResponseShift.stream_projected_terminator
+#print axioms ATL.Complexity.ResponseShift.prepared
+
 #print axioms ATL.Complexity.StreamTransfer.exactBits
 #print axioms ATL.Complexity.StreamTransfer.complete
 #print axioms ATL.Complexity.StreamTransfer.frame

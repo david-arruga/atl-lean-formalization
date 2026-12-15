@@ -7,6 +7,7 @@ open ATL.Complexity ATL.Complexity.FieldCell ATL.Complexity.FieldDirectory
 def one : ATL.Complexity.FieldDirectory.Row := ⟨4,1,1,by decide,by decide,true⟩
 def three : ATL.Complexity.FieldDirectory.Row := ⟨4,1,3,by decide,by decide,true⟩
 def blank : Int → ATL.Complexity.Symbol 21 := fun _ => .blank
+def payload : Int → ATL.Complexity.Symbol 21 := fun j => if j = 8 then .input true else .blank
 
 -- A unique successor still creates a stop, one answer and a blank terminator.
 example : Call (ATL.Complexity.ResponseShift.machine false) one.start
@@ -38,6 +39,18 @@ example : ATL.Complexity.ResponseShift.replyCell
     (ATL.Complexity.ResponseShift.output three [false,false,false] blank 5) = .input false := by
   simpa [three] using
     ATL.Complexity.ResponseShift.projected_bit three [false,false,false] blank 0 (by decide)
+
+-- The projected terminator can share its physical cell with following
+-- input data: shifting changes only the auxiliary layer.
+example : (read (ATL.Complexity.ResponseShift.output three [false,false,false] payload 8)).2 =
+    .input true := by
+  rw [ATL.Complexity.ResponseShift.data]
+  simp [payload]
+
+example : ATL.Complexity.ResponseShift.replyCell
+    (ATL.Complexity.ResponseShift.output three [false,false,false] payload 8) = .blank := by
+  simpa [three] using
+    ATL.Complexity.ResponseShift.projected_terminator three [false,false,false] payload
 
 -- At one-bit width E is the full table length, so the final shifted answer
 -- may occupy B itself without touching the following cell.

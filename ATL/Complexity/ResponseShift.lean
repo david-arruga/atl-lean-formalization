@@ -327,6 +327,15 @@ theorem stream_projected_bit (n : Nat) (lt : n < (GameQuery.hits x q r).length) 
       .input (GameQuery.hits x q r)[n] := by
   exact projected_bit _ _ _ n lt
 
+theorem stream_projected_stop :
+    replyCell (streamOutput x q r (WordAddress.start x q)) = MenuCarry.stopCell := by
+  exact projected_stop _ _ _
+
+theorem stream_projected_terminator :
+    replyCell (streamOutput x q r
+      ((WordAddress.start x q : Int)+(GameQuery.hits x q r).length+1)) = .blank := by
+  exact projected_terminator _ _ _
+
 abbrev preparedMachine (answer : Bool) :=
   DecisionSeq.follow SuccessorStream.machine (machine answer)
 
