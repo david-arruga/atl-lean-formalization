@@ -6,8 +6,8 @@
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [cf7c4f7c](https://github.com/david-arruga/atl-lean-formalization/tree/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/cf7c4f7c848dc32ea4f0f5cc8ee04e573e9908f9/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [6edef299](https://github.com/david-arruga/atl-lean-formalization/tree/6edef299a733add548fd39dfb1b255a49cf8c542) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/6edef299a733add548fd39dfb1b255a49cf8c542/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/6edef299a733add548fd39dfb1b255a49cf8c542/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) |
 | Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#successor-stream-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
@@ -429,7 +429,9 @@ Blocks 335–365 · [cf7c4f7c](https://github.com/david-arruga/atl-lean-formaliz
 
 Blocks 366–371 · [ResponseShift](ATL/Complexity/ResponseShift.lean). The new machine changes only the optional answer component. In particular a terminator beyond the exclusive table end cannot overwrite the following row or formula because their data symbols remain pointwise equal. The [diagnostic](checks/ResponseShift.lean) exercises both returned answers and the one-bit maximal placement. Repeated destinations are retained because `stream_bit` is indexed by profile ordinal, not destination identity.
 
-Lean 4.33.1 completed 503 clean build jobs. `Audit.lean` and replay of the `ATL` import root passed. The direct dependency walk covered 15,012 roots and visited 20,405 declarations; it found only `propext`, `Classical.choice` and `Quot.sound`. The new diagnostic compiled and replayed separately. Successor, predecessor, predecessor-transfer, root-emission and both validation regressions passed; the successor fixture includes repeated destinations. See [verification and experiments](PROGRESS.md#successor-stream-checkpoint).
+The reconciled follow-up at [6edef299](https://github.com/david-arruga/atl-lean-formalization/commit/6edef299a733add548fd39dfb1b255a49cf8c542) exposes the prepared stop and terminator directly through `replyCell`. Its regression places nonblank passive data in the projected terminator cell and proves that the projection is blank while the data survives. This strengthens the executed reply-track interface without claiming the still-open menu/mask construction or whole-alphabet simulation.
+
+Lean 4.33.1 completed 503 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 501 ATL modules including the import root, and the response-shift diagnostic replayed separately. `Audit.lean` passed 2,486 distinct axiom queries, including all 29 `ResponseShift` theorems. The direct dependency walk covered 15,014 roots and visited 20,407 declarations; it found only `propext`, `Classical.choice` and `Quot.sound`. Successor, predecessor, predecessor-transfer, root-emission and both validation regressions passed; the successor fixture includes repeated destinations. See [verification and experiments](PROGRESS.md#successor-stream-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
