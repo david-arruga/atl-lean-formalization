@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 138.** Scope unchanged from [block 113](https://github.com/david-arruga/atl-lean-formalization/commit/d34746bb8616638efdba0b7af1d4f09e74c12065). On every word the [directory machine](docs/decision-prefix.md#through-the-first-menu-directory) rejects or reaches the first successor table within 24(N+2)² ticks. The [table loop](docs/decision-prefix.md#successor-tables-with-prepared-boundaries) needs a prepared tape and a field reader. A concrete instance covers one-bit indices. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 177.** Scope unchanged from [block 138](https://github.com/david-arruga/atl-lean-formalization/commit/ce1e462564a60a6cd49d0f5476559e131327426d). The [general prefix machine](docs/row-machine.md) checks row zero on arbitrary input in at most 56(N+5)⁴ ticks. For one or two states a second machine checks all rows in at most 33(N+4)² ticks. Neither validates or evaluates the query. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [883f8d48](https://github.com/david-arruga/atl-lean-formalization/tree/883f8d488c54725acc1ed6f4bfa8d1ccb199d320) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/883f8d488c54725acc1ed6f4bfa8d1ccb199d320/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/883f8d488c54725acc1ed6f4bfa8d1ccb199d320/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Prefix contract](docs/decision-prefix.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#directory-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [233df4bb](https://github.com/david-arruga/atl-lean-formalization/tree/233df4bbbbd30eb482550477902e686a84486e38) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/233df4bbbbd30eb482550477902e686a84486e38/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/233df4bbbbd30eb482550477902e686a84486e38/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Complete row](docs/row-machine.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#complete-row-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -172,13 +172,55 @@ Blocks 90–113 · [7d1f32cf](https://github.com/david-arruga/atl-lean-formaliza
 
 Blocks 114–138 · [883f8d48](https://github.com/david-arruga/atl-lean-formalization/commit/883f8d488c54725acc1ed6f4bfa8d1ccb199d320). [TableHandoff.complete](ATL/Complexity/TableHandoff.lean) runs directly on the original input. [MenuStream.agrees](ATL/Complexity/MenuStream.lean) proves exact functional agreement for arbitrary widths. [GuardedTable.complete](ATL/Complexity/GuardedTable.lean) has a physical time bound for a different entry layout and a preselected one-state or two-state control. [DirectoryDecision.polynomial](ATL/Complexity/DirectoryDecision.lean) still requires uniform evaluation on every suffix.
 
-Lean 4.33.1 completed 278 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 276 ATL modules including the import root. Audit.lean passed 1,617 distinct axiom queries, four type checks, 332 Boolean guards and five message guards. The per-declaration scan covered 10,591 constants across the 275 modules below the root. The direct dependency walk from the same roots visited 15,506 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#directory-checkpoint).
+139. Insertion at any binary suffix preserves the left context and returns to the new marker in exactly 2W+2 ticks.
+140. Deletion returns to the original cursor in exactly 2W+3 ticks after restoring the suffix, including empty input.
+141. Both calls have exact absolute positions and tape contents for arbitrary left windows. Their round trip restores the input in 4W+5 ticks.
+142. A pair of raw zeros can be inserted in 4W+6 ticks. The counted reader then sees an ordinary input.
+143. The backwards search traverses precisely the positive menu directory, turns at the pair and installs the guard in 2D+5 ticks.
+144. The stop insertion and search produce exactly the guarded table frame and its absolute start address.
+145. Starting at a menu cursor after the player count, the machine either rejects invalid menus or reaches the prepared frame within 6(N+4)² ticks.
+146. A linear deletion sweep transports both visited-bit symbols unchanged and removes only the designated stop.
+147. Three measured deletions remove stop, guard and spare zero while preserving all visited bits and returning to the first menu.
+148. The final sweep restores a nonempty marked table and halts exactly at the unread suffix on the original input.
+149. Every successful nonempty table can leave the frame in at most 7(D+W)+14 ticks with the exact original tape and cursor.
+150. On ordinary input, invalid menus reject and valid directories reduce table reading to just the single-field premise, with a uniform budget.
+151. The physical row reader agrees with RowScan.row including failure, assuming the field contract at that header. The hypothesis preserves access to the state count.
+152. A concrete one-bit reader takes at most 16(N+4)² ticks per row and composes for any fixed row count.
+153. A one-tick branch chooses a continuation from the next bit and rejects a missing bit.
+154. Reader dispatch preserves exact cursors, rejection and the larger branch budget plus one.
+155. The on-tape grammar recognizes exactly the three legal one-bit size and start patterns and checks all their rows.
+156. The machine for games with at most two states reaches the query or rejects in 33(N+4)² ticks on every binary word.
+157. The accepted language consists exactly of canonical game blocks with at most two states plus an arbitrary suffix. Valid inputs leave precisely the formula.
+158. A larger finite alphabet can separate a hidden interval from the simulated tape. Writes commute with the address embedding.
+159. The simulator triples the control states and retains the movement direction. Hidden data is crossed without any rewrite.
+160. Crossing the hidden interval in either direction and resuming costs at most width plus one ticks, including zero width.
+161. Uniform simulation preserves the answer and address embedding for arbitrary live calls with slowdown at most G+2.
+162. A finite scanner validates an arbitrary state index past a hidden interval in at most 16(N+2)³ ticks, including short and out-of-range fields.
+163. Five additional symbols encode both raw bits and all three existing work values. The physical tape realizes the expanded input exactly.
+164. Finite controls rewind from the stop, skip three headers, hide the intervening symbols and locate the first unvisited bit or blank.
+165. A linear preparation call constructs the scanner input from three unary headers, arbitrary framed data and visited bits.
+166. A reverse sweep marks the newly validated bits and restores the hidden region, then a forward sweep returns to the delimiter.
+167. Absolute tape and head equations preserve the old visited region, mark precisely the new field and place the head one cell before the stop.
+168. One fixed machine checks arbitrary-width fields from the stop in 20(N+2)³ ticks, including all invalid inputs under the framed layout.
+169. Alphabet extension preserves every live path and call at exactly the old time, including the initial input representation.
+170. Every ready counter yields a safe five-value interval. The checked length is the original word plus the three inserted cells.
+171. The enlarged field checker and lifted carry now iterate together with a uniform input-based fuel bound even on truncation.
+172. The menu and successor machine restores ordinary input after reading arbitrary-width tables, with no external choice of state count.
+173. All positive signatures now have the same complete row machine on the original input with a 40(N+5)^4 tick bound.
+174. From the original input the first complete arbitrary row is validated or rejected within 56(N+5)^4 ticks on all words.
+175. The accepted prefix is exactly one positive-signature game header, in-range start and complete first row. Rejection implies modelCheck false.
+176. Direct finite control dispatch agrees with Fin.cases at every index. The composed row machines now use it for nondependent branches.
+177. A separate proof checks that a supplied countdown in negative cells survives an arbitrary row call. Initialization and decrement remain open.
+
+Blocks 139–177 · [233df4bb](https://github.com/david-arruga/atl-lean-formalization/commit/233df4bbbbd30eb482550477902e686a84486e38). [WideHandoff](ATL/Complexity/WideHandoff.lean) proves that a valid game leaves the exact later rows and formula. Rejection implies rejection of the full input. [WideRow.reads](ATL/Complexity/WideRow.lean) can start after arbitrary intervening binary data beyond the three headers. [SmallExact](ATL/Complexity/SmallExact.lean) reaches the query for one-bit games, with rejection of larger counts by design. Both successful runs restore the entire initial tape. The separate [row countdown diagnostic](checks/RowCountdown.lean) proves compatibility with an already supplied negative-address counter. No initialization or decrement has been assumed in the main theorems.
+
+Lean 4.33.1 completed 316 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 314 ATL modules including the import root. Audit.lean passed 1,763 distinct axiom queries, four type checks, 340 Boolean guards and five message guards. The per-declaration scan covered 11,220 constants across the 313 modules below the root. The direct dependency walk from the same roots visited 16,145 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#complete-row-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 139. Prove a one-tape insertion and inverse at a known cursor. Shift the suffix by one using a carried bit, including an empty suffix at the blank. Prove exact tape contents, head position and linear tick bounds. Use it at the menu boundaries without losing the last valuation bit or the first successor. Account for locating both boundaries and adapting the counted reader to the inserted symbols. Then implement the general-width field contract using the original state count. Retain the three work symbols or prove a costed alphabet extension. Check malformed suffixes and restore the original tape before chaining to later rows. No free preprocessing or external choice of state count is allowed in the final decider.
+Block 178. Build a uniform loop of exactly q calls to WideRow.reads. Keep the original three size fields and the row cursor available to each call. Use the [checked compatibility lemma](checks/RowCountdown.lean) to isolate the row call. First construct q units on the negative cells from the state count, handling q = 1 and restoring the original header and cursor. Charge construction and removal, and prove that the copy never changes the header seen by WideField. A state count crossed out in place would break its index comparisons. Establish a decreasing count, sound rejection on a failed intermediate row, exact tape restoration and the formula cursor on success. Prove a polynomial first-halt bound on every word before proceeding to query validation and evaluation.
 
 ### What remains after encoding
 

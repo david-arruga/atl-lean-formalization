@@ -19,7 +19,31 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,106 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,255 distinct Lean declarations, including six results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Complete row checkpoint
+
+At [233df4bb](https://github.com/david-arruga/atl-lean-formalization/commit/233df4bbbbd30eb482550477902e686a84486e38), blocks 139–177 prove [two first-halt results](docs/row-machine.md). The general machine reaches the end of row zero in polynomial time or rejects. The one-bit machine reaches the query for one or two states. A positive prefix answer allows an empty or malformed query. These are implementation results toward MC-006. The full targets in [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) retain their previous status. The [research decisions](docs/research-decisions.md#why-simulate-a-gap) explain why the comparison was reused with a larger work alphabet.
+
+**Verification.** Lean 4.33.1 completed 316 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 314 ATL modules including the import root. Audit.lean passed 1,763 distinct axiom queries, four type checks, 340 Boolean guards and five message guards. The per-declaration scan covered 11,220 constants across the 313 modules below the root. The direct dependency walk from the same roots visited 16,145 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. The 146 new axiom queries and eight new guards also ran separately. The [row diagnostic](checks/RowMachine.lean) was compiled and replayed separately. Native execution and the Lean interpreter agreed on all reported counts. The earlier prefix and directory tests reproduced the prior output exactly, and the promised row-cursor check replayed. The [countdown diagnostic](checks/RowCountdown.lean) passed three separate axiom queries and kernel replay. A direct walk from its 16 declaration roots visited 3,436 declarations and found only the same three axioms. The diagnostic requires an existing counter and is outside the ATL import root.
+
+**Finite experiments.** Both machines agreed with their respective parsers on all 8,191 words of length zero through twelve. The general row machine accepted 14 and the one-bit machine accepted six. Another 123 independently constructed general-row cases exercised one to five bits per state index, zero-ending valuations, singleton menus, multiple carries, short fields and unused numeric codes. The longest observed success among those fixtures took 12,241 ticks. Successful runs checked the exact head, unread bits and every tape cell in the visited interval.
+
+For the [38-bit example](docs/binary-games.md#a-38-bit-example) at each possible start state, the general machine stopped at offset 23 in 2,724 ticks. The one-bit machine reached offset 29 in 994 ticks. The reference query was true in both runs. These are different finite controls and stopping conditions. The observations establish no comparison of asymptotic complexity. The diagnostic also distinguishes a missing second row from a complete two-row prefix with no query.
+
+A 273-bit word with 65 binary menus and three states advertised $2^{65}$ successors. The available three bits encoded a valid two-bit successor followed by half of the next field. The unrestricted machine rejected after 31,059 ticks from the initial configuration, including preparation. Unlike the earlier guarded stress test, this measurement includes all work from cell zero. It is an experiment on one input, independent of the general time proof.
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/RowMachine.olean checks/RowMachine.lean
+lake env leanchecker -v checks.RowMachine
+lake env lean --run checks/RowMachine.lean
+lake env lean -o .lake/build/lib/lean/checks/RowCountdown.olean checks/RowCountdown.lean
+lake env leanchecker -v checks.RowCountdown
+lake env lean --run checks/DirectoryMachine.lean
+lake env lean --run checks/PrefixMachine.lean
+lake env lean checks/KernelDependencies.lean
+```
 
 ## Directory checkpoint
 

@@ -54,3 +54,25 @@ The targets come from [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and [LMO08,
 **Decision, blocks 126–138.** Keep one unary digit per menu, with the last player changing fastest. Increment only after a successful field read. Even a failed attempt is charged. The control never has to store the product. [The equivalence proof](../ATL/Complexity/MenuStream.lean) uses that product to relate this strategy to the existing capacity test. The two readers can reject at different times and still agree on the exact optional suffix. This is safe because no externally visible result depends on the state of a failed read.
 
 **Evidence and limits.** [The loop](../ATL/Complexity/TableCycle.lean) reduces the general task to one field at a time. [The concrete one-bit machine](../ATL/Complexity/GuardedTable.lean) checks that the interface admits an implementation with real head motion, full carry and cleanup. It needs two flanking cells and a choice of one or two states in its control. The original word supplies neither a prepared frame nor a free test of the state count. The [directory theorem](../ATL/Complexity/DirectoryDecision.lean) therefore leaves a genuine continuation obligation. If an arbitrary-width reader requires additional tracks, charge their initialization and removal and preserve the original input contract. None of these tape bounds counts the indexed operations of MC-005.
+
+### Why insert a zero pair?
+
+**Decision, blocks 139–151.** Place two ordinary zeros at the known start of the directory. All action counts are positive unary codes, so the first adjacent zeros encountered on a backwards scan from the table are precisely the inserted pair. This avoids assuming that an arbitrary binary valuation ends with a particular bit. It also lets the earlier counted reader work unchanged. It sees only ordinary input on its path back to the player count.
+
+**Cost and invariant.** Insertion, conversion to a guard and removal are part of the proof. Moving the visited-bit marks with the data lets [the cleanup](../ATL/Complexity/FrameExit.lean) recover the cursor without a separate register for table length. If the input language ever admits zero-sized menus, the backwards search argument has to be replaced.
+
+### Why keep the one-bit branch?
+
+**Decision, blocks 152–157.** For one or two states the only possible size/start prefixes are three fixed strings. [Bit dispatch](../ATL/Complexity/BitDispatch.lean) pays for the actual choice. The complete result tests composition across a second row and supplies a stronger quadratic bound in this restricted setting. It also gives an independent way to check the location of the query. A larger state count causes this machine to reject by design. Only the unrestricted row machine gives sound prefix rejection for every game.
+
+### Why simulate a gap?
+
+**Decision, blocks 158–175.** Reuse the comparison with the unary state bound. A successor can be separated from that bound by the start index, earlier rows, the current valuation and a changing profile counter. Sliding the state count next to each field would have to preserve all of these. Instead, [the simulator](../ATL/Complexity/GapSimulation.lean) retains their exact values in hidden symbols and pays for every crossing. Five extra work symbols suffice for the two input bits and three original work symbols. [AlphabetLift](../ATL/Complexity/AlphabetLift.lean) proves that the old tape code still works at its original cost on visible cells.
+
+**Result and limits.** [The complete row](row-machine.md) runs uniformly for arbitrary positive state counts and arbitrary intervening binary data. The cubic field bound and quartic row bound are sufficient local budgets for MC-006. They make no optimality claim. This reuse does not settle MC-005, whose indexed access model charges different operations. A later loop over states must preserve the state count during each call. Crossed-out state units would invalidate the very comparison we just reused.
+
+### Why change finite control dispatch?
+
+**Observation, block 176.** The first trials of the nested one-bit machine took an impractically long time at a control boundary. The original selector used `Fin.cases`, defined in Lean 4.33.1 via `Fin.induction`. For the nondependent answer and transition functions here, only the current numeral matters. [ControlCase.agrees](../ATL/Complexity/ControlCase.lean) proves that a direct zero/successor match gives the same function for all controls. The earlier guarded continuation and the new bit branch use that selector.
+
+**Interpretation.** This implementation change affects the host computation of a transition. It does not reduce the number of machine ticks used in the proofs. End-to-end tests exercise both branches, and earlier diagnostics check that previously observed tick counts remain reproducible. Host runtime and tick complexity should be reported separately.
