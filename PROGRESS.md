@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 54 proved entries, five definitions, ten partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 55 proved entries, five definitions, nine partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -15,11 +15,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 9 | 2 | 3 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
-| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 4 | 4 | 5 | 13 |
+| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 5 | 3 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
-| **Total** | 5 | 70 | 17 | 26 | 118 |
+| **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 651 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 736 distinct Lean declarations. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Fixed-query hardness checkpoint
+
+At [05523c2d](https://github.com/david-arruga/atl-lean-formalization/commit/05523c2d7594f9ea8e048b348ae80030d5fab304), blocks 57–66 complete [MC-007](THEOREM_CATALOGUE.md#model-checking). [Theorem 5.2 of AHK02](BIBLIOGRAPHY.md#ahk02) gives the target restriction. The [Lean construction](docs/transducers.md#complete-reduction) starts from each polynomial-time decider, with no imported hard problem. The explicit many-one map is total and has a first halt with the exact output within logarithmic work space. MC-005, MC-006, MC-008 and the alternate proofs MC-012 and MC-013 retain their earlier status.
+
+**Verification.** Lean 4.33.1 completed 207 clean build jobs with 13 existing linter warnings in unchanged files. Kernel replay matched all 205 modules including the import root. Audit.lean passed 1,250 distinct axiom queries, four type checks and 280 guards. A separate environment scan inspected 8,769 constants across the 204 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. The 85 added queries were also checked separately. Comparing the five modified implementation modules with block 56 found no changed public theorem statements. [FixedRange](checks/FixedRange.lean) checks that the same map supplies polynomial length, the restricted signature and both equivalences, including on rejected inputs.
+
+**Experiments.** [ClaimWords](checks/ClaimWords.lean) builds the headers and table by integer arithmetic and reuses the query payload. For a stationary one-control machine with each final answer, it compares the encoder and the three writer blocks on the empty word and both one-bit words. Each of the six words has 320,527 bits. [ChallengeRows](checks/ChallengeRows.lean) compares all 17,280 challenge rows at horizons 1, 2 and 3 with independent mixed-radix and circular index calculations. Horizon 2 tests the table construction outside the actual deadline sequence. These comparisons do not run the full transducer. The earlier full-root simulation remains inconclusive. Additional tick-level trials of the circular shifts were stopped before completion and supply no experimental evidence. The shift proofs and the arithmetic boundary guards passed.
+
+```sh
+lake env lean checks/FixedRange.lean
+lake env lean --run checks/ClaimWords.lean
+lake env lean --run checks/ChallengeRows.lean
+```
 
 ## First claim checkpoint
 

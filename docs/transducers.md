@@ -32,7 +32,7 @@ The alphabet has b = 3+a symbols for a extra work symbols. This counts abstract 
 
 [Copy](../ATL/Complexity/Copy.lean) reaches its first halt at m+2 ticks, emits the input in order and visits just one work cell. It witnesses reflexivity of logarithmic-space many-one reductions.
 
-[ClaimSpace](../ATL/Complexity/ClaimSpace.lean) defines the restricted target using a positive two-player, one-atom signature and the fixed reachability formula. The theorem `hard_of_writer` is conditional. Its premise requires a logarithmic-space transducer emitting the exact words of `instanceAt` for each fixed source machine and exponent. With that premise, the existing word map proves hardness for both the restricted language and general explicit model checking. [Sequential emission](claim-numbering.md#sequential-emission) has the required output and bounded numeric counters. The specific transducer and its full space bound remain open. Polynomial output length alone cannot establish that premise.
+[ClaimSpace](../ATL/Complexity/ClaimSpace.lean) defines the restricted target using a positive two-player, one-atom signature and the fixed reachability formula. The theorem `hard_of_writer` is conditional. Its premise requires a logarithmic-space transducer emitting the exact words of `instanceAt` for each fixed source machine and exponent. With that premise, the existing word map proves hardness for both the restricted language and general explicit model checking. [Sequential emission](claim-numbering.md#sequential-emission) has the required output and bounded numeric counters. [The full construction](#complete-reduction) now supplies this premise.
 
 ## Binary registers
 
@@ -45,7 +45,7 @@ Each operation uses six states independent of w. State 0 enters the register. St
 
 The theorem `segment` composes individual ticks. The theorem `halts` gives a finite execution with the specified final tape and input position, no output, and every visited head position in [p, p+w+1]. The bound includes both delimiters. By `width` and `frame`, every cell outside that interval retains its old contents.
 
-This is a local bound of w+2 cells on an initialized register. A complete run starts on a blank tape at position zero and must charge every position visited during allocation, navigation and computation. The global bound remains necessary for MC-007.
+This is a local bound of w+2 cells on an initialized register. A complete run starts on a blank tape at position zero and must charge every position visited during allocation, navigation and computation. See the [global bound](#complete-reduction).
 
 ## Register control
 
@@ -75,7 +75,7 @@ $$
 S \le d+2 \le \lfloor\log_2(m+2)\rfloor+3 \le 4\lfloor\log_2(m+2)\rfloor.
 $$
 
-This includes setup and the final configuration. The empty input visits only cell zero. The result is stored on the work tape. The complete writer still needs to continue from this configuration and emit the game instance.
+This includes setup and the final configuration. The empty input visits only cell zero. The result is stored on the work tape. The writer continues from this configuration.
 
 ## Continuation and navigation
 
@@ -117,7 +117,7 @@ $$
 S \le d+c(d+1)+4 \le (3c+6)\lfloor\log_2(m+2)\rfloor.
 $$
 
-The constants reflect this register layout and the chosen work-space measure. The literature target in [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) is the hardness of model checking even with a fixed formula on turn-based synchronous structures. This allocation lemma supports the construction. The [writer premise](../ATL/Complexity/ClaimSpace.lean) still requires a complete transducer emitting the encoded instance for every input within logarithmic space.
+The constants reflect this register layout and the chosen work-space measure. The literature target in [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) is the hardness of model checking even with a fixed formula on turn-based synchronous structures. This allocation lemma supports the construction. The [complete proof](#complete-reduction) combines allocation with emission.
 
 ## Adjacent registers
 
@@ -131,7 +131,7 @@ $$
 S \le d+2+R(w+2) \le (4+R(3c+2))\lfloor\log_2(m+2)\rfloor.
 $$
 
-The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The model-checking reduction still needs the full arithmetic, input scans and output on this tape.
+The first term includes the length register. The estimate allows for every delimiter even when the last one remains unvisited. The number of extensions is built into the finite control. Allowing it to grow with the input would require a separate resource analysis. The [reduction](#complete-reduction) uses this layout for arithmetic, input scans and output.
 
 ## Two-way register navigation
 
@@ -186,7 +186,7 @@ $$
 
 Each false result decreases the rank by one. The final increment returns true and writes zero. The trace in `reset_trace` therefore contains exactly 2^k − v body calls, including the final one. At width zero this takes one call. Starting at zero takes a full cycle, so this construction illustrates bounded-space iteration without claiming an efficient way to clear a register. The formula counts increment calls rather than transducer ticks.
 
-The theorem `allocated_cycle` starts with blank tape and runs the full cycle on a newly allocated slot. The first halt leaves the original bank intact within the allocation bound. This is an implementation lemma for MC-007. The full instance writer remains open.
+The theorem `allocated_cycle` starts with blank tape and runs the full cycle on a newly allocated slot. The first halt leaves the original bank intact within the allocation bound. This is an implementation lemma for MC-007.
 
 ## Decrement with borrow
 
@@ -430,7 +430,7 @@ The proof witness `Walk` records a tape at every call boundary. Its `step` field
 - `Walk.visits` gives each valid pair a unique call index. It uses uniqueness of the stored binary words to rule out two interpretations of the same counters.
 - `complete` links the loop to initialization and proves first halt at $(H+1,0)$. The clock and input length are intact, scratch is zero, the cursor is at the left marker and the work head is home. Space equals the peak already reached during initialization and is logarithmic in input length.
 
-This loop emits no bits. Each pair stands for a block of cell values in the [numbered game](claim-numbering.md#state-and-action-order). The [claim row order](claim-numbering.md#ordered-claim-rows) is verified for the abstract consumer. The [challenge row proof](claim-numbering.md#ordered-challenge-rows) completes the abstract table order. [MC-007](../THEOREM_CATALOGUE.md#model-checking) still needs the complete space-bounded writer. See the [verification record](../PROGRESS.md#pair-traversal-checkpoint) for the executable check.
+This loop emits no bits. Each pair stands for a block of cell values in the [numbered game](claim-numbering.md#state-and-action-order). The [claim row order](claim-numbering.md#ordered-claim-rows) is verified for the abstract consumer. The [challenge row proof](claim-numbering.md#ordered-challenge-rows) completes the abstract table order. See the [verification record](../PROGRESS.md#pair-traversal-checkpoint) for the executable check.
 
 ## Fixed-word output
 
@@ -445,10 +445,10 @@ The theorem `split_stream` separates the [canonical output](../ATL/Complexity/Cl
 | Part | Fields | Verified machine behavior |
 |---|---|---|
 | Fixed prefix | Player count and atom count | Emits the first five bits from blank tape |
-| Input-dependent middle | State count, root index and all table rows | Verified through both root move counts. Root successors and remaining rows pending |
-| Fixed suffix | Encoded ATL query | Appends the formula if the previous output is exactly the prefix and middle |
+| Input-dependent middle | State count, root index and all table rows | [All rows verified](#complete-reduction) |
+| Fixed suffix | Encoded ATL query | The exact prefix is proved before appending the query |
 
-The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The remaining [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof must implement the middle with one space-bounded machine for every input to the chosen reduction.
+The fixed emitter has to be chosen before the input is read. In particular, even though the root has index zero, its binary field width depends on the state count. A single fixed word cannot supply that field for all inputs. The [uniform machine](#complete-reduction) computes and emits one field at a time.
 
 ## Unary header output
 
@@ -486,7 +486,7 @@ The address slot serves as temporary storage and returns to zero after each oper
 
 The theorem `first_three` starts with blank tape. For one bank coefficient valid for every input, the machine first halts with exactly the first $Q+6$ bits of the canonical word. Both heads, the full work tape and peak space agree with initialization. This is a space guarantee. Repeated addition and unary emission can take many ticks.
 
-This factorization implements the chosen game numbering. The [MC-007](../THEOREM_CATALOGUE.md#model-checking) proof still needs rows and the space bound for the complete writer. The root has value zero and occupies $\lfloor\log_2(Q-1)\rfloor+1$ bits.
+This factorization implements the chosen game numbering. The root has value zero and occupies $\lfloor\log_2(Q-1)\rfloor+1$ bits.
 
 ## Binary root index
 
@@ -645,7 +645,7 @@ $$
 (4+6(3c+2))\lfloor\log_2(m+2)\rfloor
 $$
 
-visited cells. This is a repository implementation result towards [MC-007](../THEOREM_CATALOGUE.md#model-checking). [AHK02 Thm. 5.2](../BIBLIOGRAPHY.md#ahk02) uses AND–OR reachability for the lower bound. [I81 Prop. 6](../BIBLIOGRAPHY.md#i81) gives the log-space completeness statement with a proof sketch. The direct computation encoding here still needs the two sinks, claim and challenge rows, formula append and an end-to-end application of [hard_of_writer](../ATL/Complexity/ClaimSpace.lean).
+visited cells. This is a repository implementation result towards [MC-007](../THEOREM_CATALOGUE.md#model-checking). [AHK02 Thm. 5.2](../BIBLIOGRAPHY.md#ahk02) uses AND–OR reachability for the lower bound. [I81 Prop. 6](../BIBLIOGRAPHY.md#i81) gives the log-space completeness statement with a proof sketch. The [direct reduction](#complete-reduction) instead uses the source decider.
 
 ## Absorbing rows
 
@@ -660,7 +660,7 @@ Here $d$ is the same index width used for all states. Each menu encodes one in u
 
 The proof of `canonical` uses the actual row encoder. The theorem `split_stream` expands the ordered state list and exhibits the entire suffix, including the formula. Thus `exact_prefix` identifies both the take and the drop at the new cut. The remaining list starts with [claim ID 3](../ATL/Complexity/ClaimRows.lean), even at horizon zero.
 
-For $Q=1827$ the root ends at bit count 2136. Each absorbing row adds 16 bits, giving a prefix of 2168 bits. In general `before_claims` adds $2(5+d)$ bits to the root cut and proves equality with the root tape and peak space. The input cursor remains at zero. The [resource predicate](../ATL/Complexity/WorkSpace.lean) now applies through both absorbing rows. The remaining table and formula still have to be emitted before applying `hard_of_writer`.
+For $Q=1827$ the root ends at bit count 2136. Each absorbing row adds 16 bits, giving a prefix of 2168 bits. In general `before_claims` adds $2(5+d)$ bits to the root cut and proves equality with the root tape and peak space. The input cursor remains at zero. The [resource predicate](../ATL/Complexity/WorkSpace.lean) now applies through both absorbing rows. The [next stages](#complete-reduction) use this boundary.
 
 ## First claim
 
@@ -679,3 +679,37 @@ bits. For one control, no extra work symbols and horizon one, $T=216$ and $d=11$
 The machine fixes the two menu headers and the label in finite control. The number of repetitions depends only on the source machine signature. It invokes the padded index routine separately for each successor, preserving the bank at marker five. The proof of `append_row` accepts either sink as a fixed parameter. The blank-tape theorem `after_first` supplies Lose using `mismatch` and leaves the tail of the claim list, all challenges and the formula. Its space peak equals that of the sink prefix.
 
 The map `logSpace_prefix` covers the canonical word through ID 3. Later proposals need an actual decision about seed equality or the local rule. This construction establishes no running-time bound for a host-language simulation.
+
+## Complete reduction
+
+For each binary language in `InP`, choose its deterministic decider $D$ and exponent $k$ once. [ClaimGame.word_reduction](../ATL/Complexity/ClaimTable.lean) translates the computation into an explicit pointed game. The two players propose and challenge local computations. The single atom marks Win. At the root, the fixed formula ⟨⟨{0}⟩⟩F p holds exactly on accepted words. The remaining question is whether one finite control can print the entire encoding within the work-space budget for **every** input, including the empty word.
+
+[ChallengeBlock.complete](../ATL/Complexity/ChallengeBlock.lean) constructs such a machine from blank tape. For input length $m$ its first halt has output exactly `encodeGame (instanceAt D k w)`. For some $c$ chosen before the input, the number of visited work cells is at most
+
+$$
+(4+6(3c+2))\lfloor\log_2(m+2)\rfloor.
+$$
+
+The final two stages leave the work tape and peak unchanged from the end of the claims. The input head returns to the left marker and the work head to marker five. The proof uses the actual first halt, including allocation, every scan and the final output.
+
+### Table order and restoration
+
+Write $W=4(H+1)$ for the circular width, $C$ for the number of possible cells and $T=C^3$ for the number of triples. The first three IDs are Root, Win and Lose. After the sinks, the machine emits the following blocks.
+
+| Block | Outer counter | Inner order and successors |
+|---|---|---|
+| [Initial claims](../ATL/Complexity/SeedBlock.lean) | $0≤i<W$ | For each cell code, repeat Win or Lose for all $T$ actions. |
+| [Later claims](../ATL/Complexity/ClaimBlock.lean) | $j=Wh+i$, $0≤j<HW$ | For each cell code at time $h+1$, visit all triples in code order. Triple $x$ leads to $3+(H+1)WC+Tj+x$ if its local update agrees, otherwise to Lose. |
+| [Challenges](../ATL/Complexity/PremiseWriter.lean) | Same range, restarted at zero | For each triple, print the left, center and right claims at time $h$. A component with code $y$ at address $i'$ gives $3+C(Wh+i')+y$. |
+
+[LiveProbe](../ATL/Complexity/LiveProbe.lean) copies the initial address into scratch and rescans the input once per address, restoring the tape and cursor before dispatch. [SeedRows.unique_hit](../ATL/Complexity/SeedRows.lean) identifies exactly one winning proposal. At address zero the starting control is present even on empty input. [SecondClaim](../ATL/Complexity/SecondClaim.lean) isolates ID 4, which wins precisely on empty input with start control zero. The full loop starts directly after Lose, so neither of the separately verified first two claims is duplicated.
+
+[RootLoop.run_with](../ATL/Complexity/RootLoop.lean) factors emission from the stopping test. The loop requires a positive limit. [PairLimit](../ATL/Complexity/PairLimit.lean) proves positivity for the actual deadline and provides the $HW$ test. Cell and triple loops have fixed size for each decider. [PositiveTarget](../ATL/Complexity/PositiveTarget.lean) folds the local rule into the control and checks the marked destination against the register capacity before scanning.
+
+[Residue](../ATL/Complexity/Residue.lean) detects a multiple of $W$ by counting down a copy. [PairRotate](../ATL/Complexity/PairRotate.lean) adds $W-1$ on a left wrap. For a right step it increments first, then subtracts $W$ on a boundary. This also handles the temporary value $HW$ at the very last address. After each side reference, the inverse shift and the frame equalities restore the entire tape. The challenge block finishes at counter zero. Appending the 23-bit query now has the exact prefix required by the encoder.
+
+### Scope of the lower bound
+
+[ChallengeBlock.writer and hard](../ATL/Complexity/ChallengeBlock.lean) discharge [hard_of_writer](../ATL/Complexity/ClaimSpace.lean). The map is total, preserves both acceptance and rejection and always produces a valid two-player turn-based instance with the same one-atom formula. This proves `PHard FixedLanguage` and `PHard (fun w => modelCheck w = true)` under the [word and reduction conventions](machine-choice.md#common-machine-interface). Hardness of the larger language uses the same range guarantee. Mere inclusion of languages would not suffice.
+
+The target is the lower bound of [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02). This proof starts from the defining polynomial-time decider directly. It does not import [I81, Proposition 6](../BIBLIOGRAPHY.md#i81) or settle the alternative graph and circuit constructions. Polynomial-time membership of the target on arbitrary words, including malformed ones, and the fine indexed upper bound remain separate obligations.

@@ -1,10 +1,10 @@
 # Numbering the reachability game
 
-[Semantic game](machine-choice.md#verified-semantic-reduction) · [Binary format](binary-games.md) · [Open space bound](machine-choice.md#remaining-representation-and-space-proof)
+[Semantic game](machine-choice.md#verified-semantic-reduction) · [Binary format](binary-games.md) · [Log-space writer](transducers.md#complete-reduction)
 
 For every language L in the repository's deterministic class P, [word_reduction](../ATL/Complexity/ClaimTable.lean) fixes one machine D and exponent k. For every input word w, the game in `instanceAt D k w` is turn-based. Its formula is the same encoding of ⟨⟨{0}⟩⟩F p on every input. Applying `modelCheck` to the encoded instance returns true exactly when w belongs to L.
 
-The theorem specifies a total map on words. The [transducer model](transducers.md) and its general resource bounds are verified. A writer producing these particular bits within logarithmic work space remains open.
+The theorem specifies a total map on words. The [transducer model](transducers.md) and its general resource bounds are verified. [ChallengeBlock.complete](../ATL/Complexity/ChallengeBlock.lean) proves exact emission within logarithmic work space.
 
 ## State and action order
 
@@ -35,7 +35,7 @@ For example, one control, no extra work symbols and $H=1$ give eight addresses a
 
 All cell codes at a fixed pair ask for the same optional input symbol. At time zero this is the bit at address $j$, if present. At positive times no read is needed. The theorem `dispatch` connects this common result to the silent lookup routine at each verified pair entry. The theorem `writeBlock_eq` proves that using a single shared probe per pair gives the same consumer result as visiting the canonical claim rows in order. It applies to order-sensitive consumers, including bit accumulation.
 
-The list of IDs and the unrestricted consumer specify the order. The transducer still has to emit the fields within the work-space bound.
+The list of IDs and the unrestricted consumer specify the order. The transducer proof establishes the same order within its work-space bound.
 
 ## Ordered challenge rows
 
@@ -57,7 +57,7 @@ The label is false and the player menus have sizes 1 and 3. For a stored triple 
 
 Even at predecessor time zero the challenge needs no input read. Its task is to select a premise. The corresponding claim handles the input check.
 
-The theorem `all_indices` concatenates Root, Win and Lose with the two ordered blocks and obtains the full state range. The theorem `writeRows_eq` proves that this traversal produces the canonical consumer result for any initial value and bit consumer. The table excludes the surrounding headers, root index and formula suffix. The abstract fold still needs an implementation on the bounded transducer.
+The theorem `all_indices` concatenates Root, Win and Lose with the two ordered blocks and obtains the full state range. The theorem `writeRows_eq` proves that this traversal produces the canonical consumer result for any initial value and bit consumer. The table excludes the surrounding headers, root index and formula suffix. The bounded implementation proves equality with the same canonical word.
 
 ## Why truth is preserved
 
@@ -98,4 +98,4 @@ Let R be the root menu size, D the number of triples and W the tape width. The [
 
 The theorem `measured_capacity` relates this budget to the actual digits of the [length register](transducers.md#input-length-from-blank-tape). For d digits, the inequality m < 2ᵈ implies floor(log₂(m+2)) ≤ d+1. Thus c(d+1) bits suffice for each numeric counter, even on empty input. This width is at most 3c floor(log₂(m+2)). The factor c depends only on the source machine sizes and exponent.
 
-These statements describe numeric ranges. The abstract consumer is unrestricted. A lookup can require a rescan of the read-only input. Neither Lean list operations nor arbitrary natural-number arithmetic are unit instructions of the [transducer](transducers.md). The remaining proof must implement the writer, including temporary storage and head movement, and bound every visited work cell.
+These statements describe numeric ranges. The abstract consumer is unrestricted. A lookup can require a rescan of the read-only input. Neither Lean list operations nor arbitrary natural-number arithmetic are unit instructions of the [transducer](transducers.md). The [complete reduction](transducers.md#complete-reduction) accounts for temporary storage and head movement by counting every visited work cell.

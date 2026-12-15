@@ -2,13 +2,13 @@
 
 ## Start here · 15 December 2026
 
-**Status: the uniform writer has emitted claim ID 3.** Scope unchanged from [block 55](https://github.com/david-arruga/atl-lean-formalization/commit/8b6417afcdbee1110d2dedb8613913a4c586c9eb). MC-007 remains partial and both ATL complexity classifications are open.
+**Status: MC-007 proved through block 66.** Scope unchanged from [block 56](https://github.com/david-arruga/atl-lean-formalization/commit/8485d9e43e06722ec06cbc5c83ba98fb273e1a5d). The [uniform reduction](docs/transducers.md#complete-reduction) proves P-hardness for a fixed eventuality on turn-based games and for general explicit model checking. P-completeness still needs membership. SAT complexity remains open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [30172f88](https://github.com/david-arruga/atl-lean-formalization/tree/30172f88fec6d58f649d84612b0895e03a912fdf) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/30172f88fec6d58f649d84612b0895e03a912fdf/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/30172f88fec6d58f649d84612b0895e03a912fdf/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#first-claim-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [05523c2d](https://github.com/david-arruga/atl-lean-formalization/tree/05523c2d7594f9ea8e048b348ae80030d5fab304) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/05523c2d7594f9ea8e048b348ae80030d5fab304/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/05523c2d7594f9ea8e048b348ae80030d5fab304/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#fixed-query-hardness-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -80,20 +80,30 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 54. [Complete root row](docs/transducers.md#complete-root-row) · [a5425ccf](https://github.com/david-arruga/atl-lean-formalization/commit/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc). The machine starts on blank tape and uses one coefficient for all words at fixed machine and exponent. The loop preserves the peak reached after extension. The independent game length checks both cuts. The canonical prefix satisfies LogSpaceMap. Scope unchanged throughout blocks 48–54.
 55. [Absorbing rows](docs/transducers.md#absorbing-rows) · [a775c18d](https://github.com/david-arruga/atl-lean-formalization/commit/a775c18d14d620cc52875a5afcbee03fba9fa80e). The writer appends Win then Lose, restores the exact root tape and both heads, and retains the root peak. The suffix is precisely the claims, challenges and formula. Scope unchanged.
 56. [First claim](docs/transducers.md#first-claim) · [30172f88](https://github.com/david-arruga/atl-lean-formalization/commit/30172f88fec6d58f649d84612b0895e03a912fdf). State 3 proposes an absent control at the initial head. Every triple leads to Lose. The machine retains all copies, restores the bank and both heads, and preserves peak space. The suffix starts with the second claim. Scope unchanged.
+57. Second claim. ID 4 checks the first input position and start control before emitting a constant-target row.
+58. Live probe and cell groups. A restored input lookup selects the unique winning proposal among all time-zero rows for one address.
+59. Time-zero slice. A uniform address loop after the sinks emits all initial claims in order. The suffix contains positive times and challenges, then the formula.
+60. Linear pair limit. The reusable loop can stop at H times W, clearing its temporary value and retaining the comparison.
+61. Positive claim fields. The local rule selects Lose or the exact predecessor challenge for every triple.
+62. All claims. A uniform writer now emits the complete claim block after both sinks, ending at the challenge boundary.
+63. A nondestructive divisibility test detects the first column of a linear pair number by counting down a copy.
+64. Linear pair rotation. Both cyclic neighbours preserve the time coordinate, even when crossing the seam.
+65. Each challenge emits the left, center and right premises in order. Both circular displacements are undone.
+66. [Complete reduction](docs/transducers.md#complete-reduction) · [05523c2d](https://github.com/david-arruga/atl-lean-formalization/commit/05523c2d7594f9ea8e048b348ae80030d5fab304). The challenge loop and formula append finish the exact word at the claim writer's peak. `ChallengeBlock.hard` applies `hard_of_writer` with no special answer required at control zero.
 
-Lean 4.33.1 completed 195 clean build jobs with 13 existing linter warnings. Kernel replay matched all 193 modules including the import root. Audit.lean passed 1,165 distinct axiom queries and four type checks. The environment scan covered 8,505 constants from 192 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. See the [verification record](PROGRESS.md#first-claim-checkpoint). The earlier optional full-root simulation remains inconclusive.
+Lean 4.33.1 completed 207 clean build jobs with 13 existing linter warnings in unchanged files. Kernel replay matched all 205 modules including the import root. Audit.lean passed 1,250 distinct axiom queries, four type checks and 280 guards. A separate environment scan inspected 8,769 constants across the 204 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. See the [verification record](PROGRESS.md#fixed-query-hardness-checkpoint).
 
-**Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+**Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block · second claim and input test
+### Next block
 
-Handle state 4, the second claim. Prove that its proposed cell at address zero is blank with control zero. It matches precisely for empty input and start control zero. Use a bounded input test and restore the cursor before dispatching to the repeated index writer. Preserve the bank and peak, and identify the remaining suffix. The rest of the table and formula linkage remain open.
+Start MC-006 on [binary game inputs](docs/binary-games.md). From `encodeGame_length`, `GameRow.size` and positivity of index width, prove that the summed number of table entries, all three header values and the formula payload length are bounded by the input length whenever decoding succeeds. Transfer the bounds to words via `decodeGame_iff`. Check one-state tables and rejected trailing bits. Then budget validation before allocation and polynomial simulation of the stored-region evaluator on the decision machine. These size bounds alone will not prove membership.
 
 ### What remains after encoding
 
-- **MC-005–008.** Prove polynomial time on words and log-space hardness for the same language. Independently prove the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The reference evaluator can tabulate q states for q rounds on a chain. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
+- **MC-005, MC-006, MC-008.** Prove polynomial time on words and combine with MC-007 for the same language. Independently prove the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The reference evaluator can tabulate q states for q rounds on a chain. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
 - **SAT-009, 011, 013–014, 017–018, 024.** Charge type elimination on words. Prove hardness via finite serial CTL and polynomial-time writers. Establish EXPTIME-completeness separately for fixed, supplied, tight and general SAT and fixed-player finite validity. Include guarded complementation.
-- **Shared and independent work.** The [machine plan](docs/machine-choice.md) proposes a common local computation lemma for both lower bounds. It remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
+- **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. Its application to SAT-011 remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure
 

@@ -96,9 +96,9 @@ A claim at t has rank 2t+1. A challenge with stored predecessor time t has rank 
 
 The root therefore satisfies the same formula ⟨⟨{0}⟩⟩F p exactly when the machine reports acceptance by H. The theorem `of_inP` chooses a machine and exponent once per language and quantifies over all words. Its model uses bounded indices and typed choices. It also proves the turn-based condition and the clock width bound. The [numbering proof](claim-numbering.md) transports this result to a finite table and the binary decision language.
 
-### Remaining representation and space proof
+### Verified representation and space proof
 
-The explicit representation and its exact length are verified. The [conditional theorem](../ATL/Complexity/ClaimSpace.lean) isolates a sufficient writer hypothesis for MC-007. The [stream specification](claim-numbering.md#sequential-emission) is proved equivalent to the encoder. Its numeric loop limits fit logarithmic counters. The remaining task is to implement it within the transducer space bound. With a fixed machine the alphabet and possible triples are constant. The number of vertices and table entries is $O((H+1)W)$, including root choices. Enumerate blocks by time, position, cell value and a constant-size triple index. Store a constant number of logarithmic counters, rescan the input for a requested initial symbol, recompute offsets or menu sizes as needed, and stream the [explicit format](implementation-contracts.md#a-reproducible-encoding-proposal). Work space and header generation must be proved against the writer. This is the proposed direct proof of MC-007. The [alternating graph proof](reduction-sources.md#fixed-formula-model-checking) and [compact circuit proof](machine-reductions.md#mc-007-via-the-same-semantic-compiler) are independent alternatives.
+[ChallengeBlock.writer](../ATL/Complexity/ChallengeBlock.lean) supplies the exact [transducer and work-space proof](transducers.md#complete-reduction) required by [hard_of_writer](../ATL/Complexity/ClaimSpace.lean). This proves MC-007 directly from a decider witnessing membership in P. The [alternating graph proof](reduction-sources.md#fixed-formula-model-checking) and [compact circuit proof](machine-reductions.md#mc-007-via-the-same-semantic-compiler) are independent alternatives.
 
 ## Exponential time to finite serial satisfiability
 
@@ -118,4 +118,4 @@ With a fixed machine there are constantly many triple alternatives. Explicit car
 
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The SAT-011 formula construction and both writer resource bounds remain open. The two direct reductions are proposed proofs of existing catalogue targets. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. The SAT-011 formula construction and its writer bound remain open. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.

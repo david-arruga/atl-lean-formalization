@@ -4,6 +4,8 @@ A Lean 4 library for the alternating-time temporal logic of Alur, Henzinger, and
 
 For a finite player signature and a designated atom, every syntactically consistent ATL formula holds at the root of a tree model. With at least one player, folding this tree yields a finite CGS satisfying the same formula. For a finite signature with at least one player and a designated atom, validity over all finite CGSs is equivalent to derivability in the Hilbert calculus.
 
+Explicit model checking is [P-hard](ATL/Complexity/ChallengeBlock.lean) even for a fixed reachability formula on two-player turn-based games. The [reduction](docs/transducers.md#complete-reduction) uses logarithmic work space. Polynomial-time membership on encoded inputs remains open in this library.
+
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 
 [Mission](MISSION.md) · [Scope](SCOPE.md) · [Roadmap](ROADMAP.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture notes](ARCHITECTURE.md) · [Review status](PROGRESS.md)
@@ -25,7 +27,7 @@ English is the official language of the project. Earlier documentation is being 
 | Indexed attractor worklist | [Counter-based reachability, exact queue balance, and linear event bounds](ATL/Game/IndexedWorklist.lean) · [Correctness on the numbered coalition arena](ATL/Model/NumberedArena.lean) · [Guarded strong until](ATL/Model/NumberedUntil.lean) |
 | Size of the turn-based game | [At most 2m distinct vertices and 2m distinct edges for a table of m entries](ATL/Model/FiniteMoveArena.lean) |
 | Finite evaluator cost | [Transition probes for X and for fixed-point rounds of G and U, compared with AHK §5.1](docs/semantica/coste-evaluador.md) |
-| Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Open space bound](docs/machine-choice.md#remaining-representation-and-space-proof) |
+| Fixed reachability query | [Turn-based game](ATL/Complexity/ClaimGame.lean) · [Truth of claims and the root formula](ATL/Complexity/ClaimTruth.lean) · [Numbered table and exact binary size](docs/claim-numbering.md) · [Complete log-space reduction](docs/transducers.md#complete-reduction) |
 | Local computation | [Three-cell rule and head preservation](ATL/Complexity/Local.lean) · [Backward claims and acceptance](ATL/Complexity/CellClaim.lean) · [Circular simulation](ATL/Complexity/FiniteTape.lean) · [Clock bounds](ATL/Complexity/Clock.lean) |
 | First claim | [Time-zero proposals](docs/transducers.md#first-claim) · [Prefix through ID 3](ATL/Complexity/FirstClaim.lean) |
 | Absorbing rows | [Win and Lose](docs/transducers.md#absorbing-rows) · [Prefix up to claim ID 3](ATL/Complexity/SinkRows.lean) |
