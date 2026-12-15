@@ -3100,3 +3100,50 @@ private def checkLose (d padding : Nat) : Bool := Id.run do
 #guard checkLose 16 5
 
 end RootEmissionRegression
+
+#print axioms ATL.Complexity.SinkRows.number
+#print axioms ATL.Complexity.SinkRows.canonical
+#print axioms ATL.Complexity.SinkRows.row_length
+#print axioms ATL.Complexity.SinkRows.split_stream
+#print axioms ATL.Complexity.SinkRows.exact_prefix
+#print axioms ATL.Complexity.SinkRows.index_run
+#print axioms ATL.Complexity.SinkRows.append_row
+#print axioms ATL.Complexity.SinkRows.before_claims
+#print axioms ATL.Complexity.SinkRows.logSpace_prefix
+
+namespace SinkRegression
+open ATL.Complexity Adjacent BinaryCounter RegisterBranch SinkRows
+
+#guard row 1 0 0 true == [true,true,false,true,false,false,false,false,false,true]
+#guard row 1 0 0 false == [false,true,false,true,false,false,false,false,true,false]
+#guard endCut 1 0 1 == 2168
+
+-- Start just after marker preparation. Preserve the outer slot and a sentinel.
+private def check (win : Bool) (pad : Nat) : Bool := Id.run do
+  let c := 12 + pad
+  let home := offset c 5 []
+  let stop := offset c 6 []
+  let old := put (bank c [] 6) stop (.input true)
+  let t := layout (offset c 3 []) ((List.range c).map (2048 : Nat).testBit) old
+  let R := (Control.branch (RootTarget.add 0 (if win then 1 else 2))
+    (fun _ => LiveTarget.scanner)).farther
+  let m := (FixedOutput.machine 1 (header win)).chain R.runOn
+  let mut z : Transducer.Internal ((header win).length+1+R.n) 1 [] :=
+    { m.initial [] with head := home, tape := t }
+  let mut out := #[]
+  for _ in [:1000] do
+    if m.halt z.control then break
+    if z.head > home || z.input.val != 0 then return false
+    let (u,f) := m.tick z
+    if let some bit := f then out := out.push bit
+    z := u
+  return m.halt z.control && z.head == home && z.input.val == 0 &&
+    out.toList == [win,true,false,true,false] ++ List.replicate 9 false ++ [!win,win] &&
+    (List.range (stop+1)).all fun j => z.tape j == old j
+
+#guard check true 0
+#guard check false 0
+#guard check true 5
+#guard check false 5
+
+end SinkRegression
