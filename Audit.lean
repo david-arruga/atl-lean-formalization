@@ -3147,3 +3147,39 @@ private def check (win : Bool) (pad : Nat) : Bool := Id.run do
 #guard check false 5
 
 end SinkRegression
+
+#print axioms ATL.Complexity.FirstClaim.first_number
+#print axioms ATL.Complexity.FirstClaim.order
+#print axioms ATL.Complexity.FirstClaim.mismatch
+#print axioms ATL.Complexity.FirstClaim.canonical
+#print axioms ATL.Complexity.FirstClaim.first_row
+#print axioms ATL.Complexity.FirstClaim.row_length
+#print axioms ATL.Complexity.FirstClaim.split
+#print axioms ATL.Complexity.FirstClaim.append_row
+#print axioms ATL.Complexity.FirstClaim.after_first
+#print axioms ATL.Complexity.FirstClaim.logSpace_prefix
+
+namespace FirstClaimRegression
+open ATL.Complexity ClaimGame ClaimGame.Stream FirstClaim
+
+private def sample : Machine 1 0 where
+  start := 0
+  answer _ := some true
+  transition q b := ⟨q,b,.stay⟩
+
+private def emitted (w : List Bool) (x : Cell 1 0) :=
+  ((input sample (sample.circle 1 w)).rows
+    ((states 1 0 1).encode (.claim 0 (origin 1) x))).bits
+
+#guard (first 1 0 0).val == 3
+#guard emitted [] ⟨.blank,none⟩ == row 1 0 1 false
+#guard emitted [false] ⟨.blank,none⟩ == row 1 0 1 false
+#guard emitted [true] ⟨.blank,none⟩ == row 1 0 1 false
+#guard emitted [] ⟨.blank,some 0⟩ == row 1 0 1 true
+#guard emitted [true] ⟨.blank,some 0⟩ == row 1 0 1 false
+#guard emitted [true] ⟨.input true,some 0⟩ == row 1 0 1 true
+#guard targets 1 0 1 false == (List.replicate 216 (List.replicate 9 false ++ [true,false])).flatten
+#guard size 1 0 1 == 2596
+#guard cut 1 0 1 == 4764
+
+end FirstClaimRegression
