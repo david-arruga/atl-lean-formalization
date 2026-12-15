@@ -147,11 +147,17 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [RootRow](ATL/Complexity/RootRow.lean) links fixed output for the root label, a clock-based computation and unary emission of the owner move count, and fixed output for the inactive player. The resulting halt exposes the initialized bank to the successor writer.
 
-[RootSuccessors](ATL/Complexity/RootSuccessors.lean) factors the root successor list into address, symbol and control loops. Each accepting control selects a final-time claim. Every other control contributes a separate Lose field. The fold specifies the next bits for a future bounded writer.
+[RootSuccessors](ATL/Complexity/RootSuccessors.lean) factors the root successor list into address, symbol and control loops. Each accepting control selects a final-time claim. Every other control contributes a separate Lose field. Its fold specifies the bits emitted by the uniform address loop.
 
 [DigitScan](ATL/Complexity/DigitScan.lean) shares the five-state traversal between RootIndex and [PaddedIndex](ATL/Complexity/PaddedIndex.lean). The root rule emits a zero for every significant digit. The general rule suppresses the high one and copies the lower digits. Both clear the scanned register. The latter requires a marked value and a bank that can hold it.
 
 [IndexMarker](ATL/Complexity/IndexMarker.lean) computes the leading one in slot 3. The common ceiling reserves room for any marked target when choosing the initial bank. The prefix machine halts with this one in place and the lower digits clear.
+
+[RootTarget](ATL/Complexity/RootTarget.lean) and [RootChoice](ATL/Complexity/RootChoice.lean) implement a fixed move. [RootBatch](ATL/Complexity/RootBatch.lean) unrolls any prescribed number of legal address groups, preserving the original peak. The uniform construction below recomputes the high part of each marked index while the address remains live.
+
+[OutputLoop](ATL/Complexity/OutputLoop.lean) extends the register proof interface to exact output segments. [LiveTarget](ATL/Complexity/LiveTarget.lean) separates inner calls at marker four from outer calls at marker five. The generalized StateCount.affine_at accepts an arbitrary bank size and home marker. The original affine_run retains its statement.
+
+[RootLoop](ATL/Complexity/RootLoop.lean) walks the input-dependent address range with one fixed body. [RootComplete](ATL/Complexity/RootComplete.lean) proves freshness after the original initialization, extends the bank and gives a logarithmic prefix map. Clients can reuse the resulting Bank at address zero. The head is now at marker five. A routine written for marker four needs a neighbour call or an explicit return.
 
 ### Executable checks on the numbered game
 

@@ -605,3 +605,44 @@ The theorem `marked_fit` proves this for the same bank used by the prefix. [Inde
 For example, both $Q=7$ and $Q=8$ produce `1000`. At $Q=9$ the result becomes `10000`. These examples show the significant digits with the high end first.
 
 The theorem `before_target` starts on blank tape and uses one coefficient for every input to the fixed reduction. The output ends just after the two move counts in the root row. The input and work heads have returned to their initialized positions. Only slot 3 differs from the initialized tape and peak space equals the initializer's peak. A successor field still requires adding its target index and running the [padded scanner](#padded-binary-emission).
+
+## First successor from blank tape
+
+The first move has address, symbol index and control all zero. Control zero exists because the source machine has a start control. Its start control may have a different index. The test in [ClaimGame.step](../ATL/Complexity/ClaimGame.lean) asks whether the proposed control answers `some true`. Both `none` and `some false` lead to Lose, whose state number is 2.
+
+[RootTarget.first_lose](../ATL/Complexity/RootTarget.lean) assumes exactly that the answer at zero differs from `some true`. After the [marker](#preparing-the-index-marker), zero copies of the clock and two increments give $2^d+2$. The bound comes from `IndexMarker.marked_fit` applied to the encoded Lose state. The scratch-slot scanner emits the padded index and restores every cell. At the first halt the input cursor is zero, the work head is at marker four and peak space equals the initializer's peak.
+
+For $n$ controls and $a$ extra work symbols let $C=(3+a)(1+n)$, $H$ be the deadline and $W=4(H+1)$. For an accepting proposal at address $j$, symbol index $s$ and control $q$, [RootSuccessors.destination_number](../ATL/Complexity/RootSuccessors.lean) gives the index
+
+$$
+3 + WCH + Cj + (1+n)s + 1 + q.
+$$
+
+[RootChoice](../ATL/Complexity/RootChoice.lean) first adds the fixed part for a fixed move. It builds $WC=4CH+4C$ in the time slot and consumes that multiplier while accumulating $WCH$. The multiplier fits independently because even the claim block has $(H+1)WC$ entries. Each partial sum is bounded by the marked destination. The theorem `first` handles every answer at zero. The [fixed batch](../ATL/Complexity/RootBatch.lean) composes such routines for a prescribed number of complete groups within the width. This preserves the original peak. Choosing a different batch size for each word would fail the uniform machine requirement.
+
+## Complete root row
+
+[RootComplete.logSpace_prefix](../ATL/Complexity/RootComplete.lean) applies the project's `LogSpaceMap` predicate to the prefix of `encodeGame (instanceAt D k w)` ending immediately after the root row. The machine and coefficient depend on $D,k$ only. The proof uses the following layout.
+
+| Slot | Role |
+|---|---|
+| 0, 1, 2 | Deadline, time and temporary address slots in the order determined by the exponent |
+| 3 | Marked accumulator, cleared after each field |
+| 4 | Live root address, also the inner home marker |
+| 5 | Outer home marker and a newly allocated zero register |
+
+The inner computation needs its own temporary address slot. Storing the live address there would violate its zero premise. [LiveTarget](../ATL/Complexity/LiveTarget.lean) instead prepares $2^d+WCH$ for accepting controls or $2^d$ otherwise. From marker five it adds $C$ copies of the live address and the fixed offset for an accepting destination, or just two for Lose. An output-producing call moves back to marker four, scans slot three and returns. Its exact word follows from the padded scanner. The finite control unrolls the symbol and control menus, including each repeated Lose field.
+
+[OutputLoop](../ATL/Complexity/OutputLoop.lean) tracks exact bit concatenation across simulated transitions, branches, marker visits and restarts. The caller accounts for the initial position. Each segment bounds all subsequent heads. A frozen tick can be deleted when relabelling a local halt because it preserves the configuration and emits nothing.
+
+[RootLoop.suffix_run](../ATL/Complexity/RootLoop.lean) uses $W-j$ as a decreasing proof measure. After each group the machine increments the address and tests for $W$ against the clock. It clears the excluded endpoint without emitting it. Starting at address zero restores the extended bank with the outer head at marker five.
+
+Write $L=5+(Q+1)+d+(R+4)$, where $R=W(3+a)n$. The first cut is $L+d$ and the complete row ends at $L+Rd$. The theorem `prefix_lengths` checks both cuts against the independent full-game bit count. The second cut is strictly inside the word. With one control, no extra symbols, $H=1$ and an accepting control, $Q=1827$, $d=11$, $R=24$ and the targets run from 52 to 98 in steps of two.
+
+The theorem `init_bound` recovers the physical boundary of the first five registers. A coarse asymptotic estimate alone would leave the next cells' contents unknown. The blank-outside-space lemma justifies allocation there. After this extension, the loop preserves the peak. For $m=|w|$ the whole run through the root uses at most
+
+$$
+(4+6(3c+2))\lfloor\log_2(m+2)\rfloor
+$$
+
+visited cells. This is a repository implementation result towards [MC-007](../THEOREM_CATALOGUE.md#model-checking). [AHK02 Thm. 5.2](../BIBLIOGRAPHY.md#ahk02) uses AND–OR reachability for the lower bound. [I81 Prop. 6](../BIBLIOGRAPHY.md#i81) gives the log-space completeness statement with a proof sketch. The direct computation encoding here still needs the two sinks, claim and challenge rows, formula append and an end-to-end application of [hard_of_writer](../ATL/Complexity/ClaimSpace.lean).

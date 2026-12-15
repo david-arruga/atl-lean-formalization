@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-14 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+15 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,162 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 570 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 632 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Root row emission checkpoint
+
+At [a5425ccf](https://github.com/david-arruga/atl-lean-formalization/commit/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc), [the complete root row](docs/transducers.md#complete-root-row) is a uniform log-space prefix of the canonical game. The control-zero hypothesis belongs only to the specialization for Lose. The full row permits every answer pattern. Five slots suffice for a fixed move. The uniform loop uses a sixth slot and preserves the peak after allocation. MC-007 remains partial.
+
+**Literature.** [AHK02 Thm. 5.2](BIBLIOGRAPHY.md#ahk02) invokes AND–OR reachability for the fixed-query lower bound. [I81 §5 Prop. 6](BIBLIOGRAPHY.md#i81) gives the AGAP result and sketches hardness. Neither reference proves this project's binary writer. The implementation uses the direct local computation route.
+
+**Verification.** Lean 4.33.1 completed 193 clean build jobs with 13 existing linter warnings. Kernel replay matched all 191 modules including the import root. Audit.lean passed 1,146 distinct axiom queries and four type checks. The environment scan covered 8,447 constants from 190 modules below the root, with no project axioms or dependencies outside propext, Classical.choice and Quot.sound. A standalone import checked all 62 additional theorems and 14 guards. The guards include a start control different from zero, all three answer cases, the first and last group boundaries and the carry into bit one at minimum and padded widths.
+
+**Experiments.** A separate Lean enumeration compared the root groups and the earlier ordered bit list with an integer calculation of each destination. It covered one to four controls, zero to two extra work symbols, all ternary answer vectors and horizons 0, 1, 2, 3, 7 and 8. All 2,160 cases and 552,096 fields agreed. Horizon zero tests indexing only. The actual deadline is at least one.
+
+<details>
+<summary>Reproduce the numeric comparison with Lean 4.33.1</summary>
+
+Save this block outside the source tree and use `lake env lean` on it after building the project.
+
+```lean
+import ATL.Complexity.RootComplete
+open ATL.Complexity ClaimGame
+def sweep (n a h mask : Nat) : IO Nat := do
+  let D : Machine (n+1) a := {
+    start := Fin.last n
+    answer := fun q => match mask / (3^q.val) % 3 with
+      | 0 => none
+      | 1 => some false
+      | _ => some true
+    transition := fun q b => ⟨q,b,.stay⟩ }
+  let C := (3+a)*(n+2)
+  let W := 4*(h+1)
+  let Q := 3+(h+1)*W*C+h*W*C^3
+  let mut d := 1
+  while 2^d < Q do d := d+1
+  let mut expect := #[]
+  for j in [:W] do
+    for s in [:3+a] do
+      for q in [:n+1] do
+        let yes := mask / (3^q) % 3 == 2
+        let v := if yes then 3+(h*W+j)*C+s*(n+2)+1+q else 2
+        unless v < Q do throw (IO.userError "range")
+        for bit in [:d] do expect := expect.push (v.testBit (d-1-bit))
+  let actual := (List.finRange (Circular.width h)).flatMap (LiveTarget.groupBits (H:=h) D)
+  unless actual == expect.toList && actual == RootSuccessors.bits D h do
+    throw (IO.userError s!"mismatch {n+1} {a} {h} {mask}")
+  return W*(3+a)*(n+1)
+def main : IO Unit := do
+  let mut fields := 0
+  let mut cases := 0
+  for n in [:4] do
+    for a in [:3] do
+      for h in [0,1,2,3,7,8] do
+        for mask in [:3^(n+1)] do
+          fields := fields + (← sweep n a h mask)
+          cases := cases + 1
+  IO.println s!"{cases} cases {fields} fields"
+#eval main
+```
+
+</details>
+
+A native simulator cached deterministic commands by control, input position and work symbol. For the first successor it checked the whole emitted prefix against explicit indices, both heads and the complete tape against the snapshot after the first five bits. Each run used one control and no extra symbols. The two non-accepting answers gave equal tick counts. These observations concern sample executions. The uniform bounds come from the Lean proofs above.
+
+| Input | Exponent | Coefficient | States | Ticks for none or false | Ticks for true | Peak cells |
+|---|---:|---:|---:|---:|---:|---:|
+| Empty | 0 | 12 | 1,827 | 6,750,937 | 6,823,974 | 72 |
+| One true bit | 1 | 8 | 10,755 | 34,841,552 | 35,145,267 | 93 |
+| Empty | 2 | 17 | 49,923 | 134,651,667 | 135,816,802 | 97 |
+
+A separate component simulation used three controls, no extra symbols, the empty input, exponent zero and 16-bit registers. With $H=1$, $C=12$ and $Q=14019$, it supplied $2^{14}+96$ for the accepting case and $2^{14}$ for the two other cases. It checked the arithmetic finish and scanner on each of the 72 fields. The expected accepting target was $100+12j+4s$ for control zero. Both other controls had target 2. All eight address steps matched, with the stop flag only on reaching 8. Clearing restored zero. The 833,168 ticks include the final clear and exclude preparation, allocation and linking. Each component checked its head bound and the entire test tape including a sentinel.
+
+<details>
+<summary>Reproduce the component experiment</summary>
+
+Save the following as `Parts.lean` in the project root and use the native commands below with `Parts` in place of `RootEmission` and the input path `Parts.lean`.
+
+```lean
+import Std
+import ATL.Complexity.RootComplete
+open ATL.Complexity Adjacent BinaryCounter RegisterAccess
+def runPart (R : Routine) (t expected : Tape) (bits : List Bool) (exit : Option Bool)
+    (home stop : Nat) : IO Nat := do
+  let m := R.runOn
+  let mut ctrl := m.start
+  let mut head := home
+  let mut tape := ((List.range (stop+1)).map t).toArray
+  let mut out := #[]
+  let mut ticks := 0
+  let mut cache : Std.HashMap Nat (Command R.n 1) := {}
+  for _ in [:10000000] do
+    let some s := tape[head]? | throw (IO.userError "outside")
+    let code := match s with
+    | .blank => 0
+    | .input false => 1
+    | .input true => 2
+    | .work _ => 3
+    let key := ctrl.val * 4 + code
+    let mut cmd := cache[key]?
+    if cmd.isNone then
+      if m.halt ctrl then break
+      let fresh := m.transition ctrl .left s
+      cache := cache.insert key fresh
+      cmd := some fresh
+    let some d := cmd | throw (IO.userError "missing")
+    unless Transducer.shift (w := []) 0 d.inputMove == 0 do throw (IO.userError "cursor")
+    tape := tape.set! head d.write
+    head := Transducer.move head d.workMove
+    if head > home then throw (IO.userError "head")
+    ctrl := d.target
+    if let some bit := d.emit then out := out.push bit
+    ticks := ticks+1
+  unless m.halt ctrl && (exit.all fun f => ctrl == R.exit f) && head == home &&
+      tape.toList == (List.range (stop+1)).map expected && out.toList == bits do
+    throw (IO.userError s!"fail after {ticks}")
+  return ticks
+
+def main : IO Unit := do
+  let c := 16
+  let home := offset c 5 []
+  let stop := offset c 6 []
+  let set := fun j (x : Nat) t => layout (offset c j []) ((List.range c).map x.testBit) t
+  let base := set 0 1 (put (bank c [] 6) stop (.input true))
+  let mut ticks := 0
+  let mut count := 0
+  for j in [:8] do
+    let t := set 4 j base
+    for s in List.finRange (3+0) do
+      for q in List.finRange 3 do
+        let yes := q.val == 0
+        let x := if yes then 100+12*j+4*s.val else 2
+        let high := 16384 + if yes then 96 else 0
+        let slot := set 3 (16384+x) t
+        ticks := ticks + (← runPart (LiveTarget.finish (a:=0) 0 s q yes) (set 3 high t)
+          slot [] none home stop)
+        ticks := ticks + (← runPart LiveTarget.scanner.farther slot t
+          ((List.range 14).reverse.map x.testBit) (some true) home stop)
+        count := count+1
+    ticks := ticks + (← runPart (RootLoop.next 0) t (set 4 (j+1) base) []
+      (some (j+1 == 8)) home stop)
+    IO.println s!"{count} fields, {j+1} address steps, {ticks} ticks"
+  let reset := ← runPart RootLoop.clear (set 4 8 base) base [] (some true) home stop
+  IO.println s!"clear {reset}, total {ticks+reset}"
+
+```
+
+</details>
+
+**Experimental limit.** The full-row executable compiled. The monolithic simulation was interrupted after about 37 minutes without a result for the full row. No full-row tick count, observed peak or simulation success is claimed. The first-field measurements above came from a separate run. The kernel-checked row theorem and the component checks are independent of this diagnostic.
+
+The [native check](checks/RootEmission.lean) fixes the empty input, exponent zero and coefficient 12. It includes the full row for an accepting control and all three first-field cases. It uses a host-side cache for simulation only. The transducer has no access to the cache. To run it from a checkout with the pinned toolchain on Linux, use
+
+```sh
+lake build ATL:static
+lake env lean -c /tmp/RootEmission.c checks/RootEmission.lean
+leanc -O3 -o /tmp/RootEmission /tmp/RootEmission.c .lake/build/lib/libatl__formalization_ATL.a
+/tmp/RootEmission
+```
 
 ## Index marker checkpoint
 
@@ -455,6 +610,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-On the next manual instruction, begin adding a target to the prepared marker. Handle the constant Lose index 2 first. Reuse StateCount.affine with zero copies of the clock and two increments, IndexMarker.marked_fit and PaddedIndex.from_scratch_slot. Prove exact append, clearing, restored heads and unchanged peak. Connect to the first root choice under the explicit hypothesis that control zero does not answer true. Keep accepting controls, the ordered loop, other rows and total space proof open for [MC-007](THEOREM_CATALOGUE.md#model-checking).
+Factor the two singleton self-loops out of the remaining canonical table. From marker five, emit each label, both unary one-move headers and the padded index (1 then 2). Prove the exact prefix up to the first claim, restored bank and heads, and unchanged peak. Claim and challenge rows, formula linkage and the total writer remain open.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.
