@@ -185,6 +185,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [GapSimulation](ATL/Complexity/GapSimulation.lean) hides an interval while preserving the original index algorithm. [WideCycle](ATL/Complexity/WideCycle.lean) links the uniform field machine to the counter. [WidePrefix](ATL/Complexity/WidePrefix.lean) reaches the end of row zero for unbounded signatures. [SmallPrefix](ATL/Complexity/SmallPrefix.lean) reaches the query for at most two states. See the [time bounds and hypotheses](docs/row-machine.md).
 
+[GameData](ATL/Complexity/GameData.lean) loops over all rows. [WordValidator](ATL/Complexity/WordValidator.lean) adds the pending-tree check and restores the initial tape on success. [ProgramMarks](ATL/Complexity/ProgramMarks.lean) marks the program for reverse traversal. The [machine contracts](docs/validation-machine.md) distinguish recognition of encodings from semantic evaluation.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

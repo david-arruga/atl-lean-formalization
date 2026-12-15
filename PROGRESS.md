@@ -19,7 +19,40 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,255 distinct Lean declarations, including six results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,367 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Validation checkpoint
+
+At [0826c3ff](https://github.com/david-arruga/atl-lean-formalization/commit/0826c3ff65b7906b1099a21747433fdf7cce4f9b), blocks 178–209 prove [whole-word validation and indexing](docs/validation-machine.md). One uniform machine decides the image of the encoding in polynomial time. A second prepares the instruction tape. The equivalence for MC-006 leaves a polynomial-time semantic machine on the canonical image. These are implementation results toward [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08). The independent indexed bound and the classification of the full language retain their previous status. See [design choices](docs/research-decisions.md#why-return-to-zero-before-marking-instructions).
+
+**Verification.** Lean 4.33.1 completed 348 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 346 ATL modules including the import root. Audit.lean passed 1,878 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. The per-declaration scan covered 11,737 constants across the 345 modules below the root. The direct dependency walk from the same roots visited 16,739 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. The 115 new queries and eleven new Boolean guards also ran separately. The three supplied-countdown proofs now live in [RowBank](ATL/Complexity/RowBank.lean). Both the compatibility wrapper and the validation diagnostic compiled and replayed separately. The root emission regression passed.
+
+**Finite experiments.** The validator rejected every one of the 2,047 binary words of length zero through ten. Both machines rejected twelve further fixtures, including an incomplete row, an invalid successor, reserved tags, missing children, an unused atom code and trailing data. On seven valid fixtures the interpreter and native executable agreed on the following observations. The last column comes from the reference evaluator. Both machines accepted every row of this table.
+
+| Bits | Case | Validation ticks | Preparation ticks including validation | Starts descending | Reference truth |
+|---:|---|---:|---:|---|---|
+| 15 | Atom | 1,522 | 3,023 | 11 | true |
+| 18 | Negation | 1,781 | 3,539 | 14, 11 | false |
+| 22 | Disjunction | 2,739 | 5,452 | 18, 14, 11 | true |
+| 30 | Nested G and U | 3,803 | 7,574 | 26, 23, 19, 15, 11 | false |
+| 38 | X with mask 10 | 9,343 | 18,643 | 34, 29 | true |
+| 38 | X with mask 01 | 9,343 | 18,643 | 34, 29 | false |
+| 38 | Three states and three atoms | 8,728 | 17,412 | 33 | true |
+
+**Mutation diagnostic.** For each of these seven words, take every proper prefix and separately complement each bit in place. Count trials with multiplicity. Both machines, GameScan.valid and the success flag of decodeGame agreed on all 398 trials. All 199 cuts rejected. Of 199 single-bit flips, 44 still gave canonical inputs. The largest observed preparation time in this test was 18,643 ticks. This test checks the final preparation cursor on accepted mutations. The full mark comparison uses the seven original fixtures above.
+
+After the [standard checks](ESTADO.md#handoff-procedure), reproduce the diagnostic with the following commands.
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/ValidationMachine.olean checks/ValidationMachine.lean
+lake env leanchecker -v checks.ValidationMachine
+lake env lean --run checks/ValidationMachine.lean
+lake env lean --run checks/ValidationMachine.lean --mutate
+lake env lean -o .lake/build/lib/lean/checks/RowCountdown.olean checks/RowCountdown.lean
+lake env leanchecker -v checks.RowCountdown
+lake env lean checks/KernelDependencies.lean
+```
 
 ## Complete row checkpoint
 

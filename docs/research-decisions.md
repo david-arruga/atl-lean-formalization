@@ -76,3 +76,11 @@ The targets come from [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and [LMO08,
 **Observation, block 176.** The first trials of the nested one-bit machine took an impractically long time at a control boundary. The original selector used `Fin.cases`, defined in Lean 4.33.1 via `Fin.induction`. For the nondependent answer and transition functions here, only the current numeral matters. [ControlCase.agrees](../ATL/Complexity/ControlCase.lean) proves that a direct zero/successor match gives the same function for all controls. The earlier guarded continuation and the new bit branch use that selector.
 
 **Interpretation.** This implementation change affects the host computation of a transition. It does not reduce the number of machine ticks used in the proofs. End-to-end tests exercise both branches, and earlier diagnostics check that previously observed tick counts remain reproducible. Host runtime and tick complexity should be reported separately.
+
+## Why return to zero before marking instructions
+
+Blocks 178–209 separate three obligations that initially shared one parser. Every successor needs the original state count, so the row loop copies it to the left of the word. Every query needs two other counts in different positions. A temporary unary header shifts both into the positions already supported by the field readers. The same negative region then counts pending subtrees. None of these counters has to coexist with the evaluation stack.
+
+Restoring cell zero and every tape symbol makes the [validation result](validation-machine.md) reusable by any promised evaluator. It also permits a simple second pass with a larger alphabet. This choice pays for another game traversal. It avoids requiring a partial index from a rejecting scan or assuming that a semantic evaluator can handle arbitrary garbage. Prefix instructions have variable length, so stepping back three bits from the end could land in a mask or an index. A persistent mark on each tag start makes the next navigation theorem precise. The equality with the reverse instruction list specifies what that navigation must recover.
+
+These are design choices for MC-006. The time bounds are conservative one-tape upper bounds. The indexed worklist goal in MC-005 and the quadratic example for fixed sweeps retain their separate cost models.
