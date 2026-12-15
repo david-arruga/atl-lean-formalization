@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 1,004 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 1,106 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Directory checkpoint
+
+At [883f8d48](https://github.com/david-arruga/atl-lean-formalization/commit/883f8d488c54725acc1ed6f4bfa8d1ccb199d320), blocks 114–138 advance MC-006 to the first successor table on the original input. The [directory theorem](docs/decision-prefix.md#through-the-first-menu-directory) bounds the first halt, including malformed words. The [streaming traversal](docs/decision-prefix.md#successor-tables-with-prepared-boundaries) agrees with the reference reader on every payload. Its machine version assumes two boundary cells and a field routine. The concrete instance for one or two states restores its prepared tape on success. These are local implementation results. [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) concern the full model-checking problem. No catalogue status changes.
+
+**Verification.** Lean 4.33.1 completed 278 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 276 ATL modules including the import root. Audit.lean passed 1,617 distinct axiom queries, four type checks, 332 Boolean guards and five message guards. The per-declaration scan covered 10,591 constants across the 275 modules below the root. The direct dependency walk from the same roots visited 15,506 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. The 102 new axiom queries and 12 new Boolean guards also ran separately. The independent diagnostic below was compiled, replayed and executed separately. The [decision record](docs/research-decisions.md#why-stream-a-potentially-enormous-table) explains the choice of a streaming counter.
+
+**Finite experiments.** [DirectoryMachine](checks/DirectoryMachine.lean) compares first answers against the parser for all 8,191 words of length zero through twelve. Exactly 42 passed. Another 1,302 directory fixtures used explicit field widths, payloads, truncations and zero counts. The longest successful run in that set took 1,049 ticks. Successful runs checked the head and all cells in the visited interval. The 488 prepared table runs used independently computed products and one-bit range tests, including the empty menu list for the internal base case. The largest observed time there was 335 ticks.
+
+A separate stress test used 65 menus of size two. With no payload the directory alone accepted after 22,944 ticks. On a separately prepared tape with three payload bits, the two-state table machine rejected after 50 ticks. The advertised product was $2^{65}$. These are two different starting configurations. Their times cannot be added to give an end-to-end bound.
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/DirectoryMachine.olean checks/DirectoryMachine.lean
+lake env leanchecker -v checks.DirectoryMachine
+lake env lean --run checks/DirectoryMachine.lean
+lake env lean checks/KernelDependencies.lean
+```
 
 ## Decision prefix checkpoint
 

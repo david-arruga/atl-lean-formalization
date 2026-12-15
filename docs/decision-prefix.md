@@ -65,3 +65,66 @@ The proof uses conservative bounds to cover all prefix lengths, including the em
 [RowHandoff.prefix_inP](../ATL/Complexity/RowHandoff.lean) concerns only the prefix language. To obtain MC-006, supply one continuation satisfying `RowHandoff.Solves` for every signature, start state and remaining word. It has access to the original validated prefix on the tape. It must handle invalid suffixes as well as valid games. [RowHandoff.composed](../ATL/Complexity/RowHandoff.lean) adds the two time budgets and `polynomial` proves that a polynomial continuation would suffice.
 
 The [row-cursor diagnostic](../checks/RowCursor.lean) links a concrete one-tick continuation. Its correctness theorem assumes an encoded game with start state zero and the formula consisting of atom zero. It checks the handoff against the original semantics under that promise. It cannot replace validation of a general game.
+
+## Through the first menu directory
+
+[DirectoryPrefix.machine](../ATL/Complexity/DirectoryPrefix.lean) continues the previous machine with exactly $p$ label bits and $k$ positive unary action counts. Let $D$ be the length of these $k$ counts **including** their terminating zeros. The first halt on the original input occurs within $24(N+2)^2$ ticks. On success the tape equals the initial tape at every integer position and the head is at
+
+$$
+k+p+q+3+d+p+D.
+$$
+
+[TableHandoff](../ATL/Complexity/TableHandoff.lean) identifies the suffix on a valid encoding as the transition table of state zero followed by the other rows and formula. The table fits in that suffix. [DirectoryDecision.successor](../ATL/Complexity/DirectoryDecision.lean) identifies every lookup there with the encoded transition function. This last result is an equality about lookups, with no machine cost assigned to them.
+
+For example, the directory of `10 10 10 0 1 10` is complete. Its single player has one move and the label bit is set. The machine returns the empty suffix at offset 10. A full input still needs at least a successor and the query. Replacing the final `10` by `0` rejects a zero action count. Replacing it by `1` rejects an unterminated count.
+
+### How the counted reader finds its way back
+
+[CountControl](../ATL/Complexity/CountControl.lean) uses one work symbol for a spent unit and two for a tagged bit. Each iteration tags either a label or the terminating zero of a positive menu. The return to cell −1 crosses only nonblank cells. [TapeShift](../ATL/Complexity/TapeShift.lean) justifies the use of this physical blank in the list representation without charging for an extra input cell. In mask mode the forward sweep skips the player count. In menu mode it starts counting at the first cell.
+
+The machine crosses out the rightmost live unit. The preceding delimiter or blank identifies a final unit, including a count of one. The final sweep restores the count. Every successful sweep restores the tagged bit. [CountLoop](../ATL/Complexity/CountLoop.lean) allows $3N+16$ ticks per item including the last failed attempt. Each count is bounded by $N$, giving $4(N+2)^2$ per reader. [TapeReader.chain](../ATL/Complexity/TapeReader.lean) adds these costs to the original prefix budget. Its successful read can only move the final cursor forward or leave it unchanged. The head can move both ways during the read.
+
+## Successor tables with prepared boundaries
+
+The following statements have different entry conditions.
+
+| Result | Entry condition | Guarantee |
+|---|---|---|
+| [MenuStream.agrees](../ATL/Complexity/MenuStream.lean) | Positive menus, arbitrary payload | Functional equality with the guarded reference parser, including failure |
+| [MenuCall.step](../ATL/Complexity/MenuCall.lean) | Marked menu digits between a left guard and a right stop | Increment or reset on overflow in at most $2D+2$ ticks |
+| [TableCycle.table](../ATL/Complexity/TableCycle.lean) | Prepared frame and a field machine meeting `Field` | Physical table traversal with a bound in terms of field time |
+| [GuardedTable.complete](../ATL/Complexity/GuardedTable.lean) | Prepared frame, control selected for $q=1$ or $q=2$ | Concrete traversal with cleanup on success |
+
+### The counter and its cost
+
+A menu of size $i+a+1$ stores digit $i$ as $a+1$ live ones, then $i$ spent units, then its delimiter. The left window lists cells nearest first. This reverses the order on the tape and puts the least significant digit first. [MenuLayout.layout](../ATL/Complexity/MenuLayout.lean) proves that the initial window uses the unchanged menu encoding. [MenuOrdinal.advance](../ATL/Complexity/MenuOrdinal.lean) proves that each increment advances the interpreted ordinal by one or exhausts the product. [MenuLayout.profile](../ATL/Complexity/MenuLayout.lean) matches each ready ordinal to a profile at that rank in the canonical enumeration.
+
+For menu sizes 2 and 3, the order is $(0,0),(0,1),(0,2),(1,0),(1,1),(1,2)$. Carry from the third position clears the second digit and increments the first. Carry after the sixth clears both and reaches the left guard. A unit menu propagates carry immediately. The Boolean returned by the carry means “another field is required”. False there means success for the table. False from the field checker means rejection.
+
+Let $W$ include **all** remaining bits, even later rows and the query. A successful field consumes exactly $d$ bits. There can be at most $⌊W/d⌋+1$ attempts. The extra attempt covers a shortage. With a uniform bound $B$ per field, including return to the last menu delimiter, [DecisionCycle](../ATL/Complexity/DecisionCycle.lean) and the carry bound give
+
+$$
+(⌊W/d⌋+1)(B+2D+4).
+$$
+
+The two extra ticks cover transfers between controls. There is no charge proportional to the advertised product on short words. The functional reader uses a conservative fuel of $W+1$. The physical loop has no fuel register.
+
+### Which cells are assumed?
+
+In increasing address order the tape contains the reverse of a supplied left window, a guard, the menu directory, a stop, then the payload and a blank. The guard and stop occupy separate cells. The field machine starts on the stop. After a successful field it returns to the preceding cell for the carry. The carry returns to the stop. The right window records the cursor, so a return to the stop does not lose progress.
+
+With one state the only legal bit is zero. With two states both bits are legal. [BitSlot](../ATL/Complexity/BitSlot.lean) marks consumed bits reversibly. After exhaustion [BitRestore](../ATL/Complexity/BitRestore.lean) removes those marks and leaves the head at the first unread cell. The entire framed tape is restored. The bound including cleanup is $4(W+D+2)^2$. Rejection has no cleanup guarantee.
+
+The first directory on the original word has no spare guard or stop. To connect these results, implement boundary preparation and removal, a uniform reader of arbitrary-width indices and its access to the state count. The remaining rows, formula and evaluation must still be handled on every word. [DirectoryDecision.polynomial](../ATL/Complexity/DirectoryDecision.lean) states exactly the implication available today.
+
+### A check against game semantics
+
+The [38-bit example](binary-games.md#a-38-bit-example) has two states and first-row menu sizes 2 and 3. [DirectoryMachine](../checks/DirectoryMachine.lean) checks three variants. Each directory run took 160 ticks and stopped at offset 17. On a separately prepared frame, each table call took 125 ticks and consumed six bits, leaving the second row and query unread.
+
+| Start state | Player required to force p next | Reference answer |
+|---|---|---|
+| 0 | 0 | True |
+| 0 | 1 | False |
+| 1 | 1 | True |
+
+Changing the start state does not reorder the stored rows. Changing the coalition can reverse the semantic answer while leaving every row bit fixed. These finite observations illustrate why even a successful table scan cannot serve as the model-checking decision.

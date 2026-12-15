@@ -2,14 +2,14 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-006 partially proved through block 113.** Scope unchanged from [block 89](https://github.com/david-arruga/atl-lean-formalization/commit/9bf77651fcaaf4c3bbf993d75481176f6e12fce4). The [one-tape machine](docs/decision-prefix.md) checks the prefix through the start index within 16(N+2)² ticks on every word. Successful runs restore the tape and stop at the row cursor. The continuation is open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 138.** Scope unchanged from [block 113](https://github.com/david-arruga/atl-lean-formalization/commit/d34746bb8616638efdba0b7af1d4f09e74c12065). On every word the [directory machine](docs/decision-prefix.md#through-the-first-menu-directory) rejects or reaches the first successor table within 24(N+2)² ticks. The [table loop](docs/decision-prefix.md#successor-tables-with-prepared-boundaries) needs a prepared tape and a field reader. A concrete instance covers one-bit indices. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [7d1f32cf](https://github.com/david-arruga/atl-lean-formalization/tree/7d1f32cfc6c63ad2a264cae982781f60488057c8) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/7d1f32cfc6c63ad2a264cae982781f60488057c8/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/7d1f32cfc6c63ad2a264cae982781f60488057c8/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [883f8d48](https://github.com/david-arruga/atl-lean-formalization/tree/883f8d488c54725acc1ed6f4bfa8d1ccb199d320) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/883f8d488c54725acc1ed6f4bfa8d1ccb199d320/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/883f8d488c54725acc1ed6f4bfa8d1ccb199d320/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Prefix contract](docs/decision-prefix.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#decision-prefix-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#directory-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -144,13 +144,41 @@ Blocks 67–89 · [a8492b92](https://github.com/david-arruga/atl-lean-formalizat
 
 Blocks 90–113 · [7d1f32cf](https://github.com/david-arruga/atl-lean-formalization/commit/7d1f32cfc6c63ad2a264cae982781f60488057c8). [RowHandoff.complete](ATL/Complexity/RowHandoff.lean) proves a first-halt time for a necessary prefix condition. A positive result leaves an arbitrary suffix, which may be empty or malformed. [The next implication](docs/decision-prefix.md#tick-accounting-and-remaining-work) requires a single continuation over all signatures and suffixes. The [row-cursor check](checks/RowCursor.lean) verifies one extra tick only under an explicit promise about the input.
 
-Lean 4.33.1 completed 253 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 251 ATL modules including the import root. Audit.lean passed 1,515 distinct axiom queries, four type checks and 320 guards. The per-declaration scan covered 10,212 constants across the 250 modules below the root. The direct dependency walk from the same roots visited 15,117 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#decision-prefix-checkpoint).
+114. Prove translation invariance of live paths. A leading blank now represents cell -1 without adding an input symbol.
+115. Define the fixed controls and tape layout for consuming bits or positive menus using the original unary counts.
+116. Recover either unary header by a measured sweep over arbitrary data and crossed-out units. The guard is the real left blank.
+117. Cross out exactly one active unit. Distinguish the last by the preceding delimiter or blank, including singleton counts.
+118. A full return removes the sole payload tag. On the final iteration it also restores the entire original count.
+119. Validate a single bit or positive menu. Empty input, zero menus and unterminated menus halt in rejection.
+120. Both outcomes take at most d times (3N+16) ticks from a d-unit positive count, preserving the original length budget across iterations.
+121. Package a reader contract with an exact suffix, nondecreasing final cursor, restored tape on success and additive composition on the same input.
+122. The counted reader costs at most 4(N+2)^2 ticks. It works after any intervening binary data and restores the exact original input on success.
+123. Compose the mask and menu directory over arbitrary preceding row data. The reader restores all cells and costs at most 8(N+2)^2 ticks.
+124. Through the first menu directory, the original one-tape machine model needs at most 24(N+2)^2 ticks. Success exposes the exact suffix.
+125. The directory machine locates the first table on encoded inputs, rejects soundly and decides its prefix language within 24(N+2)² ticks.
+126. A finite control increments a unary digit or clears it and carries, with exact paths including a radix of one.
+127. The guarded sweep returns to its stop in at most twice the directory length plus two ticks, including full carry.
+128. The counter advances by one below the product and carries out at the final position, preserving the unmarked directory.
+129. The initial counter is the literal reversed menu window, and each ready value identifies a canonical profile of the same rank.
+130. A streaming traversal with fuel bounded by payload length plus one agrees with RowScan.successors even on malformed suffixes.
+131. A finite loop combines a checker and a carry machine with explicit stationary ticks on every continuing branch.
+132. The carry is a bounded Call between absolute tape positions with arbitrary exterior cells and explicit guards.
+133. Given a physical field reader, the guarded table loop realizes RowScan.successors within (floor(payload length / width)+1)(B+2D+4) ticks.
+134. A five-state field control checks a single-bit index and preserves previously visited bits on the guarded tape.
+135. For q equal to one or two the guarded table reader is concrete, including invalid codes, truncation and the full mixed-radix iteration.
+136. A cleanup sweep restores every visited bit and reaches the suffix in the consumed length plus two ticks.
+137. Guarded one-bit table calls take at most 4(W+D+2)² ticks and restore the whole framed tape on success.
+138. All canonical profile lookups agree with the first row at the returned suffix. A polynomial continuation for every accepted prefix suffices for MC-006.
+
+Blocks 114–138 · [883f8d48](https://github.com/david-arruga/atl-lean-formalization/commit/883f8d488c54725acc1ed6f4bfa8d1ccb199d320). [TableHandoff.complete](ATL/Complexity/TableHandoff.lean) runs directly on the original input. [MenuStream.agrees](ATL/Complexity/MenuStream.lean) proves exact functional agreement for arbitrary widths. [GuardedTable.complete](ATL/Complexity/GuardedTable.lean) has a physical time bound for a different entry layout and a preselected one-state or two-state control. [DirectoryDecision.polynomial](ATL/Complexity/DirectoryDecision.lean) still requires uniform evaluation on every suffix.
+
+Lean 4.33.1 completed 278 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 276 ATL modules including the import root. Audit.lean passed 1,617 distinct axiom queries, four type checks, 332 Boolean guards and five message guards. The per-declaration scan covered 10,591 constants across the 275 modules below the root. The direct dependency walk from the same roots visited 15,506 declarations. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#directory-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 114. Implement the first valuation mask at the [row cursor](ATL/Complexity/RowHandoff.lean) for arbitrary positive k, p and q. Start with a reversible mark on the first row bit and a return to the unary atom count. Do not locate the previous delimiter by searching backwards for a zero in a binary index. Prove a one-tape run that consumes exactly p bits, restores the tape and reaches the first menu. Reject any shorter suffix, including empty input at the row cursor. Relate the result to `RowScan.mask` and give a uniform polynomial bound before composing with the prefix. Keep the distinction between syntactic validation and evaluation.
+Block 139. Prove a one-tape insertion and inverse at a known cursor. Shift the suffix by one using a carried bit, including an empty suffix at the blank. Prove exact tape contents, head position and linear tick bounds. Use it at the menu boundaries without losing the last valuation bit or the first successor. Account for locating both boundaries and adapting the counted reader to the inserted symbols. Then implement the general-width field contract using the original state count. Retain the three work symbols or prove a costed alphabet extension. Check malformed suffixes and restore the original tape before chaining to later rows. No free preprocessing or external choice of state count is allowed in the final decider.
 
 ### What remains after encoding
 

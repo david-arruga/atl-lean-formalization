@@ -40,3 +40,17 @@ The targets come from [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and [LMO08,
 **Why mark and restore?** A one-way skip would lose the boundary between the binary field and the label bits. Temporary work symbols retain the bit values while making that boundary visible. Repeating the width pass after comparison trades additional sweeps for a simple continuation contract. The quadratic prefix bound permits that trade for MC-006. It is not a proposed implementation of MC-005.
 
 **When to reconsider.** The present continuation uses three work symbols. If the row implementation needs more, prove a time-preserving alphabet extension or encode the extra symbols on tape with an explicit cost. A new interface should retain the successful cursor position and account for rejection on arbitrary words.
+
+### Why count with the input itself?
+
+**Decision, blocks 114–125.** Use the unary atom and player counts as temporary counters. A zero found by moving left from a row could belong to the binary start index or any previous table. Instead, [the counted reader](../ATL/Complexity/CountReader.lean) tags the most recently read cell reversibly, finds the real blank before the word, and approaches the relevant count from the left. Each pass spends one unit. The last pass restores them all. The cost of returning across an arbitrary intervening word is included.
+
+**Reuse.** [RowFields.reads](../ATL/Complexity/RowFields.lean) can start after any such intervening word, so the same control can read later rows once their boundaries are established. On success the next reader sees the original tape. On rejection it need not clean up because the decision has already been made. [TableHandoff.reject](../ATL/Complexity/TableHandoff.lean) justifies that decision for the first directory.
+
+### Why stream a potentially enormous table?
+
+**Risk.** A sequence of 65 binary menus fits in 195 bits and advertises $2^{65}$ successors. The input can end immediately after the menus. Allocating a table or scheduling an unconditional loop of that length would invalidate the intended polynomial bound on malformed inputs.
+
+**Decision, blocks 126–138.** Keep one unary digit per menu, with the last player changing fastest. Increment only after a successful field read. Even a failed attempt is charged. The control never has to store the product. [The equivalence proof](../ATL/Complexity/MenuStream.lean) uses that product to relate this strategy to the existing capacity test. The two readers can reject at different times and still agree on the exact optional suffix. This is safe because no externally visible result depends on the state of a failed read.
+
+**Evidence and limits.** [The loop](../ATL/Complexity/TableCycle.lean) reduces the general task to one field at a time. [The concrete one-bit machine](../ATL/Complexity/GuardedTable.lean) checks that the interface admits an implementation with real head motion, full carry and cleanup. It needs two flanking cells and a choice of one or two states in its control. The original word supplies neither a prepared frame nor a free test of the state count. The [directory theorem](../ATL/Complexity/DirectoryDecision.lean) therefore leaves a genuine continuation obligation. If an arbitrary-width reader requires additional tracks, charge their initialization and removal and preserve the original input contract. None of these tape bounds counts the indexed operations of MC-005.
