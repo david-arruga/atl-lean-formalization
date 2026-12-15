@@ -1,3 +1,4 @@
+import ATL.Complexity.ControlCase
 import ATL.Complexity.DecisionLink
 
 /-! Reject immediately on a failed check. Successful checks transfer
@@ -17,8 +18,8 @@ theorem stopped (i : Int) (s : Tape a) (b : Bool) : Call (stop a b) i s 0 b i s 
 
 def guarded (N : Machine m a) : Machine (m+1) a where
   start := N.start.succ
-  answer := Fin.cases (some false) N.answer
-  transition := Fin.cases (fun y => ⟨0,y,.stay⟩)
+  answer := ControlCase.pick (some false) N.answer
+  transition := ControlCase.pick (fun y => ⟨0,y,.stay⟩)
     (fun q y => retarget Fin.succ (N.transition q y))
 
 theorem embed (N : Machine m a) : Embeds N (guarded N) Fin.succ := by

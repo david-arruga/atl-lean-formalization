@@ -3747,3 +3747,164 @@ end PrefixRegression
 #guard ATL.Complexity.MenuStream.scan 3 3 [(0,1)] [true,false,true,true] == none
 #guard ATL.Complexity.MenuStream.scan 1 2 [(0,0)] [true] == none
 #guard ATL.Complexity.MenuStream.scan 2 2 [(0,0)] [true] == some []
+
+-- MC-006. Frame preparation, arbitrary-width field and complete row.
+#print axioms ATL.Complexity.TapeInsert.shift
+#print axioms ATL.Complexity.TapeInsert.path
+#print axioms ATL.Complexity.TapeDelete.pull
+#print axioms ATL.Complexity.TapeDelete.path
+#print axioms ATL.Complexity.TapeSplice.pad
+#print axioms ATL.Complexity.TapeSplice.insert
+#print axioms ATL.Complexity.TapeSplice.delete
+#print axioms ATL.Complexity.TapeSplice.original
+#print axioms ATL.Complexity.TapeSplice.roundtrip
+#print axioms ATL.Complexity.MenuPadding.single
+#print axioms ATL.Complexity.MenuPadding.pair
+#print axioms ATL.Complexity.MenuPadding.padded
+#print axioms ATL.Complexity.MenuSearch.ones
+#print axioms ATL.Complexity.MenuSearch.menu
+#print axioms ATL.Complexity.MenuSearch.directory
+#print axioms ATL.Complexity.MenuSearch.turn
+#print axioms ATL.Complexity.MenuSearch.path
+#print axioms ATL.Complexity.FrameEntry.left
+#print axioms ATL.Complexity.FrameEntry.layout
+#print axioms ATL.Complexity.FrameEntry.lengths
+#print axioms ATL.Complexity.FrameEntry.enter
+#print axioms ATL.Complexity.MenuFrame.quadratic
+#print axioms ATL.Complexity.MenuFrame.reader
+#print axioms ATL.Complexity.MenuFrame.reject
+#print axioms ATL.Complexity.MenuFrame.accept
+#print axioms ATL.Complexity.VisitErase.data
+#print axioms ATL.Complexity.VisitErase.recover
+#print axioms ATL.Complexity.VisitErase.live
+#print axioms ATL.Complexity.VisitErase.cmd
+#print axioms ATL.Complexity.VisitErase.forward
+#print axioms ATL.Complexity.VisitErase.pull
+#print axioms ATL.Complexity.VisitErase.path
+#print axioms ATL.Complexity.VisitErase.call
+#print axioms ATL.Complexity.GuardRemoval.backOne
+#print axioms ATL.Complexity.GuardRemoval.guard
+#print axioms ATL.Complexity.GuardRemoval.spare
+#print axioms ATL.Complexity.GuardRemoval.triple
+#print axioms ATL.Complexity.VisitRestore.visited
+#print axioms ATL.Complexity.VisitRestore.path
+#print axioms ATL.Complexity.VisitRestore.restore
+#print axioms ATL.Complexity.FrameExit.bound
+#print axioms ATL.Complexity.FrameExit.layout
+#print axioms ATL.Complexity.FrameExit.exit
+#print axioms ATL.Complexity.FrameExit.nonempty
+#print axioms ATL.Complexity.TableRead.reject
+#print axioms ATL.Complexity.TableRead.bounded
+#print axioms ATL.Complexity.TableRead.read
+#print axioms ATL.Complexity.RowReader.agrees
+#print axioms ATL.Complexity.RowReader.menu
+#print axioms ATL.Complexity.RowReader.reads
+#print axioms ATL.Complexity.BitRows.fields
+#print axioms ATL.Complexity.BitRows.quadratic
+#print axioms ATL.Complexity.BitRows.reads
+#print axioms ATL.Complexity.BitDispatch.first
+#print axioms ATL.Complexity.BitDispatch.second
+#print axioms ATL.Complexity.BitDispatch.zero
+#print axioms ATL.Complexity.BitDispatch.one
+#print axioms ATL.Complexity.BitDispatch.blank
+#print axioms ATL.Complexity.HeaderBranch.reject
+#print axioms ATL.Complexity.HeaderBranch.lift
+#print axioms ATL.Complexity.HeaderBranch.choice
+#print axioms ATL.Complexity.SmallRows.rowSpec
+#print axioms ATL.Complexity.SmallRows.spec
+#print axioms ATL.Complexity.SmallRows.patterns
+#print axioms ATL.Complexity.SmallPrefix.on_headers
+#print axioms ATL.Complexity.SmallPrefix.bad
+#print axioms ATL.Complexity.SmallPrefix.reads
+#print axioms ATL.Complexity.SmallPrefix.complete
+#print axioms ATL.Complexity.SmallExact.exact_body
+#print axioms ATL.Complexity.SmallExact.exact_parse
+#print axioms ATL.Complexity.SmallExact.encoded
+#print axioms ATL.Complexity.SmallExact.prefix_inP
+#print axioms ATL.Complexity.GapTape.decode_visible
+#print axioms ATL.Complexity.GapTape.decode_hidden
+#print axioms ATL.Complexity.GapTape.at_addr
+#print axioms ATL.Complexity.GapTape.inside
+#print axioms ATL.Complexity.GapTape.outside
+#print axioms ATL.Complexity.GapTape.update
+#print axioms ATL.Complexity.GapControl.answer
+#print axioms ATL.Complexity.GapControl.live
+#print axioms ATL.Complexity.GapControl.transition
+#print axioms ATL.Complexity.GapControl.arrive
+#print axioms ATL.Complexity.GapControl.travel
+#print axioms ATL.Complexity.GapMotion.forward
+#print axioms ATL.Complexity.GapMotion.backward
+#print axioms ATL.Complexity.GapMotion.move
+#print axioms ATL.Complexity.GapSimulation.tick
+#print axioms ATL.Complexity.GapSimulation.path
+#print axioms ATL.Complexity.GapSimulation.call
+#print axioms ATL.Complexity.GapIndex.cubic
+#print axioms ATL.Complexity.GapIndex.valid
+#print axioms ATL.Complexity.GapIndex.invalid
+#print axioms ATL.Complexity.FieldGap.expanded
+#print axioms ATL.Complexity.FieldGap.split
+#print axioms ATL.Complexity.FieldGap.size
+#print axioms ATL.Complexity.FieldPrep.rewind
+#print axioms ATL.Complexity.FieldPrep.unary
+#print axioms ATL.Complexity.FieldPrep.skip
+#print axioms ATL.Complexity.FieldPrep.cover
+#print axioms ATL.Complexity.FieldPrep.visits
+#print axioms ATL.Complexity.FieldEntry.pad
+#print axioms ATL.Complexity.FieldEntry.shift
+#print axioms ATL.Complexity.FieldEntry.unpad
+#print axioms ATL.Complexity.FieldEntry.path
+#print axioms ATL.Complexity.FieldEntry.enter
+#print axioms ATL.Complexity.FieldReturn.five
+#print axioms ATL.Complexity.FieldReturn.recover
+#print axioms ATL.Complexity.FieldReturn.cross
+#print axioms ATL.Complexity.FieldReturn.mark
+#print axioms ATL.Complexity.FieldExit.switch
+#print axioms ATL.Complexity.FieldExit.path
+#print axioms ATL.Complexity.FieldExit.last
+#print axioms ATL.Complexity.FieldExit.prev_eq
+#print axioms ATL.Complexity.FieldExit.exit
+#print axioms ATL.Complexity.WideField.allowance
+#print axioms ATL.Complexity.WideField.scan_bound
+#print axioms ATL.Complexity.WideField.valid
+#print axioms ATL.Complexity.WideField.invalid
+#print axioms ATL.Complexity.AlphabetLift.tick
+#print axioms ATL.Complexity.AlphabetLift.path
+#print axioms ATL.Complexity.AlphabetLift.call
+#print axioms ATL.Complexity.AlphabetLift.initial
+#print axioms ATL.Complexity.AlphabetLift.window
+#print axioms ATL.Complexity.WideLayout.safe
+#print axioms ATL.Complexity.WideLayout.marksSafe
+#print axioms ATL.Complexity.WideLayout.unpack
+#print axioms ATL.Complexity.WideLayout.window
+#print axioms ATL.Complexity.WideLayout.addresses
+#print axioms ATL.Complexity.WideLayout.length
+#print axioms ATL.Complexity.WideCycle.run
+#print axioms ATL.Complexity.WideTable.lead
+#print axioms ATL.Complexity.WideTable.read
+#print axioms ATL.Complexity.WideTable.menu
+#print axioms ATL.Complexity.WideRow.lift
+#print axioms ATL.Complexity.WideRow.quartic
+#print axioms ATL.Complexity.WideRow.reads
+#print axioms ATL.Complexity.WidePrefix.bad
+#print axioms ATL.Complexity.WidePrefix.on_prefix
+#print axioms ATL.Complexity.WidePrefix.reads
+#print axioms ATL.Complexity.WidePrefix.complete
+#print axioms ATL.Complexity.WideHandoff.exact_parse
+#print axioms ATL.Complexity.WideHandoff.encoded
+#print axioms ATL.Complexity.WideHandoff.reject
+
+-- One player, one atom, one state. Empty suffix, invalid successor and shortage.
+#guard ATL.Complexity.WidePrefix.parse [true,false,true,false,true,false,false,true,true,false,false] == some []
+#guard ATL.Complexity.WidePrefix.parse [true,false,true,false,true,false,false,true,true,false,true] == none
+#guard ATL.Complexity.WidePrefix.parse [true,false,true,false,true,false,false,true,true,false] == none
+-- Three states, start 2. Compare final codes 10 and 11.
+#guard ATL.Complexity.WidePrefix.parse [true,false,true,false,true,true,true,false,true,false,true,true,false,true,false,true] == some [true]
+#guard ATL.Complexity.WidePrefix.parse [true,false,true,false,true,true,true,false,true,false,true,true,false,true,true] == none
+#guard ATL.Complexity.SmallPrefix.parse [true,false,true,false,true,true,true,false,true,false,true,true,false,true,false,true] == none
+#guard ATL.Complexity.SmallPrefix.parse [true,false,true,false,true,false,false,true,true,false,false,true] == some [true]
+#guard ATL.Complexity.SmallPrefix.parse [true,false,true,false,true,true,false,true,true,true,false,false] == none
+
+-- Nondependent finite control selection agrees with Fin.cases.
+#print axioms ATL.Complexity.ControlCase.zero
+#print axioms ATL.Complexity.ControlCase.succ
+#print axioms ATL.Complexity.ControlCase.agrees
