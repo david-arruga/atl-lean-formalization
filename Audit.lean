@@ -4312,3 +4312,152 @@ end PrefixRegression
 #print axioms ATL.Complexity.AtomCriterion.polynomial
 
 #print axioms ATL.Complexity.NavigationCriterion.sufficient
+
+#print axioms ATL.Complexity.RowTrack.unpack
+#print axioms ATL.Complexity.RowTrack.tick
+#print axioms ATL.Complexity.RowTrack.path
+#print axioms ATL.Complexity.RowTrack.call
+#print axioms ATL.Complexity.RowTrack.write
+#print axioms ATL.Complexity.RowTrack.initial
+
+#print axioms ATL.Complexity.RowOffsets.mem
+#print axioms ATL.Complexity.RowOffsets.data_eq
+#print axioms ATL.Complexity.RowOffsets.earlier_eq
+#print axioms ATL.Complexity.RowOffsets.location
+#print axioms ATL.Complexity.RowOffsets.marked
+
+#print axioms ATL.Complexity.RowOrder.mono
+#print axioms ATL.Complexity.RowOrder.atRow
+#print axioms ATL.Complexity.RowOrder.endRows
+#print axioms ATL.Complexity.RowOrder.step
+#print axioms ATL.Complexity.RowOrder.inside
+#print axioms ATL.Complexity.RowOrder.strict
+#print axioms ATL.Complexity.RowOrder.between
+#print axioms ATL.Complexity.RowOrder.upper
+
+#print axioms ATL.Complexity.StampRow.call
+#print axioms ATL.Complexity.StampRow.one
+
+#print axioms ATL.Complexity.StampLoop.run
+
+#print axioms ATL.Complexity.StampedData.split
+#print axioms ATL.Complexity.StampedData.lead
+#print axioms ATL.Complexity.StampedData.prefixCall
+#print axioms ATL.Complexity.StampedData.body
+
+#print axioms ATL.Complexity.DualIndex.bound
+#print axioms ATL.Complexity.DualIndex.call
+#print axioms ATL.Complexity.DualIndex.rows
+#print axioms ATL.Complexity.DualIndex.program
+#print axioms ATL.Complexity.DualIndex.root
+
+#print axioms ATL.Complexity.RowMotion.left
+#print axioms ATL.Complexity.RowMotion.right
+#print axioms ATL.Complexity.RowMotion.step
+#print axioms ATL.Complexity.RowMotion.flip
+
+#print axioms ATL.Complexity.RowSeek.dataCell
+#print axioms ATL.Complexity.RowSeek.sweep
+#print axioms ATL.Complexity.RowSeek.hit
+
+#print axioms ATL.Complexity.RowEnds.miss
+#print axioms ATL.Complexity.RowEnds.scan
+#print axioms ATL.Complexity.RowEnds.reach
+
+#print axioms ATL.Complexity.RowPrevious.locate
+#print axioms ATL.Complexity.RowPrevious.prev
+#print axioms ATL.Complexity.RowPrevious.done
+
+#print axioms ATL.Complexity.RowLinks.original
+#print axioms ATL.Complexity.RowLinks.good
+#print axioms ATL.Complexity.RowLinks.bound
+#print axioms ATL.Complexity.RowLinks.indexed
+
+#print axioms ATL.Complexity.IndexedRows.rows
+#print axioms ATL.Complexity.IndexedRows.allRows
+
+#print axioms ATL.Complexity.IndexedAtom.lift
+#print axioms ATL.Complexity.IndexedAtom.atom
+#print axioms ATL.Complexity.IndexedAtom.mono
+#print axioms ATL.Complexity.IndexedAtom.cubic
+
+#print axioms ATL.Complexity.IndexedBit.leftEmbed
+#print axioms ATL.Complexity.IndexedBit.rightEmbed
+#print axioms ATL.Complexity.IndexedBit.zero
+#print axioms ATL.Complexity.IndexedBit.one
+#print axioms ATL.Complexity.IndexedBit.back
+
+#print axioms ATL.Complexity.IndexedSwitch.dispatch
+#print axioms ATL.Complexity.IndexedSwitch.handler
+
+#print axioms ATL.Complexity.IndexedLoop.iterate
+#print axioms ATL.Complexity.IndexedLoop.compiled
+
+#print axioms ATL.Complexity.IndexedDecision.semantic
+#print axioms ATL.Complexity.IndexedDecision.canonical
+#print axioms ATL.Complexity.IndexedDecision.total
+
+#print axioms ATL.Complexity.IndexedBudget.bound
+#print axioms ATL.Complexity.IndexedBudget.time
+#print axioms ATL.Complexity.IndexedBudget.membership
+
+#print axioms ATL.Complexity.StrategicCases.limit
+#print axioms ATL.Complexity.StrategicCases.steps
+#print axioms ATL.Complexity.StrategicCases.unrestricted
+#print axioms ATL.Complexity.StrategicCases.sufficient
+
+#print axioms ATL.Complexity.BooleanDecision.syntax_iff
+#print axioms ATL.Complexity.BooleanDecision.correct
+#print axioms ATL.Complexity.BooleanDecision.cases_ok
+#print axioms ATL.Complexity.BooleanDecision.steps_ok
+#print axioms ATL.Complexity.BooleanDecision.decides
+#print axioms ATL.Complexity.BooleanDecision.sextic
+#print axioms ATL.Complexity.BooleanDecision.bounded
+#print axioms ATL.Complexity.BooleanDecision.membership
+
+#print axioms ATL.Complexity.RankAgreement.onto
+#print axioms ATL.Complexity.RankAgreement.size
+#print axioms ATL.Complexity.RankAgreement.bounded
+#print axioms ATL.Complexity.RankAgreement.digit
+#print axioms ATL.Complexity.RankAgreement.peel
+#print axioms ATL.Complexity.RankAgreement.correct
+
+#print axioms ATL.Complexity.RankPredecessor.wins_iff
+#print axioms ATL.Complexity.RankPredecessor.search_iff
+#print axioms ATL.Complexity.RankPredecessor.hit_eq
+#print axioms ATL.Complexity.RankPredecessor.predecessor
+#print axioms ATL.Complexity.RankPredecessor.bit
+
+#print axioms ATL.Complexity.DigitAgreement.shape
+#print axioms ATL.Complexity.DigitAgreement.fold
+#print axioms ATL.Complexity.DigitAgreement.correct
+
+#print axioms ATL.Complexity.CounterFold.exactRange
+#print axioms ATL.Complexity.CounterFold.complete
+#print axioms ATL.Complexity.CounterFold.any
+#print axioms ATL.Complexity.CounterFold.all
+
+#print axioms ATL.Complexity.CounterSearch.inner
+#print axioms ATL.Complexity.CounterSearch.outer
+#print axioms ATL.Complexity.CounterSearch.correct
+
+#print axioms ATL.Complexity.CounterRegions.exactPass
+#print axioms ATL.Complexity.CounterRegions.exactNext
+#print axioms ATL.Complexity.CounterRegions.exactSafe
+#print axioms ATL.Complexity.CounterRegions.exactUntil
+#print axioms ATL.Complexity.CounterRegions.stack
+
+#print axioms ATL.Complexity.CounterVisits.ranks
+#print axioms ATL.Complexity.CounterVisits.trace
+#print axioms ATL.Complexity.CounterVisits.exact
+#print axioms ATL.Complexity.CounterVisits.physical
+
+#print axioms ATL.Complexity.CounterPairs.count
+#print axioms ATL.Complexity.CounterPairs.ordered
+#print axioms ATL.Complexity.CounterPairs.schedule
+#print axioms ATL.Complexity.CounterPairs.sweep
+
+#print axioms ATL.Complexity.CounterCriterion.next
+#print axioms ATL.Complexity.CounterCriterion.always
+#print axioms ATL.Complexity.CounterCriterion.reach
+#print axioms ATL.Complexity.CounterCriterion.sufficient
