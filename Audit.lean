@@ -3288,3 +3288,176 @@ private def sample (s : Fin 2) : Machine 2 0 where
 #guard PairRotate.pair (0 : Fin 1) (Circular.left 0) == 7
 #guard PairRotate.pair (0 : Fin 1) (Circular.right 7) == 0
 end WriterRegression
+
+-- MC-006. Word validation, stored truth vectors and indexed successor reads.
+#print axioms ATL.Encoding.GameBounds.sum_mono
+#print axioms ATL.Encoding.GameBounds.one_le_sum
+#print axioms ATL.Encoding.GameBounds.product_eq
+#print axioms ATL.Encoding.GameBounds.count_eq
+#print axioms ATL.Encoding.GameBounds.row_le
+#print axioms ATL.Encoding.GameBounds.state_le
+#print axioms ATL.Encoding.GameBounds.joint
+#print axioms ATL.Encoding.GameBounds.decoded
+#print axioms ATL.Encoding.GameBounds.local_entries
+#print axioms ATL.Encoding.Skip.drop_exact
+#print axioms ATL.Encoding.Skip.many_add
+#print axioms ATL.Encoding.Skip.many_mul
+#print axioms ATL.Encoding.Skip.transport
+#print axioms ATL.Encoding.Skip.seq
+#print axioms ATL.Encoding.Skip.table
+#print axioms ATL.Encoding.MenuScan.sound
+#print axioms ATL.Encoding.MenuScan.complete
+#print axioms ATL.Encoding.MenuScan.bound
+#print axioms ATL.Encoding.MenuScan.multiply_le
+#print axioms ATL.Encoding.RowScan.mask_iff
+#print axioms ATL.Encoding.RowScan.successors_iff
+#print axioms ATL.Encoding.RowScan.exact_row
+#print axioms ATL.Encoding.RowScan.rows
+#print axioms ATL.Encoding.TreeScan.fields
+#print axioms ATL.Encoding.TreeScan.progress
+#print axioms ATL.Encoding.TreeScan.prepend
+#print axioms ATL.Encoding.TreeScan.peel
+#print axioms ATL.Encoding.TreeScan.decreases
+#print axioms ATL.Encoding.TreeScan.correct
+#print axioms ATL.Encoding.TreeScan.valid_iff
+#print axioms ATL.Encoding.GameScan.valid_iff
+#print axioms ATL.Encoding.GameScan.agrees
+#print axioms ATL.Encoding.GameScan.bounded
+#print axioms ATL.Encoding.GameScan.guarded_eq
+#print axioms ATL.Encoding.ScanCost.total
+#print axioms ATL.Encoding.ScanCost.compose
+#print axioms ATL.Encoding.ScanCost.erase
+#print axioms ATL.Encoding.ScanCost.success_bound
+#print axioms ATL.Encoding.ScanCost.reject_bound
+#print axioms ATL.Encoding.ScanCost.charge
+#print axioms ATL.Encoding.ScanCost.header_bound
+#print axioms ATL.Encoding.ScanCost.dest_bound
+#print axioms ATL.Encoding.ScanCost.indices_bound
+#print axioms ATL.Encoding.ScanCost.indices_eq
+#print axioms ATL.Encoding.RowCost.menus_bound
+#print axioms ATL.Encoding.RowCost.menus_eq
+#print axioms ATL.Encoding.RowCost.successors_eq
+#print axioms ATL.Encoding.RowCost.row_bound
+#print axioms ATL.Encoding.RowCost.row_eq
+#print axioms ATL.Encoding.RowCost.rows_bound
+#print axioms ATL.Encoding.RowCost.rows_eq
+#print axioms ATL.Encoding.GameCost.syntax_bound
+#print axioms ATL.Encoding.GameCost.syntax_eq
+#print axioms ATL.Encoding.GameCost.bounded
+#print axioms ATL.Encoding.GameCost.answer_step
+#print axioms ATL.Encoding.GameCost.agrees
+#print axioms ATL.Encoding.GameCost.validation
+#print axioms ATL.Encoding.GameCost.valid_bound
+#print axioms ATL.Encoding.RegionPass.sweep_bound
+#print axioms ATL.Encoding.RegionPass.look
+#print axioms ATL.Encoding.RegionPass.next_correct
+#print axioms ATL.Encoding.RegionPass.safety_correct
+#print axioms ATL.Encoding.RegionPass.reach_correct
+#print axioms ATL.Encoding.RegionPass.safety_cost
+#print axioms ATL.Encoding.RegionPass.reach_cost
+#print axioms ATL.Encoding.RegionEval.correct
+#print axioms ATL.Encoding.RegionEval.semantic
+#print axioms ATL.Encoding.RegionEval.same
+#print axioms ATL.Encoding.RegionEval.accounting
+#print axioms ATL.Encoding.RegionEval.rounds_le
+#print axioms ATL.Encoding.RegionEval.probes_le
+#print axioms ATL.Encoding.Instructions.read_put
+#print axioms ATL.Encoding.Instructions.code_length
+#print axioms ATL.Encoding.Instructions.same_bits
+#print axioms ATL.Encoding.Instructions.collect_step
+#print axioms ATL.Encoding.Instructions.collect_code
+#print axioms ATL.Encoding.Instructions.load_tree
+#print axioms ATL.Encoding.RegionStack.run_append
+#print axioms ATL.Encoding.RegionStack.compiled
+#print axioms ATL.Encoding.RegionStack.execute_tree
+#print axioms ATL.Encoding.RegionStack.growth
+#print axioms ATL.Encoding.RegionStack.size
+#print axioms ATL.Encoding.RegionStack.prefix_safe
+#print axioms ATL.Encoding.StackBounds.safety_mono
+#print axioms ATL.Encoding.StackBounds.reach_mono
+#print axioms ATL.Encoding.StackBounds.step_mono
+#print axioms ATL.Encoding.StackBounds.run_mono
+#print axioms ATL.Encoding.StackBounds.limits
+#print axioms ATL.Encoding.WordEval.frame_encode
+#print axioms ATL.Encoding.WordEval.same_safety
+#print axioms ATL.Encoding.WordEval.same_reach
+#print axioms ATL.Encoding.WordEval.same_step
+#print axioms ATL.Encoding.WordEval.same_run
+#print axioms ATL.Encoding.WordEval.body_encode
+#print axioms ATL.Encoding.WordEval.measured
+#print axioms ATL.Encoding.WordEval.correct
+#print axioms ATL.Encoding.WordBounds.square
+#print axioms ATL.Encoding.WordBounds.cube
+#print axioms ATL.Encoding.WordBounds.result
+#print axioms ATL.Encoding.WordBounds.boundaries
+#print axioms ATL.Encoding.WordBounds.all_words
+#print axioms ATL.Encoding.ProfileRank.below
+#print axioms ATL.Encoding.ProfileRank.length_fixed
+#print axioms ATL.Encoding.ProfileRank.split_fin
+#print axioms ATL.Encoding.ProfileRank.position
+#print axioms ATL.Encoding.ProfileRank.at_rank
+#print axioms ATL.Encoding.ProfileRank.injective
+#print axioms ATL.Encoding.ProfileRank.accumulated
+#print axioms ATL.Encoding.ProfileRank.from_zero
+#print axioms ATL.Encoding.ProfileRank.next_bound
+#print axioms ATL.Encoding.FlatTable.in_range
+#print axioms ATL.Encoding.FlatTable.lookup_eq
+#print axioms ATL.Encoding.FlatTable.row_eq
+#print axioms ATL.Encoding.FlatEval.directory_eq
+#print axioms ATL.Encoding.FlatEval.readFrame_encode
+#print axioms ATL.Encoding.FlatEval.same_measure
+#print axioms ATL.Encoding.FlatEval.correct
+#print axioms ATL.Encoding.FlatEval.cost
+#print axioms ATL.Encoding.WordAddress.split
+#print axioms ATL.Encoding.WordAddress.range
+#print axioms ATL.Encoding.WordAddress.read
+#print axioms ATL.Encoding.ProbeBudget.single
+#print axioms ATL.Encoding.ProbeBudget.sequence
+#print axioms ATL.Encoding.ProbeBudget.budget
+#print axioms ATL.Encoding.ProfileCost.erase
+#print axioms ATL.Encoding.ProfileCost.bound
+#print axioms ATL.Encoding.ProfileCost.side_le
+#print axioms ATL.Encoding.ProfileCost.same
+#print axioms ATL.Encoding.ProfileCost.sweep
+#print axioms ATL.Encoding.SweepSchedule.length
+#print axioms ATL.Encoding.SweepSchedule.batch
+#print axioms ATL.Encoding.SweepSchedule.total
+#print axioms ATL.Encoding.SweepSchedule.word
+
+namespace WordCostRegression
+open ATL.Encoding
+
+private def bits (s : String) : Word := s.toList.map (· == '1')
+private def one := bits "10101001100"
+private def atom := bits "0000"
+private def yes := one ++ atom
+private def notP := bits "001" ++ atom
+private def untilP := bits "1011"
+private def game := bits "11010110001101110000111110101"
+private def force := game ++ bits "011100000"
+private def fail := game ++ bits "011010000"
+
+#guard GameScan.valid yes
+#guard FlatEval.compute yes == (8, some ⟨true,1,0,0⟩)
+#guard FlatEval.check (one ++ untilP ++ notP ++ atom)
+#guard !FlatEval.check (one ++ untilP ++ atom ++ notP)
+#guard FlatEval.compute (one ++ bits "1000" ++ atom) == (9,some ⟨true,2,1,1⟩)
+#guard FlatEval.check force
+#guard !FlatEval.check fail
+#guard (FlatEval.compute fail).2.isSome
+#guard (!GameScan.valid (yes ++ [false])) && (!GameScan.valid (yes ++ [true]))
+#guard (List.range yes.length).all (fun n => (FlatEval.compute (yes.take n)).2.isNone)
+#guard [bits "101010111000000",bits "101010011010000",one ++ bits "0001",
+    one ++ bits "110",one ++ bits "111",one ++ untilP ++ atom].all
+      (fun w => !GameScan.valid w && (FlatEval.compute w).2.isNone)
+#guard (MenuScan.scan 0 0 []).isNone
+#guard MenuScan.scan 0 1 [] == some (1,[])
+#guard MenuScan.scan 3 6 (bits "10110111001") == some (6,[false,true])
+#guard (MenuScan.scan 3 5 (bits "10110111001")).isNone
+#guard (RowScan.row 64 1 1 ([false] ++ (List.replicate 64 (bits "110")).flatten ++
+  bits "0000")).isNone
+#guard (TreeScan.valid 1 1 (bits "010" ++ atom ++ atom))
+#guard !TreeScan.valid 1 1 (bits "010" ++ atom)
+#guard (GameCost.scan []).2 == 1
+
+end WordCostRegression
