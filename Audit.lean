@@ -4171,3 +4171,144 @@ end PrefixRegression
 #print axioms ATL.Complexity.AtomCopies.schedule
 #print axioms ATL.Complexity.AtomCopies.vector
 #print axioms ATL.Complexity.AtomCopies.assemble
+
+#print axioms ATL.Complexity.AtomRegister.outside
+#print axioms ATL.Complexity.AtomRegister.commute
+#print axioms ATL.Complexity.AtomRegister.inside
+#print axioms ATL.Complexity.AtomRegister.identity
+#print axioms ATL.Complexity.AtomRegister.lowValue
+
+#print axioms ATL.Complexity.LabelControl.decode
+#print axioms ATL.Complexity.LabelControl.live
+#print axioms ATL.Complexity.LabelControl.go
+#print axioms ATL.Complexity.LabelControl.alter
+#print axioms ATL.Complexity.LabelControl.scan
+
+#print axioms ATL.Complexity.LabelBorrow.tail
+#print axioms ATL.Complexity.LabelBorrow.change
+#print axioms ATL.Complexity.LabelBorrow.debit
+
+#print axioms ATL.Complexity.LabelRestore.clean
+#print axioms ATL.Complexity.LabelRestore.reset
+
+#print axioms ATL.Complexity.LabelShuttle.out
+#print axioms ATL.Complexity.LabelShuttle.back
+
+#print axioms ATL.Complexity.LabelCycle.installed
+#print axioms ATL.Complexity.LabelCycle.round
+
+#print axioms ATL.Complexity.LabelLookup.exactCost
+#print axioms ATL.Complexity.LabelLookup.iterate
+#print axioms ATL.Complexity.LabelLookup.call
+
+#print axioms ATL.Complexity.TagSpan.limits
+#print axioms ATL.Complexity.TagSpan.indexed
+
+#print axioms ATL.Complexity.AtomSite.size
+#print axioms ATL.Complexity.AtomSite.number
+#print axioms ATL.Complexity.AtomSite.span
+#print axioms ATL.Complexity.AtomSite.ordinary
+#print axioms ATL.Complexity.AtomSite.plain
+#print axioms ATL.Complexity.AtomSite.tag
+#print axioms ATL.Complexity.AtomSite.digitAt
+#print axioms ATL.Complexity.AtomSite.endAt
+
+#print axioms ATL.Complexity.RowLookup.before
+#print axioms ATL.Complexity.RowLookup.freeData
+#print axioms ATL.Complexity.RowLookup.labels
+#print axioms ATL.Complexity.RowLookup.seek
+#print axioms ATL.Complexity.RowLookup.bound
+
+#print axioms ATL.Complexity.StackTrip.blank
+#print axioms ATL.Complexity.StackTrip.undo
+#print axioms ATL.Complexity.StackTrip.depart
+#print axioms ATL.Complexity.StackTrip.arrive
+#print axioms ATL.Complexity.StackTrip.safePrefix
+#print axioms ATL.Complexity.CopyLabel.fromBit
+#print axioms ATL.Complexity.CopyLabel.framed
+
+#print axioms ATL.Complexity.RowSample.safe
+#print axioms ATL.Complexity.RowSample.call
+#print axioms ATL.Complexity.RowSample.bound
+
+#print axioms ATL.Complexity.PrefixTrack.unpack
+#print axioms ATL.Complexity.PrefixTrack.tick
+#print axioms ATL.Complexity.PrefixTrack.path
+#print axioms ATL.Complexity.PrefixTrack.call
+
+#print axioms ATL.Complexity.StoredWidth.leftContext
+#print axioms ATL.Complexity.StoredWidth.finish
+#print axioms ATL.Complexity.StoredWidth.enough
+
+#print axioms ATL.Complexity.PrefixCursor.represent
+#print axioms ATL.Complexity.PrefixCursor.advance
+
+#print axioms ATL.Complexity.FencedPrefix.project
+#print axioms ATL.Complexity.FencedPrefix.packed
+#print axioms ATL.Complexity.FencedPrefix.indexed
+#print axioms ATL.Complexity.FencedPrefix.stored
+#print axioms ATL.Complexity.FencedPrefix.valid
+#print axioms ATL.Complexity.FencedPrefix.fits
+#print axioms ATL.Complexity.FencedPrefix.enter
+
+#print axioms ATL.Complexity.TagEntry.clear
+#print axioms ATL.Complexity.TagEntry.install
+#print axioms ATL.Complexity.TagEntry.rewind
+
+#print axioms ATL.Complexity.TagExit.restore
+#print axioms ATL.Complexity.TagExit.resume
+
+#print axioms ATL.Complexity.FirstAtom.cross
+#print axioms ATL.Complexity.FirstAtom.start
+#print axioms ATL.Complexity.FirstAtom.sample
+#print axioms ATL.Complexity.FirstAtom.singleton
+
+#print axioms ATL.Complexity.ReadoutPrefix.lengths
+#print axioms ATL.Complexity.ReadoutPrefix.front
+#print axioms ATL.Complexity.ReadoutPrefix.cap
+#print axioms ATL.Complexity.ReadoutPrefix.good
+#print axioms ATL.Complexity.ReadoutPrefix.fits
+#print axioms ATL.Complexity.ReadoutPrefix.call
+
+#print axioms ATL.Complexity.ReadoutCut.rewind
+#print axioms ATL.Complexity.ReadoutCut.applyCut
+#print axioms ATL.Complexity.ReadoutCut.dataAt
+#print axioms ATL.Complexity.ReadoutCut.atStart
+#print axioms ATL.Complexity.ReadoutCut.headers
+
+#print axioms ATL.Complexity.StartRegister.position
+#print axioms ATL.Complexity.StartRegister.room
+#print axioms ATL.Complexity.StartRegister.safe
+#print axioms ATL.Complexity.StartRegister.install
+#print axioms ATL.Complexity.StartRegister.beginAt
+#print axioms ATL.Complexity.StartRegister.endAt
+#print axioms ATL.Complexity.StartRegister.digits
+
+#print axioms ATL.Complexity.TruthLookup.originEq
+#print axioms ATL.Complexity.TruthLookup.bit
+#print axioms ATL.Complexity.TruthLookup.separator
+#print axioms ATL.Complexity.TruthLookup.labels
+#print axioms ATL.Complexity.TruthLookup.clear
+#print axioms ATL.Complexity.TruthLookup.call
+
+#print axioms ATL.Complexity.RegionAnswer.decideBit
+#print axioms ATL.Complexity.RegionAnswer.setup
+#print axioms ATL.Complexity.RegionAnswer.lookupBound
+#print axioms ATL.Complexity.RegionAnswer.complete
+#print axioms ATL.Complexity.RegionAnswer.quadratic
+#print axioms ATL.Complexity.RegionAnswer.readout
+
+#print axioms ATL.Complexity.ExecutionCriterion.sufficient
+
+#print axioms ATL.Complexity.RowNavigation.sample
+#print axioms ATL.Complexity.RowNavigation.order
+#print axioms ATL.Complexity.RowNavigation.peel
+
+#print axioms ATL.Complexity.SampleLoop.rows
+#print axioms ATL.Complexity.SampleLoop.allRows
+
+#print axioms ATL.Complexity.AtomCriterion.handles
+#print axioms ATL.Complexity.AtomCriterion.poly
+#print axioms ATL.Complexity.AtomCriterion.polynomial
+
+#print axioms ATL.Complexity.NavigationCriterion.sufficient
