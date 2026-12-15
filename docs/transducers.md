@@ -646,3 +646,18 @@ $$
 $$
 
 visited cells. This is a repository implementation result towards [MC-007](../THEOREM_CATALOGUE.md#model-checking). [AHK02 Thm. 5.2](../BIBLIOGRAPHY.md#ahk02) uses AND–OR reachability for the lower bound. [I81 Prop. 6](../BIBLIOGRAPHY.md#i81) gives the log-space completeness statement with a proof sketch. The direct computation encoding here still needs the two sinks, claim and challenge rows, formula append and an end-to-end application of [hard_of_writer](../ATL/Complexity/ClaimSpace.lean).
+
+## Absorbing rows
+
+[SinkRows](../ATL/Complexity/SinkRows.lean) extends the prefix through state IDs 1 and 2. In [ClaimGame.step](../ATL/Complexity/ClaimGame.lean), Win and Lose each return to themselves. Both players have one legal action. Each row therefore contains one successor, regardless of which player owns the state. Only Win carries the goal label.
+
+| State | Label | Player 0 | Player 1 | Successor |
+|---|---|---|---|---|
+| Win | 1 | 10 | 10 | 1 in $d$ bits |
+| Lose | 0 | 10 | 10 | 2 in $d$ bits |
+
+Here $d$ is the same index width used for all states. Each menu encodes one in unary with a zero terminator. The fixed control emits the five leading bits. From marker five the writer visits marker four, recomputes the high bit, adds one or two and scans slot three. The marked state bound rules out overflow. The scan clears the slot and the return trip restores the outer work head.
+
+The proof of `canonical` uses the actual row encoder. The theorem `split_stream` expands the ordered state list and exhibits the entire suffix, including the formula. Thus `exact_prefix` identifies both the take and the drop at the new cut. The remaining list starts with [claim ID 3](../ATL/Complexity/ClaimRows.lean), even at horizon zero.
+
+For $Q=1827$ the root ends at bit count 2136. Each absorbing row adds 16 bits, giving a prefix of 2168 bits. In general `before_claims` adds $2(5+d)$ bits to the root cut and proves equality with the root tape and peak space. The input cursor remains at zero. The [resource predicate](../ATL/Complexity/WorkSpace.lean) now applies through both absorbing rows. The remaining table and formula still have to be emitted before applying `hard_of_writer`.

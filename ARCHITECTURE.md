@@ -159,6 +159,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 [RootLoop](ATL/Complexity/RootLoop.lean) walks the input-dependent address range with one fixed body. [RootComplete](ATL/Complexity/RootComplete.lean) proves freshness after the original initialization, extends the bank and gives a logarithmic prefix map. Clients can reuse the resulting Bank at address zero. The head is now at marker five. A routine written for marker four needs a neighbour call or an explicit return.
 
+[SinkRows](ATL/Complexity/SinkRows.lean) uses fixed output for the five leading bits and a neighbour call for the padded self-loop index. Each sink preserves the extended bank, both heads and peak space. The suffix in before_claims exposes the remaining two state blocks and formula in order.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

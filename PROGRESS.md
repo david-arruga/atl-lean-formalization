@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 70 | 17 | 26 | 118 |
 
-The catalogue links to 632 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 641 distinct Lean declarations. MC-007 remains partial pending the writer space proof. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Absorbing rows checkpoint
+
+At [a775c18d](https://github.com/david-arruga/atl-lean-formalization/commit/a775c18d14d620cc52875a5afcbee03fba9fa80e), [SinkRows](docs/transducers.md#absorbing-rows) proves a uniform prefix through Win and Lose with an explicit remaining word. This is an implementation lemma for MC-007. The self-loops and their numbering follow from the repository's ClaimGame and ClaimIndex definitions. [AHK02 Thm. 5.2](BIBLIOGRAPHY.md#ahk02) supplies the fixed-query hardness target. The remaining table still prevents an application of hard_of_writer.
+
+**Verification.** Lean 4.33.1 completed 194 clean build jobs with 13 existing linter warnings. Kernel replay matched all 192 modules including the import root. Audit.lean passed 1,155 distinct axiom queries and four type checks. The environment scan covered 8,470 constants from 191 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. A standalone import checked the nine new theorems and seven guards.
+
+**Experiment.** The guards check two horizon-zero rows and the 2,168-bit cut, then exercise the fixed header, the addition from a prepared marker, scanning and return. A separate sweep varied index width from 2 through 20, padding over 0, 1 and 5, exponent over 0, 1 and 2, and both flags. All 342 cases passed. The simulator supplied the high bit, checked every head position and inspected the bank plus a sentinel. This tests the final stages only. The proof from blank tape also covers marker preparation.
 
 ## Root row emission checkpoint
 
@@ -610,6 +618,6 @@ Use the [reproduction commands](docs/audit-2026-12-13.md#reproduction) at this r
 
 ## Next Lean checkpoint
 
-Factor the two singleton self-loops out of the remaining canonical table. From marker five, emit each label, both unary one-move headers and the padded index (1 then 2). Prove the exact prefix up to the first claim, restored bank and heads, and unchanged peak. Claim and challenge rows, formula linkage and the total writer remain open.
+Start with the first time-zero claim (ID 3). Determine its label, menus and target from the decoded cell and the initial board. Prove the exact number of repeated successor fields, retaining all triple choices. Link this row to SinkRows.before_claims with the bank at marker five. The remaining claims, challenges, formula linkage and total writer are open.
 
 Access to the original FOCS text and the cited Coq archive remains unresolved. The owner's choice of repository license is also pending.

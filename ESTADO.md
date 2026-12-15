@@ -2,13 +2,13 @@
 
 ## Start here · 15 December 2026
 
-**Status: the entire root row is emitted in logarithmic work space.** MC-007 is partial. Both ATL complexity classifications remain open. Scope unchanged. The source update starts from [block 47](https://github.com/david-arruga/atl-lean-formalization/commit/b7f53561f1115640f072dd6781ce25690a74a87f).
+**Status: the uniform writer reaches the first claim.** The prefix includes both absorbing rows. Scope unchanged from [block 54](https://github.com/david-arruga/atl-lean-formalization/commit/2d15965ee68acaedde36dd00ff45b974d6c9efc4). MC-007 remains partial and both ATL complexity classifications are open.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [a5425ccf](https://github.com/david-arruga/atl-lean-formalization/tree/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#root-row-emission-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [a775c18d](https://github.com/david-arruga/atl-lean-formalization/tree/a775c18d14d620cc52875a5afcbee03fba9fa80e) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a775c18d14d620cc52875a5afcbee03fba9fa80e/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a775c18d14d620cc52875a5afcbee03fba9fa80e/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#absorbing-rows-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -78,14 +78,15 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 52. [Live target](ATL/Complexity/LiveTarget.lean) · [a5425ccf](https://github.com/david-arruga/atl-lean-formalization/commit/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc). Slot four carries the address while the inner routines use the original scratch space. Arithmetic and emission return to marker five.
 53. [Address loop](ATL/Complexity/RootLoop.lean) · [a5425ccf](https://github.com/david-arruga/atl-lean-formalization/commit/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc). The finite control emits one group before testing the incremented address. It clears the excluded endpoint and restores the extended bank.
 54. [Complete root row](docs/transducers.md#complete-root-row) · [a5425ccf](https://github.com/david-arruga/atl-lean-formalization/commit/a5425ccfe0f92ef3d294072aa26e3ae0dcd8fefc). The machine starts on blank tape and uses one coefficient for all words at fixed machine and exponent. The loop preserves the peak reached after extension. The independent game length checks both cuts. The canonical prefix satisfies LogSpaceMap. Scope unchanged throughout blocks 48–54.
+55. [Absorbing rows](docs/transducers.md#absorbing-rows) · [a775c18d](https://github.com/david-arruga/atl-lean-formalization/commit/a775c18d14d620cc52875a5afcbee03fba9fa80e). The writer appends Win then Lose, restores the exact root tape and both heads, and retains the root peak. The suffix is precisely the claims, challenges and formula. Scope unchanged.
 
-Lean 4.33.1 completed 193 clean build jobs with 13 existing linter warnings. Kernel replay matched all 191 modules including the import root. Audit.lean passed 1,146 distinct axiom queries and four type checks. The environment scan covered 8,447 constants from 190 modules below the root, with no project axioms or dependencies outside propext, Classical.choice and Quot.sound. See the [verification record](PROGRESS.md#root-row-emission-checkpoint). The first-field and component experiments passed. The optional full-row simulation was interrupted before returning a result.
+Lean 4.33.1 completed 194 clean build jobs with 13 existing linter warnings. Kernel replay matched all 192 modules including the import root. Audit.lean passed 1,155 distinct axiom queries and four type checks. The environment scan covered 8,470 constants from 191 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. See the [verification record](PROGRESS.md#absorbing-rows-checkpoint). The earlier optional full-root simulation remains inconclusive.
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 70 proved, 17 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 54 proved, 10 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
-### Next block · Win and Lose rows
+### Next block · first claim row
 
-Factor the two singleton self-loops out of the remaining canonical table. From marker five, emit each label, both unary one-move headers and the padded index (1 then 2). Prove the exact prefix up to the first claim, restored bank and heads, and unchanged peak. Claim and challenge rows, formula linkage and the total writer remain open.
+Start with the first time-zero claim (ID 3). Determine its label, menus and target from the decoded cell and the initial board. Prove the exact number of repeated successor fields, retaining all triple choices. Link this row to SinkRows.before_claims with the bank at marker five. The remaining claims, challenges, formula linkage and total writer are open.
 
 ### What remains after encoding
 
