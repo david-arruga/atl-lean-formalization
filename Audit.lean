@@ -3627,3 +3627,123 @@ private def three := bits "10101110"
 #guard GamePrefix.parse (bits "1010111110101") == none
 
 end PrefixRegression
+
+-- MC-006. Directory, streaming table and guarded tape calls.
+#print axioms ATL.Complexity.TapeShift.commute
+#print axioms ATL.Complexity.TapeShift.translate
+#print axioms ATL.Complexity.TapeShift.unpad
+#print axioms ATL.Complexity.TapeShift.cursor
+#print axioms ATL.Complexity.CountControl.units_succ
+#print axioms ATL.Complexity.CountControl.units_rev
+#print axioms ATL.Complexity.CountControl.used_succ
+#print axioms ATL.Complexity.CountControl.units_add
+#print axioms ATL.Complexity.CountControl.extend
+#print axioms ATL.Complexity.CountRewind.raw_back
+#print axioms ATL.Complexity.CountRewind.used_back
+#print axioms ATL.Complexity.CountRewind.rewind
+#print axioms ATL.Complexity.CountRewind.select
+#print axioms ATL.Complexity.CountDebit.seek
+#print axioms ATL.Complexity.CountDebit.turn
+#print axioms ATL.Complexity.CountDebit.reset
+#print axioms ATL.Complexity.CountDebit.debit
+#print axioms ATL.Complexity.CountReturn.restore
+#print axioms ATL.Complexity.CountReturn.back_to_tag
+#print axioms ATL.Complexity.CountReturn.sweep
+#print axioms ATL.Complexity.CountReturn.cycle
+#print axioms ATL.Complexity.CountItem.nonempty
+#print axioms ATL.Complexity.CountItem.mark_bit
+#print axioms ATL.Complexity.CountItem.scan_ones
+#print axioms ATL.Complexity.CountItem.success
+#print axioms ATL.Complexity.CountItem.unterminated
+#print axioms ATL.Complexity.CountItem.failure
+#print axioms ATL.Complexity.CountLoop.advance
+#print axioms ATL.Complexity.CountLoop.consumed
+#print axioms ATL.Complexity.CountLoop.rejected
+#print axioms ATL.Complexity.TapeReader.success
+#print axioms ATL.Complexity.TapeReader.mono
+#print axioms ATL.Complexity.TapeReader.chain
+#print axioms ATL.Complexity.TapeReader.first_halt
+#print axioms ATL.Complexity.CountReader.layout
+#print axioms ATL.Complexity.CountReader.reads
+#print axioms ATL.Complexity.CountReader.bounded
+#print axioms ATL.Complexity.CountReader.quadratic
+#print axioms ATL.Complexity.RowFields.menus_iff
+#print axioms ATL.Complexity.RowFields.mask_eq
+#print axioms ATL.Complexity.RowFields.mask
+#print axioms ATL.Complexity.RowFields.directory
+#print axioms ATL.Complexity.RowFields.fields_iff
+#print axioms ATL.Complexity.RowFields.reads
+#print axioms ATL.Complexity.DirectoryPrefix.on_prefix
+#print axioms ATL.Complexity.DirectoryPrefix.fails
+#print axioms ATL.Complexity.DirectoryPrefix.exact_parse
+#print axioms ATL.Complexity.DirectoryPrefix.initial_read
+#print axioms ATL.Complexity.DirectoryPrefix.fields
+#print axioms ATL.Complexity.DirectoryPrefix.reads
+#print axioms ATL.Complexity.TableHandoff.complete
+#print axioms ATL.Complexity.TableHandoff.prefix_inP
+#print axioms ATL.Complexity.TableHandoff.encoded
+#print axioms ATL.Complexity.TableHandoff.capacity
+#print axioms ATL.Complexity.TableHandoff.reject
+#print axioms ATL.Complexity.MenuCarry.clear
+#print axioms ATL.Complexity.MenuCarry.advance
+#print axioms ATL.Complexity.MenuCarry.cross
+#print axioms ATL.Complexity.MenuSweep.propagate
+#print axioms ATL.Complexity.MenuSweep.size
+#print axioms ATL.Complexity.MenuSweep.sweep
+#print axioms ATL.Complexity.MenuSweep.call
+#print axioms ATL.Complexity.MenuOrdinal.reset_spec
+#print axioms ATL.Complexity.MenuOrdinal.below
+#print axioms ATL.Complexity.MenuOrdinal.advance
+#print axioms ATL.Complexity.MenuOrdinal.stable
+#print axioms ATL.Complexity.MenuLayout.snoc
+#print axioms ATL.Complexity.MenuLayout.layout
+#print axioms ATL.Complexity.MenuLayout.bound
+#print axioms ATL.Complexity.MenuLayout.profile
+#print axioms ATL.Complexity.MenuStream.consumed
+#print axioms ATL.Complexity.MenuStream.more
+#print axioms ATL.Complexity.MenuStream.last
+#print axioms ATL.Complexity.MenuStream.scan_eq
+#print axioms ATL.Complexity.MenuStream.exact_table
+#print axioms ATL.Complexity.MenuStream.agrees
+#print axioms ATL.Complexity.DecisionCycle.checker
+#print axioms ATL.Complexity.DecisionCycle.counter
+#print axioms ATL.Complexity.DecisionCycle.handoff
+#print axioms ATL.Complexity.DecisionCycle.reject
+#print axioms ATL.Complexity.DecisionCycle.done
+#print axioms ATL.Complexity.DecisionCycle.again
+#print axioms ATL.Complexity.MenuCall.start
+#print axioms ATL.Complexity.MenuCall.finish
+#print axioms ATL.Complexity.MenuCall.step
+#print axioms ATL.Complexity.TableCycle.run
+#print axioms ATL.Complexity.TableCycle.table
+#print axioms ATL.Complexity.BitSlot.split_window
+#print axioms ATL.Complexity.BitSlot.seek
+#print axioms ATL.Complexity.BitSlot.accept
+#print axioms ATL.Complexity.BitSlot.reject
+#print axioms ATL.Complexity.BitTable.bit
+#print axioms ATL.Complexity.BitTable.endpos
+#print axioms ATL.Complexity.BitTable.field
+#print axioms ATL.Complexity.BitTable.table
+#print axioms ATL.Complexity.BitRestore.path
+#print axioms ATL.Complexity.BitRestore.restore
+#print axioms ATL.Complexity.GuardedTable.quadratic
+#print axioms ATL.Complexity.GuardedTable.complete
+#print axioms ATL.Complexity.DirectoryDecision.successor
+#print axioms ATL.Complexity.DirectoryDecision.composed
+#print axioms ATL.Complexity.DirectoryDecision.polynomial
+
+-- Exact end, missing valuation, illegal menu, missing terminator, trailing bits.
+#guard ATL.Complexity.DirectoryPrefix.parse [true,false,true,false,true,false,false,false,true,false] == some []
+#guard ATL.Complexity.DirectoryPrefix.parse [true,false,true,false,true,false,false] == none
+#guard ATL.Complexity.DirectoryPrefix.parse [true,false,true,false,true,false,false,true,false] == none
+#guard ATL.Complexity.DirectoryPrefix.parse [true,false,true,false,true,false,false,true,true] == none
+#guard ATL.Complexity.DirectoryPrefix.parse [true,false,true,false,true,false,false,true,true,false,true] == some [true]
+
+-- Units, cascaded carries, exhaustion and a truncated or out-of-range last field.
+#guard ATL.Complexity.MenuSweep.inc [(0,0),(2,0),(0,1)] == some [(0,0),(0,2),(1,0)]
+#guard ATL.Complexity.MenuSweep.inc [(0,0),(2,0),(1,0)] == none
+#guard ATL.Complexity.MenuStream.scan 3 3 [(0,1)] [true,false,false,true,true] == some [true]
+#guard ATL.Complexity.MenuStream.scan 3 3 [(0,1)] [true,false,false] == none
+#guard ATL.Complexity.MenuStream.scan 3 3 [(0,1)] [true,false,true,true] == none
+#guard ATL.Complexity.MenuStream.scan 1 2 [(0,0)] [true] == none
+#guard ATL.Complexity.MenuStream.scan 2 2 [(0,0)] [true] == some []
