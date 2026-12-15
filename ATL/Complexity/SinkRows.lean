@@ -98,7 +98,7 @@ def writeIndex (n a k : Nat) (win : Bool) :=
   (Control.branch (IndexMarker.program n a k) (fun _ =>
     Control.branch (RootTarget.add k (if win then 1 else 2)) (fun _ => scanner))).farther
 
-theorem index_run (win : Bool) (bank : Bank c k w t 0)
+theorem index_at {j : Nat} (win : Bool) (bank : Bank c k w t j)
     (cap : ceiling n a (deadline k w.length) < 2^widthAt c w) :
     Call (0 : Position w) (offset c 5 w) (writeIndex n a k win) t t true
       (putIndex (idOf n a (deadline k w.length) win) []) := by
@@ -116,6 +116,12 @@ theorem index_run (win : Bool) (bank : Bank c k w t 0)
   unfold v at result
   rw [number] at result
   exact result
+
+theorem index_run (win : Bool) (bank : Bank c k w t 0)
+    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w) :
+    Call (0 : Position w) (offset c 5 w) (writeIndex n a k win) t t true
+      (putIndex (idOf n a (deadline k w.length) win) []) := by
+  exact index_at win bank cap
 
 def extendRow (M : Transducer r 1) (n a k : Nat) (win : Bool) :=
   (M.chain (FixedOutput.machine 1 (header win))).chain (writeIndex n a k win).runOn

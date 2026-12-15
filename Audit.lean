@@ -3183,3 +3183,108 @@ private def emitted (w : List Bool) (x : Cell 1 0) :=
 #guard cut 1 0 1 == 4764
 
 end FirstClaimRegression
+
+#print axioms ATL.Complexity.ChallengeBlock.canonical
+#print axioms ATL.Complexity.ChallengeBlock.run
+#print axioms ATL.Complexity.ChallengeBlock.complete
+#print axioms ATL.Complexity.ChallengeBlock.writer
+#print axioms ATL.Complexity.ChallengeBlock.hard
+#print axioms ATL.Complexity.ClaimBlock.number
+#print axioms ATL.Complexity.ClaimBlock.later_interval
+#print axioms ATL.Complexity.ClaimBlock.ordered
+#print axioms ATL.Complexity.ClaimBlock.canonical
+#print axioms ATL.Complexity.ClaimBlock.split
+#print axioms ATL.Complexity.ClaimBlock.length
+#print axioms ATL.Complexity.ClaimBlock.run
+#print axioms ATL.Complexity.ClaimBlock.after_claims
+#print axioms ATL.Complexity.ClaimBlock.logSpace_prefix
+#print axioms ATL.Complexity.LiveProbe.bit_run
+#print axioms ATL.Complexity.LiveProbe.fixed
+#print axioms ATL.Complexity.LiveProbe.dispatch
+#print axioms ATL.Complexity.LiveProbe.read_address
+#print axioms ATL.Complexity.LiveProbe.probe_run
+#print axioms ATL.Complexity.LiveProbe.inspect_run
+#print axioms ATL.Complexity.LiveTarget.indexed_run
+#print axioms ATL.Complexity.PairLimit.positive
+#print axioms ATL.Complexity.PairLimit.fits_count
+#print axioms ATL.Complexity.PairLimit.load
+#print axioms ATL.Complexity.PairLimit.check
+#print axioms ATL.Complexity.PairLimit.boundary
+#print axioms ATL.Complexity.PairRotate.room
+#print axioms ATL.Complexity.PairRotate.residue
+#print axioms ATL.Complexity.PairRotate.left_run
+#print axioms ATL.Complexity.PairRotate.right_run
+#print axioms ATL.Complexity.PairShift.Effect.thenDo
+#print axioms ATL.Complexity.PairShift.same
+#print axioms ATL.Complexity.PairShift.down
+#print axioms ATL.Complexity.PairShift.plus
+#print axioms ATL.Complexity.PairShift.minus
+#print axioms ATL.Complexity.PositiveTarget.base_eq
+#print axioms ATL.Complexity.PositiveTarget.load
+#print axioms ATL.Complexity.PositiveTarget.marked_eq
+#print axioms ATL.Complexity.PositiveTarget.challenge_run
+#print axioms ATL.Complexity.PositiveTarget.field_run
+#print axioms ATL.Complexity.PositiveTarget.target_eq
+#print axioms ATL.Complexity.PositiveTarget.canonical
+#print axioms ATL.Complexity.PositiveTarget.row_run
+#print axioms ATL.Complexity.PositiveTarget.length
+#print axioms ATL.Complexity.PremiseWriter.number
+#print axioms ATL.Complexity.PremiseWriter.center_run
+#print axioms ATL.Complexity.PremiseWriter.visit_run
+#print axioms ATL.Complexity.PremiseWriter.run
+#print axioms ATL.Complexity.PremiseWriter.canonical
+#print axioms ATL.Complexity.Residue.advance
+#print axioms ATL.Complexity.Residue.trace
+#print axioms ATL.Complexity.Residue.run
+#print axioms ATL.Complexity.RootChoice.scaled_eq
+#print axioms ATL.Complexity.RootChoice.scaled_run
+#print axioms ATL.Complexity.RootLoop.width_boundary
+#print axioms ATL.Complexity.RootLoop.step_with
+#print axioms ATL.Complexity.RootLoop.suffix_run_with
+#print axioms ATL.Complexity.RootLoop.run_with
+#print axioms ATL.Complexity.RootTarget.clock_add_run
+#print axioms ATL.Complexity.SecondClaim.number
+#print axioms ATL.Complexity.SecondClaim.order
+#print axioms ATL.Complexity.SecondClaim.matches_iff
+#print axioms ATL.Complexity.SecondClaim.row_eq
+#print axioms ATL.Complexity.SecondClaim.test_run
+#print axioms ATL.Complexity.SecondClaim.split
+#print axioms ATL.Complexity.SecondClaim.run
+#print axioms ATL.Complexity.SecondClaim.after_second
+#print axioms ATL.Complexity.SecondClaim.logSpace_prefix
+#print axioms ATL.Complexity.SeedBlock.interval
+#print axioms ATL.Complexity.SeedBlock.ordered
+#print axioms ATL.Complexity.SeedBlock.split_ids
+#print axioms ATL.Complexity.SeedBlock.canonical
+#print axioms ATL.Complexity.SeedBlock.split
+#print axioms ATL.Complexity.SeedBlock.length
+#print axioms ATL.Complexity.SeedBlock.run
+#print axioms ATL.Complexity.SeedBlock.after_zero
+#print axioms ATL.Complexity.SeedBlock.logSpace_prefix
+#print axioms ATL.Complexity.SeedRows.seed_eq
+#print axioms ATL.Complexity.SeedRows.hit_iff
+#print axioms ATL.Complexity.SeedRows.unique_hit
+#print axioms ATL.Complexity.SeedRows.one_run
+#print axioms ATL.Complexity.SeedRows.emit_run
+#print axioms ATL.Complexity.SeedRows.run
+#print axioms ATL.Complexity.SeedRows.length
+#print axioms ATL.Complexity.SinkRows.index_at
+
+namespace WriterRegression
+open ATL.Complexity ClaimGame ClaimGame.Stream
+private def sample (s : Fin 2) : Machine 2 0 where
+  start := s
+  answer _ := none
+  transition q b := ⟨q,b,.stay⟩
+
+#guard SecondClaim.answer (sample 0) none
+#guard !SecondClaim.answer (sample 1) none
+#guard !SecondClaim.answer (sample 0) (some true)
+#guard !SecondClaim.answer (sample 0) (some false)
+#guard SeedBlock.cut 1 0 1 == 126776
+#guard ClaimBlock.cut 1 0 1 == 251384
+#guard PairRotate.pair (1 : Fin 3) (Circular.left 0) == 31
+#guard PairRotate.pair (1 : Fin 3) (Circular.right 15) == 16
+#guard PairRotate.pair (0 : Fin 1) (Circular.left 0) == 7
+#guard PairRotate.pair (0 : Fin 1) (Circular.right 7) == 0
+end WriterRegression

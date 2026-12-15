@@ -124,3 +124,15 @@ import ATL.Complexity.RootLoop
 import ATL.Complexity.RootComplete
 import ATL.Complexity.SinkRows
 import ATL.Complexity.FirstClaim
+import ATL.Complexity.SecondClaim
+import ATL.Complexity.SeedRows
+import ATL.Complexity.SeedBlock
+import ATL.Complexity.Residue
+import ATL.Complexity.PremiseWriter
+import ATL.Complexity.PositiveTarget
+import ATL.Complexity.PairShift
+import ATL.Complexity.PairRotate
+import ATL.Complexity.PairLimit
+import ATL.Complexity.LiveProbe
+import ATL.Complexity.ClaimBlock
+import ATL.Complexity.ChallengeBlock

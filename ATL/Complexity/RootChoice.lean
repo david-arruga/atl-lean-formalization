@@ -28,15 +28,24 @@ theorem scale_fit {B : Nat} (cap : ceiling n a H < B) :
 
 def product (n a k : Nat) := Control.branch (scale n a k) (fun _ => StateCount.finish k)
 
-theorem product_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
+/-- The factor m is compiled into control. The pair limit uses m = 1. -/
+def scaled (m k : Nat) := Control.branch
+  (StateCount.affine (4-ClockRound.target k) (4-timeSlot k) (4-addressSlot k) (4*m) (4*m))
+  (fun _ => StateCount.finish k)
+
+theorem scaled_eq (m H : Nat) : 4*m*H + 4*m = Circular.width H * m := by
+  unfold Circular.width
+  grind
+
+theorem scaled_run (m : Nat) (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
     (len : xs.length = widthAt c w)
-    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
-    (fit : value xs + Circular.width (deadline k w.length) * cellCount n a *
+    (room : Circular.width (deadline k w.length) * m < 2^widthAt c w)
+    (fit : value xs + Circular.width (deadline k w.length) * m *
       deadline k w.length < 2^widthAt c w) :
     ∃ ys, ys.length = widthAt c w ∧
-      value ys = value xs + Circular.width (deadline k w.length) * cellCount n a *
+      value ys = value xs + Circular.width (deadline k w.length) * m *
         deadline k w.length ∧
-      StateCount.Run c i (product n a k) (layout (offset c 3 w) xs t)
+      StateCount.Run c i (scaled m k) (layout (offset c 3 w) xs t)
         (layout (offset c 3 w) ys t) true := by
   obtain ⟨p,q,r⟩ := StateCount.placement k
   obtain ⟨hs,sz,clock,hval⟩ := s.clock
@@ -51,9 +60,9 @@ theorem product_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
       F.other r.distinct r.distinct sz clock,F.other q.distinct q.distinct zlen time⟩,
       zlen,F.other q.tmpTarget q.tmpTarget zlen addr⟩
   obtain ⟨u,ms,f,one,d,mval,G⟩ := StateCount.affine_run i p data
-    (StateCount.base n a) (StateCount.base n a)
-    (by rw [zero,Nat.zero_add,hval,scale_eq]; exact scale_fit cap)
-  rw [zero,Nat.zero_add,hval,scale_eq] at mval
+    (4*m) (4*m)
+    (by rw [zero,Nat.zero_add,hval,scaled_eq]; exact room)
+  rw [zero,Nat.zero_add,hval,scaled_eq] at mval
   have last : Multiply.State c 5 (timeSlot k) (ClockRound.target k) 3 (addressSlot k)
       w u ms hs xs :=
     ⟨⟨⟨d.valid,sz,len,d.source,G.other q.distinct.symm q.distinct.symm len
@@ -70,6 +79,18 @@ theorem product_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
   exact ⟨ys,e.add.targetWidth,val,Exec.branching (fun _ => StateCount.finish k) one
     (Silent.widen two (by unfold Multiply.low PreservingAdd.leftEnd Transfer.low offset; omega)
       (Nat.le_refl _))⟩
+
+theorem product_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
+    (len : xs.length = widthAt c w)
+    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
+    (fit : value xs + Circular.width (deadline k w.length) * cellCount n a *
+      deadline k w.length < 2^widthAt c w) :
+    ∃ ys, ys.length = widthAt c w ∧
+      value ys = value xs + Circular.width (deadline k w.length) * cellCount n a *
+        deadline k w.length ∧
+      StateCount.Run c i (product n a k) (layout (offset c 3 w) xs t)
+        (layout (offset c 3 w) ys t) true := by
+  exact scaled_run (cellCount n a) i s len (scale_fit cap) fit
 
 def lowPart (j : Nat) (s : Fin (3+a)) (q : Fin n) :=
   3 + (cellCount n a * j + ((1+n)*s.val + (1+q.val)))

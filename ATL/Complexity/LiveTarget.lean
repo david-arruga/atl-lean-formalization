@@ -102,13 +102,13 @@ theorem prepared (yes : Bool) (s : Ready c k w t 0 0)
 def finish (k : Nat) (s : Fin (3+a)) (q : Fin n) (yes : Bool) :=
   StateCount.affine 1 2 (5-timeSlot k) (copies n a yes) (extra s q yes)
 
-theorem finish_run (D : Machine n a) (i : Circular.Index (deadline k w.length))
-    (s : Fin (3+a)) (q : Fin n) (bank : Bank c k w t i.val)
-    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
-    (len : xs.length = widthAt c w)
-    (val : value xs = high n a (deadline k w.length) (accepts D q)) :
-    ∃ ys f, ys.length = widthAt c w ∧ value ys = PaddedIndex.marked (destination D i s q) ∧
-      Exec (0 : Position w) (offset c 0 w) (offset c 5 w) (finish k s q (accepts D q))
+/-- Slot four can also hold a linearized pair index. -/
+def indexed (k m z : Nat) := StateCount.affine 1 2 (5-timeSlot k) m z
+
+theorem indexed_run (bank : Bank c k w t j) (len : xs.length = widthAt c w) (m z : Nat)
+    (fit : value xs + m * j + z < 2^widthAt c w) :
+    ∃ ys f, ys.length = widthAt c w ∧ value ys = value xs + m * j + z ∧
+      Exec (0 : Position w) (offset c 0 w) (offset c 5 w) (indexed k m z)
         (layout (offset c 3 w) xs t) (layout (offset c 3 w) ys t) f := by
   obtain ⟨ds,sz,addr,eq⟩ := bank.address
   have time := (positions k).1
@@ -123,12 +123,25 @@ theorem finish_run (D : Machine n a) (i : Circular.Index (deadline k w.length))
       List.length_replicate,F.other p.tmpTarget p.tmpTarget List.length_replicate
         (RootTarget.zero_slot bank.ready.counters.timeData)⟩
   obtain ⟨u,ys,f,run,d,v,G⟩ := StateCount.affine_at 0 p data
-    (copies n a (accepts D q)) (extra s q (accepts D q))
-    (by rw [val,eq,split_value]; exact IndexMarker.marked_fit cap _)
-  rw [val,eq,split_value] at v
+    m z
+    (by rwa [eq])
+  rw [eq] at v
   rw [RootTarget.recover bank.ready d.targetWidth d.target
     (fun j h g => (G j h g).trans (F j h g))] at run
   exact ⟨ys,f,d.targetWidth,v,run⟩
+
+theorem finish_run (D : Machine n a) (i : Circular.Index (deadline k w.length))
+    (s : Fin (3+a)) (q : Fin n) (bank : Bank c k w t i.val)
+    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
+    (len : xs.length = widthAt c w)
+    (val : value xs = high n a (deadline k w.length) (accepts D q)) :
+    ∃ ys f, ys.length = widthAt c w ∧ value ys = PaddedIndex.marked (destination D i s q) ∧
+      Exec (0 : Position w) (offset c 0 w) (offset c 5 w) (finish k s q (accepts D q))
+        (layout (offset c 3 w) xs t) (layout (offset c 3 w) ys t) f := by
+  obtain ⟨ys,f,sz,v,run⟩ := indexed_run bank len (copies n a (accepts D q))
+    (extra s q (accepts D q)) (by rw [val,split_value]; exact IndexMarker.marked_fit cap _)
+  rw [val,split_value] at v
+  exact ⟨ys,f,sz,v,run⟩
 
 def field (D : Machine n a) (k : Nat) (s : Fin (3+a)) (q : Fin n) :=
   Control.branch (prepare n a k (accepts D q)).farther (fun _ =>

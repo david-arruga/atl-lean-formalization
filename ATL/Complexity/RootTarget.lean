@@ -33,12 +33,16 @@ theorem recover (s : ClaimInit.Ready c k w t 0 0) (len : xs.length = widthAt c w
 
 def add (k m : Nat) := StateCount.affine (4-ClockRound.target k) 1 (4-addressSlot k) 0 m
 
-theorem add_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
-    (len : xs.length = widthAt c w) (m : Nat) (fit : value xs + m < 2^widthAt c w) :
-    ∃ ys f, ys.length = widthAt c w ∧ value ys = value xs + m ∧
-      StateCount.Run c i (add k m) (layout (offset c 3 w) xs t)
+def clockAdd (k a m : Nat) :=
+  StateCount.affine (4-ClockRound.target k) 1 (4-addressSlot k) a m
+
+theorem clock_add_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
+    (len : xs.length = widthAt c w) (a m : Nat)
+    (fit : value xs + a * deadline k w.length + m < 2^widthAt c w) :
+    ∃ ys f, ys.length = widthAt c w ∧ value ys = value xs + a * deadline k w.length + m ∧
+      StateCount.Run c i (clockAdd k a m) (layout (offset c 3 w) xs t)
         (layout (offset c 3 w) ys t) f := by
-  obtain ⟨hs,sz,clock,_⟩ := s.clock
+  obtain ⟨hs,sz,clock,hval⟩ := s.clock
   have p := (StateCount.placement k).2.2.toPositions
   have F := frame s len
   have data : StateCount.Data c (ClockRound.target k) 3 (addressSlot k) w
@@ -47,11 +51,19 @@ theorem add_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
       F.other p.distinct p.distinct sz clock,stores_of_agreement _ _ _ t (fun _ _ _ => rfl)⟩,
       List.length_replicate,F.other p.tmpTarget p.tmpTarget List.length_replicate
         (zero_slot s.counters.addressData)⟩
-  obtain ⟨u,ys,f,run,d,val,G⟩ := StateCount.affine_run i p data 0 m
-    (by rwa [Nat.zero_mul,Nat.add_zero])
-  rw [Nat.zero_mul,Nat.add_zero] at val
+  obtain ⟨u,ys,f,run,d,val,G⟩ := StateCount.affine_run i p data a m
+    (by rwa [hval])
+  rw [hval] at val
   rw [recover s d.targetWidth d.target (fun j h g => (G j h g).trans (F j h g))] at run
   exact ⟨ys,f,d.targetWidth,val,run⟩
+
+theorem add_run (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
+    (len : xs.length = widthAt c w) (m : Nat) (fit : value xs + m < 2^widthAt c w) :
+    ∃ ys f, ys.length = widthAt c w ∧ value ys = value xs + m ∧
+      StateCount.Run c i (add k m) (layout (offset c 3 w) xs t)
+        (layout (offset c 3 w) ys t) f := by
+  simpa only [clockAdd,add,Nat.zero_mul,Nat.add_zero] using
+    clock_add_run i s len 0 m (by rwa [Nat.zero_mul,Nat.add_zero])
 
 /-- Only the proof mentions the input-dependent target. The routine is fixed. -/
 def Writes (k : Nat) (R : Routine) (v : StateId n a H) (c : Nat) (w : Word) :=

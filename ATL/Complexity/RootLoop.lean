@@ -67,13 +67,38 @@ def clear := RegisterLoop.untilTrue (InputLookup.step 1)
 def program (D : Machine n a) (k : Nat) :=
   Control.branch (RegisterLoop.untilTrue (bodyCall D k)) (fun _ => clear)
 
-theorem step (D : Machine n a)
-    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
-    (s : Bank c k w t j) (lt : j < Circular.width (deadline k w.length)) :
-    ∃ v, Call (0 : Position w) (offset c 5 w) (bodyCall D k) t v
-      (decide (j+1 = Circular.width (deadline k w.length))) (groupBits D ⟨j,lt⟩) ∧
+
+/-- The excluded endpoint is computed and tested by B. Neither the endpoint
+nor the specification of emitted words is stored in the finite control. -/
+def each (R B : Routine) :=
+  Control.branch R (fun _ => Control.branch (call true 1) (fun _ => B))
+
+def walk (R B : Routine) :=
+  Control.branch (RegisterLoop.untilTrue (each R B)) (fun _ => clear)
+
+variable {R B : Routine} {L : Nat} {fields : Fin L → Word}
+
+def Emits (c k : Nat) (w : Word) (R : Routine) (fields : Fin L → Word) :=
+  ∀ (i : Fin L) (x : Tape), Bank c k w x i.val →
+    Call (0 : Position w) (offset c 5 w) R x x true (fields i)
+
+structure Boundary (c k : Nat) (w : Word) (B : Routine) (L : Nat) : Prop where
+  pos : 0 < L
+  room : L < 2^widthAt c w
+  check : ∀ {x : Tape} {l : Nat}, Bank c k w x l →
+    Call (0 : Position w) (offset c 5 w) B x x (decide (l = L)) []
+
+theorem width_boundary (cap : ceiling n a (deadline k w.length) < 2^widthAt c w) :
+    Boundary c k w (test k) (Circular.width (deadline k w.length)) :=
+  ⟨PairTraversal.width_pos _,(capacity _ _ _ cap).2,fun s => quiet (test_run s cap)⟩
+
+theorem step_with (emit : Emits c k w R fields)
+    (bound : Boundary c k w B L)
+    (s : Bank c k w t j) (lt : j < L) :
+    ∃ v, Call (0 : Position w) (offset c 5 w) (each R B) t v
+      (decide (j+1 = L)) (fields ⟨j,lt⟩) ∧
       Bank c k w v (j+1) ∧ Frame c w t v := by
-  have send := group_run D cap ⟨j,lt⟩ s
+  have send := emit ⟨j,lt⟩ t s
   obtain ⟨ds,len,stored,val⟩ := s.address
   have ok : flag true ds = false := by
     cases e : flag true ds with
@@ -81,29 +106,38 @@ theorem step (D : Machine n a)
     | true =>
       have bad := (overflow_iff ds).mp e
       rw [len,val] at bad
-      have := (capacity _ _ _ cap).2
+      have := bound.room
       omega
   have inc := slot_call (i := (0 : Position w)) true s.valid (by decide : 4 < 5)
     (by decide) len stored (show offset c 0 w ≤ offset c 4 w by unfold offset; omega)
   rw [ok] at inc
   have mid := replace s.ready s.valid ((width true ds).trans len)
     ((succ_of_no_overflow ds ok).trans (congrArg Nat.succ val))
-  have run := branch (fun _ => next k) send
-    (quiet (Exec.branching (fun _ => test k) inc (test_run mid cap)))
-  rw [List.append_nil] at run
+  have run := branch (fun _ => Control.branch (call true 1) (fun _ => B)) send
+    (branch (fun _ => B) (quiet inc) (bound.check mid))
+  simp only [List.append_nil] at run
   exact ⟨_,run,mid,fun _ away _ => Transfer.outside_write stored (width true ds) (by rwa [len])⟩
 
-theorem suffix_run (D : Machine n a)
+theorem step (D : Machine n a)
     (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
     (s : Bank c k w t j) (lt : j < Circular.width (deadline k w.length)) :
-    let W := Circular.width (deadline k w.length)
-    ∃ v, Call (0 : Position w) (offset c 5 w) (RegisterLoop.untilTrue (bodyCall D k))
-      t v true (((List.finRange W).drop j).flatMap (groupBits D)) ∧
+    ∃ v, Call (0 : Position w) (offset c 5 w) (bodyCall D k) t v
+      (decide (j+1 = Circular.width (deadline k w.length))) (groupBits D ⟨j,lt⟩) ∧
+      Bank c k w v (j+1) ∧ Frame c w t v := by
+  exact step_with (fields := groupBits D) (R := group D k)
+    (fun i _ bank => group_run D cap i bank) (width_boundary cap) s lt
+
+theorem suffix_run_with (emit : Emits c k w R fields)
+    (bound : Boundary c k w B L)
+    (s : Bank c k w t j) (lt : j < L) :
+    let W := L
+    ∃ v, Call (0 : Position w) (offset c 5 w) (RegisterLoop.untilTrue (each R B))
+      t v true (((List.finRange W).drop j).flatMap (fields)) ∧
       Bank c k w v W ∧ Frame c w t v := by
   intro W
   induction rem : W-j using Nat.strongRecOn generalizing t j with
   | ind r ih =>
-    obtain ⟨v,run,mid,F⟩ := step D cap s lt
+    obtain ⟨v,run,mid,F⟩ := step_with emit bound s lt
     have hj : j < (List.finRange W).length := by rw [List.length_finRange]; exact lt
     rw [List.drop_eq_getElem_cons hj,List.flatMap_cons,List.getElem_finRange]
     by_cases hit : j+1 = W
@@ -118,18 +152,28 @@ theorem suffix_run (D : Machine n a)
         (show j+1 < W by omega) rfl
       exact ⟨z,more run tail,done,fun x a b => (G x a b).trans (F x a b)⟩
 
+theorem suffix_run (D : Machine n a)
+    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
+    (s : Bank c k w t j) (lt : j < Circular.width (deadline k w.length)) :
+    let W := Circular.width (deadline k w.length)
+    ∃ v, Call (0 : Position w) (offset c 5 w) (RegisterLoop.untilTrue (bodyCall D k))
+      t v true (((List.finRange W).drop j).flatMap (groupBits D)) ∧
+      Bank c k w v W ∧ Frame c w t v := by
+  exact suffix_run_with (fields := groupBits D) (R := group D k)
+    (fun i _ bank => group_run D cap i bank) (width_boundary cap) s lt
+
 theorem clearing (valid : Valid c 6 w t) :
     Call (0 : Position w) (offset c 5 w) clear t (RegisterLoop.cleared c 4 w t) true [] := by
   obtain ⟨ds,len,stored⟩ := valid 4 (by decide)
   exact quiet (ClaimInit.countdown 0 (by decide : 4 < 5) (by decide) valid len stored).execution
 
 /-- The excluded address is tested and cleared, never emitted. -/
-theorem run (D : Machine n a)
-    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
+theorem run_with (emit : Emits c k w R fields)
+    (bound : Boundary c k w B L)
     (s : Bank c k w t 0) :
-    Call (0 : Position w) (offset c 5 w) (program D k) t t true
-      (RootSuccessors.bits D (deadline k w.length)) := by
-  obtain ⟨v,loop,done,F⟩ := suffix_run D cap s (PairTraversal.width_pos _)
+    Call (0 : Position w) (offset c 5 w) (walk R B) t t true
+      ((List.finRange (L)).flatMap fields) := by
+  obtain ⟨v,loop,done,F⟩ := suffix_run_with emit bound s bound.pos
   have reset := clearing done.valid
   have eq : RegisterLoop.cleared c 4 w v = t := by
     funext x
@@ -144,6 +188,14 @@ theorem run (D : Machine n a)
   have full := branch (fun _ => clear) loop reset
   rw [List.append_nil,List.drop_zero] at full
   exact full
+
+theorem run (D : Machine n a)
+    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w)
+    (s : Bank c k w t 0) :
+    Call (0 : Position w) (offset c 5 w) (program D k) t t true
+      (RootSuccessors.bits D (deadline k w.length)) := by
+  exact run_with (fields := groupBits D) (R := group D k)
+    (fun i _ bank => group_run D cap i bank) (width_boundary cap) s
 
 def start (D : Machine n a) (k : Nat) := Control.branch clear (fun _ => program D k)
 
