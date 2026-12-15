@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 736 distinct Lean declarations. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 871 distinct Lean declarations, including two results in a separate diagnostic. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Word evaluation checkpoint
+
+At [a8492b92](https://github.com/david-arruga/atl-lean-formalization/commit/a8492b92c0faacd75c8522db359d1cc55e31b29d), blocks 67–89 give [a validated explicit evaluator](docs/word-evaluation.md) and polynomial event counts. The goal in [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) and [LMO08, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) concerns time. The word-level construction here leaves the decision-machine simulation open. No catalogue status changes.
+
+**Verification.** Lean 4.33.1 completed 230 clean build jobs with 13 existing linter warnings in unchanged files. Kernel replay matched all 228 ATL modules including the import root. Audit.lean passed 1,383 distinct axiom queries, four type checks and 299 guards. The per-declaration scan covered 9,690 constants in the 227 modules below the root. A second walk from those roots visited 14,554 checked declarations without consulting imported axiom summaries. The only reachable axioms were propext, Classical.choice and Quot.sound. The 133 added queries and 19 new guards also ran separately. The [direct walk](checks/KernelDependencies.lean) follows types, available bodies, inductive declarations, constructors and recursor rules. It checks the union of assumptions and complements the named queries. The [quadratic family](checks/SweepSeparation.lean) was compiled and replayed separately. Its two final declarations also report only the three standard axioms.
+
+**Finite experiments.** [WordCost](checks/WordCost.lean) compares against the original decoder and decision on all 65,535 binary words of lengths zero through fifteen. Exactly two decode. A second enumeration uses two states, two players, two actions each, one atom, 256 transition functions, four labelings, both starts, all four coalitions and four objectives. Direct two-state conditions agree with all 32,768 results, including 17,088 true answers. The largest observed transition count per evaluation was 16 probes.
+
+[WordMutations](checks/WordMutations.lean) checks a 118-bit nested formula instance on three states with varying menu sizes. The independently calculated boundaries and successors match all 19 fields. Replacing any one successor with the unused code 3 causes rejection. All 118 strict prefixes and both one-bit extensions fail. Of 118 one-bit flips, 49 remain valid. Full reports agree with the reference on these mutations. The experiments are diagnostics, separate from the universal proofs.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+lake env lean --run checks/WordCost.lean
+lake env lean --run checks/WordMutations.lean
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/SweepSeparation.olean checks/SweepSeparation.lean
+lake env leanchecker -v checks.SweepSeparation
+```
 
 ## Fixed-query hardness checkpoint
 

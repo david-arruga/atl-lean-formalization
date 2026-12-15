@@ -58,7 +58,7 @@ Read each row after the groups in its third column. These are grouped planning d
 | Machines | Interface | — | — | Deterministic time, complement closure, transducer semantics and configuration bounds verified. Concrete writers and composition pending. |
 | Cell values | Interface | Machines | — | Integer simulation, backward claims, finite boundary and clock bounds verified. |
 | Indexed time | Core | Arena, Evaluation, Encoding | MC-005 | Indexed all-states evaluator with charged setup |
-| Polynomial membership | Core | Evaluation, Encoding, Machines | MC-006 | Uniform polynomial membership for explicit model checking |
+| Polynomial membership | Core | Evaluation, Encoding, Machines | MC-006 | [Word evaluator](docs/word-evaluation.md) verified with polynomial event counts. Realize these operations on the decision machine and prove a uniform polynomial first-halt bound. |
 | Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Proved by [ChallengeBlock.hard](ATL/Complexity/ChallengeBlock.lean) for the fixed-query restriction and the general explicit language. |
 | Model checking | Core | Polynomial membership, Reachability hardness | MC-008 | P-completeness on the same input language |
 | Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | Uniform exponential-time decision by elimination |

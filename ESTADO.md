@@ -2,13 +2,13 @@
 
 ## Start here · 15 December 2026
 
-**Status: MC-007 proved through block 66.** Scope unchanged from [block 56](https://github.com/david-arruga/atl-lean-formalization/commit/8485d9e43e06722ec06cbc5c83ba98fb273e1a5d). The [uniform reduction](docs/transducers.md#complete-reduction) proves P-hardness for a fixed eventuality on turn-based games and for general explicit model checking. P-completeness still needs membership. SAT complexity remains open.
+**Status: MC-006 partially proved through block 89.** Scope unchanged from [block 66](https://github.com/david-arruga/atl-lean-formalization/commit/86662b01ae4177fcfa8a166a2fa1b9fe8ad9d994). The [validated evaluator](docs/word-evaluation.md) agrees with modelCheck on all words and has polynomial bounds for specified events. A polynomial first-halt time on the decision machine remains open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [05523c2d](https://github.com/david-arruga/atl-lean-formalization/tree/05523c2d7594f9ea8e048b348ae80030d5fab304) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/05523c2d7594f9ea8e048b348ae80030d5fab304/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/05523c2d7594f9ea8e048b348ae80030d5fab304/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#fixed-query-hardness-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [a8492b92](https://github.com/david-arruga/atl-lean-formalization/tree/a8492b92c0faacd75c8522db359d1cc55e31b29d) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a8492b92c0faacd75c8522db359d1cc55e31b29d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a8492b92c0faacd75c8522db359d1cc55e31b29d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#word-evaluation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -90,18 +90,43 @@ After the [review synthesis](https://github.com/david-arruga/atl-lean-formalizat
 64. Linear pair rotation. Both cyclic neighbours preserve the time coordinate, even when crossing the seam.
 65. Each challenge emits the left, center and right premises in order. Both circular displacements are undone.
 66. [Complete reduction](docs/transducers.md#complete-reduction) · [05523c2d](https://github.com/david-arruga/atl-lean-formalization/commit/05523c2d7594f9ea8e048b348ae80030d5fab304). The challenge loop and formula append finish the exact word at the claim writer's peak. `ChallengeBlock.hard` applies `hard_of_writer` with no special answer required at control zero.
+67. Bound signature sizes, the transition sum with multiplicities and formula size on decoded words.
+68. Prove that a flat loop of checked indices consumes precisely the dependent profile table.
+69. Check positive menus by division and show each multiplication on return stays within the supplied budget.
+70. A row scan checks the residual capacity and every index. Its suffix agrees with the dependent decoder for any number of rows.
+71. Prove soundness and completeness of a bounded prefix-tree validator with a pending counter and no syntax allocation.
+72. Validate the entire input before decoding. Success is equivalent to a canonical game word and supplies all size bounds.
+73. Count attempted fields with a compositional bound that includes failure and preserves the exact index suffix.
+74. Instrument menu and row validation and prove the same result and unused suffix, with no charge for unvisited rows.
+75. The complete validator attempts at most N+1 fields on any N-bit word and at most N on valid inputs.
+76. Tabulate every predecessor result once per sweep. Prove correctness for X, G and strong U with a bound on all transition probes.
+77. Prove all-state semantic correctness, exact sweep counts and at most nodeCount times states times transitions probes.
+78. Read the encoded formula into reversed instructions without a syntax tree. Their length equals the occurrence count.
+79. Execute the reversed code on arbitrary stack tails. Every program prefix is safe and the final report agrees with recursive evaluation.
+80. At every instruction boundary, bound total transition probes, predecessor sweeps and the truth bits on the evaluation stack.
+81. Reject malformed words before table allocation. The stack evaluator returns exactly the modelCheck answer on every word.
+82. For every word bound validation attempts and successful reports. At every execution boundary prove quadratic live truth bits and sweeps and cubic probes.
+83. Prove the mixed-radix position of each profile, injectivity, and a one-pass accumulator bounded by its final value.
+84. Read a single field from the original table with an exact offset. On validated rows lookup always succeeds, so its fallback is unreachable.
+85. The flat validated evaluator agrees with the entire instrumented report on every word. Malformed successors cannot be hidden by a default.
+86. Derive the absolute successor offset inside the entire pointed word and prove exact readback at every state and profile.
+87. Any list up to the verified probe count has total forward prefix lengths and total action digits each at most N^4/3.
+88. Instrument the two side-profile builders including every suffix level and bound the combined charge per sweep.
+89. Charge all side lists on the reversed instruction schedule. Three times their combined entries is at most four times the fourth power of the bit length.
 
-Lean 4.33.1 completed 207 clean build jobs with 13 existing linter warnings in unchanged files. Kernel replay matched all 205 modules including the import root. Audit.lean passed 1,250 distinct axiom queries, four type checks and 280 guards. A separate environment scan inspected 8,769 constants across the 204 modules below the root. No project axioms or dependencies outside propext, Classical.choice and Quot.sound were found. See the [verification record](PROGRESS.md#fixed-query-hardness-checkpoint).
+Blocks 67–89 · [a8492b92](https://github.com/david-arruga/atl-lean-formalization/commit/a8492b92c0faacd75c8522db359d1cc55e31b29d). [FlatEval.cost](ATL/Encoding/FlatEval.lean) covers arbitrary inputs, including failed validation. For N bits there are at most N+1 validation attempts. A successful evaluation uses at most N²/3 predecessor sweeps and N³/3 transition probes. The separate [sweep diagnostic](checks/SweepSeparation.lean) exhibits q² probes on q self-loops for a fixed two-node formula. These bounds do not establish MC-005 or MC-006.
+
+Lean 4.33.1 completed 230 clean build jobs with 13 existing linter warnings in unchanged files. Kernel replay matched all 228 ATL modules including the import root. Audit.lean passed 1,383 distinct axiom queries, four type checks and 299 guards. The per-declaration scan covered 9,690 constants in the 227 modules below the root. A second walk from those roots visited 14,554 checked declarations without consulting imported axiom summaries. The only reachable axioms were propext, Classical.choice and Quot.sound. See [verification and experiments](PROGRESS.md#word-evaluation-checkpoint).
 
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Start MC-006 on [binary game inputs](docs/binary-games.md). From `encodeGame_length`, `GameRow.size` and positivity of index width, prove that the summed number of table entries, all three header values and the formula payload length are bounded by the input length whenever decoding succeeds. Transfer the bounds to words via `decodeGame_iff`. Check one-state tables and rejected trailing bits. Then budget validation before allocation and polynomial simulation of the stored-region evaluator on the decision machine. These size bounds alone will not prove membership.
+Block 90. Start the one-tape implementation for MC-006. Define composable bounded runs from arbitrary configurations of [Machine](ATL/Complexity/Machine.lean). Prove the tick count and tape frame for a positive unary header scan from a known cursor. On success leave the head at the suffix and agree with `Block.positive.read`. Reject an initial zero, empty input and an unterminated run of ones within the remaining length plus one tick. Keep the success exit linkable to the next header without an intermediate halt in the composed machine. The transducer used for hardness has a different tape interface.
 
 ### What remains after encoding
 
-- **MC-005, MC-006, MC-008.** Prove polynomial time on words and combine with MC-007 for the same language. Independently prove the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The reference evaluator can tabulate q states for q rounds on a chain. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
+- **MC-005, MC-006, MC-008.** Prove polynomial time on words and combine with MC-007 for the same language. Independently prove the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The q-round evaluator has a verified quadratic family even on self-loops. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
 - **SAT-009, 011, 013–014, 017–018, 024.** Charge type elimination on words. Prove hardness via finite serial CTL and polynomial-time writers. Establish EXPTIME-completeness separately for fixed, supplied, tight and general SAT and fixed-player finite validity. Include guarded complementation.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. Its application to SAT-011 remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 

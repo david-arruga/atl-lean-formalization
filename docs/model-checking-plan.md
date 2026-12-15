@@ -6,9 +6,11 @@ This is the proof plan for [AHK02 §2.1 and Thm. 5.2](https://www.cis.upenn.edu/
 
 ## Two statements to prove independently
 
-**MC-006.** On finite binary inputs, the language of valid explicit pointed games and formulas true at their designated states belongs to P. A sufficient implementation uses the [q-round reference semantics](../ATL/Model/FiniteCheck.lean) with actual stored truth vectors. For each of q states enumerate the local coalition and outside choices. The products multiply to the number of full profiles at that state. One simultaneous predecessor round therefore examines at most m completions over the entire game. At most q rounds per G or U and one per X suffice. The number of iterations is polynomial in the encoded size. Each scan, tuple update, table read, mask test and equality check still needs a polynomial simulation on the chosen word machine. Bound storage of the regions, validate input before allocating any table and reject malformed words. This proof can tolerate sequential scans.
+**MC-006.** Prove polynomial-time membership on binary inputs. The [validated word evaluator](word-evaluation.md) now supplies the original decision on every input, including malformed words. The proof counts attempted fields, transition probes and sweeps, bounds the live region stack and gives a mixed-radix address for each successor. It permits sequential access. Implement these operations on [the decision machine](machine-choice.md#common-machine-interface) and prove a polynomial first-halt time, including validation, arithmetic, storage and all head movements.
 
 **MC-005.** Evaluate the entire truth region in $O(m\ell)$ indexed operations under specified access assumptions. Here m counts profile entries with multiplicity and ℓ counts nodes in the original syntax tree. Seriality gives $1\le q\le m$ for a pointed game. Begin with a fixed proposition alphabet and fixed player set for the dense table implementation. For a varying player set, expose the setup cost of reading a dense menu directory and masks. The construction below also targets $O(m\ell)$ on a prepared table for variable k, given direct indexed access to mask entries and only nontrivial local menus. No bound on a dense bit string is inferred from this access model.
+
+The [quadratic family](../checks/SweepSeparation.lean) proves that the q-round evaluator cannot establish MC-005. The [full-profile rank](../ATL/Encoding/ProfileRank.lean) addresses a successor. The projected coalition rank below has a different domain.
 
 ## Number each proposal without searching
 
