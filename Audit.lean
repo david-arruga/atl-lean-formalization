@@ -3461,3 +3461,169 @@ private def fail := game ++ bits "011010000"
 #guard (GameCost.scan []).2 == 1
 
 end WordCostRegression
+
+-- MC-006. One-tape first halt and handoff to the first game row.
+#print axioms ATL.Complexity.TickPath.step
+#print axioms ATL.Complexity.TickPath.join
+#print axioms ATL.Complexity.TickPath.at_time
+#print axioms ATL.Complexity.TickPath.halt
+#print axioms ATL.Complexity.TickPath.from_run
+#print axioms ATL.Complexity.TickPath.first_iff
+#print axioms ATL.Complexity.DecisionLink.first
+#print axioms ATL.Complexity.DecisionLink.second
+#print axioms ATL.Complexity.DecisionLink.answer
+#print axioms ATL.Complexity.DecisionLink.transfer
+#print axioms ATL.Complexity.DecisionLink.dispatch
+#print axioms ATL.Complexity.DecisionLink.initial
+#print axioms ATL.Complexity.DecisionSeq.stopped
+#print axioms ATL.Complexity.DecisionSeq.embed
+#print axioms ATL.Complexity.DecisionSeq.pass
+#print axioms ATL.Complexity.DecisionSeq.fail
+#print axioms ATL.Complexity.InputCursor.start
+#print axioms ATL.Complexity.InputCursor.empty
+#print axioms ATL.Complexity.InputCursor.head
+#print axioms ATL.Complexity.InputCursor.tail
+#print axioms ATL.Complexity.InputCursor.skip
+#print axioms ATL.Complexity.InputCursor.unchanged
+#print axioms ATL.Complexity.UnaryHeader.ones
+#print axioms ATL.Complexity.UnaryHeader.terminated
+#print axioms ATL.Complexity.UnaryHeader.success
+#print axioms ATL.Complexity.UnaryHeader.exhausted
+#print axioms ATL.Complexity.UnaryHeader.failure
+#print axioms ATL.Complexity.HeaderSequence.success
+#print axioms ATL.Complexity.HeaderSequence.failure
+#print axioms ATL.Complexity.HeaderSequence.complete
+#print axioms ATL.Complexity.HeaderSequence.linear
+#print axioms ATL.Complexity.GameHeaders.length
+#print axioms ATL.Complexity.GameHeaders.read_bits
+#print axioms ATL.Complexity.GameHeaders.exact_read
+#print axioms ATL.Complexity.GameHeaders.on_game
+#print axioms ATL.Complexity.GameHeaders.rejects
+#print axioms ATL.Complexity.GameHeaders.advance
+#print axioms ATL.Complexity.GameHeaders.linked
+#print axioms ATL.Complexity.GameHeaders.early
+#print axioms ATL.Complexity.AfterHeaders.decide_within
+#print axioms ATL.Complexity.AfterHeaders.polynomial
+#print axioms ATL.Complexity.TapeView.input
+#print axioms ATL.Complexity.TapeView.read
+#print axioms ATL.Complexity.TapeView.write
+#print axioms ATL.Complexity.TapeView.right
+#print axioms ATL.Complexity.TapeView.left
+#print axioms ATL.Complexity.TapeView.stay
+#print axioms ATL.Complexity.TapeView.end_blank
+#print axioms ATL.Complexity.TapeSweep.back
+#print axioms ATL.Complexity.TapeSweep.reverse
+#print axioms ATL.Complexity.TapeSweep.forward
+#print axioms ATL.Complexity.TapeSweep.pad
+#print axioms ATL.Complexity.WidthControl.size
+#print axioms ATL.Complexity.WidthControl.quotient
+#print axioms ATL.Complexity.WidthControl.active
+#print axioms ATL.Complexity.WidthControl.digit
+#print axioms ATL.Complexity.WidthControl.finish
+#print axioms ATL.Complexity.WidthPass.digits
+#print axioms ATL.Complexity.WidthPass.outward
+#print axioms ATL.Complexity.WidthPass.seek_live
+#print axioms ATL.Complexity.WidthPass.turn_live
+#print axioms ATL.Complexity.WidthPass.across
+#print axioms ATL.Complexity.WidthPass.mark
+#print axioms ATL.Complexity.WidthPass.missing
+#print axioms ATL.Complexity.WidthReturn.bank_eq
+#print axioms ATL.Complexity.WidthReturn.again
+#print axioms ATL.Complexity.WidthReturn.clean
+#print axioms ATL.Complexity.WidthReturn.cross
+#print axioms ATL.Complexity.WidthReturn.untag
+#print axioms ATL.Complexity.WidthReturn.restore_count
+#print axioms ATL.Complexity.WidthLoop.last
+#print axioms ATL.Complexity.WidthLoop.more
+#print axioms ATL.Complexity.WidthLoop.single
+#print axioms ATL.Complexity.WidthLoop.cycle
+#print axioms ATL.Complexity.WidthLoop.final_round
+#print axioms ATL.Complexity.WidthLoop.success
+#print axioms ATL.Complexity.WidthLoop.failure
+#print axioms ATL.Complexity.WidthEntry.enter
+#print axioms ATL.Complexity.WidthEntry.plain_mass
+#print axioms ATL.Complexity.WidthEntry.width
+#print axioms ATL.Complexity.WidthEntry.header
+#print axioms ATL.Complexity.WidthEntry.left_cells
+#print axioms ATL.Complexity.WidthEntry.finish_view
+#print axioms ATL.Complexity.WidthEntry.initial_view
+#print axioms ATL.Complexity.WidthCheck.prepare
+#print axioms ATL.Complexity.WidthCheck.enough
+#print axioms ATL.Complexity.WidthCheck.prepare_short
+#print axioms ATL.Complexity.WidthCheck.short
+#print axioms ATL.Complexity.WidthCheck.on_fields
+#print axioms ATL.Complexity.WidthCheck.on_bad
+#print axioms ATL.Complexity.WidthCheck.first_halt
+#print axioms ATL.Complexity.WidthCheck.quadratic
+#print axioms ATL.Complexity.WidthCheck.inP
+#print axioms ATL.Complexity.WidthCheck.necessary
+#print axioms ATL.Complexity.WidthCheck.rejection
+#print axioms ATL.Complexity.IndexOrder.emit
+#print axioms ATL.Complexity.IndexOrder.index
+#print axioms ATL.Complexity.IndexOrder.snoc
+#print axioms ATL.Complexity.IndexOrder.snoc_induction
+#print axioms ATL.Complexity.IndexOrder.unique
+#print axioms ATL.Complexity.IndexOrder.valid
+#print axioms ATL.Complexity.IndexOrder.smaller
+#print axioms ATL.Complexity.CompareControl.cmd
+#print axioms ATL.Complexity.CompareControl.live
+#print axioms ATL.Complexity.CompareControl.exit
+#print axioms ATL.Complexity.CompareControl.mode_live
+#print axioms ATL.Complexity.CompareControl.digit_cmd
+#print axioms ATL.Complexity.CompareControl.end_cmd
+#print axioms ATL.Complexity.ComparePass.begin_pass
+#print axioms ATL.Complexity.ComparePass.digits
+#print axioms ATL.Complexity.ComparePass.halve_pass
+#print axioms ATL.Complexity.ComparePass.pop_bit
+#print axioms ATL.Complexity.CompareLoop.back_again
+#print axioms ATL.Complexity.CompareLoop.restored
+#print axioms ATL.Complexity.CompareLoop.loop
+#print axioms ATL.Complexity.StartIndex.enter_compare
+#print axioms ATL.Complexity.StartIndex.restore_view
+#print axioms ATL.Complexity.StartIndex.tested
+#print axioms ATL.Complexity.StartIndex.full_field
+#print axioms ATL.Complexity.GamePrefix.on_headers
+#print axioms ATL.Complexity.GamePrefix.parsed
+#print axioms ATL.Complexity.GamePrefix.exact_parse
+#print axioms ATL.Complexity.GamePrefix.word_length
+#print axioms ATL.Complexity.GamePrefix.success
+#print axioms ATL.Complexity.GamePrefix.failure
+#print axioms ATL.Complexity.RowHandoff.quadratic
+#print axioms ATL.Complexity.RowHandoff.complete
+#print axioms ATL.Complexity.RowHandoff.prefix_inP
+#print axioms ATL.Complexity.RowHandoff.encoded
+#print axioms ATL.Complexity.RowHandoff.reject
+#print axioms ATL.Complexity.RowHandoff.composed
+#print axioms ATL.Complexity.RowHandoff.polynomial
+
+namespace PrefixRegression
+open ATL.Complexity ATL.Encoding
+
+private def bits (s : String) : Word := s.toList.map (· == '1')
+
+-- Unary zero, empty and missing terminator.
+#guard (UnaryHeader.scan 0).observe [] 1 == some false
+#guard (UnaryHeader.scan 0).observe [false] 1 == some false
+#guard (UnaryHeader.scan 0).observe [true,true] 2 == none
+#guard (UnaryHeader.scan 0).observe [true,true] 3 == some false
+#guard (UnaryHeader.scan 0).observe [true,false] 1 == none
+#guard (UnaryHeader.scan 0).observe [true,false] 2 == some true
+#guard (HeaderSequence.machine 0 0).observe [] 0 == some true
+#guard (GameHeaders.machine 3).observe (bits "101010") 5 == none
+#guard (GameHeaders.machine 3).observe (bits "101010") 6 == some true
+
+private def three := bits "10101110"
+#guard GamePrefix.parse (three ++ bits "10101") == some (bits "101")
+#guard GamePrefix.parse (three ++ bits "11") == none
+#guard WidthCheck.check (three ++ bits "11")
+#guard !WidthCheck.check (three ++ bits "1")
+#guard GamePrefix.machine.observe (three ++ bits "11") 180 == some false
+#guard GamePrefix.machine.observe (three ++ bits "10") 180 == some true
+#guard GamePrefix.machine.observe (bits "1010101") 100 == some false
+#guard GamePrefix.machine.observe (bits "1010100") 100 == some true
+#guard !modelCheck (bits "1010100")
+#guard GamePrefix.parse (bits "10101111011") == some []
+#guard GamePrefix.parse (bits "1010111110100") == some []
+#guard GamePrefix.parse (bits "1010111110101") == none
+
+end PrefixRegression
