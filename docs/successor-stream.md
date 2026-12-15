@@ -22,12 +22,12 @@ At completion the head is at A. The original word and vector are preserved at ev
 
 The exact cost is 2E+3 ticks, including the return and stationary halt at A. The terminal control returns either Boolean answer with the same path and cost; this permits later cleanup to preserve a query result. `prepared` composes generation and shifting within 22(N+2)³ ticks. The resulting auxiliary layout is:
 
-- no answer at A, which is the projected stop;
+- no answer at A; its retained first tag projects to the actual `stopCell`;
 - answer n at A+n+1 for every n<E;
 - no answer at A+E+1;
 - no answer outside that interval.
 
-The data component is pointwise identical at every integer address. This is stronger than preserving the selected table: the report, complete encoded word, following rows and formula are unchanged even when A+E or its terminator lies beyond B. Since D≥1, A+E≤B. For D=1 equality is possible and the last answer occupies B; B+1 remains a blank terminator. `projected_stop`, `projected_bit` and `projected_terminator` identify these executed cells with the blank/input symbols used by the three-work-symbol `FrameQuery` reply track. They do not yet project the other track or implement a whole-alphabet simulation. A single successor and an all-false stream use the same theorem. Repeated destinations retain separate cells because the shift is by profile ordinal.
+The data component is pointwise identical at every integer address. This is stronger than preserving the selected table: the report, complete encoded word, following rows and formula are unchanged even when A+E or its terminator lies beyond B. Since D≥1, A+E≤B. For D=1 equality is possible and the last answer occupies B; B+1 remains a blank terminator. `projected_stop`, `projected_bit` and `projected_terminator` identify these executed cells with the real stop, input and blank symbols used by the three-work-symbol `FrameQuery` reply track. They do not yet project the other track or implement a whole-alphabet simulation. A single successor and an all-false stream use the same theorem. Repeated destinations retain separate cells because the shift is by profile ordinal.
 
 ## Why this computes the required sequence
 

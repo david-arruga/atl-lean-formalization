@@ -25,6 +25,12 @@ example : Call (ATL.Complexity.ResponseShift.machine true) three.start
 example : (read (ATL.Complexity.ResponseShift.output three [false,false,false] blank 4)).1.out = none :=
   ATL.Complexity.ResponseShift.stop three _ _
 
+example : ATL.Complexity.ResponseShift.replyCell
+    (ATL.Complexity.ResponseShift.output three [false,false,false] blank 4) =
+      MenuCarry.stopCell := by
+  simpa [three] using
+    ATL.Complexity.ResponseShift.projected_stop three [false,false,false] blank
+
 example : (read (ATL.Complexity.ResponseShift.output three [false,false,false] blank 8)).1.out = none := by
   simpa [three] using ATL.Complexity.ResponseShift.terminator three [false,false,false] blank
 

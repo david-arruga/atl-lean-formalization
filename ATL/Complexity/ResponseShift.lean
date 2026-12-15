@@ -242,25 +242,37 @@ theorem outside (d : FieldDirectory.Row) (xs : Word) (s : Tape 21) (j : Int)
     have index : xs.length ≤ j.toNat-d.start := by omega
     simp [stage,ne,lo,after,List.getElem?_eq_none index]
 
-/-- Projection used by the reply track of `FrameQuery`: absence is a
-physical blank, while either Boolean value is an ordinary input symbol. -/
+/-- Projection used by the reply track of `FrameQuery`: the retained first
+tag is its physical stop, absence elsewhere is blank, and either Boolean
+value is an ordinary input symbol. -/
 def replyCell (x : Big) : Symbol 3 :=
-  match (read x).1.out with
-  | none => .blank
-  | some b => .input b
+  let a := (read x).1
+  if a.tag == .first then MenuCarry.stopCell else
+    match a.out with
+    | none => .blank
+    | some b => .input b
 
 theorem projected_stop (d : FieldDirectory.Row) (xs : Word) (s : Tape 21) :
-    replyCell (output d xs s d.start) = .blank := by
-  simp [replyCell,stop]
+    replyCell (output d xs s d.start) = MenuCarry.stopCell := by
+  simp [replyCell,output,tape,unpack,stage,tag]
 
 theorem projected_bit (d : FieldDirectory.Row) (xs : Word) (s : Tape 21)
     (n : Nat) (lt : n < xs.length) :
     replyCell (output d xs s ((d.start : Int)+n+1)) = .input xs[n] := by
-  simp [replyCell,bit d xs s n lt]
+  have ne : (d.start : Int)+(n : Int)+1 ≠ d.start := by omega
+  have tag_ne : (read (output d xs s ((d.start : Int)+n+1))).1.tag ≠ .first := by
+    simp [output,tape,unpack,stage,tag,ne]
+    split <;> decide
+  simp [replyCell,tag_ne,bit d xs s n lt]
 
 theorem projected_terminator (d : FieldDirectory.Row) (xs : Word) (s : Tape 21) :
     replyCell (output d xs s ((d.start : Int)+xs.length+1)) = .blank := by
-  simp [replyCell,terminator]
+  have ne : (d.start : Int)+(xs.length : Int)+1 ≠ d.start := by omega
+  have tag_ne :
+      (read (output d xs s ((d.start : Int)+xs.length+1))).1.tag ≠ .first := by
+    simp [output,tape,unpack,stage,tag,ne]
+    split <;> decide
+  simp [replyCell,tag_ne,terminator]
 
 theorem last_le_finish (d : FieldDirectory.Row) (xs : Word)
     (len : xs.length = d.count) : d.start+xs.length ≤ finish d := by
