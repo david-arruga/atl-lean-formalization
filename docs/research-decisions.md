@@ -199,4 +199,10 @@ The adjacency builder expects two contiguous edge streams in reverse slot order.
 
 Dense setup reads each row backwards so that a stack height addresses the next active player directly. Singletons still contribute a factor of one and consume no digit steps during later traversals. Otherwise a single-profile game with k players could cost k steps at every temporal node.
 
-For strong U the guard may be consulted throughout the solve. Reusing an operand row too early could change a later lookup. Giving each instruction a fresh row keeps every operand stable at the cost of qℓ bit slots. This simplifies the [address proof](../ATL/Complexity/RegionAddress.lean). Storage reuse can be studied separately. The immediate proof obligation is to show that a call computes its temporary vector once and pays for all indexed operations before the next instruction.
+For strong U the guard may be consulted throughout the solve. Reusing an operand row too early could change a later lookup. Giving each instruction a fresh row keeps every operand stable at the cost of qℓ bit slots. This simplifies the [address proof](../ATL/Complexity/RegionAddress.lean). Storage reuse can be studied separately. This leaves an obligation per operator to show that a call computes its temporary vector once and pays for all indexed operations before the next instruction.
+
+## Why expand X before the counter worklist
+
+The [earlier sharing experiment](direct-endpoints.md#call-count-experiment) showed that a function returning correct bits can repeat a complete solve on lookup. X isolates this issue. One proposal may occur in every outgoing slot of a state. Recomputing its conjunction at each incoming occurrence could turn two linear scans into a quadratic traversal.
+
+The [X instruction program](strategic-next.md) stores all conjunctions before reading any of them. A live occurrence in the second pass performs one temporary read. The simulation also bounds the register values, child offset, result address and the return to the scheduler. The same instruction set handles final projection. These proofs separate the graph work from the still coarser endpoint generation and the remaining temporal calls. Extending the worklist requires retaining both forward and reverse indices at once.

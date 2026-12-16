@@ -209,6 +209,8 @@ The separate [sparse algorithm](docs/sparse-regions.md) passes from [active menu
 
 [DenseSetup](ATL/Complexity/DenseSetup.lean) obtains the volume and reversed active directories directly. [EndpointWriter](ATL/Complexity/EndpointWriter.lean) supplies the graph programs using a bounded prefix stack. [RegionRoot](ATL/Complexity/RegionRoot.lean) takes indexed instructions and stores one fresh row per occurrence. [RegionCharge](ATL/Complexity/RegionCharge.lean) follows the actual schedule. See the [access assumptions and remaining costs](docs/direct-endpoints.md#what-the-bill-means).
 
+[WordISA](ATL/Complexity/WordISA.lean) gives single-word transfers and register operations. [NextCode](ATL/Complexity/NextCode.lean) implements strategic X from the endpoint banks. [NextScheduler](ATL/Complexity/NextScheduler.lean) runs that branch as a subprogram while retaining the other macro operations. [NextDriver](ATL/Complexity/NextDriver.lean) connects dense preparation and the output copy. See the [primitive bounds and mixed driver](docs/strategic-next.md).
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

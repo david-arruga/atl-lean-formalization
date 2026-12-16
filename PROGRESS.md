@@ -19,7 +19,40 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,538 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,599 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Strategic X checkpoint
+
+16 December 2026 · [0e361aef](https://github.com/david-arruga/atl-lean-formalization/commit/0e361aefd7dbc92c576e8d918ee580456acda1c2) · [Instructions and bounds](docs/strategic-next.md) · [Rationale](docs/research-decisions.md#why-expand-x-before-the-counter-worklist)
+
+**Blocks 526–552.** From endpoint banks [NextExecution.path](ATL/Complexity/NextExecution.lean) covers a full X call in at most 24V+36E+18q+18 primitive instructions, including both sweeps and the stack update. The [root copy](ATL/Complexity/RootProjection.lean) uses exactly 5q+4 instructions. [NextAnswer.semantic](ATL/Complexity/NextAnswer.lean) proves all-state correctness for arbitrary nesting. The driver bound qk+7q+8+(148m+22)ℓ counts mixed transitions. The [source comparison](docs/strategic-next.md#the-claim) explains why these results keep MC-005 partial.
+
+**Verification.** Lean 4.33.1 completed 684 jobs from an empty build directory. All 13 warnings match the baseline. The 3,122 distinct queries in [Audit.lean](Audit.lean) include all 61 new theorems, also checked separately. Replay covered 681 modules and the aggregate ATL. A scan of 21,480 declarations and the independent [kernel dependency walk](checks/KernelDependencies.lean) over 27,002 declarations found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** Each new diagnostic replayed and produced identical summaries in the interpreter and native code.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [NextTicks](checks/NextTicks.lean) | First halt at 18, 72, 58, 191, 2,605 and 2,144 instructions on the empty graph, isolated rows, loop, mixed graph, parallel case and chain. Input, child, temporary and result transfers matched the raw edge counts. |
+| [NextTruth](checks/NextTruth.lean) | All 256 binary two-player two-state tables, all four masks and all four targets. A direct Boolean oracle agreed on 8,192 bits, with 3,968 true. Dirty storage, nonzero row offsets and outside slots were checked. |
+| [NextMixed](checks/NextMixed.lean) | Six forced formulas and 360 other vectors across 40 masks, including simultaneous matching and a 32-state chain. The latter vectors had 1,746 entries and 676 true bits. The output sentinel was preserved. |
+| [NextControl](checks/NextControl.lean) | A 16-state chain with 64 players and three nested X calls. First halt at 4,667 mixed transitions. The [instrumented comparison](docs/strategic-next.md#diagnostic-counts) showed unchanged call counts after 2,048 extra output reads. |
+| [NextMutations](checks/NextMutations.lean) | Six single-instruction changes and one unmodified control on 64 cases each. Two changes kept all 128 output bits correct while breaking the child access or the top reference. See the [negative controls](docs/strategic-next.md#negative-controls). |
+
+The earlier direct writer, scheduler, exhaustive, graph, sparse, validation, predecessor, transfer and successor regressions passed. Validation rejected 199 cuts and accepted 44 of 199 single-bit flips. ProposalOrigin and RowOverwrite replayed. RootEmission typechecked.
+
+Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the import closure of ATL.Complexity.NextAnswer.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in NextControl NextMixed NextMutations NextTicks NextTruth; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
+
 
 ## Direct writer checkpoint
 
