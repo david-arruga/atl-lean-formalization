@@ -191,4 +191,12 @@ The initial plan used degree counts and prefix sums for contiguous adjacency. In
 
 The order of pending work matters when comparing executions. Pushing one predecessor at a time would reverse a row. Reserving its degree first allows downward writes and preserves the exact order. The proof charges unmarked incoming occurrences twice, once for delivery and once for the resulting pop. It also bounds the largest stack address. This explains why a queue with repeated entries still has a linear bound.
 
-The functional bank in Lean represents single-address update in the indexed model. The interpreter can traverse a chain of closures to answer a read. Timing that operation would measure a different implementation. Conversely, a bound on these graph programs cannot silently pay for producing the endpoint arrays. The [remaining refinement](indexed-graph.md#remaining-refinement) begins there.
+The functional bank in Lean represents single-address update in the indexed model. The interpreter can traverse a chain of closures to answer a read. Timing that operation would measure a different implementation. Conversely, a bound on these graph programs cannot silently pay for producing the endpoint arrays. This gap motivated the [direct writer](direct-endpoints.md).
+
+## Why interleave the endpoint writes and retain old bit rows
+
+The adjacency builder expects two contiguous edge streams in reverse slot order. A profile already determines both edges when its projected rank is known. Keeping a second rank buffer would require another pass and a storage argument. A descending remaining count gives both addresses immediately. The proof must protect the earlier slots of each half separately. This is also why a redirected leaf consumes its successor position.
+
+Dense setup reads each row backwards so that a stack height addresses the next active player directly. Singletons still contribute a factor of one and consume no digit steps during later traversals. Otherwise a single-profile game with k players could cost k steps at every temporal node.
+
+For strong U the guard may be consulted throughout the solve. Reusing an operand row too early could change a later lookup. Giving each instruction a fresh row keeps every operand stable at the cost of qℓ bit slots. This simplifies the [address proof](../ATL/Complexity/RegionAddress.lean). Storage reuse can be studied separately. The immediate proof obligation is to show that a call computes its temporary vector once and pays for all indexed operations before the next instruction.

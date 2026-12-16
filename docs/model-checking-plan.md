@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [MC-001–013](../THEOREM_CATALOGUE.md#model-checking) · [Encoding proposal](implementation-contracts.md#a-reproducible-encoding-proposal)
 
-This is the proof plan for [AHK02 §2.1 and Thm. 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24). It covers setup, one shared result per strategic occurrence and the full formula traversal. The [sparse evaluator](sparse-regions.md) implements proposal numbering and formula composition. Selected event counts are verified. The [shared-table refinement](indexed-graph.md) adds indexed graph programs. The remaining obligations concern the endpoint writer, storage and the complete operational cost. The [existing audit](audit-2026-12-13.md#findings) explains why current solver event counts alone cannot close MC-005.
+This is the proof plan for [AHK02 §2.1 and Thm. 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24). It covers setup, one shared result per strategic occurrence and the full formula traversal. The [sparse evaluator](sparse-regions.md) implements proposal numbering and formula composition. Selected event counts are verified. The [shared-table refinement](indexed-graph.md) adds indexed graph programs. The [direct writer](direct-endpoints.md) adds the endpoint banks, indexed instructions and child storage. The remaining obligations concern primitive costs, call composition and access assumptions. The [existing audit](audit-2026-12-13.md#findings) explains why current solver event counts alone cannot close MC-005.
 
 ## Two statements to prove independently
 

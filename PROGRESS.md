@@ -19,7 +19,40 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,469 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,538 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Direct writer checkpoint
+
+16 December 2026 · [a4e2d958](https://github.com/david-arruga/atl-lean-formalization/commit/a4e2d9582ba928f96443db99d86c0aced2277b53) · [Execution and costs](docs/direct-endpoints.md) · [Rationale](docs/research-decisions.md#why-interleave-the-endpoint-writes-and-retain-old-bit-rows)
+
+**Blocks 501–525.** The writer starts from packed directories, indexed masks and successor arrays. It produces the exact endpoint banks within 10m+1 transitions. Setup takes q(k+2)+1 transitions. The schedule uses a flat bank of qℓ bits, with references to completed rows. [RegionRoot.semantic](ATL/Complexity/RegionRoot.lean) covers every state. [RegionCharge.accounted](ATL/Complexity/RegionCharge.lean) bounds the mixed bill by qk+3q+1+85mℓ. The [source comparison and remaining obligations](docs/direct-endpoints.md#question-and-source) keep MC-005 partial. These constants describe this construction.
+
+**Verification.** Lean 4.33.1 completed 657 jobs from an empty build directory. All 13 warnings match the baseline. The 3,061 distinct queries in [Audit.lean](Audit.lean) include all 69 new theorems, also checked separately. The kernel replay listed all 654 project modules and the aggregate ATL. A scan of 20,319 declarations and the [direct dependency walk](checks/KernelDependencies.lean) over 25,841 declarations found only propext, Quot.sound and Classical.choice. No new trusted declarations were introduced.
+
+**Revision during testing.** An exploratory run exposed recomputation at bit lookups in the generated C. We stopped that run and its unfinished audit, introduced explicit result storage, inspected the regenerated calls and repeated verification from an empty build. See the [sharing check](docs/direct-endpoints.md#sharing-and-executable-checks).
+
+**Experiments.** Each new diagnostic was replayed and run in the interpreter and as a separate native executable. Their summaries matched. The finite checks complement the general proofs.
+
+| Diagnostic | Inputs | Observations |
+|---|---|---|
+| [DirectBanks](checks/DirectBanks.lean) | Nonzero initial memory, alternating forced menus, simultaneous matching, loops, repeated edges, varying guards, a chain of 32 states and a direct 64-player forced row | 4,376 ordered edge checks plus sentinel checks at zero and beyond the last slot. Six forced formulas and 360 other vectors across 40 masks agreed. The latter contain 1,746 state bits, including 676 true. |
+| [DirectExhaustive](checks/DirectExhaustive.lean) | All 256 binary two-player two-state transition tables, four coalitions, every goal and every U guard | 49,152 X, G and strong U bits agreed with direct Boolean conditions. 25,280 were true. |
+| [DirectTrace](checks/DirectTrace.lean) | One state, 64 players and zero through six binary menus at nonadjacent positions | First setup halt at 67 in all seven cases. Writer halts at 6, 14, 29, 58, 115, 228 and 453 for 1 through 64 profiles by powers of two. Both endpoints agree with independent extreme-digit ranks. |
+
+These 64-player runs supply the indexed table directly. The [earlier conversion limit](#indexed-graph-checkpoint) remains separate. SharedSchedule, WordExhaustive, IndexStress, ProposalOrigin and RowOverwrite replayed. RootEmission typechecked. The earlier solver, sparse, validation, predecessor, transfer and successor checks passed again. Validation rejected all 199 cuts and accepted 44 of 199 single-bit flips.
+
+Reproduce the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the following from the repository root. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the import closure of ATL.Complexity.RegionCharge.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in DirectBanks DirectExhaustive DirectTrace; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
+
 
 ## Indexed graph checkpoint
 

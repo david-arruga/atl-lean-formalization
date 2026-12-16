@@ -207,6 +207,8 @@ The separate [sparse algorithm](docs/sparse-regions.md) passes from [active menu
 
 [DirectoryScan](ATL/Complexity/DirectoryScan.lean) compiles the table once. [SharedSchedule](ATL/Complexity/SharedSchedule.lean) orders the instructions and [WordEval](ATL/Complexity/WordEval.lean) connects the indexed implementation to satisfaction. [IndexKernel](ATL/Complexity/IndexKernel.lean) builds adjacency banks. [CounterKernel](ATL/Complexity/CounterKernel.lean) propagates along stored links and [WordFold](ATL/Complexity/WordFold.lean) reduces outgoing rows for X. [SharedCosts](ATL/Complexity/SharedCosts.lean) collects the [verified charges](docs/indexed-graph.md#what-is-charged).
 
+[DenseSetup](ATL/Complexity/DenseSetup.lean) obtains the volume and reversed active directories directly. [EndpointWriter](ATL/Complexity/EndpointWriter.lean) supplies the graph programs using a bounded prefix stack. [RegionRoot](ATL/Complexity/RegionRoot.lean) takes indexed instructions and stores one fresh row per occurrence. [RegionCharge](ATL/Complexity/RegionCharge.lean) follows the actual schedule. See the [access assumptions and remaining costs](docs/direct-endpoints.md#what-the-bill-means).
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

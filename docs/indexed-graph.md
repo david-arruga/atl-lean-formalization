@@ -10,7 +10,7 @@ Let q be the number of states, k the player count, p the atom count, m the total
 
 [DirectoryScan.compile](../ATL/Complexity/DirectoryScan.lean) keeps the labels and successor arrays and filters out forced menu positions once. Each retained entry keeps its original mask address. The proof counts qk menu tests. For an all-forced row the directory is empty and the row still produces one rank. [SharedArena](../ATL/Complexity/SharedArena.lean) reuses the table at every strategic occurrence. An until guard controls the read at the same row position. Outside the guard the response is the source. Inside it the original entry is used. **GuardedRead.aligned** rules out missing entries for well-formed data. The equality with preparing a stopped game includes every repeated edge. Goal testing is independent of the guard.
 
-[SharedGraph.next](../ATL/Complexity/SharedGraph.lean) uses the emitted vertex limit, avoiding another dense size computation. [SharedEval.agree](../ATL/Complexity/SharedEval.lean) links the shared evaluator to the previous sparse one. The final [WordEval](../ATL/Complexity/WordEval.lean) implements the graph operations below. All satisfaction statements assume tables representing the given game. They make no claim about malformed arrays. Malformed **binary words** are covered independently by [FullDecision](explicit-completeness.md).
+[SharedGraph.next](../ATL/Complexity/SharedGraph.lean) uses the emitted vertex limit, avoiding another dense size computation. [SharedEval.agree](../ATL/Complexity/SharedEval.lean) links the shared evaluator to the previous sparse one. The earlier [WordEval](../ATL/Complexity/WordEval.lean) implements the graph operations below. All satisfaction statements assume tables representing the given game. They make no claim about malformed arrays. Malformed **binary words** are covered independently by [FullDecision](explicit-completeness.md).
 
 ## Indexed execution model
 
@@ -57,4 +57,6 @@ Write L for the live stack length, U for the number of unmarked vertices and R f
 
 ## Remaining refinement
 
-MC-005 is partial. In particular the linear graph programs start from endpoint banks. The next step is a bounded writer from the active directory, indexed mask and successor arrays into those banks. Account for all rank generation, guard reads, temporary storage and offsets. Then integrate stack and result allocation, formula and input access, and the final projection under a common word-operation model. The number of graph blocks alone does not justify the complete bound of [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02).
+[The direct writer](direct-endpoints.md) now supplies both banks and connects the graph programs to indexed region storage. MC-005 remains partial pending a [common cost model](direct-endpoints.md#what-the-bill-means).
+
+The [call-count experiment](direct-endpoints.md#call-count-experiment) found repeated solver calls in the older function-valued projection. The direct evaluator extracts marks from a stored counter state. The bounds above concern graph programs per invocation.
