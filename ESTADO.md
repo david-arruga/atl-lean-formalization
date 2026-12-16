@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status through block 659. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 632](https://github.com/david-arruga/atl-lean-formalization/commit/676faf9c361698560d2b860cbf87e19d43703e66). [TreeAnswer](ATL/Complexity/TreeAnswer.lean) covers compilation from syntax and semantic evaluation. [TreeSeparation.exceeds](ATL/Complexity/TreeSeparation.lean) isolates the cost of copying one mask. Next make label addresses and atom reads explicit.
+**Status through block 688. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 659](https://github.com/david-arruga/atl-lean-formalization/commit/c2df3d18a94a219f8c435194cd485b462a8ca718). [LabelAnswer](ATL/Complexity/LabelAnswer.lean) covers a supplied flat label bank. [LabelBootAnswer](ATL/Complexity/LabelBootAnswer.lean) includes conversion from nested labels. [TreeFrontierSharp](ATL/Complexity/TreeFrontierSharp.lean) attains the exact worst-case stack bound. Next implement bounded stack operations.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [22a54b27](https://github.com/david-arruga/atl-lean-formalization/commit/22a54b278845cdf95b197dad5c3fe0bcaaf818f8) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/22a54b278845cdf95b197dad5c3fe0bcaaf818f8/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/22a54b278845cdf95b197dad5c3fe0bcaaf818f8/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#formula-fetch-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [c1c217a5](https://github.com/david-arruga/atl-lean-formalization/commit/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#label-access-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -776,13 +776,49 @@ Blocks 633–659 · [22a54b27](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 791 clean jobs, 789 module replays, 3,374 distinct axiom queries and the independent walk over 31,112 declarations. The [verification record](PROGRESS.md#formula-fetch-checkpoint) covers 75 new theorems and five diagnostics.
 
+660. [LabelBank](ATL/Complexity/LabelBank.lean). Proved address range, inverse, injectivity, and the exterior frame.
+661. [LabelCode](ATL/Complexity/LabelCode.lean). Defined explicit multiply, add and key load instructions.
+662. [LabelStep](ATL/Complexity/LabelStep.lean). Verified the address and load step under the live operand contract.
+663. [LabelLoop](ATL/Complexity/LabelLoop.lean). Lifted region writes through the point loop.
+664. [LabelReturn](ATL/Complexity/LabelReturn.lean). Proved both exact point clocks and the full stack push.
+665. [LabelCall](ATL/Complexity/LabelCall.lean). Instantiated the two point paths for a fetched identifier.
+666. [LabelSchedule](ATL/Complexity/LabelSchedule.lean). Intercepted atom dispatch before column selection.
+667. [LabelPhase](ATL/Complexity/LabelPhase.lean). Ordered fetch, read and body phases.
+668. [LabelFetch](ATL/Complexity/LabelFetch.lean). Lifted the shared fetch prefix.
+669. [LabelAtom](ATL/Complexity/LabelAtom.lean). Related the old and flat atom calls.
+670. [LabelBody](ATL/Complexity/LabelBody.lean). Preserved other bodies without a second interception.
+671. [LabelExpansion](ATL/Complexity/LabelExpansion.lean). Paired one expansion with its atom surcharge.
+672. [LabelCount](ATL/Complexity/LabelCount.lean). Summed over occurrences in the reversed program.
+673. [LabelDriver](ATL/Complexity/LabelDriver.lean). Embedded the new schedule and preserved setup and projection.
+674. [LabelRoot](ATL/Complexity/LabelRoot.lean). Related terminating root evaluations.
+675. [LabelQuery](ATL/Complexity/LabelQuery.lean). Compared first halts from a prepared image.
+676. [LabelTree](ATL/Complexity/LabelTree.lean). Composed tree compilation and flat evaluation.
+677. [LabelSuffix](ATL/Complexity/LabelSuffix.lean). Paired both entry modes after compilation.
+678. [LabelTime](ATL/Complexity/LabelTime.lean). Compared first halts from the same syntax tree and scratch.
+679. [LabelAnswer](ATL/Complexity/LabelAnswer.lean). Recovered satisfaction for dense and reusable prepared calls.
+680. [LabelTraffic](ATL/Complexity/LabelTraffic.lean). Counted exactly q decoded key loads in a flat atom call.
+681. [LabelPackRow](ATL/Complexity/LabelPackRow.lean). Copied a row while maintaining the destination prefix.
+682. [LabelPack](ATL/Complexity/LabelPack.lean). Charged row dispatch and return.
+683. [LabelConvert](ATL/Complexity/LabelConvert.lean). Established the conversion clock and frame for all dimensions.
+684. [LabelBoot](ATL/Complexity/LabelBoot.lean). Combined conversion and evaluation with a single clock.
+685. [LabelBootPath](ATL/Complexity/LabelBootPath.lean). Proved the first-halt difference including handoff.
+686. [LabelBootAnswer](ATL/Complexity/LabelBootAnswer.lean). Derived the dense semantic clock from arbitrary conversion scratch.
+687. [TreeFrontier](ATL/Complexity/TreeFrontier.lean). Bounded the pending list by ⌊(N+1)/2⌋ at every compiler tick.
+688. [TreeFrontierSharp](ATL/Complexity/TreeFrontierSharp.lean). Constructed an attaining tree for every positive N and any signature with an atom.
+
+Blocks 660–688 · [c1c217a5](https://github.com/david-arruga/atl-lean-formalization/commit/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e). [Flat labels](docs/label-addressing.md). The point program issues exactly q key loads. With A atom occurrences, flat addressing adds 2qA ticks to first halt while preserving the previous sufficient tree clocks. Optional conversion from nested vectors and handoff add 5qp+3q+2 ticks. The compiler needs at most ⌊(N+1)/2⌋ pending subtree references and this bound is attained. The mixed model assumes indexed banks and constant-time bounded multiplication.
+
+Lean 4.33.1 completed 820 clean jobs, 818 module replays, 3,443 distinct axiom queries and the independent walk over 32,231 declarations. The [verification record](PROGRESS.md#label-access-checkpoint) covers 69 new theorems and five diagnostics.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 660 · MC-005. Refine the atom branch from [FetchControl.column](ATL/Complexity/FetchControl.lean) and [BooleanCode.PC.label](ATL/Complexity/BooleanCode.lean) to explicit label addresses. Start with a row-major bank for q states and p atoms. Prove the address i·p+a is in range and identifies the original label. Carry the fetched atom identifier into the point program and charge address arithmetic and one load per state. Cover the first and last column, one atom, repeated atom occurrences, dirty output and distinct rows with the same truth count.
+Block 689 · MC-005. Replace the pending list in [TreeBuilder.tick](ATL/Complexity/TreeBuilder.lean) with a bounded stack of subtree references. Use the [sharp capacity bound](docs/compiler-stack.md). Prove the representation invariant under pop and the zero, one and two child cases. Reuse the parent slot before growing the stack. Install right before left, then prove a clock comparison including dispatch and access charges. Check empty return, one-slot capacity, both binary skews, dirty tails and mask copies. Preserve operand order at strong U.
 
-Expose the qp range in the word bound for flat addressing. Separate access to supplied storage from any conversion cost. Preserve [TreeAnswer.all](ATL/Complexity/TreeAnswer.lean) and [TreeAnswer.denseAnswer](ATL/Complexity/TreeAnswer.lean). Then account for storage allocation, controller transitions, port binding and subtree handles before promoting MC-005. Keep the [binary classification](docs/explicit-completeness.md) independent.
+For native reuse extract the bank from the conversion result once per game. See the [native access experiment](docs/label-addressing.md#native-access-experiment) before using LabelConvert.run in a benchmark.
+
+Account separately for reserved capacities and access counts. Include the qp label range, qk menus, program fields and masks, truth rows, endpoint banks and controller ports. Retain the distinction between supplied indexed data, charged preparation and the [binary classification](docs/explicit-completeness.md). MC-005 still requires a uniform controller and representation argument.
 
 ### What remains after encoding
 

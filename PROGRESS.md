@@ -19,7 +19,41 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,851 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,920 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Label access checkpoint
+
+16 December 2026 · [c1c217a5](https://github.com/david-arruga/atl-lean-formalization/commit/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e) · [Cost derivation and assumptions](docs/label-addressing.md)
+
+**Blocks 660–688.** [LabelTraffic](ATL/Complexity/LabelTraffic.lean) counts decoded loads. [LabelTime](ATL/Complexity/LabelTime.lean) compares first halts from syntax. [LabelConvert](ATL/Complexity/LabelConvert.lean) proves conversion and the exterior frame. [LabelBootAnswer](ATL/Complexity/LabelBootAnswer.lean) includes conversion, compilation, evaluation and projection under one clock. The [pending subtree bound](docs/compiler-stack.md) holds at every tick and is attained for every positive size. MC-005 remains partial.
+
+**Verification.** Lean 4.33.1 completed 820 jobs from an empty build directory. All 13 warnings match the baseline. Replay covered 817 project modules plus ATL. [Audit.lean](Audit.lean) checked 3,443 distinct axiom queries including the 69 new theorems, also checked separately. A scan of 26,705 declarations and an independent [kernel dependency walk](checks/KernelDependencies.lean) over 32,231 declarations found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** All five diagnostics replayed and produced identical summaries in interpreted and native runs.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [LabelLayout](checks/LabelLayout.lean) | All 689 Boolean matrices up to 3 by 3 including empty dimensions. Timed conversion, compared 5,506 live words and checked three sentinels per run. Transposed indexing caused 1,808 mismatches. |
+| [LabelMixed](checks/LabelMixed.lean) | Six forced formulas and 360 other vectors over 40 masks. Checked both clock differences and answers. The latter vectors had 1,746 entries and 676 true bits. |
+| [LabelOracle](checks/LabelOracle.lean) | After preparing the flat bank and menus, replaced nested labels and menus with dummy values. Independent conditions for nested X under G or U agreed for 256 games, 4,096 queries and 8,192 bits, with 3,684 true. |
+| [LabelScale](checks/LabelScale.lean) | Sixteen runs over q in 1, 3, 8, 16 with two columns and up to three atom occurrences. One tick short failed in every case. At q=16 the three-occurrence run took 1,191 ticks against 885 for the column version. |
+| [FrontierShapes](checks/FrontierShapes.lean) | All 1,374 ordered unary and binary shapes up to ten nodes using X and U. Thirty attained the size bound. At 129 nodes the left, right and unary families reached 65, 2 and 1 handles respectively. |
+
+A separate [native access experiment](docs/label-addressing.md#native-access-experiment) compared partial application with a terminal-state match. The temporary variant compiled and replayed. Matching once per game reduced calls to LabelPack.tick from 331,776 to 6,912 on the same oracle, with all answers preserved. This is a generated-code observation.
+
+The earlier formula, menu, writer, worklist, X, graph, sparse, validation, predecessor, transfer and successor regressions passed. The validator rejected 199 cuts and accepted 44 of 199 single-bit flips. RootEmission compiled. ProposalOrigin and RowOverwrite replayed.
+
+Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the combined import closures of ATL.Complexity.LabelBootAnswer, ATL.Complexity.TreeMeasured and ATL.Complexity.TreeFrontierSharp.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in FrontierShapes LabelLayout LabelMixed LabelOracle LabelScale; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
 
 ## Formula fetch checkpoint
 

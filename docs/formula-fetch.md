@@ -83,3 +83,7 @@ Temporary copies of the generated C files were instrumented for [TreeOracle](../
 The ordinary output matched the original run. For a second check, [TreeLayout](../checks/TreeLayout.lean) compiles every tree twice, once with a clock one tick short. Its 255 trees have nine nodes and four strategic occurrences each. Over all masks for k from zero through seven the sum of k is 1,538. The measured 76,501 compiler ticks equal 107 × 255 + 32 × 1,538. The 12,304 mask source calls equal 8 × 1,538.
 
 To reproduce, use the [native build recipe](staged-predecessor.md#reproducing-the-native-diagnostic) with the import closure of ATL.Complexity.TreeMeasured. Use Lean 4.33.1 and compile imported objects at optimisation level zero. In temporary copies add a separate counter increment to each selected exported definition at function entry. Use the generated suffix `___redArg` for TreeBuilder.tick, MenuCode.menus, PrefixAppend.emit and RegionRoot.code. Link the modified objects in place of their originals, compile the diagnostic at level one and print counters on process exit. Compare ordinary output separately. The observations concern specific generated symbols and inputs. Only the Lean proofs give general results about the abstract machines.
+
+## Subsequent refinement
+
+[Flat label addressing](label-addressing.md) replaces the supplied atom column with explicit word instructions. It preserves the sufficient tree clocks above when the flat bank is supplied and gives a separate bound for conversion from nested vectors.

@@ -232,3 +232,11 @@ Menu sizes depend only on the game. Store absolute player identities and radices
 The [binary parser](../ATL/Encoding/Instructions.lean) and [postorder evaluator](../ATL/Complexity/SharedSchedule.lean) agree after reversal. Emitting occurrences in prefix order permits sequential writes from the tree. Fetching backwards then puts the right child on the evaluation stack first. For strong U this places the guard above the goal, as required by the two graph phases.
 
 Each occurrence owns its scalar fields. A strategic occurrence uses the same address for its mask, so indexed reads need no further copying. [TreeSeparation](../ATL/Complexity/TreeSeparation.lean) shows why the initial copy still matters. With unbounded k, even an empty coalition can have a long explicit mask. Report formula payload and constructor count separately, and distinguish a [query on stored code](formula-fetch.md) from compiling the tree for each call.
+
+## Why distinguish a label read from building the label bank
+
+A point call needs one column across q states. Copying all p columns on every call would introduce a factor depending on unused propositions. The [row-major program](label-addressing.md) computes the selected address directly. The first-halt comparison prices that choice independently of the rest of the solver. An input already organised in rows of words can supply the bank directly. For a nested vector interface we also give a charged conversion, with a frame theorem so the result can be retained across queries.
+
+## Why count pending references separately
+
+One constructor per output address gives a safe upper estimate of N slots for a compiler list. Each pending handle also represents a distinct nonempty piece of the unvisited tree. Combining the two counts yields the [sharp capacity](compiler-stack.md) and exposes the role of traversal order. The proof guides allocation even when the executable controller receives no node count. A future implementation must explain how the capacity is supplied or grown.
