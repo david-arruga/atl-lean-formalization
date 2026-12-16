@@ -278,3 +278,15 @@ example :
 
 end Indexed
 end ATL.Attractor
+
+namespace ATL.Attractor.Indexed
+
+/-- A fresh notification removes one pending occurrence per matching
+incoming record. This interface hides the implementation of notify. -/
+theorem left_mark {n : Nat} (g : Graph n) (c : Counters n) (v x : Fin n)
+    (fresh : c.seen v = false) :
+    (mark g c v).left x = c.left x - (g.pred v).count x := by
+  rw [mark,if_neg (by simp [fresh])]
+  exact notify_count _ _ _
+
+end ATL.Attractor.Indexed
