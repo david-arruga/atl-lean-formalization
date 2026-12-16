@@ -19,7 +19,39 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,706 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,776 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Menu preparation checkpoint
+
+16 December 2026 · [2f3b509b](https://github.com/david-arruga/atl-lean-formalization/commit/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee) · [Cost derivation and assumptions](docs/menu-preparation.md)
+
+**Blocks 609–632.** [MenuTraffic.exactTransfers](ATL/Complexity/MenuTraffic.lean) counts k menu loads and two stores per active entry. [MenuClock.difference](ATL/Complexity/MenuClock.lean) isolates the increase over the old block model. [MenuAnswer.semantic](ATL/Complexity/MenuAnswer.lean) evaluates every formula starting from the dense table and compiled instruction array. [MenuSeparation.exceeds](ATL/Complexity/MenuSeparation.lean) excludes a player-independent multiple of mN for this dense scan. [MenuReuse.all](ATL/Complexity/MenuReuse.lean) proves 469mN sufficient after preparation. MC-005 remains partial.
+
+**Verification.** Lean 4.33.1 completed 764 jobs from an empty build directory. All 13 warnings match the baseline. Replay covered 761 project modules plus ATL. [Audit.lean](Audit.lean) checked 3,299 distinct axiom queries including 70 new theorems, also checked separately. A scan of 24,413 declarations and an independent [kernel dependency walk](checks/KernelDependencies.lean) over 29,936 declarations found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** Each new diagnostic replayed and gave matching interpreted and native summaries.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [MenuScan](checks/MenuScan.lean) | All 1,093 rows of zero to six players with radices one to three. Checked absolute read order, 6,015 menu reads, 8,020 directory stores, row lengths, clocks, dirty tails and a neighbouring handle. |
+| [MenuMixed](checks/MenuMixed.lean) | Six forced formulas and 360 other truth vectors across 40 masks. Checked the clock difference and agreement after replacing the query menus by forced ones. The latter vectors had 1,746 entries and 676 true bits. |
+| [MenuOracle](checks/MenuOracle.lean) | One cache per binary two-player two-state table. The 4,096 nested queries combined G or U with X for the complementary coalition. Independent conditions agreed on all 8,192 bits, with 3,684 true. |
+| [MenuScale](checks/MenuScale.lean) | Four forced loops and two negations over an atom. Doubling players from 1 to 64 raised setup from 41 to 1,049 ticks. Each query took 130 ticks. Clocks one tick short failed. |
+| [MenuIdentity](checks/MenuIdentity.lean) | Swapping the sole active player left the ordered successors unchanged. Using the old cache instead of a fresh one changed 8 of 16 bits, exactly as predicted by the two ownership tests. |
+
+Earlier indexed writer, worklist, X, graph, sparse, validation, predecessor, transfer and successor regressions passed. The validator rejected 199 cuts and accepted 44 of 199 single-bit flips. RootEmission compiled. ProposalOrigin and RowOverwrite replayed.
+
+Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the import closure of ATL.Complexity.MenuTraffic.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in MenuScan MenuMixed MenuOracle MenuScale MenuIdentity; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
 
 ## Indexed writer checkpoint
 

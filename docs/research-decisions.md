@@ -220,3 +220,9 @@ Having one machine for both polarities also makes the original-state cutoff expl
 A correct endpoint bank could be produced by first reading every successor, including those discarded by a false until guard. The original effect theorem could not distinguish this from skipping the read. The [instruction trace](indexed-writer.md#exact-effects-and-traffic) measures actual loads and stores, including incomplete writes at intermediate program counters. The [mutation experiment](../checks/WalkMutations.lean) exhibits the distinction on a six-profile row.
 
 A second concern was implicit clearing of the traversal stack. Each descent installs both words before the matching return, so arbitrary old cells suffice. Passing these same banks across rows avoids assuming a free reset. The next preparation proof should use the analogous live-prefix discipline for player and radix banks.
+
+## Why separate directory construction from a query
+
+An all-forced menu has a single profile regardless of the number of players. A dense initialisation loop still reads every menu size, including for a formula containing only an atom and negations. The [forced family](menu-preparation.md#separation-for-the-dense-driver) keeps both the transition count and node count independently selectable. It rules out absorbing the cost of this scan into an absolute constant multiplying mN.
+
+Menu sizes depend only on the game. Store absolute player identities and radices separately and reuse the result across formulas. [MenuReuse.all](../ATL/Complexity/MenuReuse.lean) quantifies over the formulas after establishing one valid cache. The menu field of the query may be stale because the prepared directory determines those choices. The [identity check](../checks/MenuIdentity.lean) explains why the active count and the profile count alone do not identify a cache. The remaining input costs include formula instructions and mask access.

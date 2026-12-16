@@ -215,6 +215,8 @@ The separate [sparse algorithm](docs/sparse-regions.md) passes from [active menu
 
 [RowWriter](ATL/Complexity/RowWriter.lean) links guard, width, traversal and exit programs. [RowTrace](ATL/Complexity/RowTrace.lean) proves agreement with ordered emission, including arbitrary old frame contents. [IndexedPath](ATL/Complexity/IndexedPath.lean) plugs this schedule into the common evaluation pipeline. [RowTraffic](ATL/Complexity/RowTraffic.lean) counts transfers independently of final memory. See the [indexed writer](docs/indexed-writer.md) for the access assumptions and the remaining preparation work.
 
+[MenuCode](ATL/Complexity/MenuCode.lean) issues a descending scan per state. [MenuPorts](ATL/Complexity/MenuPorts.lean) identifies two separate directory banks with the old array specification. [MenuComparison](ATL/Complexity/MenuComparison.lean) couples the two formula schedules after setup. [MenuCache](ATL/Complexity/MenuCache.lean) exposes the directory for reuse, and [MenuBatch](ATL/Complexity/MenuBatch.lean) sums the individual first-halt times. See [menu preparation](docs/menu-preparation.md) for variable signatures and the access model.
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

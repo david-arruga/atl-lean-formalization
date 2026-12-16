@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status through block 608. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 586](https://github.com/david-arruga/atl-lean-formalization/commit/e2b136029c4bf4b795b5016f2d031136d163bcbb). [RowTrace.path](ATL/Complexity/RowTrace.lean) covers the indexed endpoint writer. [IndexedAnswer.semantic](ATL/Complexity/IndexedAnswer.lean) recovers satisfaction for every formula. [IndexedBounds](ATL/Complexity/IndexedBounds.lean) isolates the compulsory dense player scan. Next refine that scan into word instructions.
+**Status through block 632. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 608](https://github.com/david-arruga/atl-lean-formalization/commit/bfa62cfc3ed712843a316fc7bdb3a3232126a384). [MenuAnswer.semantic](ATL/Complexity/MenuAnswer.lean) covers the dense driver. [MenuSeparation.exceeds](ATL/Complexity/MenuSeparation.lean) shows why its player term matters. [MenuReuse.all](ATL/Complexity/MenuReuse.lean) gives a uniform prepared query clock. Next account for formula instructions and mask access.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [a7a98f47](https://github.com/david-arruga/atl-lean-formalization/commit/a7a98f4732ebea0217ca7d93f7f269b37ca9cb3b) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a7a98f4732ebea0217ca7d93f7f269b37ca9cb3b/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a7a98f4732ebea0217ca7d93f7f269b37ca9cb3b/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#indexed-writer-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [2f3b509b](https://github.com/david-arruga/atl-lean-formalization/commit/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#menu-preparation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -715,13 +715,42 @@ Blocks 587–608 · [a7a98f47](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 740 clean jobs, 738 module replays, 3,229 distinct axiom queries and the independent walk over 29,100 declarations. The [verification record](PROGRESS.md#indexed-writer-checkpoint) covers 40 new theorems and five diagnostics.
 
+609. [MenuBanks](ATL/Complexity/MenuBanks.lean). Specified a two-bank overlay with untouched cells beyond the live prefix.
+610. [MenuCode](ATL/Complexity/MenuCode.lean). Defined a descending menu scan with one stored length read at exit.
+611. [MenuStep](ATL/Complexity/MenuStep.lean). Proved the four-instruction skip and seven-instruction active branch.
+612. [MenuRow](ATL/Complexity/MenuRow.lean). Counted the first-halt path for an arbitrary row with dirty banks.
+613. [MenuController](ATL/Complexity/MenuController.lean). Published row handles without disturbing earlier or later source rows.
+614. [MenuTrace](ATL/Complexity/MenuTrace.lean). Summed legal row paths with one final dispatch test.
+615. [MenuSetup](ATL/Complexity/MenuSetup.lean). Recovered the exact transition total and every reversed directory.
+616. [MenuPorts](ATL/Complexity/MenuPorts.lean). Identified both raw word ports with the previous specification.
+617. [MenuReader](ATL/Complexity/MenuReader.lean). Bound the width and walk programs directly to the new banks.
+618. [MenuSchedule](ATL/Complexity/MenuSchedule.lean). Simulated every schedule tick under the directory agreement invariant.
+619. [MenuPipeline](ATL/Complexity/MenuPipeline.lean). Joined preparation, formula execution and root projection.
+620. [MenuComparison](ATL/Complexity/MenuComparison.lean). Coupled the old and new schedules with identical suffix duration and output.
+621. [MenuVolume](ATL/Complexity/MenuVolume.lean). Counted active entries and bounded their total by m−q.
+622. [MenuClock](ATL/Complexity/MenuClock.lean). Proved the exact first-halt difference and the dense clock bounds.
+623. [MenuAnswer](ATL/Complexity/MenuAnswer.lean). Recovered statewise satisfaction at every adequate dense clock.
+624. [MenuForced](ATL/Complexity/MenuForced.lean). Constructed an arbitrary family of forced menus, loops and negation depths.
+625. [MenuSeparation](ATL/Complexity/MenuSeparation.lean). Excluded a player-independent multiple of mN for this dense scan.
+626. [MenuSize](ATL/Complexity/MenuSize.lean). Related the mixed clock to the actual sum of encoded game row lengths.
+627. [MenuCache](ATL/Complexity/MenuCache.lean). Built a reusable directory before choosing the query formula.
+628. [MenuQuery](ATL/Complexity/MenuQuery.lean). Bound a prepared query independently of k and of the stale menu field.
+629. [MenuReuse](ATL/Complexity/MenuReuse.lean). Proved a single valid cache sufficient for all formulas on the source game.
+630. [MenuMeter](ATL/Complexity/MenuMeter.lean). Measured the actual live ticks of the setup and each query.
+631. [MenuBatch](ATL/Complexity/MenuBatch.lean). Summed the first-halt costs of independent calls with one preparation.
+632. [MenuTraffic](ATL/Complexity/MenuTraffic.lean). Derived exact menu loads and directory stores from executed opcodes.
+
+Blocks 609–632 · [2f3b509b](https://github.com/david-arruga/atl-lean-formalization/commit/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee). [Menu preparation](docs/menu-preparation.md). The dense scan uses q(4k+6)+3A+1 ticks for A active entries across the game. A single prepared directory then supports every formula at a cost of at most 469mN ticks per query. [MenuBatch.shared](ATL/Complexity/MenuBatch.lean) separates setup from the sum of actual first-halt times. The lower-bound family concerns the unconditional dense scan. The model still assumes compiled formula code, indexed views, separate available banks and constant-time bounded arithmetic. Controller ticks remain mixed.
+
+Lean 4.33.1 completed 764 clean jobs, 762 module replays, 3,299 distinct axiom queries and the independent walk over 29,936 declarations. The [verification record](PROGRESS.md#menu-preparation-checkpoint) covers 70 new theorems and five diagnostics.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 609 · MC-005. Refine [DenseMachine.digits](ATL/Complexity/DenseMachine.lean) into [word instructions](ATL/Complexity/WordISA.lean). Start with one row and a decreasing player index. Load the menu size at the absolute index. For a radix above one, store the player and radix in separate banks at the current active count and increment it. Prove agreement with the reversed [DirectoryScan.scan](ATL/Complexity/DirectoryScan.lean) on the live prefix, preservation beyond it, address bounds and a linear instruction count from arbitrary old cells. Test both extremes and a mixed row with forced players at the ends.
+Block 633 · MC-005. Make the formula input to [MenuSchedule](ATL/Complexity/MenuSchedule.lean) explicit. Begin with [SharedSchedule.order](ATL/Complexity/SharedSchedule.lean) and [RegionRoot.code](ATL/Complexity/RegionRoot.lean). Specify indexed constructor tags, atom identifiers and mask references. Prove that descending prefix addresses supply exactly the right-child-first postorder used by the stack, including the guard above the goal for U. Test asymmetric U operands, repeated subtrees, both mask extremes and stale words beyond the program.
 
-Then sum the stored successor lengths, retain row handles and prove that the new ports supply [WalkCode.ports](ATL/Complexity/WalkCode.lean) at all live addresses without an uncharged conversion. Reconnect [IndexedPath](ATL/Complexity/IndexedPath.lean) and preserve [IndexedAnswer.semantic](ATL/Complexity/IndexedAnswer.lean). Keep qk visible for variable player signatures. Still account for allocation, labels, masks, formula code and controller handoffs. The [binary classification](docs/explicit-completeness.md) is independent.
+Then implement bounded fetch and mask binding without copying a vector per lookup. Separate the cost of obtaining the indexed program from the cost of querying it. Expose both the strategic occurrence count and k if masks are materialised. Preserve [MenuReuse.all](ATL/Complexity/MenuReuse.lean) and [MenuAnswer.semantic](ATL/Complexity/MenuAnswer.lean). Account for label views, allocation and the remaining controller handoffs before promoting MC-005. Keep the [binary classification](docs/explicit-completeness.md) independent.
 
 ### What remains after encoding
 
