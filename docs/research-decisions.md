@@ -214,3 +214,9 @@ The responder worklist needs incoming rows for notifications and outgoing degree
 The [counter simulation](strategic-worklist.md) preserves the old queue order by reserving an entire incoming row before filling downwards. Parallel occurrences can then notify the same predecessor several times. Marking before delivery and skipping a previously marked vertex keep each row expansion unique. Testing only final truth values would miss bugs in the reservation cursor or dead stack storage. The new diagnostics compare every work bank, including boundary cells.
 
 Having one machine for both polarities also makes the original-state cutoff explicit. A safety violation can be a target only at an original state. For U the writer reads the guard while the counter reads the goal. Their roles differ at time zero. We retain separate references until the complete result row is installed.
+
+## Why count transfers separately from final memory
+
+A correct endpoint bank could be produced by first reading every successor, including those discarded by a false until guard. The original effect theorem could not distinguish this from skipping the read. The [instruction trace](indexed-writer.md#exact-effects-and-traffic) measures actual loads and stores, including incomplete writes at intermediate program counters. The [mutation experiment](../checks/WalkMutations.lean) exhibits the distinction on a six-profile row.
+
+A second concern was implicit clearing of the traversal stack. Each descent installs both words before the matching return, so arbitrary old cells suffice. Passing these same banks across rows avoids assuming a free reset. The next preparation proof should use the analogous live-prefix discipline for player and radix banks.

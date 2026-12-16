@@ -19,7 +19,39 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,666 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,706 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Indexed writer checkpoint
+
+16 December 2026 · [a7a98f47](https://github.com/david-arruga/atl-lean-formalization/commit/a7a98f4732ebea0217ca7d93f7f269b37ca9cb3b) · [Cost derivation and assumptions](docs/indexed-writer.md)
+
+**Blocks 587–608.** The writer now executes explicit guard, width, traversal and row-exit programs. It reuses arbitrary old frames. [RowTraffic.exactTransfers](ATL/Complexity/RowTraffic.lean) counts endpoint stores and conditional successor reads, independently of final bank agreement. The [integrated evaluator](ATL/Complexity/IndexedAnswer.lean) returns the semantic truth region under a mixed transition bound. [IndexedBounds.interval](ATL/Complexity/IndexedBounds.lean) isolates qk preparation work. MC-005 remains partial.
+
+**Verification.** Lean 4.33.1 completed 740 jobs from empty build directories, including a separate build from the staged source tree. Both builds had the same 13 existing warnings. Replay covered 737 project modules plus ATL. [Audit.lean](Audit.lean) checked 3,229 distinct axiom queries including 40 new theorems, also checked separately. A scan of 23,578 declarations and an independent [kernel dependency walk](checks/KernelDependencies.lean) over 29,100 declarations found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** All five diagnostics replayed and gave matching interpreted and native summaries.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [IndexedBanks](checks/IndexedBanks.lean) | All 256 binary two-player two-state tables, four masks and four guards. Direct arithmetic checked 65,536 ordered endpoint pairs and 12,288 sentinel pairs across 4,096 runs with dirty frames. |
+| [IndexedTruth](checks/IndexedTruth.lean) | The entire indexed driver agreed on 49,152 X, G and U bits with 25,280 true. The two-state oracle uses direct Boolean conditions on four profiles. It covers every binary table, mask, goal and applicable guard. |
+| [IndexedMixed](checks/IndexedMixed.lean) | Six forced formulas and 360 other vectors across 40 masks, with 1,746 entries and 676 true bits in those vectors. Includes a 32-state chain and heterogeneous menus. |
+| [IndexedControl](checks/IndexedControl.lean) | With 64 forced players, 16 loops took 7,381 ticks and a chain took 8,716. Each run had 1,030 writer ticks, 192 endpoint stores, 47 successor reads, 16 guard reads and zero directory loads. Both rejected a clock one tick short and accepted the exact clock. |
+| [WalkMutations](checks/WalkMutations.lean) | On a row of radices two and three, the reference passed all eight mask and guard combinations. The first five variants changed effects or termination on 8, 8, 4, 8 and 4 cases. The sixth preserved the tested effects but loaded six unnecessary successors in each of four redirected cases. |
+
+The earlier worklist, X, direct writer, scheduler, exhaustive, graph, sparse, validation, predecessor, transfer and successor regressions passed. Validation rejected all 199 cuts and accepted 44 of 199 single-bit flips. RootEmission compiled. ProposalOrigin and RowOverwrite replayed.
+
+Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the combined import closure of ATL.Complexity.IndexedAnswer and ATL.Complexity.RowTraffic.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in IndexedBanks IndexedControl IndexedMixed IndexedTruth WalkMutations; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
 
 ## Strategic worklist checkpoint
 

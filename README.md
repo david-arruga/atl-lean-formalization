@@ -6,7 +6,7 @@ For a finite player signature and a designated atom, every syntactically consist
 
 Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean) for the [binary language](docs/explicit-completeness.md). One deterministic tape machine decides all six constructors, rejects malformed words and has a sextic first-halt bound. The [log-space reduction](docs/transducers.md#complete-reduction) gives hardness even for a fixed reachability formula on two-player turn-based games.
 
-The [indexed evaluator](docs/strategic-worklist.md) computes the truth region for all six constructors. It uses [direct endpoint production](docs/direct-endpoints.md), [strategic X](docs/strategic-next.md) and two ordered indices for G and strong U. MC-005 remains partial pending a uniform primitive cost bound for the full input and controller.
+The [indexed evaluator](docs/indexed-writer.md) computes the truth region for all six constructors. It uses [direct endpoint production](docs/direct-endpoints.md), [strategic X](docs/strategic-next.md) and two ordered indices for G and strong U. MC-005 remains partial pending a uniform primitive cost bound for the full input and controller.
 
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 

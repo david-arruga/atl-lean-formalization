@@ -90,3 +90,7 @@ Counts at different nesting levels overlap and cannot be added. In contrast to t
 | Leave the write cursor fixed | 0 | 204 |
 
 All calls terminated within the original allowance on this fixture. Removing the cutoff also caused 686 extra reads outside the child interval. A first version of the test observed only truth, termination and child accesses. It missed the stationary cursor. Adding the stack comparison detected a difference on 204 calls. That observation shows a failure of exact simulation on these cases. It does not show a truth error for that variant.
+
+## Subsequent refinement
+
+The [indexed writer](indexed-writer.md) replaces the old endpoint blocks with row programs. Its integrated schedule reuses the graph programs and Boolean instructions above. Their individual bounds are unchanged.
