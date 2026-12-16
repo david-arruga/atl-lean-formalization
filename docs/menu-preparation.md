@@ -78,3 +78,7 @@ A separate experiment used copies of Lean 4.33.1's generated C files. The [oracl
 To reproduce, use the [native build recipe](staged-predecessor.md#reproducing-the-native-diagnostic) and the [diagnostic](../checks/MenuOracle.lean). Compile the imported module objects at optimisation level zero and the diagnostic at level one. For each of the six symbols, instrument one exported definition in a temporary copy of its module with a separate counter incremented at function entry. For the two MenuCode functions select the names ending in `menus___redArg` and `lengths___redArg`. Link the instrumented copies in place of their originals, print counters at process exit and compare the ordinary output to the unmodified run.
 
 In this experiment all observed dense menu and row-length calls were accounted for by preparation. These are counts of generated functions for particular inputs and compiler settings. They do not measure memory traffic at the hardware level. The [opcode theorem](../ATL/Complexity/MenuTraffic.lean) and [semantic reuse theorem](../ATL/Complexity/MenuReuse.lean) have separate proofs in Lean.
+
+## Subsequent refinement
+
+The [formula compiler and fetch program](formula-fetch.md) start from a syntax tree and retain the same game directory. The old 469mN clock above takes a prepared array of full instructions. The new query clock counts tag and payload fetches explicitly.

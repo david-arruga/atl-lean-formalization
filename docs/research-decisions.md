@@ -226,3 +226,9 @@ A second concern was implicit clearing of the traversal stack. Each descent inst
 An all-forced menu has a single profile regardless of the number of players. A dense initialisation loop still reads every menu size, including for a formula containing only an atom and negations. The [forced family](menu-preparation.md#separation-for-the-dense-driver) keeps both the transition count and node count independently selectable. It rules out absorbing the cost of this scan into an absolute constant multiplying mN.
 
 Menu sizes depend only on the game. Store absolute player identities and radices separately and reuse the result across formulas. [MenuReuse.all](../ATL/Complexity/MenuReuse.lean) quantifies over the formulas after establishing one valid cache. The menu field of the query may be stale because the prepared directory determines those choices. The [identity check](../checks/MenuIdentity.lean) explains why the active count and the profile count alone do not identify a cache. The remaining input costs include formula instructions and mask access.
+
+## Why store formulas in prefix order
+
+The [binary parser](../ATL/Encoding/Instructions.lean) and [postorder evaluator](../ATL/Complexity/SharedSchedule.lean) agree after reversal. Emitting occurrences in prefix order permits sequential writes from the tree. Fetching backwards then puts the right child on the evaluation stack first. For strong U this places the guard above the goal, as required by the two graph phases.
+
+Each occurrence owns its scalar fields. A strategic occurrence uses the same address for its mask, so indexed reads need no further copying. [TreeSeparation](../ATL/Complexity/TreeSeparation.lean) shows why the initial copy still matters. With unbounded k, even an empty coalition can have a long explicit mask. Report formula payload and constructor count separately, and distinguish a [query on stored code](formula-fetch.md) from compiling the tree for each call.

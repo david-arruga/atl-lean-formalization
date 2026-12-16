@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status through block 632. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 608](https://github.com/david-arruga/atl-lean-formalization/commit/bfa62cfc3ed712843a316fc7bdb3a3232126a384). [MenuAnswer.semantic](ATL/Complexity/MenuAnswer.lean) covers the dense driver. [MenuSeparation.exceeds](ATL/Complexity/MenuSeparation.lean) shows why its player term matters. [MenuReuse.all](ATL/Complexity/MenuReuse.lean) gives a uniform prepared query clock. Next account for formula instructions and mask access.
+**Status through block 659. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 632](https://github.com/david-arruga/atl-lean-formalization/commit/676faf9c361698560d2b860cbf87e19d43703e66). [TreeAnswer](ATL/Complexity/TreeAnswer.lean) covers compilation from syntax and semantic evaluation. [TreeSeparation.exceeds](ATL/Complexity/TreeSeparation.lean) isolates the cost of copying one mask. Next make label addresses and atom reads explicit.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [2f3b509b](https://github.com/david-arruga/atl-lean-formalization/commit/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/2f3b509bd4fbf3e690f9baa5766a5db7c199ecee/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#menu-preparation-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [22a54b27](https://github.com/david-arruga/atl-lean-formalization/commit/22a54b278845cdf95b197dad5c3fe0bcaaf818f8) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/22a54b278845cdf95b197dad5c3fe0bcaaf818f8/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/22a54b278845cdf95b197dad5c3fe0bcaaf818f8/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#formula-fetch-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -744,13 +744,45 @@ Blocks 609–632 · [2f3b509b](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 764 clean jobs, 762 module replays, 3,299 distinct axiom queries and the independent walk over 29,936 declarations. The [verification record](PROGRESS.md#menu-preparation-checkpoint) covers 70 new theorems and five diagnostics.
 
+633. [PrefixImage](ATL/Complexity/PrefixImage.lean). Specified constructor tags, scalar payloads, referenced mask rows and reverse addressing.
+634. [MaskWords](ATL/Complexity/MaskWords.lean). Copied a mask in exactly four instructions per player plus a terminal test.
+635. [PrefixStore](ATL/Complexity/PrefixStore.lean). Installed the two scalar fields and advanced the free address.
+636. [PrefixAppend](ATL/Complexity/PrefixAppend.lean). Preserved external cells and identified every live occurrence.
+637. [PrefixBuilder](ATL/Complexity/PrefixBuilder.lean). Linked scalar emission and explicit mask copying on a prefix stream.
+638. [PrefixBuildTrace](ATL/Complexity/PrefixBuildTrace.lean). Proved the exact construction time in nodes and strategic occurrences.
+639. [PrefixCompile](ATL/Complexity/PrefixCompile.lean). Connected the program to RegionRoot and the binary instruction parser.
+640. [PrefixUntil](ATL/Complexity/PrefixUntil.lean). Identified the guard above the goal after executing both children of U.
+641. [PrefixFetch](ATL/Complexity/PrefixFetch.lean). Tested the end before two address subtractions and two word loads.
+642. [FetchControl](ATL/Complexity/FetchControl.lean). Dispatched on fetched tags and bound masks by reference.
+643. [FetchMachine](ATL/Complexity/FetchMachine.lean). Integrated the fetch program with the raw game directory.
+644. [FetchStep](ATL/Complexity/FetchStep.lean). Proved successful and exhausted fetch paths against the previous controller.
+645. [FetchTrace](ATL/Complexity/FetchTrace.lean). Charged the exact increase using a potential on scheduler states.
+646. [FetchDriver](ATL/Complexity/FetchDriver.lean). Composed indexed fetch, game preparation and projection.
+647. [FetchQuery](ATL/Complexity/FetchQuery.lean). Coupled the prepared programs with a common final register file and output.
+648. [FetchAnswer](ATL/Complexity/FetchAnswer.lean). Recovered satisfaction for any valid prepared image and game cache.
+649. [FetchDense](ATL/Complexity/FetchDense.lean). Proved the dense path and its clock from a valid image.
+650. [TreeStream](ATL/Complexity/TreeStream.lean). Related a frontier of subtree handles to the remaining constructor order.
+651. [TreeBuilder](ATL/Complexity/TreeBuilder.lean). Emitted a prefix image directly from the syntax tree.
+652. [TreeCompile](ATL/Complexity/TreeCompile.lean). Transferred the stream trace and exact halt time to tree compilation.
+653. [TreeCost](ATL/Complexity/TreeCost.lean). Counted the payload bits and bounded compilation in that size.
+654. [TreeDriver](ATL/Complexity/TreeDriver.lean). Combined compilation and evaluation under one external clock.
+655. [TreePath](ATL/Complexity/TreePath.lean). Composed the compiler with both dense and prepared calls.
+656. [TreeAnswer](ATL/Complexity/TreeAnswer.lean). Recovered the full region and satisfaction with explicit formula costs.
+657. [TreeSeparation](ATL/Complexity/TreeSeparation.lean). Separated mask copying from the cost of a prepared query.
+658. [MaskTraffic](ATL/Complexity/MaskTraffic.lean). Proved exactly k source loads and k mask stores per copy.
+659. [TreeMeasured](ATL/Complexity/TreeMeasured.lean). Compared first halts and gave an encoded-size clock for the tree driver.
+
+Blocks 633–659 · [22a54b27](https://github.com/david-arruga/atl-lean-formalization/commit/22a54b278845cdf95b197dad5c3fe0bcaaf818f8). [Formula compilation and fetch](docs/formula-fetch.md). Compilation takes exactly 5N+(4k+2)t+1 ticks for N nodes and t strategic occurrences. A prepared game and image support a query within 477mN ticks. From a syntax tree with L payload bits the clock is 4L+2+477mN on a prepared game, or 4L+2+4qk+485mN on a dense game. The controller assumes indexed views, reserved banks, subtree handles and constant-time bounded word arithmetic. The separation result concerns this mask-copying policy.
+
+Lean 4.33.1 completed 791 clean jobs, 789 module replays, 3,374 distinct axiom queries and the independent walk over 31,112 declarations. The [verification record](PROGRESS.md#formula-fetch-checkpoint) covers 75 new theorems and five diagnostics.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 633 · MC-005. Make the formula input to [MenuSchedule](ATL/Complexity/MenuSchedule.lean) explicit. Begin with [SharedSchedule.order](ATL/Complexity/SharedSchedule.lean) and [RegionRoot.code](ATL/Complexity/RegionRoot.lean). Specify indexed constructor tags, atom identifiers and mask references. Prove that descending prefix addresses supply exactly the right-child-first postorder used by the stack, including the guard above the goal for U. Test asymmetric U operands, repeated subtrees, both mask extremes and stale words beyond the program.
+Block 660 · MC-005. Refine the atom branch from [FetchControl.column](ATL/Complexity/FetchControl.lean) and [BooleanCode.PC.label](ATL/Complexity/BooleanCode.lean) to explicit label addresses. Start with a row-major bank for q states and p atoms. Prove the address i·p+a is in range and identifies the original label. Carry the fetched atom identifier into the point program and charge address arithmetic and one load per state. Cover the first and last column, one atom, repeated atom occurrences, dirty output and distinct rows with the same truth count.
 
-Then implement bounded fetch and mask binding without copying a vector per lookup. Separate the cost of obtaining the indexed program from the cost of querying it. Expose both the strategic occurrence count and k if masks are materialised. Preserve [MenuReuse.all](ATL/Complexity/MenuReuse.lean) and [MenuAnswer.semantic](ATL/Complexity/MenuAnswer.lean). Account for label views, allocation and the remaining controller handoffs before promoting MC-005. Keep the [binary classification](docs/explicit-completeness.md) independent.
+Expose the qp range in the word bound for flat addressing. Separate access to supplied storage from any conversion cost. Preserve [TreeAnswer.all](ATL/Complexity/TreeAnswer.lean) and [TreeAnswer.denseAnswer](ATL/Complexity/TreeAnswer.lean). Then account for storage allocation, controller transitions, port binding and subtree handles before promoting MC-005. Keep the [binary classification](docs/explicit-completeness.md) independent.
 
 ### What remains after encoding
 

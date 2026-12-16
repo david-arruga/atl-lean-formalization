@@ -19,7 +19,39 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,776 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,851 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Formula fetch checkpoint
+
+16 December 2026 · [22a54b27](https://github.com/david-arruga/atl-lean-formalization/commit/22a54b278845cdf95b197dad5c3fe0bcaaf818f8) · [Cost derivation and assumptions](docs/formula-fetch.md)
+
+**Blocks 633–659.** [TreeCompile](ATL/Complexity/TreeCompile.lean) emits a prefix program with explicit masks. [PrefixUntil.operands](ATL/Complexity/PrefixUntil.lean) verifies operand order, and [TreeMeasured.difference](ATL/Complexity/TreeMeasured.lean) compares first halts. [TreeAnswer](ATL/Complexity/TreeAnswer.lean) covers the entire grammar under a single clock. [TreeSeparation](ATL/Complexity/TreeSeparation.lean) isolates the cost of copying one mask. MC-005 remains partial.
+
+**Verification.** Lean 4.33.1 completed 791 jobs from an empty build directory. All 13 warnings match the baseline. Replay covered 788 project modules plus ATL. [Audit.lean](Audit.lean) checked 3,374 distinct axiom queries including 75 new theorems, also checked separately. A scan of 25,587 declarations and an independent [kernel dependency walk](checks/KernelDependencies.lean) over 31,112 declarations found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** Each new diagnostic replayed and gave matching interpreted and native summaries.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [TreeLayout](checks/TreeLayout.lean) | All 255 masks for zero through seven players on a tree with repeated subexpressions. Checked 2,295 live addresses, 765 exterior addresses, mask tails, exact compile time and a clock one tick short. |
+| [TreeMixed](checks/TreeMixed.lean) | Six forced formulas and 360 other vectors across 40 masks. Checked the first-halt difference and agreement of both tree paths with the reference evaluators. The latter vectors had 1,746 entries and 676 true bits. |
+| [TreeOracle](checks/TreeOracle.lean) | All 256 binary two-player two-state tables with nested X under G or U. Independent conditions agreed on 8,192 bits across 4,096 calls, with 3,684 true. |
+| [TreeOperands](checks/TreeOperands.lean) | Exchanging both atom payloads of strong U changed 32 of 64 bits on two loops. There were 16 cases of a true goal at a false guard. |
+| [TreeScale](checks/TreeScale.lean) | On one forced loop, increasing players from 1 to 128 increased compilation from 17 to 525 ticks. Prepared program evaluation took 147 ticks throughout. Both compiler and combined calls rejected a clock one tick short. |
+
+The earlier menu, writer, worklist, X, graph, sparse, validation, predecessor, transfer and successor regressions passed. The validator rejected 199 cuts and accepted 44 of 199 single-bit flips. RootEmission compiled. ProposalOrigin and RowOverwrite replayed.
+
+Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the import closure of ATL.Complexity.TreeMeasured.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in TreeLayout TreeMixed TreeOperands TreeOracle TreeScale; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
 
 ## Menu preparation checkpoint
 
