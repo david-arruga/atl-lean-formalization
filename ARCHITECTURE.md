@@ -211,6 +211,8 @@ The separate [sparse algorithm](docs/sparse-regions.md) passes from [active menu
 
 [WordISA](ATL/Complexity/WordISA.lean) gives single-word transfers and register operations. [NextCode](ATL/Complexity/NextCode.lean) implements strategic X from the endpoint banks. [NextScheduler](ATL/Complexity/NextScheduler.lean) runs that branch as a subprogram while retaining the other macro operations. [NextDriver](ATL/Complexity/NextDriver.lean) connects dense preparation and the output copy. See the [primitive bounds and mixed driver](docs/strategic-next.md).
 
+[DualPass](ATL/Complexity/DualPass.lean) isolates and reuses the X index code. [WorkCode](ATL/Complexity/WorkCode.lean) runs the counter algorithm with a separate port assignment. [TemporalCPU](ATL/Complexity/TemporalCPU.lean) combines the passes and the worklist with operand lookup and projection. [BooleanCode](ATL/Complexity/BooleanCode.lean) handles local operations. The [strategic scheduler](ATL/Complexity/StrategicScheduler.lean) plugs into [EvalPipeline](ATL/Complexity/EvalPipeline.lean). See the [combined bound and its assumptions](docs/strategic-worklist.md#accounting-and-composition).
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

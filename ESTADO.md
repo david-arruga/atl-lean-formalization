@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status through block 552. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 525](https://github.com/david-arruga/atl-lean-formalization/commit/0c946d63a5c647b432160a4513d1d7124bb48498). [NextExecution.path](ATL/Complexity/NextExecution.lean) bounds a complete X call from endpoint banks in primitive instructions. [NextAnswer.semantic](ATL/Complexity/NextAnswer.lean) recovers satisfaction from the driver output. The driver still mixes instructions and macro calls. Next refine worklist execution for G and U.
+**Status through block 586. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 552](https://github.com/david-arruga/atl-lean-formalization/commit/179445601474655ef60cb24e5709386816d5dc3f). [TemporalPath.path](ATL/Complexity/TemporalPath.lean) bounds complete G and U calls from endpoint banks. [StrategicAnswer.semantic](ATL/Complexity/StrategicAnswer.lean) connects the expanded driver to satisfaction. Next refine the writer to primitive instructions, starting with the profile leaf.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [0e361aef](https://github.com/david-arruga/atl-lean-formalization/commit/0e361aefd7dbc92c576e8d918ee580456acda1c2) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/0e361aefd7dbc92c576e8d918ee580456acda1c2/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/0e361aefd7dbc92c576e8d918ee580456acda1c2/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#strategic-x-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [9462b91a](https://github.com/david-arruga/atl-lean-formalization/commit/9462b91af4a4721f39f6933929c7b5720177f460) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9462b91af4a4721f39f6933929c7b5720177f460/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9462b91af4a4721f39f6933929c7b5720177f460/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#strategic-worklist-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -649,15 +649,52 @@ Blocks 526–552 · [0e361aef](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 684 clean jobs, 682 module replays, 3,122 distinct axiom queries and the direct walk over 27,002 declarations. The [verification record](PROGRESS.md#strategic-x-checkpoint) covers 61 new theorems and five diagnostics.
 
+553. [IndexReturn](ATL/Complexity/IndexReturn.lean). Isolated the existing index code at its return label without changing the X proof.
+554. [DualPass](ATL/Complexity/DualPass.lean). Switched endpoint orientation and carried the inactive adjacency bank across each call.
+555. [DualLayout](ATL/Complexity/DualLayout.lean). Recovered both exact ordered indices from arbitrary scratch contents within 12V+44E+12 ticks.
+556. [WorkCode](ATL/Complexity/WorkCode.lean). Allocated counter ports and specified finite control for seeding, pops and notifications.
+557. [WorkSeed](ATL/Complexity/WorkSeed.lean). Expanded seeding, live deliveries and full-row reservation into instructions.
+558. [WorkChoice](ATL/Complexity/WorkChoice.lean). Connected the two pending-count tests with the abstract owner criterion.
+559. [WorkTarget](ATL/Complexity/WorkTarget.lean). Charged the child address and bit load on original vertices only.
+560. [WorkDecision](ATL/Complexity/WorkDecision.lean). Skipped repeated marks and routed unmarked vertices through the target and owner tests.
+561. [WorkPop](ATL/Complexity/WorkPop.lean). Simulated a complete nonempty pop within seventeen instructions.
+562. [WorkSimulation](ATL/Complexity/WorkSimulation.lean). Lifted every bounded counter path to the common instruction set.
+563. [WorkCanonical](ATL/Complexity/WorkCanonical.lean). Preserved canonical mark words from the explicitly initialised suffix.
+564. [WorkFinish](ATL/Complexity/WorkFinish.lean). Bounded the entire worklist and identified every final mark.
+565. [TemporalPorts](ATL/Complexity/TemporalPorts.lean). Resolved stack operands and fresh result offsets for G and strong U.
+566. [TemporalCopy](ATL/Complexity/TemporalCopy.lean). Projected each original mark in six instructions, complementing only for safety.
+567. [TemporalStore](ATL/Complexity/TemporalStore.lean). Proved exact equality of reference and bit banks after returning the result.
+568. [TemporalCPU](ATL/Complexity/TemporalCPU.lean). Composed operand, dual index, worklist and result phases with explicit transfers.
+569. [TemporalPath](ATL/Complexity/TemporalPath.lean). Bounded the temporal call from endpoints by 63V+78E+6q+58 ticks.
+570. [TemporalReference](ATL/Complexity/TemporalReference.lean). Related projected marks to the reference solver independently of old work contents.
+571. [TemporalInterface](ATL/Complexity/TemporalInterface.lean). Discharged child-address and canonical-bit obligations from the live stack.
+572. [TemporalDispatch](ATL/Complexity/TemporalDispatch.lean). Connected both objectives to the writer and obtained the 288m+58 bound.
+573. [StrategicJob](ATL/Complexity/StrategicJob.lean). Unified X, G and strong U behind one typed subroutine interface.
+574. [BooleanCode](ATL/Complexity/BooleanCode.lean). Provided word instructions for labels, negation, disjunction and reference updates.
+575. [BooleanEntry](ATL/Complexity/BooleanEntry.lean). Resolved live child offsets once per Boolean instruction.
+576. [BooleanPoint](ATL/Complexity/BooleanPoint.lean). Verified each pointwise Boolean computation and label lookup.
+577. [BooleanRow](ATL/Complexity/BooleanRow.lean). Preserved both child regions throughout the fresh-row loop.
+578. [BooleanReturn](ATL/Complexity/BooleanReturn.lean). Bounded the complete local call by 9q+11 instructions.
+579. [BooleanDispatch](ATL/Complexity/BooleanDispatch.lean). Connected the indexed label view and Boolean results to the stack semantics.
+580. [StrategicScheduler](ATL/Complexity/StrategicScheduler.lean). Dispatched all six constructors to explicit subprograms.
+581. [StrategicTransfer](ATL/Complexity/StrategicTransfer.lean). Composed writer and solver with both transfer steps at every strategic instruction.
+582. [StrategicExpansion](ATL/Complexity/StrategicExpansion.lean). Simulated the full schedule while preserving the original stack memory at each return.
+583. [StrategicRoot](ATL/Complexity/StrategicRoot.lean). Recovered the all-state vector and canonical bits for arbitrary temporal nesting.
+584. [EvalPipeline](ATL/Complexity/EvalPipeline.lean). Factored the controller between indexed preparation, execution and projection.
+585. [StrategicPath](ATL/Complexity/StrategicPath.lean). Proved a mixed path bound from the first dense scan to the output halt.
+586. [StrategicAnswer](ATL/Complexity/StrategicAnswer.lean). Connected first halt and the complete output bank to satisfaction at every adequate clock.
+
+Blocks 553–586 · [9462b91a](https://github.com/david-arruga/atl-lean-formalization/commit/9462b91af4a4721f39f6933929c7b5720177f460). [Dual indices and temporal worklists](docs/strategic-worklist.md) cost at most 288m+58 ticks after endpoint production. The label and Boolean branches cost at most 9q+11 each, given indexed ports. All six constructors now execute through word programs. The overall qk+7q+8+(298m+62)ℓ bound counts mixed transitions. Setup and the endpoint writer still take block steps.
+
+Lean 4.33.1 completed 718 clean jobs, 716 module replays, 3,189 distinct axiom queries and the direct walk over 28,187 declarations. The [verification record](PROGRESS.md#strategic-worklist-checkpoint) covers 67 new theorems and five diagnostics.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 553 · MC-005. Refine the counter worklist of [WordSolve.path](ATL/Complexity/WordSolve.lean) into primitive indexed instructions for G and U. Start with reusable directional index calls. Parameterise orientation, destinations and return labels so that both adjacency banks survive. Recover both ordered lists under [EndpointBanks.Holds](ATL/Complexity/EndpointBanks.lean) with a bound per pass and preservation of the untouched banks. Reuse [IndexSimulation](ATL/Complexity/IndexSimulation.lean) and [PathEmbedding](ATL/Complexity/PathEmbedding.lean). Test disjoint dirty storage, empty rows, loops and parallel edges.
+Block 587 · MC-005. Refine the endpoint writer from block transitions into the [word instruction set](ATL/Complexity/WordISA.lean). Start with [EndpointLeaf.leaf](ATL/Complexity/EndpointLeaf.lean). Make the row base, guard, target position and remaining profile count explicit. Read the guard bit through the live stack reference for U. Load a successor only when required. Prove the exact four word stores at addresses m+r and r, cursor update, preservation outside both slots and address bounds. Test the first and last profile, a false guard at a goal, all-forced menus, repeated destinations and dirty storage.
 
-Then expand [CounterKernel](ATL/Complexity/CounterKernel.lean) including target and owner reads, stack reservation, reverse notifications and projection from one completed solve. Check the guard false at a goal, all-unsafe cycles, duplicate predecessors and long chains. Embed both branches into [NextScheduler](ATL/Complexity/NextScheduler.lean) and preserve [NextAnswer.semantic](ATL/Complexity/NextAnswer.lean). The measured X trace formula in the diagnostic is a separate observation.
-
-Keep MC-005 partial until the remaining macro calls, dense setup, writer, Boolean operations, code and mask access, controller and storage costs share a primitive model. Expose qk for variable player signatures. The [binary classification](docs/explicit-completeness.md) is independent.
+Then refine width and prefix traversal with explicit directory, mask and frame accesses. Compose with [StrategicScheduler](ATL/Complexity/StrategicScheduler.lean) and [EvalPipeline](ATL/Complexity/EvalPipeline.lean). Preserve [StrategicAnswer.semantic](ATL/Complexity/StrategicAnswer.lean) for arbitrary nesting. Account separately for setup, allocation, formula code, masks, label views and controller handoffs. Expose qk for variable player signatures. Keep MC-005 partial until those costs and the complete access model are explicit. The [binary classification](docs/explicit-completeness.md) is independent.
 
 ### What remains after encoding
 

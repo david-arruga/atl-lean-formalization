@@ -206,3 +206,11 @@ For strong U the guard may be consulted throughout the solve. Reusing an operand
 The [earlier sharing experiment](direct-endpoints.md#call-count-experiment) showed that a function returning correct bits can repeat a complete solve on lookup. X isolates this issue. One proposal may occur in every outgoing slot of a state. Recomputing its conjunction at each incoming occurrence could turn two linear scans into a quadratic traversal.
 
 The [X instruction program](strategic-next.md) stores all conjunctions before reading any of them. A live occurrence in the second pass performs one temporary read. The simulation also bounds the register values, child offset, result address and the return to the scheduler. The same instruction set handles final projection. These proofs separate the graph work from the still coarser endpoint generation and the remaining temporal calls. Extending the worklist requires retaining both forward and reverse indices at once.
+
+## Why keep two ordered indices
+
+The responder worklist needs incoming rows for notifications and outgoing degrees for eligibility. The forward program already produces the exact adjacency order. Reusing its local return point and reversing the input ports avoids a second independent index algorithm. Carrying the inactive rows through the pass prevents the reverse build from destroying the degree bank. Keeping the full outgoing rows uses more storage than just keeping degrees but lets the existing correctness theorem apply directly.
+
+The [counter simulation](strategic-worklist.md) preserves the old queue order by reserving an entire incoming row before filling downwards. Parallel occurrences can then notify the same predecessor several times. Marking before delivery and skipping a previously marked vertex keep each row expansion unique. Testing only final truth values would miss bugs in the reservation cursor or dead stack storage. The new diagnostics compare every work bank, including boundary cells.
+
+Having one machine for both polarities also makes the original-state cutoff explicit. A safety violation can be a target only at an original state. For U the writer reads the guard while the counter reads the goal. Their roles differ at time zero. We retain separate references until the complete result row is installed.

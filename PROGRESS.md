@@ -19,7 +19,40 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,599 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,666 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Strategic worklist checkpoint
+
+16 December 2026 · [9462b91a](https://github.com/david-arruga/atl-lean-formalization/commit/9462b91af4a4721f39f6933929c7b5720177f460) · [Instructions and bounds](docs/strategic-worklist.md) · [Rationale](docs/research-decisions.md#why-keep-two-ordered-indices)
+
+**Blocks 553–586.** [TemporalPath.path](ATL/Complexity/TemporalPath.lean) covers a complete G or strong U call in at most 63V+78E+6q+58 ticks from endpoint banks. This gives 288m+58 for the emitted graph. [BooleanReturn.path](ATL/Complexity/BooleanReturn.lean) bounds each local operation by 9q+11 instructions with an indexed label port. [StrategicAnswer.semantic](ATL/Complexity/StrategicAnswer.lean) recovers the same truth value at every adequate clock. The full driver bound qk+7q+8+(298m+62)ℓ counts mixed transitions. The [access assumptions](docs/strategic-worklist.md#result-and-assumptions) and remaining writer, controller and preparation costs keep MC-005 partial.
+
+**Verification.** Lean 4.33.1 completed 718 jobs from an empty build directory. All 13 warnings match the baseline. The 3,189 distinct queries in [Audit.lean](Audit.lean) include all 67 new theorems, also checked separately. Replay covered 715 project modules and the aggregate ATL. A scan of 22,665 declarations and an independent [kernel dependency walk](checks/KernelDependencies.lean) over 28,187 declarations found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** Each new diagnostic replayed and produced identical summaries in the interpreter and native code.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [DualWork](checks/DualWork.lean) | Six graphs including empty cases, loops, 64 parallel occurrences and a chain. Both index directions preserved order and sentinel slots. All 48 counter calls agreed on marks, pending counts and stack contents. |
+| [StrategicTruth](checks/StrategicTruth.lean) | All 256 binary two-player two-state tables with every mask, target and U guard. Independent Boolean conditions agreed on 49,152 X, G and U bits, with 25,280 true. |
+| [StrategicMixed](checks/StrategicMixed.lean) | Six forced formulas and 360 other vectors across 40 masks, including simultaneous matching and a 32-state chain. The latter vectors had 1,746 entries and 676 true bits. |
+| [StrategicControl](checks/StrategicControl.lean) | With 64 forced players, the full formula on 16 loops or a chain halted at 6,597 or 7,932 ticks. [Instrumented copies](docs/strategic-worklist.md#experiments-and-distinguishing-cases) gave unchanged call counts after 2,048 extra output reads. |
+| [WorkMutations](checks/WorkMutations.lean) | Six single-instruction changes in a separate diagnostic. On 320 calls per variant, a stationary stack cursor changed 204 final stacks without changing any of the 640 answer bits. See the [negative controls](docs/strategic-worklist.md#negative-controls). |
+
+The earlier X, direct writer, scheduler, exhaustive, graph, sparse, validation, predecessor, transfer and successor regressions passed. Validation rejected 199 cuts and accepted 44 of 199 single-bit flips. ProposalOrigin and RowOverwrite replayed. RootEmission typechecked.
+
+Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the import closure of ATL.Complexity.StrategicAnswer.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in DualWork StrategicTruth StrategicMixed StrategicControl WorkMutations; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
+
 
 ## Strategic X checkpoint
 

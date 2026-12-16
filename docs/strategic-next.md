@@ -83,3 +83,7 @@ For [NextMixed](../checks/NextMixed.lean) the same probe observed 127,346 primit
 | Skip the top reference update | 0 | The stack still pointed to the old row in all 64 cases |
 
 Two altered programs passed every direct output check. Their failures explain why the specification also constrains intermediate data, access patterns and stack references. A wrong pointer can hide a correct new row from the next instruction. The cutoff protects the child interval even when the second sweep never uses the affected conjunctions. These diagnostic changes have no effect on the library program.
+
+## Subsequent refinement
+
+The [strategic worklist driver](strategic-worklist.md) replaces the atomic G, U and local branches above with word programs. Its transition allowance counts additional work. The original X program and its bound remain unchanged.
