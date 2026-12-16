@@ -19,7 +19,42 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 2,144 distinct Lean declarations, including five results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,231 distinct Lean declarations, including five results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Region decision checkpoint
+
+16 December 2026 · [5bbac408](https://github.com/david-arruga/atl-lean-formalization/commit/5bbac4083d839025275a8b1730becde288210bff) · [Interface and costs](docs/region-decision.md) · [Rationale](docs/research-decisions.md#why-keep-two-generations-of-a-region)
+
+Blocks 414–436 · [5bbac408](https://github.com/david-arruga/atl-lean-formalization/commit/5bbac4083d839025275a8b1730becde288210bff). [Region decision](docs/region-decision.md) preserves the old vector until every row has been queried. The X fragment has a sextic first-halt bound including malformed input. The separate temporal controls charge q physical rounds, return to the operator and erase the temporary layer in at most 100(N+2)⁵ ticks. Strong U still assumes both truth vectors aligned, the target on top and all q marks fresh.
+
+**Source comparison.** [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) solves one game per temporal subformula in linear transition time. [LMO08, §3.1, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) covers full ATL on explicit games. Our word-level decision result covers a proper fragment. The q-round iteration uses the existing finite layer proofs and a separate cost model. MC-005, MC-006 and MC-008 remain partial.
+
+**Verification.** Lean 4.33.1 completed 568 clean build jobs with the same 13 warnings in unchanged sources. Kernel replay covered 566 modules including the root. Audit.lean covered 2,756 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. A standalone check covered all 87 new theorems. A scan of 17,315 project constants across 565 non-root modules found no project axioms. The direct walk visited 22,742 declarations and found only propext, Classical.choice and Quot.sound. [RegionSemantics](checks/RegionSemantics.lean) checks three compositions directly against satisfaction, including the time bounds. The two temporal examples assume the child reports, and the until example explicitly supplies alignment. This file and all three executable diagnostics below compiled and replayed separately. The diagnostics are outside the library.
+
+**Experiments.** Each new test produced the same summary in the interpreter and in a native executable. Timeouts are diagnostic limits. The universal time bounds come from the Lean proofs.
+
+| Diagnostic | Inputs and independent checks | Observed result |
+|---|---|---|
+| [NextDecision](checks/NextDecision.lean) | Raw words for one to three states, singleton, toggling and repeated destinations, Boolean combinations, nested X, empty and full masks. Compare with the semantic checker on the fragment. | 15 of 24 supported instances accepted. Peak on these instances was 76,942 ticks. Six true instances outside the fragment and 13 malformed inputs rejected. |
+| [NextMatrix](checks/NextMatrix.lean) | Three two-player tables with menus of size two and three. Forcing the proposition requires the first player, the second player or both. Test all four masks against this arithmetic oracle and the semantic checker. | Five of 12 accepted, peak 41,353 ticks. All 2,047 binary words of length zero through ten rejected by both parser and machine. |
+| [FrozenFinish](checks/FrozenFinish.lean) | Local calls on cycles with and without a self-loop, one to three states, empty and full masks, empty and nonempty tails. The oracle uses the shape of the cycle. Check the returned head and a tape interval enclosing the stack and word. | 24 calls passed, peak 16,638 ticks. Strong U starts with aligned inputs. The target state violates the guard, which tests the immediate witness case. |
+
+The earlier restoring-query, validation, predecessor, transfer and successor diagnostics passed. All 199 cuts were rejected and 44 of 199 single-bit mutations were accepted by validation. RowOverwrite replayed separately and RootEmission typechecked again.
+
+Run the standard clean build, audit, dependency walk and replay commands in [the audit instructions](docs/audit-2026-12-13.md#reproduction), then run
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/RegionSemantics.olean checks/RegionSemantics.lean
+lake env leanchecker -v checks.RegionSemantics
+for test in NextDecision NextMatrix FrozenFinish; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
+
+For native execution adapt the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) to each source above. Use import root ATL.Complexity.NextDecision for the two binary tests and ATL.Complexity.FrozenFinish for temporal calls.
 
 ## Restoring query checkpoint
 

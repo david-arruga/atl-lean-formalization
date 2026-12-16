@@ -8,7 +8,7 @@ Given any input word, [IndexedCall.complete](../ATL/Complexity/IndexedCall.lean)
 
 Given a valid indexed tape and the appropriate stack, [MarkedNeg.handles](../ATL/Complexity/MarkedNeg.lean) and [StackDisj.handles](../ATL/Complexity/StackDisj.lean) implement the negation and disjunction steps. They start and end on the same instruction. Each produces exactly the tape specified by the corresponding successful step of [RegionStack](../ATL/Encoding/RegionStack.lean).
 
-[BooleanCore.sufficient](../ATL/Complexity/BooleanCore.lean) is conditional. The [readout proof](atom-selection.md) supplies its last premise. The [extended alphabet](row-index.md) supplies an atom handler. X, G and strong U remain open. The machines and polynomial must work across all canonical inputs. The theorem does not establish MC-006 by itself.
+[BooleanCore.sufficient](../ATL/Complexity/BooleanCore.lean) is conditional. The [readout proof](atom-selection.md) supplies its last premise. The [extended alphabet](row-index.md) supplies an atom handler. The [region driver](region-decision.md) implements X on a larger alphabet. Integration of both temporal operations remains open. The machines and polynomial must work across all canonical inputs. The theorem does not establish MC-006 by itself.
 
 ## Why the walk is linear
 

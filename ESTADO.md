@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status: MC-006 partially proved through block 413.** Scope unchanged from [block 390](https://github.com/david-arruga/atl-lean-formalization/commit/5f99187f4d7781ba423e2241f97eef1e33d9ee45). [RestoringQuery.semantic](ATL/Complexity/RestoringQuery.lean) computes one predecessor bit from a selected row on the indexed stack and restores the entire input on either answer. [RowTraversal](ATL/Complexity/RowTraversal.lean) provides separate descending navigation calls. Collecting answers into a fresh output region, stack replacement and strategic iteration remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 436.** Scope unchanged from [block 390](https://github.com/david-arruga/atl-lean-formalization/commit/5f99187f4d7781ba423e2241f97eef1e33d9ee45). [NextDecision.membership](ATL/Complexity/NextDecision.lean) proves membership in P for the Boolean and strategic X fragment on words. [FrozenFinish](ATL/Complexity/FrozenFinish.lean) implements G locally and strong U from aligned operands. Prepare U from two ordinary frames and integrate both operations into the word machine. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [2427986d](https://github.com/david-arruga/atl-lean-formalization/commit/2427986d9bf0b70788ffaa2cb16608f3c0c6e620) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/2427986d9bf0b70788ffaa2cb16608f3c0c6e620/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/2427986d9bf0b70788ffaa2cb16608f3c0c6e620/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#restoring-query-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [5bbac408](https://github.com/david-arruga/atl-lean-formalization/commit/5bbac4083d839025275a8b1730becde288210bff) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5bbac4083d839025275a8b1730becde288210bff/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5bbac4083d839025275a8b1730becde288210bff/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#region-decision-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -485,13 +485,43 @@ Blocks 391–413 · [2427986d](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 545 clean jobs, 543 module replays, 2,669 distinct axiom queries and the direct dependency walk over 22,008 declarations. The [verification record](PROGRESS.md#restoring-query-checkpoint) covers all 101 new theorems and distinguishes the finite tests from the universal proofs.
 
+414. [RegionBuffer](ATL/Complexity/RegionBuffer.lean). Specified a separate result suffix aligned with the unchanged source.
+415. [BufferTrip](ATL/Complexity/BufferTrip.lean). Reached the source from the opcode and returned using a pin.
+416. [RegionPrepend](ATL/Complexity/RegionPrepend.lean). Prepended a Boolean at the first free cell from the right and restored the opcode head.
+417. [RegionRound](ATL/Complexity/RegionRound.lean). Composed both answer writers with the row selector and charged the descending loop.
+418. [RegionSweep](ATL/Complexity/RegionSweep.lean). Collected the full predecessor vector in ascending state order with all original data intact.
+419. [RegionSwap](ATL/Complexity/RegionSwap.lean). Specified the transition from an old frame and full buffer to a new frame and blank buffer.
+420. [RegionCommit](ATL/Complexity/RegionCommit.lean). Committed all q results with the stack tail and opcode restored.
+421. [RegionNext](ATL/Complexity/RegionNext.lean). Proved a quartic physical predecessor call and its X specialization.
+422. [RegionLift](ATL/Complexity/RegionLift.lean). Lifted existing indexed operations to the buffered alphabet.
+423. [RegionBoot](ATL/Complexity/RegionBoot.lean). Converted raw input and returned to zero, including the empty word.
+424. [RegionDriver](ATL/Complexity/RegionDriver.lean). Ran the reverse instruction driver on the widened representation.
+425. [RegionDecision](ATL/Complexity/RegionDecision.lean). Combined boot, validation, indexing, execution and readout on all words under a local contract.
+426. [RegionBranch](ATL/Complexity/RegionBranch.lean). Implemented a branch between controls of different sizes.
+427. [RegionDispatch](ATL/Complexity/RegionDispatch.lean). Dispatched on a restored strategic tag in six ticks and lifted the Boolean fallback.
+428. [RegionTime](ATL/Complexity/RegionTime.lean). Derived the polynomial membership criterion including conversion from raw binary input.
+429. [NextDecision](ATL/Complexity/NextDecision.lean). Proved first halt, semantic correctness and membership in P for arbitrary Boolean and X nesting.
+430. [FrozenTrack](ATL/Complexity/FrozenTrack.lean). Stored two frozen bits and one iteration mark per state on a new finite component.
+431. [FrozenSweep](ATL/Complexity/FrozenSweep.lean). Implemented a bounded synchronized scan of the top frame or whole occupied stack.
+432. [FrozenMap](ATL/Complexity/FrozenMap.lean). Updated corresponding cells of the active and frozen layers with an arbitrary exterior.
+433. [FrozenGate](ATL/Complexity/FrozenGate.lean). Reduced both temporal recurrences to a predecessor call and a common Boolean update.
+434. [FrozenClock](ATL/Complexity/FrozenClock.lean). Consumed the first fresh cell and detected the last iteration from its neighbor.
+435. [FrozenLoop](ATL/Complexity/FrozenLoop.lean). Executed all q updates from an aligned seed and fresh layer.
+436. [FrozenFinish](ATL/Complexity/FrozenFinish.lean). Proved local safety from a guard frame and strong until from aligned operands, with cleanup and a quintic bound.
+
+Blocks 414–436 · [5bbac408](https://github.com/david-arruga/atl-lean-formalization/commit/5bbac4083d839025275a8b1730becde288210bff). [Region decision](docs/region-decision.md) preserves the old vector until every row has been queried. The X fragment has a sextic first-halt bound including malformed input. The separate temporal controls charge q physical rounds, return to the operator and erase the temporary layer in at most 100(N+2)⁵ ticks. Strong U still assumes both truth vectors aligned, the target on top and all q marks fresh.
+
+Lean 4.33.1 completed 568 clean jobs, 566 module replays, 2,756 distinct axiom queries and a direct dependency walk over 22,742 declarations. The [verification record](PROGRESS.md#region-decision-checkpoint) covers the 87 new theorems and separate binary and temporal diagnostics.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 414 · MC-006. Accumulate the output for X on a separate component while preserving the original stack. Start with a fixed one-head prepend operation on a contiguous suffix at negative addresses, anchored at the stack delimiter. Return to the instruction and charge the full path for either Boolean. Lift [RestoringQuery](ATL/Complexity/RestoringQuery.lean) and [RowSelect](ATL/Complexity/RowSelect.lean) while preserving the partial output tick for tick. The two Booleans have different roles. A false query result must append a false bit. A false navigation result means there are no more rows.
+Block 437 · MC-006. Implement the preparation for [FrozenFinish.untilCall](ATL/Complexity/FrozenFinish.lean) from the actual [RegionStack](ATL/Encoding/RegionStack.lean) order guard :: target :: tail. Start with a generic projection of [PairFinish.loop](ATL/Complexity/PairFinish.lean) following [StackDisj.merge](ATL/Complexity/StackDisj.lean). Prove the two projections keep the left and right reports respectively and restore the same tail at the same addresses. Charge travel from the indexed instruction.
 
-Use [RowTraversal.last, previous and done](ATL/Complexity/RowTraversal.lean) to obtain the vector in ascending state order from a descending traversal. Check a singleton, repeated destinations, all false answers, and a row reading a state whose new value differs from the old value. Prove agreement with [CounterRegions.pass](ATL/Complexity/CounterRegions.lean), then physically replace the source frame, clear the output component and return to the original instruction. Account for the enlarged alphabet in the driver. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met.
+One proposed construction copies the occupied stack to the spare component with [FrozenSweep](ATL/Complexity/FrozenSweep.lean), then contracts each copy with a different projection. Combine the two aligned top frames into fresh frozen cells, retaining the target on the active component. Erase any copied tail and separators. Prove exact tape equality with the required starting layout, especially for q = 1, empty and nonempty tails, opposite truth vectors and an immediate goal with a false guard. Confirm that the time bound covers preparation as well as iteration.
+
+Then lift the validated driver to the frozen alphabet, dispatch G and strong U alongside X and replace the fragment predicate by the full binary language. Check malformed words and nested temporal operations from raw input. Keep MC-006 partial until first halt with polynomial time is proved for that entire language. Check the language against MC-007 before concluding MC-008. The separate MC-005 goal still needs an indexed algorithm.
 
 ### What remains after encoding
 

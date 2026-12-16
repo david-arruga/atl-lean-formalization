@@ -53,7 +53,7 @@ The outer track has no additional work symbols. Its three possible symbols encod
 | `previous` | Remove the current flag and select the preceding row | 2(i−J)+1 |
 | `done` | Remove the flag from row zero and return false on blank work | 2i+7 |
 
-These calls distinguish exhaustion from the result of a query. The harness composes them while retaining the returned tape. A single machine still has to collect the answers into a fresh output region, replace the correct stack frames and implement bounded fixed-point iteration. In particular, the current caller cannot overwrite the top report as it goes. Later rows can revisit states whose new answers have already been computed.
+These calls distinguish exhaustion from the result of a query. The harness composes them while retaining the returned tape. The subsequent [region machine](region-decision.md) collects all answers in a fresh output component before replacing the top frame. Later rows can revisit states whose new answers have already been computed.
 
 The bounds are local implementation results for MC-006. The explicit-game classification in [LMO08 §3.1](../BIBLIOGRAPHY.md#lmo08) and the indexed transition-time goal in [AHK02 Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) refer to complete model checking.
 
