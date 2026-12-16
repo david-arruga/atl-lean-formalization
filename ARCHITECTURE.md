@@ -205,6 +205,8 @@ Use the [verified formula words](docs/binary-formulas.md) for both directions of
 
 The separate [sparse algorithm](docs/sparse-regions.md) passes from [active menus](ATL/Complexity/ActiveMenus.lean) to [ordered numeric edges](ATL/Complexity/SparseEdges.lean). [WorklistMap](ATL/Complexity/WorklistMap.lean) transports final marks across renumbering. [SparseEval](ATL/Complexity/SparseEval.lean) materializes each occurrence and agrees statewise with RegionEval. [SparseWork](ATL/Complexity/SparseWork.lean) bounds specified events. Its counts exclude full representation and storage costs.
 
+[DirectoryScan](ATL/Complexity/DirectoryScan.lean) compiles the table once. [SharedSchedule](ATL/Complexity/SharedSchedule.lean) orders the instructions and [WordEval](ATL/Complexity/WordEval.lean) connects the indexed implementation to satisfaction. [IndexKernel](ATL/Complexity/IndexKernel.lean) builds adjacency banks. [CounterKernel](ATL/Complexity/CounterKernel.lean) propagates along stored links and [WordFold](ATL/Complexity/WordFold.lean) reduces outgoing rows for X. [SharedCosts](ATL/Complexity/SharedCosts.lean) collects the [verified charges](docs/indexed-graph.md#what-is-charged).
+
 ### Executable checks on the numbered game
 
 Two sources of repeated work arose when exercising the smallest table. The previous [finite evaluator](ATL/Model/FiniteCheck.lean) returned a function per round. Lean 4.33.1 generated code that could construct the previous round again at each lookup. The private evaluator now returns a vector per subformula or round. The public check signature and correctness theorem are unchanged. Clients relying on unfolding the former recursive definition should use `check_correct`.

@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status through block 469. MC-006, MC-007 and MC-008 proved. MC-005 partial.** Scope unchanged from [block 436](https://github.com/david-arruga/atl-lean-formalization/commit/1f7ac8b4c05e043d3e70d4004589877bdce1857f). [ExplicitComplete.complete](ATL/Complexity/ExplicitComplete.lean) gives P-completeness for the explicit binary language. [SparseEval.semantic](ATL/Complexity/SparseEval.lean) computes all truth regions and [SparseWork.bound](ATL/Complexity/SparseWork.lean) bounds selected events by 14mℓ. The outstanding indexed time proof must account for shared preparation, access and storage.
+**Status through block 500. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 469](https://github.com/david-arruga/atl-lean-formalization/commit/45f91fcb23e719c841527b872951539ec4d92883). [SharedSchedule.agreement](ATL/Complexity/SharedSchedule.lean) gives the full root vector from one prepared table. [WordSolve.path](ATL/Complexity/WordSolve.lean) bounds the two index passes and worklist from endpoint banks. [SharedCosts.accounted](ATL/Complexity/SharedCosts.lean) covers selected charges, not the complete indexed time. Next implement the bounded endpoint writer.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [d9920c7c](https://github.com/david-arruga/atl-lean-formalization/commit/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#explicit-completeness-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [c7a4ae92](https://github.com/david-arruga/atl-lean-formalization/commit/c7a4ae9288ad437814ff5ea07e8dc95ebb2f6fd1) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c7a4ae9288ad437814ff5ea07e8dc95ebb2f6fd1/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c7a4ae9288ad437814ff5ea07e8dc95ebb2f6fd1/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#indexed-graph-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -551,15 +551,51 @@ Blocks 437–469 · [d9920c7c](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 601 clean jobs, 599 module replays, 2,894 distinct axiom queries and a direct dependency walk over 23,562 declarations. The [verification record](PROGRESS.md#explicit-completeness-checkpoint) covers 138 new library theorems, two separate diagnostic proofs and the experimental runs.
 
+470. [SharedTable](ATL/Complexity/SharedTable.lean). Separated dense word arrays from the function-valued game specification and proved successor addressing.
+471. [GuardedRead](ATL/Complexity/GuardedRead.lean). Redirected individual successor reads at false guards without losing repeated entries.
+472. [SharedArena](ATL/Complexity/SharedArena.lean). Emitted the same two edge lists, limit and work fields as preparation on the stopped game.
+473. [SharedGraph](ATL/Complexity/SharedGraph.lean). Used the emitted limit for X and temporal calls, with explicit capacity and endpoint conditions.
+474. [SharedEval](ATL/Complexity/SharedEval.lean). Proved that the shared-table evaluator agrees with sparse evaluation for every formula.
+475. [IndexMemory](ATL/Complexity/IndexMemory.lean). Specified head, degree, item and link banks and proved preservation under a fresh insertion.
+476. [IndexBuild](ATL/Complexity/IndexBuild.lean). Built both adjacency directions with exact ordered lists from arbitrary initial storage.
+477. [WordPath](ATL/Complexity/WordPath.lean). Defined bounded indexed paths, their first-halt property and early exit under fuel.
+478. [IndexKernel](ATL/Complexity/IndexKernel.lean). Defined a fixed-control index builder with one access at most per tick.
+479. [IndexRun](ATL/Complexity/IndexRun.lean). Charged resets, individual insertions and the terminal test.
+480. [EndpointBanks](ATL/Complexity/EndpointBanks.lean). Specified reversed occurrence slots and the exchange of endpoint banks.
+481. [IndexPasses](ATL/Complexity/IndexPasses.lean). Proved two complete index calls with address checks and exact times.
+482. [IndexScan](ATL/Complexity/IndexScan.lean). Enumerated every row including its degree, null test and all repeated occurrences.
+483. [PendingStack](ATL/Complexity/PendingStack.lean). Reserved and filled a stack segment in reference order, with exact pending decrements.
+484. [CounterKernel](ATL/Complexity/CounterKernel.lean). Defined the counter program with fixed-size blocks and explicit operand bounds.
+485. [CounterDelivery](ATL/Complexity/CounterDelivery.lean). Charged the full incoming traversal and its termination test.
+486. [CounterMirror](ATL/Complexity/CounterMirror.lean). Linked the banks to exact reference counters and both ownership rules.
+487. [CounterBoot](ATL/Complexity/CounterBoot.lean). Initialized the counters and stack in the order of the numbered vertices.
+488. [CounterStep](ATL/Complexity/CounterStep.lean). Bounded the reserved segment and proved the skip and expansion branches.
+489. [CounterTrace](ATL/Complexity/CounterTrace.lean). Simulated the reference attractor with a potential for all remaining notifications and pops.
+490. [CounterSolve](ATL/Complexity/CounterSolve.lean). Proved bounded termination and equality of final marks for arbitrary edge lists.
+491. [WordSolve](ATL/Complexity/WordSolve.lean). Composed both index builds with the counter program starting from endpoint banks.
+492. [WordRegion](ATL/Complexity/WordRegion.lean). Linked emitted numeric arrays to bounded indices and projected the original-state marks.
+493. [WordFold](ATL/Complexity/WordFold.lean). Reduced a linked row with an accumulator, stopping at its actual null link.
+494. [WordNext](ATL/Complexity/WordNext.lean). Stored one conjunction per vertex before computing original-state X disjunctions.
+495. [WordEval](ATL/Complexity/WordEval.lean). Proved all-state semantic correctness with the new graph programs.
+496. [GraphBudget](ATL/Complexity/GraphBudget.lean). Charged both outgoing scans and one forward build for X.
+497. [TableBudget](ATL/Complexity/TableBudget.lean). Specialized address and transition bounds to every guard and coalition.
+498. [DirectoryScan](ATL/Complexity/DirectoryScan.lean). Scanned dense menus by absolute index, counting qk tests and sharing the other arrays.
+499. [SharedSchedule](ATL/Complexity/SharedSchedule.lean). Compiled one instruction per occurrence, with a stack invariant for every prefix.
+500. [SharedCosts](ATL/Complexity/SharedCosts.lean). Bounded selected setup, scheduling, result and graph charges together by qk+74mℓ.
+
+Blocks 470–500 · [c7a4ae92](https://github.com/david-arruga/atl-lean-formalization/commit/c7a4ae9288ad437814ff5ea07e8dc95ebb2f6fd1). [Indexed graph programs](docs/indexed-graph.md) share the table, build linked adjacency and use a bounded pending stack. For V vertices and E edge occurrences, a directional index takes 3V+11E+2 transitions. Both indices and the counter solve together take at most 9V+24E+6 transitions in the mixed block model, starting with the endpoint banks available. The [combined charge](ATL/Complexity/SharedCosts.lean) is at most qk+74mℓ. It excludes the full cost of producing the endpoint banks and integrating formula and input storage.
+
+Lean 4.33.1 completed 632 clean jobs, 630 module replays, 2,992 distinct axiom queries and the direct walk over 24,747 declarations. The [verification record](PROGRESS.md#indexed-graph-checkpoint) covers 98 new theorems, five diagnostics and the limit encountered when converting a decoded 64-player game.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 470 · MC-005. Retain the [two cost models](docs/model-checking-plan.md#charge-each-operation). Start with a prepared row directory shared across formula occurrences. Keep [SparseArena.prepare](ATL/Complexity/SparseArena.lean) as a specification. Give the executable core the existing successor arrays, active (player, radix) entries and labels. Separate the one-time dense scan from the per-mask pass. Prove a guard-sensitive read of a stored successor array agrees with preparing the stopped game for strong U, preserving repeated occurrences, row sizes and masks. At a false guard redirect to the source even if the current state already satisfies the goal. The goal test must still accept immediately.
+Block 501 · MC-005. Close the gap between [SharedArena.emit](ATL/Complexity/SharedArena.lean) and [EndpointBanks.Holds](ATL/Complexity/EndpointBanks.lean). Write the two endpoint banks directly from the prepared directory, indexed mask and successor arrays. First prove a layout lemma for two contiguous streams of m edge occurrences. For the zero-based profile occurrence i in global state order, the source-to-proposal edge belongs at slot 2m−i and the proposal-to-response edge at m−i. Slot zero is reserved. Relate the resulting arrays to [SparseGraph.bounded](ATL/Complexity/SparseGraph.lean) on the exact ordered output. Include repeated destinations, one forced profile and a guard false at a goal.
 
-Remove any residual dense width computation from X by using the limit in the sparse output as for the temporal solve. Test a single forced row with many players, alternating singleton menus, the empty and grand coalitions, shared proposals with repeated successors, the two-state source diagnostic and a long chain. Check every region against [SparseEval.agree](ATL/Complexity/SparseEval.lean).
+Next refine the sparse prefix traversal to bounded word registers and explicit stack storage. Charge directory reads, width computation, iteration over digits, Horner arithmetic, target lookup or redirection, both endpoint writes per edge, offsets and termination. Do not iterate over omitted forced players per occurrence. Use [RankPeak](ATL/Complexity/RankPeak.lean) and [ProposalStream](ATL/Complexity/ProposalStream.lean) before composing with the graph programs. Test the first and last slots, a 64-player forced row, alternating singleton radices, loops, parallel edges, the simultaneous matching game and a chain.
 
-Then verify bounded word addresses, incoming arrays and degrees, counter and queue operations, and a costed child-before-parent traversal. Show that each region is produced once, including final extraction. Account for all storage operations or supply a refinement to an explicit unit-cost model. Keep the dense input terms visible when player and atom counts vary. The current formal event bound does not cover those operations.
+Then account for dense setup, child-region storage, scheduling, mask and label reads, result projection and all remaining control steps in a common word-operation model. The selected charge counts menu tests and result slots alongside graph blocks of different sizes. Keep MC-005 partial until the full bound and access assumptions are explicit. The [binary classification](docs/explicit-completeness.md) is already established independently.
 
 ### What remains after encoding
 

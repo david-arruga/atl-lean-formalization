@@ -6,7 +6,7 @@ For a finite player signature and a designated atom, every syntactically consist
 
 Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean) for the [binary language](docs/explicit-completeness.md). One deterministic tape machine decides all six constructors, rejects malformed words and has a sextic first-halt bound. The [log-space reduction](docs/transducers.md#complete-reduction) gives hardness even for a fixed reachability formula on two-player turn-based games.
 
-A separate [sparse evaluator](docs/sparse-regions.md) computes all states and bounds selected events by 14mℓ for m transition entries and ℓ syntax nodes. The complete indexed time bound still requires [setup and memory costs](docs/model-checking-plan.md#charge-each-operation).
+A separate [sparse evaluator](docs/sparse-regions.md) computes all states and bounds selected events by 14mℓ for m transition entries and ℓ syntax nodes. [Indexed graph programs](docs/indexed-graph.md) now build both adjacency directions and solve the worklist with bounded addresses. The complete time proof still needs the endpoint writer and [remaining storage costs](docs/indexed-graph.md#remaining-refinement).
 
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 

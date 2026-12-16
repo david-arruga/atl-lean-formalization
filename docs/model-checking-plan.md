@@ -2,7 +2,7 @@
 
 [Roadmap](../ROADMAP.md) · [MC-001–013](../THEOREM_CATALOGUE.md#model-checking) · [Encoding proposal](implementation-contracts.md#a-reproducible-encoding-proposal)
 
-This is the proof plan for [AHK02 §2.1 and Thm. 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24). It covers setup, one shared result per strategic occurrence and the full formula traversal. The [sparse evaluator](sparse-regions.md) implements proposal numbering and formula composition. Selected event counts are verified. The remaining obligations concern the indexed implementation and its full cost. The [existing audit](audit-2026-12-13.md#findings) explains why current solver event counts alone cannot close MC-005.
+This is the proof plan for [AHK02 §2.1 and Thm. 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=24). It covers setup, one shared result per strategic occurrence and the full formula traversal. The [sparse evaluator](sparse-regions.md) implements proposal numbering and formula composition. Selected event counts are verified. The [shared-table refinement](indexed-graph.md) adds indexed graph programs. The remaining obligations concern the endpoint writer, storage and the complete operational cost. The [existing audit](audit-2026-12-13.md#findings) explains why current solver event counts alone cannot close MC-005.
 
 ## Two statements to prove independently
 
@@ -48,7 +48,7 @@ Use word indices large enough for counts, offsets and storage addresses, includi
 | Atomic and Boolean nodes | $O(q)$ per node | Tabulate truth directly, negate or combine existing child regions. |
 | Strategic X | $O(m)$ per occurrence | For each proposal conjoin the truth bits of all completions. Disjoin the proposal results per original state. Compare with [cpreBool_correct](../ATL/Model/FinitePredecessor.lean). |
 | Arena for G or U | $O(m)$ per occurrence | Produce one original-to-proposal edge and one proposal-to-successor edge per full profile. Preserve all repetitions. Prove agreement with [arenaEdgeList](../ATL/Model/FiniteMoveArena.lean#L43) up to renumbering and ordering. |
-| Incoming rows and degrees | $O(m)$ per arena | Initialize at most 2m vertices. Count degrees, form prefix offsets and fill arrays in bounded passes over 2m edge occurrences. Match [build_counts](../ATL/Game/AttractorCounters.lean#L41). |
+| Incoming rows and degrees | $O(m)$ per arena | Initialize at most 2m vertices. The [linked implementation](indexed-graph.md#adjacency) initializes heads and degrees and fills one slot per occurrence in each direction without forming prefix offsets. Match [build_counts](../ATL/Game/AttractorCounters.lean#L41). |
 | Solve and project | $O(m)$ per arena | Initialize queue and counters, propagate at most 2m incoming visits and perform at most 4m pops, then read the q original-state marks once. |
 | Formula traversal | $O(\ell)$ scheduling plus the above work | Process children before parents. Materialize each node once, including nested strategic operands. Return the root vector. |
 

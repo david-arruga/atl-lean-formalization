@@ -19,7 +19,44 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,371 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,469 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Indexed graph checkpoint
+
+16 December 2026 · [c7a4ae92](https://github.com/david-arruga/atl-lean-formalization/commit/c7a4ae9288ad437814ff5ea07e8dc95ebb2f6fd1) · [Execution model and costs](docs/indexed-graph.md) · [Rationale](docs/research-decisions.md#why-share-tables-and-use-linked-occurrence-slots)
+
+Blocks 470–500 · [c7a4ae92](https://github.com/david-arruga/atl-lean-formalization/commit/c7a4ae9288ad437814ff5ea07e8dc95ebb2f6fd1). [Indexed graph programs](docs/indexed-graph.md) share the table, build linked adjacency and use a bounded pending stack. For V vertices and E edge occurrences, a directional index takes 3V+11E+2 transitions. Both indices and the counter solve together take at most 9V+24E+6 transitions in the mixed block model, starting with the endpoint banks available. The [combined charge](ATL/Complexity/SharedCosts.lean) is at most qk+74mℓ. It excludes the full cost of producing the endpoint banks and integrating formula and input storage.
+
+**Source comparison.** [AHK02, §5.1 and Theorem 5.2](BIBLIOGRAPHY.md#ahk02) reduce temporal objectives to a game per subformula with linear work in the transition count. [LMO08, §3.1](BIBLIOGRAPHY.md#lmo08) treats explicit concurrent games. Our linked banks, transition bounds and mixed charges are implementation results. The endpoint writer, remaining storage and full cost model keep MC-005 partial. The [binary classification](docs/explicit-completeness.md) is unchanged.
+
+**Verification.** Lean 4.33.1 completed 632 clean jobs, with the same 13 warnings at baseline locations. [AttractorCounters](ATL/Game/AttractorCounters.lean) gained only an appended public consequence of its existing private notification lemma. Its old line 159 warning remains. Kernel replay covered 630 modules including the root. Audit.lean covered 2,992 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. An independent run queried all 98 new theorems. The scan found 19,249 project constants across 629 non-root modules and no project axioms. The direct walk visited 24,747 declarations, finding only propext, Classical.choice and Quot.sound. All five new diagnostics compiled and replayed separately.
+
+**Experiments.** Each diagnostic below gave identical summaries under the interpreter and native code. These are finite checks. The universal results are in the library.
+
+| Diagnostic | Inputs and comparisons | Observations |
+|---|---|---|
+| [SharedSchedule](checks/SharedSchedule.lean) | Mixed and forced menus, masks, alternating guards, repetitions and a 32-state chain. Compare each bit with RegionEval and SparseEval, start with the semantic checker, and the guarded edge lists with the stopped game. | 40 game and mask pairs, 360 vectors, 1,746 state bits including 676 true. Six additional calls on direct word arrays for one state and 64 forced players. |
+| [ForcedTable](checks/ForcedTable.lean) | A typed singleton game with 64 players and a constant successor, testing the empty, full and alternating masks. | All 12 vectors agreed, including strong U with a false guard at the goal and a goal that never holds. |
+| [SingletonAccess](checks/SingletonAccess.lean) | Decode a word with a single state and 1, 8, 32 or 64 forced players. Check the singleton shape and call the decoded successor function on the unique all-zero profile directly. | All four X queries accepted. This fixture bypasses enumeration in the general converter. |
+| [WordExhaustive](checks/WordExhaustive.lean) | All 256 binary transition tables for two players with two actions each at two states, all masks, guards and targets. Compare X, G and strong U to direct truth conditions. | 49,152 state comparisons, 25,280 true. |
+| [IndexStress](checks/IndexStress.lean) | Dirty banks, empty and isolated graphs, loops, parallel edges, a 64-vertex chain and a 64-fold repeated edge. Compare complete row traces and final marks and counts with the reference worklist. | 96 solves on six graphs. For the parallel case the maxima were 65 stack slots and 136 counter blocks. For the chain they were 64 slots and 322 blocks. |
+
+**Diagnostic limit.** The original 64-player fixture went through binary decoding and conversion back to a dense array. The decoder returned and the full-profile list had one element. A separate 15-second interpreter probe stopped before reporting the converted array size. We interrupted the slow exploratory runs and tested direct indexed input and a typed game separately. The separate direct lookup succeeded even with 64 players. The general decoded conversion was not timed to completion. The typed specification and the indexed input model make different assumptions about how successors are supplied.
+
+The earlier sparse vector, exhaustive, validation, predecessor, transfer and successor regressions passed. All 199 cuts were rejected and 44 of 199 single-bit mutations were accepted by validation. RowOverwrite and ProposalOrigin replayed and RootEmission typechecked again.
+
+Follow the [audit instructions](docs/audit-2026-12-13.md#reproduction) for the clean build, audit, dependency walk and replay. Add
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+for test in SharedSchedule ForcedTable SingletonAccess WordExhaustive IndexStress; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
+
+For native execution adapt the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) to each source with import root ATL.Complexity.SharedCosts.
 
 ## Explicit completeness checkpoint
 
