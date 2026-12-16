@@ -1,15 +1,15 @@
 # ATL Lean Formalization · Project checkpoint
 
-## Start here · 15 December 2026
+## Start here · 16 December 2026
 
-**Status: MC-006 partially proved through block 371.** Scope unchanged from [block 334](https://github.com/david-arruga/atl-lean-formalization/commit/27f844fd24f96f3db4ce18a38546baad1cb6e3be). [SuccessorStream.call](ATL/Complexity/SuccessorStream.lean) generates a complete row of hits from the canonical word with an adjacent report and marked endpoints. [ResponseShift.prepared](ATL/Complexity/ResponseShift.lean) physically shifts that stream behind a stop cell, retains a blank terminator and preserves the entire data track. [StreamTransfer.frame](ATL/Complexity/StreamTransfer.lean) still identifies the complete predecessor frame only as data. Physical menu and mask transport, projection to the query alphabet, preparation from the indexed stack and strategic stack updates remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 390.** Scope unchanged from [block 371](https://github.com/david-arruga/atl-lean-formalization/commit/8b5b0fc178a087fbee98b1e29fa7be4707b4bc8e). [StagedPredecessor.semantic](ATL/Complexity/StagedPredecessor.lean) executes a single predecessor query at an indexed X, G or strong U instruction. The original stack is preserved. The report must already be adjacent on a work layer and the selected row and header must be marked. Staging those inputs, recycling the workspace and updating whole regions remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [6edef299](https://github.com/david-arruga/atl-lean-formalization/tree/6edef299a733add548fd39dfb1b255a49cf8c542) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/6edef299a733add548fd39dfb1b255a49cf8c542/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/6edef299a733add548fd39dfb1b255a49cf8c542/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#successor-stream-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [a40b67db](https://github.com/david-arruga/atl-lean-formalization/commit/a40b67db9035885f713cbd292a91e3249ac3221f) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a40b67db9035885f713cbd292a91e3249ac3221f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a40b67db9035885f713cbd292a91e3249ac3221f/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#staged-predecessor-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -433,13 +433,37 @@ The reconciled follow-up at [6edef299](https://github.com/david-arruga/atl-lean-
 
 Lean 4.33.1 completed 503 clean build jobs with 13 existing linter warnings in unchanged files. Replay matched all 501 ATL modules including the import root, and the response-shift diagnostic replayed separately. `Audit.lean` passed 2,486 distinct axiom queries, including all 29 `ResponseShift` theorems. The direct dependency walk covered 15,014 roots and visited 20,407 declarations; it found only `propext`, `Classical.choice` and `Quot.sound`. Successor, predecessor, predecessor-transfer, root-emission and both validation regressions passed; the successor fixture includes repeated destinations. See [verification and experiments](PROGRESS.md#successor-stream-checkpoint).
 
+372. [TrackProduct](ATL/Complexity/TrackProduct.lean). Proved a finite product representation, tick-preserving machine lifts and a restoring query overlay.
+373. [MenuWindow](ATL/Complexity/MenuWindow.lean). Charged the two menu sweeps, including the one-cell head alignment.
+374. [WindowAddress](ATL/Complexity/WindowAddress.lean). Located every menu bit in the original encoded row.
+375. [StripView](ATL/Complexity/StripView.lean). Identified the guard, variable-length window, stop and blank-padded tail at every address.
+376. [QueryView](ATL/Complexity/QueryView.lean). Proved equality of both projected query tracks with the translated local frame.
+377. [QueryTransport](ATL/Complexity/QueryTransport.lean). Executed and restored the query on the product tape under a staged mask hypothesis.
+378. [TransportMotion](ATL/Complexity/TransportMotion.lean). Proved generic live paths for interval scans and a single write.
+379. [MaskShuttle](ATL/Complexity/MaskShuttle.lean). Defined the nine-state reverse shuttle and separated cursor pins from data.
+380. [MaskTrip](ATL/Complexity/MaskTrip.lean). Proved each limb of a transfer round including a return past a potentially overlapping destination.
+381. [MaskCopy](ATL/Complexity/MaskCopy.lean). Computed the exact round cost and proved the entire reverse copy, consuming both pins.
+382. [StripErase](ATL/Complexity/StripErase.lean). Derived a joint cleanup sweep that rewinds to the stop.
+383. [QueryCleanup](ATL/Complexity/QueryCleanup.lean). Erased both streams in exactly twice the maximum length plus three ticks.
+384. [MaskSite](ATL/Complexity/MaskSite.lean). Read the actual mask bits for X, G and strong U from their encoded instruction.
+385. [InstructionQuery](ATL/Complexity/InstructionQuery.lean). Executed mask transfer, the query and cleanup under mask endpoint pins.
+386. [MaskBoundary](ATL/Complexity/MaskBoundary.lean). Located the first opcode boundary after the tag from the persistent index.
+387. [PinEntry](ATL/Complexity/PinEntry.lean). Implemented pin placement and the rewind to the header.
+388. [IndexedQuery](ATL/Complexity/IndexedQuery.lean). Removed the mask pin assumption and preserved the indexed stack pointwise.
+389. [WordStage](ATL/Complexity/WordStage.lean). Copied the nonnegative word from the indexed component and restored the opcode head in exactly 2N+3 ticks.
+390. [StagedPredecessor](ATL/Complexity/StagedPredecessor.lean). Connected the staged machine to semantic controllable predecessor and the required X vector component.
+
+Blocks 372–390 · [a40b67db](https://github.com/david-arruga/atl-lean-formalization/commit/a40b67db9035885f713cbd292a91e3249ac3221f). One machine starts at the indexed operator, reads the original word, generates the stream, obtains the mask from the instruction, executes the local query and clears both streams on either answer. It exits at the first table field A within 49(N+2)³ ticks. For a report representing P the returned Boolean agrees with controllable predecessor for P. The persistent stack can be arbitrary. The X specialization uses the same report as the stack top. The workspace still contains a game copy, the report and row boundaries. See the [complete contract](docs/staged-predecessor.md).
+
+Lean 4.33.1 completed 522 clean jobs, 520 module replays, 2,568 axiom queries and the direct dependency walk over 21,112 declarations. All 82 new theorems are included. The [verification record](PROGRESS.md#staged-predecessor-checkpoint) separates the 672 machine runs from universal proofs.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 372 · MC-006. Connect the original unary menu and reversed coalition mask to the shifted reply strip. Prove a finite alphabet projection from the 864-symbol representation to the two 3-symbol tracks used by [FrameQuery](ATL/Complexity/FrameQuery.lean), or pay for a physical copy. The proof must identify the stop, menu window, mask order and every shifted answer on one executed tape; equality of `StreamTransfer.frame` alone is not execution.
+Block 391 · MC-006. Stage the top report from [IndexedAtom.layoutAt](ATL/Complexity/IndexedAtom.lean) on the negative work layer required by [WordStage.stage](ATL/Complexity/WordStage.lean). The source starts at −3 minus the entire occupied stack length. Copy exactly q bits in state order to −q through −1 and return to the operator. Begin with a separate cursor mark and an arbitrary stack tail. Prove a one-head call, cost, preservation of every indexed symbol and equality with the required work layer. Check q=1, multiple stack frames, equal adjacent reports, false bits, and overlapping source and destination addresses on different tracks.
 
-Then prepare the initial pins, table endpoints and accessible report from the indexed stack and restore the surrounding stack. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met. The 22(N+2)³ bound covers stream generation and reply shifting only; it does not include menu/mask construction, the query or stack update.
+Then construct the header and selected row markers, restore the work layer for reuse, assemble a complete output region and charge all passes. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met. The local staged call supplies one predecessor bit and consumes its header pins. It cannot be repeated unchanged.
 
 ### What remains after encoding
 
