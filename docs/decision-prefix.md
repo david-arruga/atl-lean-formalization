@@ -115,7 +115,7 @@ In increasing address order the tape contains the reverse of a supplied left win
 
 With one state the only legal bit is zero. With two states both bits are legal. [BitSlot](../ATL/Complexity/BitSlot.lean) marks consumed bits reversibly. After exhaustion [BitRestore](../ATL/Complexity/BitRestore.lean) removes those marks and leaves the head at the first unread cell. The entire framed tape is restored. The bound including cleanup is $4(W+D+2)^2$. Rejection has no cleanup guarantee.
 
-The first directory on the original word has no spare guard or stop. The [complete row machine](row-machine.md) now implements boundary preparation and removal, arbitrary-width field checks and access to the state count. The [whole-word machine](validation-machine.md) checks the remaining rows and formula. Evaluation is still open. [DirectoryDecision.polynomial](../ATL/Complexity/DirectoryDecision.lean) still gives the implication at the earlier cursor.
+The first directory on the original word has no spare guard or stop. The [complete row machine](row-machine.md) now implements boundary preparation and removal, arbitrary-width field checks and access to the state count. The [whole-word machine](validation-machine.md) checks the remaining rows and formula. [FullDecision](explicit-completeness.md) now evaluates the entire validated program. [DirectoryDecision.polynomial](../ATL/Complexity/DirectoryDecision.lean) still gives the implication at the earlier cursor.
 
 ### A check against game semantics
 

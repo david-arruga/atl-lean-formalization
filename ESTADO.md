@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status: MC-006 partially proved through block 436.** Scope unchanged from [block 390](https://github.com/david-arruga/atl-lean-formalization/commit/5f99187f4d7781ba423e2241f97eef1e33d9ee45). [NextDecision.membership](ATL/Complexity/NextDecision.lean) proves membership in P for the Boolean and strategic X fragment on words. [FrozenFinish](ATL/Complexity/FrozenFinish.lean) implements G locally and strong U from aligned operands. Prepare U from two ordinary frames and integrate both operations into the word machine. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status through block 469. MC-006, MC-007 and MC-008 proved. MC-005 partial.** Scope unchanged from [block 436](https://github.com/david-arruga/atl-lean-formalization/commit/1f7ac8b4c05e043d3e70d4004589877bdce1857f). [ExplicitComplete.complete](ATL/Complexity/ExplicitComplete.lean) gives P-completeness for the explicit binary language. [SparseEval.semantic](ATL/Complexity/SparseEval.lean) computes all truth regions and [SparseWork.bound](ATL/Complexity/SparseWork.lean) bounds selected events by 14mℓ. The outstanding indexed time proof must account for shared preparation, access and storage.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [5bbac408](https://github.com/david-arruga/atl-lean-formalization/commit/5bbac4083d839025275a8b1730becde288210bff) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5bbac4083d839025275a8b1730becde288210bff/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5bbac4083d839025275a8b1730becde288210bff/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#region-decision-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [d9920c7c](https://github.com/david-arruga/atl-lean-formalization/commit/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#explicit-completeness-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -513,19 +513,57 @@ Blocks 414–436 · [5bbac408](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 568 clean jobs, 566 module replays, 2,756 distinct axiom queries and a direct dependency walk over 22,742 declarations. The [verification record](PROGRESS.md#region-decision-checkpoint) covers the 87 new theorems and separate binary and temporal diagnostics.
 
-**Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+437. [GuardProjection](ATL/Complexity/GuardProjection.lean). Contracted two reports by left projection, including the return to a strong U opcode.
+438. [TargetFrame](ATL/Complexity/TargetFrame.lean). Reached the target frame and identified its addresses with the future contracted top.
+439. [TargetSave](ATL/Complexity/TargetSave.lean). Saved only the target bits, preserving the active stack and opcode.
+440. [UntilPrepare](ATL/Complexity/UntilPrepare.lean). Initialized the loop seed and both frozen operands in quadratic preparation time.
+441. [UntilMachine](ATL/Complexity/UntilMachine.lean). Implemented strong U from two ordinary frames with full cleanup and a quintic bound.
+442. [FullBoot](ATL/Complexity/FullBoot.lean). Converted the initial raw tape directly to the final alphabet.
+443. [FullDriver](ATL/Complexity/FullDriver.lean). Executed the entire reversed program with all instructions supported.
+444. [FullDispatch](ATL/Complexity/FullDispatch.lean). Charged the temporal tests and dispatched all six constructors.
+445. [FullDecision](ATL/Complexity/FullDecision.lean). Proved first halt, semantic correctness and P membership on every binary word.
+446. [ExplicitComplete](ATL/Complexity/ExplicitComplete.lean). Combined membership with the existing log-space reduction for exactly the same language.
+447. [ProfileInverse](ATL/Complexity/ProfileInverse.lean). Inverted mixed-radix table order by quotient and remainder.
+448. [ProposalRank](ATL/Complexity/ProposalRank.lean). Characterized agreement on a coalition by equality of projected ranks.
+449. [ProposalFiber](ATL/Complexity/ProposalFiber.lean). Split every joint action bijectively into a proposal and a reply and counted each fiber.
+450. [ProposalBlocks](ATL/Complexity/ProposalBlocks.lean). Assigned dense disjoint intervals with a verified inverse.
+451. [ProposalMove](ATL/Complexity/ProposalMove.lean). Connected projected numbers to legal coalition moves and compatibility.
+452. [DenseArena](ATL/Complexity/DenseArena.lean). Numbered all original and pending vertices bijectively and bounded their total by 2m.
+453. [DenseEdges](ATL/Complexity/DenseEdges.lean). Relabelled the reference edge list in order, preserving all parallel occurrences.
+454. [ActiveMenus](ATL/Complexity/ActiveMenus.lean). Omitted forced players while retaining mask addresses and the full row volume.
+455. [RankStream](ATL/Complexity/RankStream.lean). Generated ranks by prefix traversal and proved a strict aggregate bound of twice the number of entries.
+456. [RankPeak](ATL/Complexity/RankPeak.lean). Bounded every partial rank and the digit multiplication intermediate.
+457. [RankOrder](ATL/Complexity/RankOrder.lean). Proved agreement with the full table order, including selected singleton menus.
+458. [ProposalStream](ATL/Complexity/ProposalStream.lean). Verified sparse proposal counts, rank output length, order, peak and work.
+459. [SparseArena](ATL/Complexity/SparseArena.lean). Built numeric edges on prepared rows and bounded aggregate visits and active digits.
+460. [SparseOffsets](ATL/Complexity/SparseOffsets.lean). Showed that running offsets implement the state blocks and zip aligns responses.
+461. [SparseEdges](ATL/Complexity/SparseEdges.lean). Proved exact numeric edge lists, length 2m and in-range endpoints.
+462. [WorklistMap](ATL/Complexity/WorklistMap.lean). Transferred final attractor marks across graph renumberings without assuming identical queues.
+463. [SparseGraph](ATL/Complexity/SparseGraph.lean). Recovered bounded graph endpoints from numeric output.
+464. [SparseSolve](ATL/Complexity/SparseSolve.lean). Solved the emitted graph with original-state cutoff tests and bounded visits and pops.
+465. [SparseTemporal](ATL/Complexity/SparseTemporal.lean). Proved all-state G and strong U by transport to the verified numbered solver.
+466. [SparseNext](ATL/Complexity/SparseNext.lean). Materialized conjunctions before disjunctions for all-state strategic X.
+467. [SparseEval](ATL/Complexity/SparseEval.lean). Proved semantic correctness and equality with the old evaluator at every state.
+468. [OutgoingWork](ATL/Complexity/OutgoingWork.lean). Bounded outgoing scans using the transposed edge occurrence list.
+469. [SparseWork](ATL/Complexity/SparseWork.lean). Proved a 14mℓ bound on selected events for the complete formula tree.
+
+Blocks 437–469 · [d9920c7c](https://github.com/david-arruga/atl-lean-formalization/commit/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec). [FullDecision.decides](ATL/Complexity/FullDecision.lean) proves first halt in at most 163434(N+2)⁶ ticks on every word. The full machine handles arbitrary nesting and rejects malformed words. The [classification](docs/explicit-completeness.md) uses exactly the acceptance language in the earlier hardness proof. A separate [sparse evaluator](docs/sparse-regions.md) implements source-indexed proposal ranks, a shared result per occurrence and all-state counter solves. The event bound alone does not establish MC-005.
+
+Lean 4.33.1 completed 601 clean jobs, 599 module replays, 2,894 distinct axiom queries and a direct dependency walk over 23,562 declarations. The [verification record](PROGRESS.md#explicit-completeness-checkpoint) covers 138 new library theorems, two separate diagnostic proofs and the experimental runs.
+
+**Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 437 · MC-006. Implement the preparation for [FrozenFinish.untilCall](ATL/Complexity/FrozenFinish.lean) from the actual [RegionStack](ATL/Encoding/RegionStack.lean) order guard :: target :: tail. Start with a generic projection of [PairFinish.loop](ATL/Complexity/PairFinish.lean) following [StackDisj.merge](ATL/Complexity/StackDisj.lean). Prove the two projections keep the left and right reports respectively and restore the same tail at the same addresses. Charge travel from the indexed instruction.
+Block 470 · MC-005. Retain the [two cost models](docs/model-checking-plan.md#charge-each-operation). Start with a prepared row directory shared across formula occurrences. Keep [SparseArena.prepare](ATL/Complexity/SparseArena.lean) as a specification. Give the executable core the existing successor arrays, active (player, radix) entries and labels. Separate the one-time dense scan from the per-mask pass. Prove a guard-sensitive read of a stored successor array agrees with preparing the stopped game for strong U, preserving repeated occurrences, row sizes and masks. At a false guard redirect to the source even if the current state already satisfies the goal. The goal test must still accept immediately.
 
-One proposed construction copies the occupied stack to the spare component with [FrozenSweep](ATL/Complexity/FrozenSweep.lean), then contracts each copy with a different projection. Combine the two aligned top frames into fresh frozen cells, retaining the target on the active component. Erase any copied tail and separators. Prove exact tape equality with the required starting layout, especially for q = 1, empty and nonempty tails, opposite truth vectors and an immediate goal with a false guard. Confirm that the time bound covers preparation as well as iteration.
+Remove any residual dense width computation from X by using the limit in the sparse output as for the temporal solve. Test a single forced row with many players, alternating singleton menus, the empty and grand coalitions, shared proposals with repeated successors, the two-state source diagnostic and a long chain. Check every region against [SparseEval.agree](ATL/Complexity/SparseEval.lean).
 
-Then lift the validated driver to the frozen alphabet, dispatch G and strong U alongside X and replace the fragment predicate by the full binary language. Check malformed words and nested temporal operations from raw input. Keep MC-006 partial until first halt with polynomial time is proved for that entire language. Check the language against MC-007 before concluding MC-008. The separate MC-005 goal still needs an indexed algorithm.
+Then verify bounded word addresses, incoming arrays and degrees, counter and queue operations, and a costed child-before-parent traversal. Show that each region is produced once, including final extraction. Account for all storage operations or supply a refinement to an explicit unit-cost model. Keep the dense input terms visible when player and atom counts vary. The current formal event bound does not cover those operations.
 
 ### What remains after encoding
 
-- **MC-005, MC-006, MC-008.** Prove polynomial time on words and combine with MC-007 for the same language. Independently prove the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The q-round evaluator has a verified quadratic family even on self-loops. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
+- **MC-005.** Complete the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The q-round evaluator has a verified quadratic family even on self-loops. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
 - **SAT-009, 011, 013–014, 017–018, 024.** Charge type elimination on words. Prove hardness via finite serial CTL and polynomial-time writers. Establish EXPTIME-completeness separately for fixed, supplied, tight and general SAT and fixed-player finite validity. Include guarded complementation.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. Its application to SAT-011 remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 

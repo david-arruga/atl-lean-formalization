@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 55 proved entries, five definitions, nine partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 57 proved entries, five definitions, seven partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -15,11 +15,51 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 9 | 2 | 3 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
-| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 5 | 3 | 5 | 13 |
+| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 7 | 1 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
-| **Total** | 5 | 71 | 16 | 26 | 118 |
+| **Total** | 5 | 73 | 14 | 26 | 118 |
 
-The catalogue links to 2,231 distinct Lean declarations, including five results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,371 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+
+## Explicit completeness checkpoint
+
+16 December 2026 · [d9920c7c](https://github.com/david-arruga/atl-lean-formalization/commit/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec) · [Binary classification](docs/explicit-completeness.md) · [Sparse evaluator](docs/sparse-regions.md) · [Research decisions](docs/research-decisions.md#why-save-the-second-operand-in-place)
+
+Blocks 437–469 · [d9920c7c](https://github.com/david-arruga/atl-lean-formalization/commit/d9920c7c18c2f9d3f90a66d9e9403b1a92e1a3ec). [FullDecision.decides](ATL/Complexity/FullDecision.lean) proves first halt in at most 163434(N+2)⁶ ticks on every word. The full machine handles arbitrary nesting and rejects malformed words. The [classification](docs/explicit-completeness.md) uses exactly the acceptance language in the earlier hardness proof. A separate [sparse evaluator](docs/sparse-regions.md) implements source-indexed proposal ranks, a shared result per occurrence and all-state counter solves. The event bound alone does not establish MC-005.
+
+**Source comparison.** [AHK02, §5.1, Proposition 5.1 and Theorem 5.2](BIBLIOGRAPHY.md#ahk02) describe the two-stage move game, PTIME-completeness, fixed-formula hardness and the transition-based upper bound. [LMO08, §3.1, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) specifies explicit structures. We checked the distinction between the two complexity statements and the source of each proposal. Our one-tape upper bound and the log-space writer agree on the full binary language, including malformed-word rejection. MC-006 and MC-008 are proved. The separate sparse implementation has a proof of semantic correctness and selected event counts. MC-005 stays partial.
+
+**Verification.** Lean 4.33.1 completed 601 clean jobs with the same 13 warnings in unchanged sources. Kernel replay covered 599 modules including the root. Audit.lean covered 2,894 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. A standalone check covered all 138 new library theorems. Scanning 18,103 project constants across 598 non-root modules found no project axioms. The direct walk visited 23,562 declarations and found only propext, Classical.choice and Quot.sound. All five new diagnostics compiled and replayed separately.
+
+**Checked counterexample.** [ProposalOrigin](checks/ProposalOrigin.lean) checks both the exact four-edge list and the spurious response caused by collapsing two local proposals from different states. Its two axiom checks are separate from the library audit.
+
+**Experiments.** Each new executable diagnostic produced the same summary in the interpreter and native code. These finite checks complement the universal theorems. Observed maxima are specific to the fixtures.
+
+| Diagnostic | Method | Result |
+|---|---|---|
+| [FullDecision](checks/FullDecision.lean) | Start from binary words. Compare the machine and semantic checker with a cycle oracle over every starting state, with and without a self-loop. Include false guards, immediate targets, empty and full masks, nonempty stacks generated by surrounding formulas and mixed temporal nesting. | 59 of 96 valid instances accepted. Peak on valid instances was 80,884 ticks. All 49 malformed trials rejected, including the empty word. |
+| [FullMatrix](checks/FullMatrix.lean) | Three two-by-three tables. Control depends on player one, player two or both. Test all four masks on G, U and U with a nonempty stack tail. | 15 of 36 accepted. Peak 74,069 ticks. |
+| [SparseEval](checks/SparseEval.lean) | Compare every output bit with RegionEval, the start bit with the semantic checker, numeric edges with the dense construction and rank lists with a separate fold over explicitly filtered digits. Include forced menus, simultaneous matching, repetitions and different radices by state. | 38 game and mask pairs, 342 vectors, 1,170 state bits including 478 true. All comparisons and selected event bounds passed. |
+| [SparseExhaustive](checks/SparseExhaustive.lean) | All 256 binary successor tables on two states with two players and two actions each, all four masks and all target and guard subsets. Compare X, G and strong U at both states with direct two-state truth conditions. | 49,152 state comparisons, 25,280 true. |
+
+The initial independent oracle for player two used the wrong quantifier order. Table 3, mask 2, target {0} and start 0 exposed the error. Both actions of the second player allow a response to state one. The corrected oracle requires a column with both entries favorable. The library was unchanged. For a singleton goal, a player who cannot force entry from the other state can be kept there indefinitely. This two-state argument does not generalize to larger arenas.
+
+The earlier X decision, validation, predecessor, transfer and successor regressions passed. Validation rejected all 199 truncations and accepted 44 of 199 single-bit mutations. RowOverwrite and RegionSemantics replayed again. RootEmission typechecked again.
+
+Follow the [audit instructions](docs/audit-2026-12-13.md#reproduction) for the clean build, audit, dependency walk and replay. Add
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+for test in ProposalOrigin FullDecision FullMatrix SparseEval SparseExhaustive; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+done
+for test in FullDecision FullMatrix SparseEval SparseExhaustive; do
+  lake env lean --run checks/$test.lean
+done
+```
+
+For native execution adapt the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) to the four executable sources. Import roots are ATL.Complexity.FullDecision for the two binary tests and ATL.Complexity.SparseWork for both region tests.
 
 ## Region decision checkpoint
 

@@ -37,8 +37,8 @@ With guard A and target B fixed, the [gate](../ATL/Complexity/FrozenGate.lean) r
 
 [RegionSemantics](../checks/RegionSemantics.lean) combines the two calls with [RegionEval.semantic](../ATL/Encoding/RegionEval.lean). Given the child reports, the output at each state agrees with satisfaction of the corresponding strategic formula. The checks also compose the raw-word X decision with its explicit bound.
 
-Neither local call is dispatched by NextDecision. The enlarged alphabet requires a corresponding input conversion and execution proof. A uniform decision for full ATL remains open here.
+Neither local call is dispatched by NextDecision. The subsequent [full machine](explicit-completeness.md) supplies the required preparation, conversion and execution proof.
 
 ## Relation to the sources
 
-[AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) uses linear game solving per subformula to obtain the transition-based time bound. [LMO08, §3.1](../BIBLIOGRAPHY.md#lmo08) specifies the explicit representation and separates the predecessor question from full model checking. The tape proof counts physical moves on binary encodings. The q-round schedule deliberately repeats complete sweeps. The earlier quadratic family still applies to that evaluation strategy. The indexed linear-time objective MC-005 needs a different schedule. The completed fixed-formula hardness reduction concerns the full language and cannot be paired with the X-only membership theorem to conclude MC-008.
+[AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) uses linear game solving per subformula to obtain the transition-based time bound. [LMO08, §3.1](../BIBLIOGRAPHY.md#lmo08) specifies the explicit representation and separates the predecessor question from full model checking. The tape proof counts physical moves on binary encodings. The q-round schedule deliberately repeats complete sweeps. The earlier quadratic family still applies to that evaluation strategy. The [sparse construction](sparse-regions.md) uses a different schedule for MC-005. The completed fixed-formula hardness reduction concerns the full language and cannot be paired with the X-only membership theorem to conclude MC-008.
