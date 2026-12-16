@@ -43,7 +43,7 @@ The old upper estimates have room for the additional atom instructions. [LabelQu
 
 The dense record still carries the original vectors. The flat branch reads the supplied bank. The [oracle diagnostic](../checks/LabelOracle.lean) intentionally supplies stale nested data after preparation to exercise this distinction. Its finite observations do not extend the semantic theorem to arbitrary inconsistent records.
 
-MC-005 remains partial. Controller steps include reference binding, stack manipulation and access to already reserved banks. The next refinement should bound the live subtree handles and give their concrete storage and operations. A uniform cost argument must also cover the other banks and control transfers, and reconcile the chosen representation with the paper's size conventions. The [binary classification](explicit-completeness.md) has its own machine proof.
+At this stage MC-005 was partial. See the [subsequent indexed bound](ahk52.md). Controller steps include reference binding, stack manipulation and access to already reserved banks. The [compiler stack](compiler-stack.md) now has a sharp capacity bound. Concrete storage for its handles remains a separate refinement. A uniform cost argument must also cover the other banks and control transfers, and reconcile the chosen representation with the paper's size conventions. The [binary classification](explicit-completeness.md) has its own machine proof.
 
 ## Native access experiment
 

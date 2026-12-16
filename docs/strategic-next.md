@@ -52,7 +52,7 @@ $$qk+7q+8+(148m+22)ℓ.$$
 
 This sums q(k+2)+1 setup steps, two handoffs, at most (148m+22)ℓ+1 schedule steps and 5q+4 projection steps. [NextAnswer.first](../ATL/Complexity/NextAnswer.lean) proves first halt and [NextAnswer.semantic](../ATL/Complexity/NextAnswer.lean) connects a projected word to satisfaction at every state.
 
-**MC-005 remains partial.** In particular one G or U macro can contain an entire graph solve. The mixed bound cannot be interpreted as primitive time. The previous [selected charges](direct-endpoints.md#what-the-bill-means) count different work. Future refinements must charge the remaining macros, writer and dense setup, supply code and input access contracts, account for storage and connect controller handoffs to primitive instructions. The binary P-completeness theorem is independent of these implementation choices.
+**Scope of this stage.** See the [subsequent indexed bound](ahk52.md) for MC-005. In particular one G or U macro can contain an entire graph solve. The mixed bound cannot be interpreted as primitive time. The previous [selected charges](direct-endpoints.md#what-the-bill-means) count different work. Future refinements must charge the remaining macros, writer and dense setup, supply code and input access contracts, account for storage and connect controller handoffs to primitive instructions. The binary P-completeness theorem is independent of these implementation choices.
 
 ## Diagnostic counts
 

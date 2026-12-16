@@ -240,3 +240,9 @@ A point call needs one column across q states. Copying all p columns on every ca
 ## Why count pending references separately
 
 One constructor per output address gives a safe upper estimate of N slots for a compiler list. Each pending handle also represents a distinct nonempty piece of the unvisited tree. Combining the two counts yields the [sharp capacity](compiler-stack.md) and exposes the role of traversal order. The proof guides allocation even when the executable controller receives no node count. A future implementation must explain how the capacity is supplied or grown.
+
+## Why the product theorem uses two input interfaces
+
+The earlier plan proposed replacing the compiler's pending list with physical stack cells. A review of [AHK02 §2.1 and Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and the existing [indexed contract](model-checking-plan.md#two-statements-to-prove-independently) identified the actual obligation. The time bound must cover every formula occurrence, graph construction, controller transfer and output step in a stated indexed model. The paper does not prescribe a physical stack. The new [indexed machine](../ATL/Complexity/ActiveMachine.lean) has no syntax tree or dense input ports. Its representation predicate has a witness for every instance. All work after entry is charged.
+
+A user starting with dense tables also needs a cost for building the index. The [dense theorem](../ATL/Complexity/ModelCheckingDense.lean) pays for it, including opening constructors and copying masks. The [alphabet family](../ATL/Complexity/DenseAlphabet.lean) explains why that distinction is substantive. The public [theorem guide](ahk52.md) states the implementation assumptions, price quantifiers and separate binary language. Physical reservation, a RAM compiler and host runtime measurements remain useful independent refinements. The next reference obligation is the exponential upper bound for satisfiability.

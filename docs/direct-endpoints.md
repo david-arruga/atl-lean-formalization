@@ -49,7 +49,7 @@ $$qk+3q+1+85mℓ.$$
 
 This is a sum of selected charges. The scheduler has ℓ **macro steps**. Each can invoke whole subprograms. A copy path takes q steps given its bit source. A graph allowance covers the graph programs described [here](indexed-graph.md#what-is-charged). A uniform bound in primitive word operations still needs a refinement of those calls, including the evaluation of their arguments and all auxiliary storage. In particular a function-valued bit source cannot be assumed free merely because the copy path calls it once per bit.
 
-For fixed k the displayed expression grows at most linearly in mℓ. For variable k the qk setup term can dominate, even for one state with one profile. Indexed masks are assumed available without copying k bits per occurrence. **MC-005 stays partial.** A subsequent [primitive X program](strategic-next.md) covers the two passes, their temporary vector and root readout. A common accounting model still needs the other calls, guard and label access, code and mask representation, allocation and control transfers.
+For fixed k the displayed expression grows at most linearly in mℓ. For variable k the qk setup term can dominate, even for one state with one profile. Indexed masks are assumed available without copying k bits per occurrence. See the [subsequent indexed bound](ahk52.md) for MC-005. A subsequent [primitive X program](strategic-next.md) covers the two passes, their temporary vector and root readout. A common accounting model still needs the other calls, guard and label access, code and mask representation, allocation and control transfers.
 
 ## Sharing and executable checks
 

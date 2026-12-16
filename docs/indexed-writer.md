@@ -51,7 +51,7 @@ Final memory cannot determine how often a word was accessed. [WalkTraffic](../AT
 
 The lower bound uses the compulsory preparation path for this driver. It applies even to atoms. With k fixed, the last expression is linear in mN for this mixed transition model. The constants depend on the implementation and proof allowances. For variable signatures, retain qk separately. Forced menus can make k large even at one profile per state.
 
-**MC-005 remains partial.** The row programs execute individual word instructions. Row dispatch, port binding, formula fetch, handoffs and dense preparation still include controller operations. The cost of building code, masks, label views and allocating storage needs a complete access contract. The clock is an external proof allowance. This analysis gives no bound on Lean runtime for functional banks. The [binary classification](explicit-completeness.md) uses a separate machine and size convention.
+**Scope of this stage.** See the [subsequent indexed bound](ahk52.md) for MC-005. The row programs execute individual word instructions. Row dispatch, port binding, formula fetch, handoffs and dense preparation still include controller operations. The cost of building code, masks, label views and allocating storage needs a complete access contract. The clock is an external proof allowance. This analysis gives no bound on Lean runtime for functional banks. The [binary classification](explicit-completeness.md) uses a separate machine and size convention.
 
 ## Subsequent refinement
 

@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 57 proved entries, five definitions, seven partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 58 proved entries, five definitions, six partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -15,11 +15,40 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 9 | 2 | 3 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
-| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 7 | 1 | 5 | 13 |
+| [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
-| **Total** | 5 | 73 | 14 | 26 | 118 |
+| **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 2,920 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 still requires the complete indexed time proof. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,980 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Indexed time checkpoint
+
+16 December 2026 · [1960a261](https://github.com/david-arruga/atl-lean-formalization/commit/1960a261d9f7db1ff983d364d21ba2ef8f7900cd) · [Theorem guide and source comparison](docs/ahk52.md)
+
+**Blocks 689–710.** [AHK52.modelChecking_linear](ATL/Complexity/AHK52.lean) gives one constant for every indexed presentation under fixed operation prices. [The dense result](ATL/Complexity/ModelCheckingDense.lean) covers preparation and gives a product bound for bounded signatures. [The alphabet example](ATL/Complexity/DenseAlphabet.lean) separates eager label conversion from indexed queries. MC-005 is proved in the indexed model. The change concerns one catalogue entry. Native runtime and physical memory management are separate questions.
+
+**Verification.** Lean 4.33.1 completed 842 jobs from an empty build directory. All 13 warnings match the baseline. Replay covered 839 project modules plus ATL. [Audit.lean](Audit.lean) and a separate query-only run agreed on all 3,503 axiom queries. All 60 new theorems were checked again separately. The per-declaration scan covered 27,279 roots. The independent [kernel dependency walk](checks/KernelDependencies.lean) visited 32,805 declarations and found only propext, Quot.sound and Classical.choice.
+
+**Experiments.** Each new diagnostic replayed and produced identical summaries in interpreted and native execution.
+
+| Diagnostic | Inputs and observations |
+|---|---|
+| [ActiveOracle](checks/ActiveOracle.lean) | All 256 binary two-player two-state successor tables. Compared nested X under G and U with independent forcing tests. All 8,192 bits across 4,096 calls agreed, including 3,684 true. |
+| [ActiveMixed](checks/ActiveMixed.lean) | Compared the indexed query with dense execution and reference outputs. Six forced cases plus 360 other vectors across 40 masks, 1,746 entries and 676 true bits. Each indexed call failed one tick short. |
+| [ActivePrices](checks/ActivePrices.lean) | Thirty queries across six constructors. With one forced loop a single atom took 34 indexed steps in all five layouts. Dense steps rose from 68 to 576 with 128 players, or to 703 with 129 propositions. The selected weighted indexed cost was 80 for each atom. |
+| [NinePorts](checks/NinePorts.lean) | Tested all nine ports, address zero and both endpoints at inclusive limits 0, 1, 3, 7 and 15. Checked 27,621 values after a store and a load, including the frame outside the addressed cell. |
+
+The interpreted regressions LabelLayout, LabelScale, FrontierShapes, TreeLayout, TreeOperands, MenuIdentity and MenuScan also compiled, replayed and passed. Follow the [standard audit](docs/audit-2026-12-13.md#reproduction), then run the checks below. For native runs use the [C build recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with the combined import closures of ATL.Complexity.ModelCheckingDense and ATL.Complexity.FiniteInstruction.
+
+```sh
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in ActiveMixed ActiveOracle ActivePrices NinePorts; do
+  lake env lean -o .lake/build/lib/lean/checks/$test.olean checks/$test.lean
+  lake env leanchecker -v checks.$test
+  lake env lean --run checks/$test.lean
+done
+```
 
 ## Label access checkpoint
 

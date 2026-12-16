@@ -60,7 +60,7 @@ The empty list still pays for the chosen preparation. The theorem sums individua
 
 ## Remaining assumptions
 
-**MC-005 remains partial.** The row scan, graph, Boolean and projection programs use the bounded [word instruction set](../ATL/Complexity/WordISA.lean). Row handles, phase changes and formula fetch remain controller operations. The current model assumes separate banks with storage available, constant-time indexed access, stored lengths and bounded arithmetic including multiplication. The proof uses the existing scheduler bound Nq+N+8m+k+1 on checked operands. A separate account is needed for allocation, formula code, masks, label views and controller access. The constants above measure these particular traces. They do not predict the runtime of Lean's functional banks. The [binary P-completeness result](explicit-completeness.md) is independent.
+**Scope of this stage.** See the [subsequent indexed bound](ahk52.md) for MC-005. The row scan, graph, Boolean and projection programs use the bounded [word instruction set](../ATL/Complexity/WordISA.lean). Row handles, phase changes and formula fetch remain controller operations. The current model assumes separate banks with storage available, constant-time indexed access, stored lengths and bounded arithmetic including multiplication. The proof uses the existing scheduler bound Nq+N+8m+k+1 on checked operands. A separate account is needed for allocation, formula code, masks, label views and controller access. The constants above measure these particular traces. They do not predict the runtime of Lean's functional banks. The [binary P-completeness result](explicit-completeness.md) is independent.
 
 ## Native access experiment
 

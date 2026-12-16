@@ -57,6 +57,6 @@ Write L for the live stack length, U for the number of unmarked vertices and R f
 
 ## Remaining refinement
 
-[The direct writer](direct-endpoints.md) now supplies both banks and connects the graph programs to indexed region storage. MC-005 remains partial pending a [common cost model](direct-endpoints.md#what-the-bill-means).
+[The direct writer](direct-endpoints.md) now supplies both banks and connects the graph programs to indexed region storage. The [common cost model](ahk52.md) completes MC-005.
 
 The [call-count experiment](direct-endpoints.md#call-count-experiment) found repeated solver calls in the older function-valued projection. The direct evaluator extracts marks from a stored counter state. The bounds above concern graph programs per invocation.

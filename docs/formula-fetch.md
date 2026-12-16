@@ -22,7 +22,7 @@ Let q count states, k players, p atoms in the signature and m joint profiles acr
 
 The last two clocks include one transfer from the compiler to the evaluator. [TreeAnswer.all](../ATL/Complexity/TreeAnswer.lean) gives one game cache before quantifying over the formulas, banks and queried states. [TreeAnswer.denseAnswer](../ATL/Complexity/TreeAnswer.lean) covers a dense game starting with arbitrary old directory and program storage. Both return the truth of the original formula with pure perfect-information strategies and state-history recall. The stronger region statement [TreeAnswer.agree](../ATL/Complexity/TreeAnswer.lean) preserves the output tail. The entire tree driver uses a single external clock. It does not traverse the formula to obtain a time allowance during execution.
 
-**Interpretation of the size measure.** Since L ≥ 3N and m ≥ 1, the prepared-game clock above is O(mL) in this mixed model even with variable k. For dense games retain the additive 4qk. These are arithmetic consequences of the displayed inequalities. Identifying this payload with a particular literature convention requires a separate representation argument. MC-005 also requires a complete cost model for the controller and access assumptions.
+**Interpretation of the size measure.** Since L ≥ 3N and m ≥ 1, the prepared-game clock above is O(mL) in this mixed model even with variable k. For dense games retain the additive 4qk. These are arithmetic consequences of the displayed inequalities. Identifying this payload with a particular literature convention requires a separate representation argument. The [indexed theorem](ahk52.md) also uses a complete cost model for the controller and access assumptions.
 
 ## What is actually stored?
 
@@ -63,7 +63,7 @@ This is a cost of copying explicit masks. It places no lower bound on algorithms
 
 ## Remaining assumptions
 
-**MC-005 remains partial.** Live word instructions check their operands. The combined bound for those checks is Nq+N+8m+k+p+6. Several transitions still operate on handles. In particular, opening a syntax node, pushing child references, binding ports, selecting a label column and handing control between programs are controller actions. The model assumes reserved separate banks, indexed access and constant-time bounded arithmetic including multiplication. The representation predicate is a precondition for queries on raw images. The tree compiler establishes it from well-formed syntax.
+**Scope of this stage.** See the [subsequent indexed bound](ahk52.md) for MC-005. Live word instructions check their operands. The combined bound for those checks is Nq+N+8m+k+p+6. Several transitions still operate on handles. In particular, opening a syntax node, pushing child references, binding ports, selecting a label column and handing control between programs are controller actions. The model assumes reserved separate banks, indexed access and constant-time bounded arithmetic including multiplication. The representation predicate is a precondition for queries on raw images. The tree compiler establishes it from well-formed syntax.
 
 [TreeMeasured.sizeClock](../ATL/Complexity/TreeMeasured.lean) also gives 4 times the encoded input length plus 2+485mN as a sufficient clock for this game's own formula. It uses binary length as a size measure. The tree driver starts with indexed game data and structured syntax. The [binary classification](explicit-completeness.md) has its own parser, machine and proof.
 

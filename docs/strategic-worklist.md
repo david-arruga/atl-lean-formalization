@@ -51,7 +51,7 @@ $$qk+7q+8+(298m+62)ℓ.$$
 
 The inclusive bound on certified words is ℓq+ℓ+8m+k+1. [StrategicAnswer.semantic](../ATL/Complexity/StrategicAnswer.lean) recovers satisfaction at every state for every sufficient external clock. The theorem assumes indexed game data and indexed child-before-parent code representing a well-formed game and formula.
 
-**MC-005 remains partial.** The previous X-only driver charged a whole G or U solve as one macro transition. The larger coefficient now covers the work inside them. Dense preparation, sparse endpoint production, mask and guard access during writing, controller operations and storage conventions still require a common primitive accounting model. In particular the qk setup term can dominate for variable k. No runtime guarantee for persistent Lean closures follows from the array model.
+**Scope of this stage.** See the [subsequent indexed bound](ahk52.md) for MC-005. The previous X-only driver charged a whole G or U solve as one macro transition. The larger coefficient now covers the work inside them. Dense preparation, sparse endpoint production, mask and guard access during writing, controller operations and storage conventions still require a common primitive accounting model. In particular the qk setup term can dominate for variable k. No runtime guarantee for persistent Lean closures follows from the array model.
 
 ## Experiments and distinguishing cases
 

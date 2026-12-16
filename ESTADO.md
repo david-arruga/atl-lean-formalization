@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status through block 688. MC-005 partial. MC-006 through MC-008 proved.** Scope unchanged from [block 659](https://github.com/david-arruga/atl-lean-formalization/commit/c2df3d18a94a219f8c435194cd485b462a8ca718). [LabelAnswer](ATL/Complexity/LabelAnswer.lean) covers a supplied flat label bank. [LabelBootAnswer](ATL/Complexity/LabelBootAnswer.lean) includes conversion from nested labels. [TreeFrontierSharp](ATL/Complexity/TreeFrontierSharp.lean) attains the exact worst-case stack bound. Next implement bounded stack operations.
+**Status through block 710. MC-005 through MC-008 proved under their stated conventions.** The [indexed upper bound](docs/ahk52.md) uses indexed word and handle operations. [AHK52](ATL/Complexity/AHK52.lean) separates uniform indexed queries from dense preparation and binary P-completeness. The mathematical scope of [block 688](https://github.com/david-arruga/atl-lean-formalization/commit/ac067a77c69c336a43dd03622dc3582baf1dbf05) is unchanged. Next tackle SAT-009.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [c1c217a5](https://github.com/david-arruga/atl-lean-formalization/commit/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c1c217a5d1a35ecf6b0a1a4d6d1cc538fba03d5e/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#label-access-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [1960a261](https://github.com/david-arruga/atl-lean-formalization/commit/1960a261d9f7db1ff983d364d21ba2ef8f7900cd) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/1960a261d9f7db1ff983d364d21ba2ef8f7900cd/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/1960a261d9f7db1ff983d364d21ba2ef8f7900cd/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#indexed-time-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -810,19 +810,42 @@ Blocks 660–688 · [c1c217a5](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 820 clean jobs, 818 module replays, 3,443 distinct axiom queries and the independent walk over 32,231 declarations. The [verification record](PROGRESS.md#label-access-checkpoint) covers 69 new theorems and five diagnostics.
 
-**Inventory.** 118 unique IDs across all roles: 5 definitions, 73 proved, 14 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 57 proved, 7 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+689. [ActiveRows](ATL/Complexity/ActiveRows.lean). Removed dense menus and labels from the row controller.
+690. [ActiveSchedule](ATL/Complexity/ActiveSchedule.lean). Specified the indexed scheduler using only successor rows, directory, labels and code.
+691. [ActiveReplay](ATL/Complexity/ActiveReplay.lean). Proved transition equality with the column-free schedule on all states.
+692. [ActiveMachine](ATL/Complexity/ActiveMachine.lean). Combined indexed evaluation and full output projection.
+693. [ATLBound](ATL/Complexity/ATLBound.lean). Required a legal first halt, the semantic region, the exterior frame and executable agreement.
+694. [ActiveBound](ATL/Complexity/ActiveBound.lean). Bounded the complete indexed query by 477mℓ live steps.
+695. [ActiveAnswer](ATL/Complexity/ActiveAnswer.lean). Made the fuel computable from headers and proved game preparation reusable.
+696. [DenseBound](ATL/Complexity/DenseBound.lean). Isolated conversion, mask, menu and evaluation terms on dense tables.
+697. [DenseLinear](ATL/Complexity/DenseLinear.lean). Quantified signature bounds before the dense-time constant.
+698. [DenseAlphabet](ATL/Complexity/DenseAlphabet.lean). Exhibited the obstruction to an alphabet-independent dense conversion bound.
+699. [ActiveSize](ATL/Complexity/ActiveSize.lean). Bounded game-side payload and row metadata by 6m+qp words.
+700. [ActiveInput](ATL/Complexity/ActiveInput.lean). Specified live input cells and exhibited a presentation for every game and formula.
+701. [IndexedCost](ATL/Complexity/IndexedCost.lean). Classified the word instructions and control transfers of both machines.
+702. [IndexedMeter](ATL/Complexity/IndexedMeter.lean). Bounded the charged trace for arbitrary fixed operation prices.
+703. [IndexedTime](ATL/Complexity/IndexedTime.lean). Connected the weighted first halt to satisfaction.
+704. [ModelChecking](ATL/Complexity/ModelChecking.lean). Proved the indexed bound with one constant for every valid input.
+705. [ModelCheckingDense](ATL/Complexity/ModelCheckingDense.lean). Proved the bounded-signature dense result and the uniform setup-sensitive variant.
+706. [FinitePorts](ATL/Complexity/FinitePorts.lean). Proved the frame law and simulated stores on finite ports.
+707. [FiniteInstruction](ATL/Complexity/FiniteInstruction.lean). Simulated legal word-program traces with identical duration on nine finite banks.
+708. [IndexedWidth](ATL/Complexity/IndexedWidth.lean). Bounded checked word widths by twice the index width of the summed dimensions.
+709. [FormulaLength](ATL/Complexity/FormulaLength.lean). Transferred the upper bound to every length dominating the occurrence count.
+710. [AHK52](ATL/Complexity/AHK52.lean). Paired the indexed linear-time witness with the binary P-completeness theorem.
+
+Blocks 689–710 · [1960a261](https://github.com/david-arruga/atl-lean-formalization/commit/1960a261d9f7db1ff983d364d21ba2ef8f7900cd). [AHK02 Theorem 5.2](docs/ahk52.md). One fixed evaluator returns all truth values and admits a bound C m ℓ for every choice of fixed positive indexed operation prices. The indexed version accepts arbitrary signatures with a live directory, successor rows, flat labels and an addressable formula. The dense version includes game preparation and compilation, with a product bound at bounded signatures and explicit setup terms otherwise. The result uses word and handle access. Physical allocation and native evaluation remain distinct implementation questions.
+
+Lean 4.33.1 completed 842 clean jobs, 840 module replays, 3,503 distinct axiom queries and the independent walk over 32,805 declarations. The [verification record](PROGRESS.md#indexed-time-checkpoint) covers 60 new theorems and four new diagnostics.
+
+**Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 689 · MC-005. Replace the pending list in [TreeBuilder.tick](ATL/Complexity/TreeBuilder.lean) with a bounded stack of subtree references. Use the [sharp capacity bound](docs/compiler-stack.md). Prove the representation invariant under pop and the zero, one and two child cases. Reuse the parent slot before growing the stack. Install right before left, then prove a clock comparison including dispatch and access charges. Check empty return, one-slot capacity, both binary skews, dirty tails and mask copies. Preserve operand order at strong U.
-
-For native reuse extract the bank from the conversion result once per game. See the [native access experiment](docs/label-addressing.md#native-access-experiment) before using LabelConvert.run in a benchmark.
-
-Account separately for reserved capacities and access counts. Include the qp label range, qk menus, program fields and masks, truth rows, endpoint banks and controller ports. Retain the distinction between supplied indexed data, charged preparation and the [binary classification](docs/explicit-completeness.md). MC-005 still requires a uniform controller and representation argument.
+Block 711 · SAT-009. Read [machine time obligations](docs/satisfiability-upper-bounds.md#what-would-establish-machine-time), [signature conventions](SCOPE.md) and [the supplied language](ATL/Encoding/FormulaLanguages.lean). State the target on arbitrary input words. Audit the existing type-elimination estimates and select a costed machine with a verified time transfer. Start by relating parsed headers and formula size to the input length, with a rejecting path for invalid signatures and malformed syntax. Test empty support, no strategic occurrences, zero players and unused atom names. Separate the upper bound from SAT-011 hardness.
 
 ### What remains after encoding
 
-- **MC-005.** Complete the indexed O(mℓ) bound with preprocessing, access assumptions and all formula regions. The q-round evaluator has a verified quadratic family even on self-loops. Its correctness cannot supply the linear bound. See the [indexed plan](docs/model-checking-plan.md).
+- **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
 - **SAT-009, 011, 013–014, 017–018, 024.** Charge type elimination on words. Prove hardness via finite serial CTL and polynomial-time writers. Establish EXPTIME-completeness separately for fixed, supplied, tight and general SAT and fixed-player finite validity. Include guarded complementation.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. Its application to SAT-011 remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
