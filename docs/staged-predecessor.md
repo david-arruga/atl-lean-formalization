@@ -42,7 +42,7 @@ For F = i+2 and S = F−A, the mask cost is exactly (S+k+2) + k(2(S+k)+3) + (S+1
 
 ## Remaining obligations
 
-This is a local implementation lemma for MC-006. [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and [LMO08, §3.1](../BIBLIOGRAPHY.md#lmo08) concern the complete model-checking problem. This construction alone proves neither the whole-word upper bound nor the indexed O(mℓ) target. A full handler must stage the report and boundary markers, recycle the workspace, visit all rows, assemble the new region without corrupting unread input, perform the temporal iterations and restore the required stack and cursor. The indexed stack representation must be integrated with the larger alphabet and charged throughout.
+This is a local implementation lemma for MC-006. [AHK02, Theorem 5.2](../BIBLIOGRAPHY.md#ahk02) and [LMO08, §3.1](../BIBLIOGRAPHY.md#lmo08) concern the complete model-checking problem. This construction alone proves neither the whole-word upper bound nor the indexed O(mℓ) target. The subsequent [restoring query](restoring-query.md) stages the report and boundary markers and recycles the workspace. It supplies separate descending row selection calls. A full handler must combine them, assemble the new region without corrupting unread input, perform the temporal iterations and restore the required stack and cursor. The indexed stack representation must be integrated with the larger alphabet and charged throughout.
 
 ## Reproducing the native diagnostic
 

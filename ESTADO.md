@@ -2,14 +2,14 @@
 
 ## Start here · 16 December 2026
 
-**Status: MC-006 partially proved through block 390.** Scope unchanged from [block 371](https://github.com/david-arruga/atl-lean-formalization/commit/8b5b0fc178a087fbee98b1e29fa7be4707b4bc8e). [StagedPredecessor.semantic](ATL/Complexity/StagedPredecessor.lean) executes a single predecessor query at an indexed X, G or strong U instruction. The original stack is preserved. The report must already be adjacent on a work layer and the selected row and header must be marked. Staging those inputs, recycling the workspace and updating whole regions remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
+**Status: MC-006 partially proved through block 413.** Scope unchanged from [block 390](https://github.com/david-arruga/atl-lean-formalization/commit/5f99187f4d7781ba423e2241f97eef1e33d9ee45). [RestoringQuery.semantic](ATL/Complexity/RestoringQuery.lean) computes one predecessor bit from a selected row on the indexed stack and restores the entire input on either answer. [RowTraversal](ATL/Complexity/RowTraversal.lean) provides separate descending navigation calls. Collecting answers into a fresh output region, stack replacement and strategic iteration remain open. MC-007 is proved. MC-005 and MC-008 remain partial.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [a40b67db](https://github.com/david-arruga/atl-lean-formalization/commit/a40b67db9035885f713cbd292a91e3249ac3221f) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a40b67db9035885f713cbd292a91e3249ac3221f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a40b67db9035885f713cbd292a91e3249ac3221f/SCOPE.md) · [Current proof order](ROADMAP.md) |
-| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#staged-predecessor-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Last checked Lean sources and baseline before the documentation update | [2427986d](https://github.com/david-arruga/atl-lean-formalization/commit/2427986d9bf0b70788ffaa2cb16608f3c0c6e620) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/2427986d9bf0b70788ffaa2cb16608f3c0c6e620/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/2427986d9bf0b70788ffaa2cb16608f3c0c6e620/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#restoring-query-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -457,13 +457,41 @@ Blocks 372–390 · [a40b67db](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 522 clean jobs, 520 module replays, 2,568 axiom queries and the direct dependency walk over 21,112 declarations. All 82 new theorems are included. The [verification record](PROGRESS.md#staged-predecessor-checkpoint) separates the 672 machine runs from universal proofs.
 
+391. [ReportSource](ATL/Complexity/ReportSource.lean). Located each top-frame bit and its separator on an arbitrary occupied stack.
+392. [ReportShuttle](ATL/Complexity/ReportShuttle.lean). Defined the right-to-left transfer control, independent cursor and target suffix.
+393. [ReportEntry](ATL/Complexity/ReportEntry.lean). Located the stack top from the operator, crossed the report and turned at its separator.
+394. [ReportTrip](ATL/Complexity/ReportTrip.lean). Proved each bit transfer, including the return to a source left of its destination.
+395. [ReportLoop](ATL/Complexity/ReportLoop.lean). Summed the round costs and proved exact preparation and return to the opcode.
+396. [StackReport](ATL/Complexity/StackReport.lean). Removed the adjacent-report hypothesis using the stack capacity bound.
+397. [BoundaryBoard](ATL/Complexity/BoundaryBoard.lean). Projected word bits, row marks and opcode marks through the work components.
+398. [BoundarySeek](ATL/Complexity/BoundarySeek.lean). Pinned the operator, found zero and read the three unary size headers.
+399. [BoundaryPositions](ATL/Complexity/BoundaryPositions.lean). Identified the start index, table interval and first opcode after the rows.
+400. [BoundaryWalk](ATL/Complexity/BoundaryWalk.lean). Implemented first-match scans that update a single auxiliary cell.
+401. [BoundaryCall](ATL/Complexity/BoundaryCall.lean). Derived the two header pins and table markers in 2i+11 ticks from the menu boundaries.
+402. [DirectoryCursor](ATL/Complexity/DirectoryCursor.lean). Implemented a cursor driven by a unary header.
+403. [DirectoryRound](ATL/Complexity/DirectoryRound.lean). Advanced the cursor by a label or one positive unary menu and returned to the header.
+404. [DirectoryLoop](ATL/Complexity/DirectoryLoop.lean). Bounded the complete counted traversal of either type of field.
+405. [DirectoryBridge](ATL/Complexity/DirectoryBridge.lean). Installed the menu guard and stop with the operator cursor restored.
+406. [DirectoryFields](ATL/Complexity/DirectoryFields.lean). Identified the encoded label and menu slices with the fields traversed by the cursor.
+407. [DirectoryCall](ATL/Complexity/DirectoryCall.lean). Located both menu boundaries from a single selected row flag.
+408. [ReportQuery](ATL/Complexity/ReportQuery.lean). Composed marker construction, report staging and predecessor evaluation.
+409. [WorkReset](ATL/Complexity/WorkReset.lean). Cleared the entire work layer, preserving the indexed input.
+410. [ReturnPins](ATL/Complexity/ReturnPins.lean). Saved and restored the selected row and operator on a separate finite component.
+411. [RestoringQuery](ATL/Complexity/RestoringQuery.lean). Proved one predecessor query restores the full tape and head for both answers.
+412. [RowSelect](ATL/Complexity/RowSelect.lean). Implemented a descending selector with a distinct exhaustion result.
+413. [RowTraversal](ATL/Complexity/RowTraversal.lean). Proved last-row selection, predecessor selection and final flag removal with exact costs.
+
+Blocks 391–413 · [2427986d](https://github.com/david-arruga/atl-lean-formalization/commit/2427986d9bf0b70788ffaa2cb16608f3c0c6e620). The machine starts at an indexed strategic operator i with a selected row, the source report at the stack top and the full stack within the formula capacity. In at most 63(N+2)³ ticks it returns the semantic predecessor bit for the represented set, the same head and the same tape. There is no separate report or mask input. Separate navigation controls install, move and remove the row flag. The [full interface](docs/restoring-query.md) specifies their contracts. The diagnostic sequences the calls externally.
+
+Lean 4.33.1 completed 545 clean jobs, 543 module replays, 2,669 distinct axiom queries and the direct dependency walk over 22,008 declarations. The [verification record](PROGRESS.md#restoring-query-checkpoint) covers all 101 new theorems and distinguishes the finite tests from the universal proofs.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 71 proved, 16 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 55 proved, 9 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 391 · MC-006. Stage the top report from [IndexedAtom.layoutAt](ATL/Complexity/IndexedAtom.lean) on the negative work layer required by [WordStage.stage](ATL/Complexity/WordStage.lean). The source starts at −3 minus the entire occupied stack length. Copy exactly q bits in state order to −q through −1 and return to the operator. Begin with a separate cursor mark and an arbitrary stack tail. Prove a one-head call, cost, preservation of every indexed symbol and equality with the required work layer. Check q=1, multiple stack frames, equal adjacent reports, false bits, and overlapping source and destination addresses on different tracks.
+Block 414 · MC-006. Accumulate the output for X on a separate component while preserving the original stack. Start with a fixed one-head prepend operation on a contiguous suffix at negative addresses, anchored at the stack delimiter. Return to the instruction and charge the full path for either Boolean. Lift [RestoringQuery](ATL/Complexity/RestoringQuery.lean) and [RowSelect](ATL/Complexity/RowSelect.lean) while preserving the partial output tick for tick. The two Booleans have different roles. A false query result must append a false bit. A false navigation result means there are no more rows.
 
-Then construct the header and selected row markers, restore the work layer for reuse, assemble a complete output region and charge all passes. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met. The local staged call supplies one predecessor bit and consumes its header pins. It cannot be repeated unchanged.
+Use [RowTraversal.last, previous and done](ATL/Complexity/RowTraversal.lean) to obtain the vector in ascending state order from a descending traversal. Check a singleton, repeated destinations, all false answers, and a row reading a state whose new value differs from the old value. Prove agreement with [CounterRegions.pass](ATL/Complexity/CounterRegions.lean), then physically replace the source frame, clear the output component and return to the original instruction. Account for the enlarged alphabet in the driver. Keep X, G and strong U open until the [replacement contracts](ATL/Complexity/CounterCriterion.lean) are met.
 
 ### What remains after encoding
 

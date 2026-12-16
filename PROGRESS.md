@@ -19,7 +19,36 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 71 | 16 | 26 | 118 |
 
-The catalogue links to 2,041 distinct Lean declarations, including three results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,144 distinct Lean declarations, including five results in separate diagnostics. MC-007 is proved. MC-008 still needs MC-006. Encoded decisions and length theorems alone cannot establish a complexity classification. Counts include alternatives and tests and do not estimate project completion.
+
+## Restoring query checkpoint
+
+16 December 2026 · [2427986d](https://github.com/david-arruga/atl-lean-formalization/commit/2427986d9bf0b70788ffaa2cb16608f3c0c6e620) · [Interface and costs](docs/restoring-query.md) · [Design rationale](docs/research-decisions.md#why-restore-the-selection)
+
+Blocks 391–413 · [2427986d](https://github.com/david-arruga/atl-lean-formalization/commit/2427986d9bf0b70788ffaa2cb16608f3c0c6e620). The machine starts at an indexed strategic operator i with a selected row, the source report at the stack top and the full stack within the formula capacity. In at most 63(N+2)³ ticks it returns the semantic predecessor bit for the represented set, the same head and the same tape. There is no separate report or mask input. Separate navigation controls install, move and remove the row flag. The [full interface](docs/restoring-query.md) specifies their contracts. The diagnostic sequences the calls externally.
+
+**Source comparison.** [AHK02, Theorem 5.2](BIBLIOGRAPHY.md#ahk02) treats the complete model-checking task and transition-time target. [LMO08, §3.1, Theorem 3.1](BIBLIOGRAPHY.md#lmo08) specifies explicit concurrent games. Our bound charges one local decision on a binary input representation. The descending navigation contracts do not yet constitute a physical loop producing the new truth region. MC-005 and MC-006 remain partial. No catalogue ID changes status.
+
+**Verification.** Lean 4.33.1 completed 545 clean build jobs with the same 13 warnings in unchanged files. The replay matched all 543 ATL modules including the import root. The full audit covered 2,669 distinct axiom queries, four type checks, 351 Boolean guards and five message guards. A separate run covered all 101 new theorems. The scan found 16,603 project constants across 542 non-root modules and no project axioms. The direct walk visited 22,008 declarations, finding only `propext`, `Classical.choice` and `Quot.sound`. The restoring, staged and shift diagnostics compiled and replayed separately.
+
+**Independent checked example.** [RowOverwrite](checks/RowOverwrite.lean) proves two additional diagnostic theorems outside the library. Replacing bits immediately during a descending sweep changes the root answer on a two-state game. The check connects the correct answer to satisfaction of the strategic X formula. This separate diagnostic was compiled, replayed and inspected for axioms independently of Audit.lean.
+
+**Experiments.** [RestoringQuery](checks/RestoringQuery.lean) executed 60 descending traversals with 204 queries in interpreted and native modes. Both runs reported 102 true answers and 102 false answers. The largest observed query took 8,994 live ticks. All reported answers agreed with the evaluator. There were 33 cases of overlapping source and target addresses during report staging. The harness also checked the exact report cost and row navigation costs and compared every cell in the inspected span after each call. It used one to three stack frames with equal and different reports. The front end decodes raw binary words and the harness invokes the component machines on their returned tapes. Arbitrary stack fixtures test the local interface without a claim that the evaluator reaches every such stack.
+
+A separate native stress test used q = 7, 8 and 9, one forced player, reversed state destinations, alternating reports in both phases and no tail frames. All 48 queries had overlapping intervals, 24 returned true, and the maximum was 3,952 ticks. A separate enumeration of coalition action classes reproduced the aggregate answer count of the main fixture. The previous staged, successor, predecessor, transfer, root-emission and validation regressions passed, including rejection of all 199 truncations. Of the 199 single-bit mutations, 44 were canonical.
+
+Use the standard verification commands under the earlier checkpoints and add
+
+```sh
+mkdir -p .lake/build/lib/lean/checks
+lake env lean -o .lake/build/lib/lean/checks/RestoringQuery.olean checks/RestoringQuery.lean
+lake env leanchecker -v checks.RestoringQuery
+lake env lean --run checks/RestoringQuery.lean
+lake env lean -o .lake/build/lib/lean/checks/RowOverwrite.olean checks/RowOverwrite.lean
+lake env leanchecker -v checks.RowOverwrite
+```
+
+For native execution use the [previous recipe](docs/staged-predecessor.md#reproducing-the-native-diagnostic) with source `checks/RestoringQuery.lean` and import root `ATL.Complexity.RowTraversal`.
 
 ## Staged predecessor checkpoint
 
