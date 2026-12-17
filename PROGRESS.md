@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,164 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,190 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT paired controller
+
+17 December 2026 · [Blocks 828–834](https://github.com/david-arruga/atl-lean-formalization/commit/4a52e184380fd0a697f3a1981e0b1db584b0da7d) · [Transition bounds](docs/satisfiability-upper-bounds.md#paired-pruning-controller)
+
+[SATPairDecision.compose](ATL/Complexity/SATPairDecision.lean) connects binary input, paired pruning and final acceptance with the original conditional clock. [SATPairFragment.decision](ATL/Complexity/SATPairFragment.lean) gives a concrete machine on words that fail parsing or have no next slots. [SATPairChecks.sufficient](ATL/Complexity/SATPairChecks.lean) still requires bounded one-step and witness tests for unrestricted supplied SAT.
+
+| Blocks | Checked result |
+|---|---|
+| 828–830 | Involutive symbol exchange, simultaneous outer commit and iteration through the stationary round |
+| 831–832 | Binary parsing, paired type vector, acceptance and a word-specific decision theorem |
+| 833 | Composition of successor and witness tests on reachable vectors |
+| 834 | Concrete nested pruning without next slots and rejection on parse failure |
+
+Lean 4.33.1 completed 975 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 973 modules and the separate paired regression. All 4,038 distinct audit queries ran, including 26 new public theorems. The independent dependency walk visited 36,107 declarations from 30,309 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATPair.lean) ran in interpreted and native modes with identical output. All 16 four-bit live vectors were tested for both a round and a full loop. The comparison requires a later parent to see an earlier child whose deletion is pending. Four malformed inputs were rejected. Starting from binary words, the machine accepted an atom and its negation separately and rejected the negation of their disjunction. The respective transition counts were 7,714, 23,184 and 475,589. The harness checks the head and 256 tape cells for each successful parse against the reference survivors after the final root probe.
 
 ## Supplied SAT live child scans
 

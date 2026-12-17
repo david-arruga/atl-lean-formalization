@@ -4,13 +4,21 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## One sweep with two different return passes
+
+The child and parent sweeps share a cursor and counter. The parent sweep must commit new decisions. A nested child sweep must restore the old vector. [SATPairRound](../ATL/Complexity/SATPairRound.lean) selects the commit pass after the shared sweep and exchanges the roles of the tracks at the boundary of each live-row call.
+
+[Transposition](../ATL/Complexity/SATPairLayout.lean) fixes symbols outside the image of the product encoding. Swapping the two decoded components without checking that the symbol is canonical could collapse distinct temporary symbols. The involution proof covers every symbol, so the visitor may use arbitrary scratch values as long as it restores the tape.
+
+The [concrete fragment](../ATL/Complexity/SATPairFragment.lean) deliberately runs child searches even though the live parent already guarantees existence in this case. This gives a direct check of nested execution from binary words. It makes no claim of an efficient propositional decision procedure.
+
 ## Why child scans roll back
 
 A parent may already have rejected the first row in its pending output. That first row can still be the only matching child of a later parent. The [overlay](../ATL/Complexity/SATChildView.lean) presents the old component of every bank cell to a second mask counter. It uses the descriptor capacity to distinguish membership chunks from bank data. This matters because the same work symbols encode both kinds of information.
 
 A match temporarily clears the corresponding live bit on the child track. Continuing through overflow resets the mask. The [return pass](../ATL/Complexity/SATChildRestore.lean) records any difference and reinstalls the old bits. Keeping the changed bits as in an outer pruning round would leave information on scratch. Restoring the virtual initial state makes the auxiliary track physically blank again.
 
-The product alphabet is finite and larger than the current pruning alphabet. The existing conditional pruning theorem requires its own alphabet. Integration therefore needs a lifted outer controller or a separately verified representation.
+The [paired controller](../ATL/Complexity/SATPairDecision.lean) uses the enlarged alphabet throughout. The original controller and its clock remain available.
 
 ## Two orders in successor search
 

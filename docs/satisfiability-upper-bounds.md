@@ -211,12 +211,22 @@ On a positive signature, charging one such scan for every profile gives $qQ(C)�
 
 Run `lake env lean --run checks/SATChild.lean` for the controller regression.
 
+### Paired pruning controller
+
+The [input conversion](../ATL/Complexity/SATPairInput.lean) maps ordinary bits onto the paired alphabet and restores the indexed vector at −3 after successful parsing. [SATPairDecision.onWord](../ATL/Complexity/SATPairDecision.lean) needs a row test only for the input that actually parsed. On parse failure its premise is vacuous. The [outer round](../ATL/Complexity/SATPairRound.lean) and [stabilization loop](../ATL/Complexity/SATPairLoop.lean) retain the bounds in [fixed-slot elimination](#fixed-slot-elimination). The finite control relabels symbols in each transition without a tape sweep.
+
+For the general theorem, supply two fixed machines and two budgets whose sum is bounded by $2^{a(B+2)^k}$. At every reachable live row, the first must decide survivesNext. After a successful first test, the second must decide all required eventuality witnesses. Both return to −3 with the exact original tape. [SATPairChecks.sufficient](../ATL/Complexity/SATPairChecks.lean) then yields membership in EXPTIME.
+
+For the concrete [slot-free instance](../ATL/Complexity/SATPairFragment.lean), an until claim or a negated always claim would force a next slot through closure. Hence the witness condition is vacuous. The sole profile accepts exactly when a live child exists, and the current parent supplies one. The row test uses a full child scan with cost $Q(0)$ evaluated at $r=2^{4B}$. The theorem assumes the parsed formula has no next slots. The machine does not enforce that restriction on other well-formed words.
+
+Run `lake env lean --run checks/SATPair.lean` for the nested and binary examples.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Implement child lookup and one-step compatibility against the old vector, including processed cells. Restore the parent mask and cursor.
+2. Instantiate the verified child scan with a restoring one-step compatibility visitor. Charge navigation between the parent and child descriptors.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 

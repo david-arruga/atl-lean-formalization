@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 827. SAT-009 remains partial.** [SATChildAny.call](ATL/Complexity/SATChildAny.lean) scans the old live vector and restores the parent, scratch track and head. [SATChildSearch.profile](ATL/Complexity/SATChildSearch.lean) recovers the one-profile decision given a restoring matching visitor. [SATChildClock.all_scans](ATL/Complexity/SATChildClock.lean) bounds the scan transitions. Profile control, matching, extended alphabet integration and eventuality witnesses remain open. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 834. SAT-009 remains partial.** [SATPairDecision.compose](ATL/Complexity/SATPairDecision.lean) connects binary input, paired pruning and final acceptance with the original conditional clock. [SATPairFragment.decision](ATL/Complexity/SATPairFragment.lean) gives a concrete machine on words that fail parsing or have no next slots. [SATPairChecks.sufficient](ATL/Complexity/SATPairChecks.lean) still requires bounded one-step and witness tests for unrestricted supplied SAT. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [bb9f2d01](https://github.com/david-arruga/atl-lean-formalization/commit/bb9f2d01636880b15f1eefa2ceb7d684b4852479) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/bb9f2d01636880b15f1eefa2ceb7d684b4852479/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/bb9f2d01636880b15f1eefa2ceb7d684b4852479/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [4a52e184](https://github.com/david-arruga/atl-lean-formalization/commit/4a52e184380fd0a697f3a1981e0b1db584b0da7d) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/4a52e184380fd0a697f3a1981e0b1db584b0da7d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/4a52e184380fd0a697f3a1981e0b1db584b0da7d/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-live-child-scans) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-paired-controller) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -889,11 +889,15 @@ Blocks 819–827 · [bb9f2d01](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 968 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 966 modules and the separate child regression. All 4,012 distinct audit queries ran, including the 29 new public theorems. The independent dependency walk visited 36,018 declarations from 30,220 roots and reported only propext, Classical.choice and Quot.sound.
 
+Blocks 828–834 · [4a52e184](https://github.com/david-arruga/atl-lean-formalization/commit/4a52e184380fd0a697f3a1981e0b1db584b0da7d). [SATPairDecision.compose](ATL/Complexity/SATPairDecision.lean) connects binary input, paired pruning and final acceptance with the original conditional clock. [SATPairFragment.decision](ATL/Complexity/SATPairFragment.lean) gives a concrete machine on words that fail parsing or have no next slots. [SATPairChecks.sufficient](ATL/Complexity/SATPairChecks.lean) still requires bounded one-step and witness tests for unrestricted supplied SAT.
+
+Lean 4.33.1 completed 975 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 973 modules and the separate paired regression. All 4,038 distinct audit queries ran, including 26 new public theorems. The independent dependency walk visited 36,107 declarations from 30,309 roots and reported only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 828 · SAT-009. Connect the paired alphabet to the pruning controller. Lift the outer cursor, counter, commit and acceptance machines through a passive blank track and allow a row test to use both tracks. Prove restoration at −3, preservation of the old vector and pending prefix, and the lifted round clock. Then adapt the input conversion and conditional bound. For matching, use [SATChildQueries.compare](ATL/Complexity/SATChildQueries.lean) at valid descriptors and charge navigation, profile setup, range checks and vote decoding. Keep WitnessTest and SAT-011 hardness separate.
+Block 835 · SAT-009. Target the one-step visitor in [SATPairChecks](ATL/Complexity/SATPairChecks.lean). Locate a retained next descriptor from −3, recover its coalition and body addresses and connect positive and negative parent lookups to child membership. Include generated continuations for G and U, and a body beginning with negation. Prove a restoring call with an explicit navigation clock, preserving both masks and pending prefixes. Profile register setup, range filtering, vote decoding and WitnessTest remain separate obligations. Keep SAT-011 hardness independent.
 
 ### What remains after encoding
 
