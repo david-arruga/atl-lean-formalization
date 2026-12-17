@@ -877,3 +877,14 @@ import ATL.Complexity.SATRootProbe
 import ATL.Complexity.SATPruneMachine
 import ATL.Complexity.SATPruneBound
 import ATL.Complexity.SATLiveChecks
+import ATL.Complexity.SATVoteSlots
+import ATL.Complexity.SATVoteDigits
+import ATL.Complexity.SATVoteDecode
+import ATL.Complexity.SATVoteGuard
+import ATL.Complexity.SATVoteMatch
+import ATL.Complexity.SATVoteSearch
+import ATL.Complexity.SATVoteTape
+import ATL.Complexity.SATVoteOrder
+import ATL.Complexity.SATVoteCounter
+import ATL.Complexity.SATVoteWork
+import ATL.Complexity.SATVoteBound
