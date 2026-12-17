@@ -904,3 +904,15 @@ import ATL.Complexity.SATPairInput
 import ATL.Complexity.SATPairDecision
 import ATL.Complexity.SATPairChecks
 import ATL.Complexity.SATPairFragment
+import ATL.Complexity.SATSlotSite
+import ATL.Complexity.SATSlotCoverage
+import ATL.Complexity.SATSlotRule
+import ATL.Complexity.SATSlotLogic
+import ATL.Complexity.SATSlotRead
+import ATL.Complexity.SATSlotNode
+import ATL.Complexity.SATSlotSweep
+import ATL.Complexity.SATSlotMatch
+import ATL.Complexity.SATSlotScan
+import ATL.Complexity.SATSingleVote
+import ATL.Complexity.SATSingleNext
+import ATL.Complexity.SATSingleDecision
