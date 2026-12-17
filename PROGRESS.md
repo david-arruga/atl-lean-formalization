@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,025 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,039 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT closure tables
+
+17 December 2026 · [Blocks 742–753](https://github.com/david-arruga/atl-lean-formalization/commit/35e3dc5bf6e8984d2d80f73acc4ef17120fbe501) · [Cost model](docs/satisfiability-upper-bounds.md#writing-the-ordered-closure-table)
+
+[SATCompileRows.complete](ATL/Complexity/SATCompileRows.lean) rejects malformed words or writes the ordered closure descriptor table within 2,112(B+5)⁷ transitions from binary input. The machine returns to −3. [SATRowInterface.expands](ATL/Complexity/SATRowInterface.lean) recovers the closure from the tape and B. The clock covers writing the table. Consumers must pay for reading or expanding it.
+
+| Blocks | Checked result |
+|---|---|
+| 742–743 | SATVariant and SATGroupTest read legal variants and skip inapplicable comparisons. |
+| 744–745 | SATVisit and SATPrior install pins, search earlier groups and return to the anchor on both exits. |
+| 746–747 | SATStable and SATKeep identify the earliest descriptor for every word and decide its output bit. |
+| 748–750 | SATStamp, SATMarkSweep and SATLayout write four bits per constructor and preserve the original tape. |
+| 751–753 | SATReadRows, SATCompileRows and SATRowInterface establish ordered recovery, a seventh-degree clock and a continuation rule. |
+
+Lean 4.33.1 completed 895 incremental build jobs with 13 pre-existing warnings. Replay covered 893 modules and the separate closure table check. The audit covered 3,728 distinct queries, including all 52 new public theorems. The independent dependency walk visited 34,456 declarations from 28,741 roots and found only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATCompileRows.lean) checks all 1,023 words of length zero through nine against the parser. Four are well formed and 1,019 are rejected. It also checks seven valid inputs and seven malformed words. The seven valid cases include an unsatisfiable formula, repeated subtrees, a double negation, explicit and generated continuations with equal or different masks, and strong until. Native and interpreted executions agree on the seven tick counts (966, 14,421, 48,203, 124,801, 86,903, 35,085 and 59,546). Each valid case checks the final head and every cell of a 256-cell test array against the specified tape. The array limit applies only to the diagnostic.
 
 ## Supplied SAT entry comparisons
 

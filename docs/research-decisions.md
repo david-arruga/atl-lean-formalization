@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Why the reverse search skips the anchor
+
+The output table lists variants in the order plain, negative, step, negated step. An earlier address can emit a word equal to the current one. At a single address the four words are pairwise distinct. Their lengths separate all cases except a possible tie between a negation and a continuation, whose initial tags differ. [SATStable.order](../ATL/Complexity/SATStable.lean) proves that equal entries in list order must have strictly increasing addresses. This lets [SATPrior](../ATL/Complexity/SATPrior.lean) skip the whole anchor group.
+
+The classifier finishes at −3. A forward pass locates the end blank and a reverse pass visits every constructor. Each test can read the original flags even while later rows already contain answers. An independent output track preserves those answers during searches. [SATReadRows.ordered](../ATL/Complexity/SATReadRows.lean) interprets the bits from left to right and recovers the exact list, irrespective of writing order.
+
 ## Comparing an explicit and a generated continuation
 
 A G formula at one address can generate exactly the same word as an explicit X G at a different address. A comparison of addresses or constructor kinds would miss this case. [SATVirtual](../ATL/Complexity/SATVirtual.lean) specifies the emitted bits. [SATDispatch](../ATL/Complexity/SATDispatch.lean) removes shared prefixes, checks any remaining explicit tags and compares intervals on the original input. For X G the coalition of X must agree with the coalition used to generate the continuation, even if both children are identical. In the negated case the reader descends through the outer negation first.

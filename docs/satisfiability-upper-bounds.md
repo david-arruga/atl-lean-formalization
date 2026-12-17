@@ -124,12 +124,27 @@ For an input with B bits and ℓ formula nodes, [expansion](../ATL/Complexity/SA
 
 The [regression](../checks/SATEntryTest.lean) exercises all sixteen variant pairs, shared addresses, nested negations, an explicit continuation, a mask mismatch and both G and U. Run it with `lake env lean --run checks/SATEntryTest.lean`.
 
+### Writing the ordered closure table
+
+[SATCompileRows.complete](../ATL/Complexity/SATCompileRows.lean) starts at zero on any B-bit word. It halts within **2,112(B+5)⁷** deterministic single-tape transitions. An invalid word is rejected. A valid input finishes at −3 with the original classified tape and a separate four-bit row at each constructor. A true bit identifies a retained descriptor by its address and variant. The decision bit reports validity of the encoding, even for an unsatisfiable formula.
+
+| Contribution | Bound | Included operations |
+|---|---:|---|
+| Initial classification | 91(B+5)⁷ | Parse, mark and identify original first occurrences. |
+| Return to the end blank | B+4 | Cross the two auxiliary bits and all input cells. |
+| One earlier group | 500(B+5)⁵ | Test selection, pin addresses, check legal variants, compare and restore. |
+| One outer iteration | 2,020(B+5)⁶ | Visit up to B+1 groups per variant, restore the anchor, stamp four bits and move. |
+
+The full clock adds the first two costs to at most B+1 outer iterations. The earlier group cost is already included in the outer bound. [SATStable.retained](../ATL/Complexity/SATStable.lean) identifies the stable filter with the ordered selection. [SATRowInterface](../ATL/Complexity/SATRowInterface.lean) proves the classified tape is recoverable and expansion yields exactly the encoded closure. It also proves a composition rule for a future solver on this tape. Reading rows or materializing full words in that solver requires its own clock.
+
+Reproduce the exhaustive check through nine bits and the end-to-end runs with `lake env lean --run checks/SATCompileRows.lean`.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Schedule the pinned comparisons from the classified tape and charge pin placement, motion between tests and writing the retained variants. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
+1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
+2. Bound candidate row construction, local consistency checks and coalition mask access. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
 
