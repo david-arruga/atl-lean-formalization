@@ -1108,3 +1108,10 @@ import ATL.Complexity.HardChildren
 import ATL.Complexity.HardComplete
 import ATL.Complexity.HardReduction
 import ATL.Complexity.HardFragment
+import ATL.Complexity.HardFold
+import ATL.Complexity.HardFieldCost
+import ATL.Complexity.HardClauseCost
+import ATL.Complexity.HardPayload
+import ATL.Complexity.HardWord
+import ATL.Complexity.HardPolynomial
+import ATL.Complexity.HardWriter
