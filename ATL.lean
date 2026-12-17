@@ -779,3 +779,6 @@ import ATL.Complexity.SATValidation
 import ATL.Complexity.SATIndex
 import ATL.Complexity.SATMarks
 import ATL.Complexity.SATPrepare
+import ATL.Complexity.SATIntervals
+import ATL.Complexity.SATClosure
+import ATL.Complexity.SATReadback

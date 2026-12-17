@@ -87,4 +87,22 @@ example :
     (closure (.neg (.neg a))).length = 3 ∧ (closure g).length = 6 ∧
       .next #v[true] g ∈ closure g ∧ .next #v[false] g ∉ closure g := by decide
 
+/-- Occurrences in prefix order, retaining every repeated subtree. -/
+def preorder : InputFormula k p → List (InputFormula k p)
+  | f@(.atom _) => [f]
+  | f@(.neg a) | f@(.next _ a) | f@(.always _ a) => f :: preorder a
+  | f@(.disj a b) | f@(.until _ a b) => f :: (preorder a ++ preorder b)
+
+/-- Extra closure entries contributed at one occurrence, including the
+occurrence itself. The child of a negation has its own position. -/
+def expansion : InputFormula k p → List (InputFormula k p)
+  | f@(.neg _) => [f]
+  | f@(.always c _) | f@(.until c _ _) => [f, .neg f, .next c f, .neg (.next c f)]
+  | f => [f, .neg f]
+
+theorem closure_preorder (f : InputFormula k p) :
+    closure f = ((preorder f).flatMap expansion).eraseDups := by
+  suffices entries f = (preorder f).flatMap expansion by rw [closure,this]
+  induction f <;> simp [preorder, expansion, entries, *]
+
 end ATL.TypeElimination
