@@ -782,3 +782,7 @@ import ATL.Complexity.SATPrepare
 import ATL.Complexity.SATIntervals
 import ATL.Complexity.SATClosure
 import ATL.Complexity.SATReadback
+import ATL.Complexity.SATPending
+import ATL.Complexity.SATBoundary
+import ATL.Complexity.SATScan
+import ATL.Complexity.SATEnd

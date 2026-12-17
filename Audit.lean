@@ -5889,3 +5889,12 @@ end PrefixRegression
 #print axioms ATL.Complexity.SATReadback.entries_eq
 #print axioms ATL.Complexity.SATReadback.prepared
 #print axioms ATL.Complexity.SATReadback.volume
+#print axioms ATL.Complexity.SATPending.peelOp
+#print axioms ATL.Complexity.SATPending.count
+#print axioms ATL.Complexity.SATPending.first_zero
+#print axioms ATL.Complexity.SATBoundary.after
+#print axioms ATL.Complexity.SATBoundary.endpoint
+#print axioms ATL.Complexity.SATScan.loop
+#print axioms ATL.Complexity.SATScan.subtree
+#print axioms ATL.Complexity.SATEnd.call
+#print axioms ATL.Complexity.SATEnd.prepared
