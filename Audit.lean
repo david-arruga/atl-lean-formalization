@@ -5858,3 +5858,17 @@ end PrefixRegression
 #print axioms ATL.Complexity.SATValidation.validates
 #print axioms ATL.Complexity.SATValidation.compose
 #print axioms ATL.Complexity.SATValidation.transfer
+#print axioms ATL.Complexity.SATIndex.reset
+#print axioms ATL.Complexity.SATIndex.split
+#print axioms ATL.Complexity.SATIndex.time
+#print axioms ATL.Complexity.SATIndex.index
+#print axioms ATL.Complexity.SATMarks.marked_iff
+#print axioms ATL.Complexity.SATMarks.contents
+#print axioms ATL.Complexity.SATMarks.unchanged
+#print axioms ATL.Complexity.SATMarks.loaded
+#print axioms ATL.Complexity.SATMarks.size
+#print axioms ATL.Complexity.SATMarks.pending
+#print axioms ATL.Complexity.SATMarks.traverse
+#print axioms ATL.Complexity.SATPrepare.run
+#print axioms ATL.Complexity.SATPrepare.complete
+#print axioms ATL.Complexity.SATPrepare.compose

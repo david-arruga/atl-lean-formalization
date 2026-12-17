@@ -776,3 +776,6 @@ import ATL.Complexity.SATMatching
 import ATL.Complexity.SATHeaders
 import ATL.Complexity.SATPrefix
 import ATL.Complexity.SATValidation
+import ATL.Complexity.SATIndex
+import ATL.Complexity.SATMarks
+import ATL.Complexity.SATPrepare
