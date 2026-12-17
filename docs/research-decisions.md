@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## First occurrences and generated words
+
+A selected address can lie inside the other interval, and two nested subtrees can end together. [SATPins](../ATL/Complexity/SATPins.lean) assigns independent Boolean flags to each cell. The reader distinguishes an exclusive end from either bit, even if another token starts there. A second flag track lets [SATTrial](../ATL/Complexity/SATTrial.lean) recover its cursor after comparison clears the work flags. Every seek and cleanup is charged.
+
+The raw input carries no supplied pair. The reverse sweep visits each selected node and searches only strictly earlier marks. The result is a flag at the earliest occurrence of each syntactic payload. [Expansion](../ATL/Complexity/SATRepresentatives.lean) can skip later copies without changing the order of the closure. It must still account for collisions across generated and original entries, such as a G continuation that already occurs explicitly as X G.
+
 ## Supplied SAT subtree endpoints
 
 The whole-input validator checks that the tape ends after the root. Reusing that last check on an internal subtree would reject a valid following sibling. [SATScan](../ATL/Complexity/SATScan.lean) reuses the pending bank and token loop with an arbitrary suffix and stops at the last pop. [SATBoundary](../ATL/Complexity/SATBoundary.lean) separately proves that consuming complete tokens preserves alignment with the original constructor marks. The caller can therefore distinguish an internal boundary from the end of the word.

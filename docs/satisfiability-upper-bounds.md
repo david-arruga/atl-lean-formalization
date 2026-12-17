@@ -101,11 +101,26 @@ For B input bits and L nodes, [volume](../ATL/Complexity/SATReadback.lean) bound
 
 [SATScan.subtree](../ATL/Complexity/SATScan.lean) allows an arbitrary suffix after the tree. Its concrete loop charges the token reader and the bank operations. [SATEnd.prepared](../ATL/Complexity/SATEnd.lean) applies that loop to the actual tape returned by preparation. Starting at a marked address i, a call takes at most 42(B+5)⁵ steps and exits at the exclusive end given by SATIntervals.stop. This is a later constructor mark or the end blank. The output tape equals the input tape at every address.
 
+### First occurrences on one tape
+
+The following bounds count transitions of fixed deterministic machines on a B-bit input. The flags and the prepared input share a finite product alphabet. All tracks move with the same head.
+
+| Operation | Upper bound | Entry and exit |
+|---|---:|---|
+| [Compare intervals](../ATL/Complexity/SATClear.lean) | (B+1)(4B+25)+8B+32 | Start at the first cursor with four flags. Delete them even on disagreement. |
+| [Compare subtrees](../ATL/Complexity/SATCompare.lean) | 85(B+5)⁵ | Two selected starts. Locate both ends and compare. Finish at the second end. |
+| [Classify one occurrence](../ATL/Complexity/SATFresh.lean) | 87(B+5)⁶ | From the selected mark, search earlier marks and return to it. This bound also covers stamping the answer and moving to the preceding position. |
+| [Classify the entire input](../ATL/Complexity/SATClassify.lean) | 91(B+5)⁷ | Start at zero with the binary word. Reject invalid inputs or finish at −3 with all flags. |
+
+The full bound includes validation, indexing, selecting pairs, motion, temporary storage operations and cleanup. [SATDistinct.complete](../ATL/Complexity/SATDistinct.lean) characterizes a true flag by absence of an equal earlier subtree. The halt bit still means successful parsing. In particular a well-formed contradiction also reaches the successful exit.
+
+[The recovery function](../ATL/Complexity/SATRepresentatives.lean) reads only flagged occurrences before expansion. It yields the same ordered closure after removing duplicates. The cost of this function is outside the bound above. Generated negations and strategic continuations still need comparisons across kinds.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Select marked starts, position the head for each endpoint query and charge comparison and cleanup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
+1. Represent generated prefixes and charge comparisons between generated and original entries. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
 2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.

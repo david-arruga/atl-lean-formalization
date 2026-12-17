@@ -19,7 +19,27 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,003 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,013 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT first occurrences
+
+17 December 2026 · [Blocks 716–731](https://github.com/david-arruga/atl-lean-formalization/commit/15af47f8e8660e6c8f002e65e27894443c98ae5c) · [Cost model](docs/satisfiability-upper-bounds.md#first-occurrences-on-one-tape)
+
+[SATClassify.complete](ATL/Complexity/SATClassify.lean) classifies first occurrences of original subformulas from raw input within 91(B+5)⁷ steps. The head exits at −3 on success. [SATRepresentatives.recover_eq](ATL/Complexity/SATRepresentatives.lean) justifies expanding only first occurrences. This readback remains outside the machine clock.
+
+| Blocks | Checked result |
+|---|---|
+| 716–719 | SATPins, SATSeek, SATPair and SATEqual compare intervals with independent cursors and exclusive ends. |
+| 720–722 | SATClear, SATLocate and SATCompare charge both endpoint calls, comparison and cleanup. |
+| 723–726 | SATTracks, SATTrial, SATEarlier and SATFresh select earlier occurrences and restore the cursor after success or failure. |
+| 727–729 | SATFlags, SATPhysical and SATDistinct record every first occurrence from an ordinary binary word. |
+| 730–731 | SATRepresentatives and SATClassify connect the flags to ordered closure recovery and a seventh-degree bound. |
+
+Lean 4.33.1 completed 873 incremental build jobs with 13 pre-existing warnings. Replay covered 871 modules plus the separate comparison and classification check. The audit covered 3,627 distinct queries, including all 59 new public theorems. The independent dependency walk visited 33,629 declarations from 28,030 roots and found only propext, Classical.choice and Quot.sound.
+
+[Regression](checks/SATClassify.lean) executed the transition functions with a checked 256-cell array for small inputs. Native and interpreted results agreed for 96 ordered pairs, of which 34 were equal, and seven malformed inputs. The six successful full classifications took 767, 5,872, 6,610, 35,346, 65,385 and 22,262 ticks. The fixtures include both orders of nested intervals, coinciding starts and ends, unequal masks, duplicated subtrees and a continuation already present in the input. The array limit is local to this diagnostic.
+
+Additional native checks executed all 75 formulas of depth at most one with two players and three atoms. The flags agreed with a forward list of previously seen subtrees and the recovered closure agreed with the original enumeration (725,780 total ticks). Of the 1,023 words of length zero through nine, exactly the four expected inputs reached the valid exit (22,391 total ticks). A direct Machine.tick run on the eight-bit atom also reached the same successful exit in 767 ticks.
 
 ## Supplied SAT subtree endpoints
 
