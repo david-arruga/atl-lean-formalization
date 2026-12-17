@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Why the last descriptor changes first
+
+[Subsets](../ATL/Util/List.lean) lists every subset of the tail before the copies containing the head. A big-endian mask in descriptor order implements exactly that recursion. [SATMaskTrace](../ATL/Complexity/SATMaskTrace.lean) combines the two half cycles. Carry out of the first half sets the head bit and carry out of the second half restores zero. Width zero still has one candidate.
+
+A dense counter gives a reference implementation. A direct tape implementation can keep the mask beside the original descriptor flags. Each cell has capacity zero through four, determined by the flags. Only the retained variants consume bits, in their original order. For example, a single surviving negated continuation occupies the first membership slot even though it is the fourth possible variant. [SATChunk](../ATL/Complexity/SATChunk.lean) splits carry over adjacent words, so crossing an empty cell preserves a pending carry. The blank track represents the zero mask, eliminating a separate copying pass.
+
+The continuation must return true after processing a locally rejected mask. False would abort traversal. Keeping the status of each candidate separate from the machine control bit is essential for enumerating all local types.
+
 ## Why the reverse search skips the anchor
 
 The output table lists variants in the order plain, negative, step, negated step. An earlier address can emit a word equal to the current one. At a single address the four words are pairwise distinct. Their lengths separate all cases except a possible tie between a negation and a continuation, whose initial tags differ. [SATStable.order](../ATL/Complexity/SATStable.lean) proves that equal entries in list order must have strictly increasing addresses. This lets [SATPrior](../ATL/Complexity/SATPrior.lean) skip the whole anchor group.

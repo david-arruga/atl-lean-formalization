@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 753. SAT-009 remains partial.** [SATCompileRows.complete](ATL/Complexity/SATCompileRows.lean) rejects malformed words or writes the ordered closure descriptor table within 2,112(B+5)⁷ transitions from binary input. The machine returns to −3. [SATRowInterface.expands](ATL/Complexity/SATRowInterface.lean) recovers the closure from the tape and B. The clock covers writing the table. Consumers must pay for reading or expanding it. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 769. SAT-009 remains partial.** [SATEnumerate.complete](ATL/Complexity/SATEnumerate.lean) covers validation, table construction and the full mask cycle with an idle consumer within $2112(B+5)^7 + 2^{4B}(2B+9)$ transitions. [SATMaskTypes](ATL/Complexity/SATMaskTypes.lean) identifies the intermediate masks with all subsets in order and proves that the encoded local filter yields exactly the type list. Its comparison count excludes tape access and output storage. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [35e3dc5b](https://github.com/david-arruga/atl-lean-formalization/commit/35e3dc5bf6e8984d2d80f73acc4ef17120fbe501) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/35e3dc5bf6e8984d2d80f73acc4ef17120fbe501/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/35e3dc5bf6e8984d2d80f73acc4ef17120fbe501/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [6ad5e97c](https://github.com/david-arruga/atl-lean-formalization/commit/6ad5e97c5df68789aa519b1cae72e94ef1df6b03) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/6ad5e97c5df68789aa519b1cae72e94ef1df6b03/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/6ad5e97c5df68789aa519b1cae72e94ef1df6b03/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-closure-tables) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-candidate-masks) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -869,11 +869,15 @@ Blocks 742–753 · [35e3dc5b](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 895 incremental build jobs with 13 pre-existing warnings. Replay covered 893 modules and the separate closure table check. The audit covered 3,728 distinct queries, including all 52 new public theorems. The independent dependency walk visited 34,456 declarations from 28,741 roots and found only propext, Classical.choice and Quot.sound.
 
+Blocks 754–769 · [6ad5e97c](https://github.com/david-arruga/atl-lean-formalization/commit/6ad5e97c5df68789aa519b1cae72e94ef1df6b03). [SATEnumerate.complete](ATL/Complexity/SATEnumerate.lean) covers validation, table construction and the full mask cycle with an idle consumer within $2112(B+5)^7 + 2^{4B}(2B+9)$ transitions. [SATMaskTypes](ATL/Complexity/SATMaskTypes.lean) identifies the intermediate masks with all subsets in order and proves that the encoded local filter yields exactly the type list. Its comparison count excludes tape access and output storage.
+
+Lean 4.33.1 completed 911 incremental build jobs with 13 pre-existing warnings. Replay covered 909 modules and the separate mask check. The audit covered 3,795 distinct queries, including all 67 new public theorems. The independent dependency walk visited 34,878 declarations from 29,138 roots and found only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 754 · SAT-009. Represent each candidate label by one membership bit per retained descriptor. Start with the table at −3. Prove that the enumeration covers exactly the subsets used by [TypeElimination.types](ATL/Satisfiability/LocalType.lean), including the empty subset. Preserve the order needed by the elimination tables. Charge initialization, carry, overflow, restoration and output for every candidate, including those rejected by localRule. Then implement the four local tests. Keep SAT-011 hardness independent.
+Block 770 · SAT-009. Implement the local consumer for [SATTableLoop](ATL/Complexity/SATTableLoop.lean). First prove a restoring membership query on a masked table. Map each active variant to its packed bit by counting earlier retained variants in that cell. Compare requested source or generated words with the selected descriptors. Charge seeks, comparisons and recovery at −3. Next implement the four local rules and write accepted masks in order. A locally rejected mask must still return control to the counter. If an accumulator needs a well-formedness invariant, generalize Visits before using it. Keep SAT-011 hardness independent.
 
 ### What remains after encoding
 

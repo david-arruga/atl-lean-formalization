@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,039 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,055 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT candidate masks
+
+17 December 2026 · [Blocks 754–769](https://github.com/david-arruga/atl-lean-formalization/commit/6ad5e97c5df68789aa519b1cae72e94ef1df6b03) · [Cost model](docs/satisfiability-upper-bounds.md#enumerating-candidate-masks)
+
+[SATEnumerate.complete](ATL/Complexity/SATEnumerate.lean) covers validation, table construction and the full mask cycle with an idle consumer within $2112(B+5)^7 + 2^{4B}(2B+9)$ transitions. [SATMaskTypes](ATL/Complexity/SATMaskTypes.lean) identifies the intermediate masks with all subsets in order and proves that the encoded local filter yields exactly the type list. Its comparison count excludes tape access and output storage.
+
+| Blocks | Checked result |
+|---|---|
+| 754–757 | SATChoices, SATMaskCounter, SATMaskTrace and SATMaskLoop establish subset order, the contiguous reference counter, carry traces and restoration. |
+| 758–760 | SATObligation, SATRowScan and SATCandidateTable implement the encoded local tests and bound comparison events. |
+| 761–763 | SATChunk, SATCanvas and SATSpan pack up to four membership bits per address and prove the capacity equals the closure length. |
+| 764–766 | SATSparseCarry, SATTableCounter and SATTableLoop traverse the actual compiler output and charge every mask, including overflow. |
+| 767–769 | SATCounterLayout, SATEnumerate and SATMaskTypes connect binary input, the consumer interface, the intermediate subsets and the functional type list. |
+
+Lean 4.33.1 completed 911 incremental build jobs with 13 pre-existing warnings. Replay covered 909 modules and the separate mask check. The audit covered 3,795 distinct queries, including all 67 new public theorems. The independent dependency walk visited 34,878 declarations from 29,138 roots and found only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATMaskTypes.lean) compares 1,628 intermediate masks from seven compiled tables against the ordered subset lists. It checks every return address, step count, overflow decision and final tape, then compares local labels with the reference types. Two binary-input executions took 1,065 and 14,716 ticks. Four malformed inputs were rejected. Native and interpreted results agreed. The 256-cell test array is specific to the regression.
 
 ## Supplied SAT closure tables
 

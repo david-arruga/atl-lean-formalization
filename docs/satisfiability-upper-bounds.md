@@ -139,12 +139,24 @@ The full clock adds the first two costs to at most B+1 outer iterations. The ear
 
 Reproduce the exhaustive check through nine bits and the end-to-end runs with `lake env lean --run checks/SATCompileRows.lean`.
 
+### Enumerating candidate masks
+
+Let D be the number of ordered closure entries. [SATSpan.capacity](../ATL/Complexity/SATSpan.lean) and [SATEnumerate.capacity](../ATL/Complexity/SATEnumerate.lean) identify D with the available bits and give D ≤ 4B. [SATChoices](../ATL/Complexity/SATChoices.lean) and [SATMaskTypes.enumeration](../ATL/Complexity/SATMaskTypes.lean) prove list equality with the reference subsets. The first mask is empty. The last selects the full closure.
+
+The head starts at −3. Each [increment](../ATL/Complexity/SATTableCounter.lean) takes exactly 2B+7 transitions including the return. The [loop](../ATL/Complexity/SATTableLoop.lean) visits all $2^D$ masks and restores zero on overflow. A consumer costing at most C(B) steps per mask, preserving the mask and returning to −3, adds at most $2^D C(B)$ steps. It can change the auxiliary track outside the counter interval. The current interface quantifies over arbitrary auxiliary contents.
+
+[SATEnumerate.run](../ATL/Complexity/SATEnumerate.lean) charges at most $2112(B+5)^7 + 2^{4B}(C(B)+2B+9)$ transitions on raw input. This includes table construction and the loop transfers. The unconditional theorem uses C(B) = 0. Its halt bit still signals well-formedness. The actual consumer for local type selection remains to be implemented.
+
+[Encoded rules](../ATL/Complexity/SATObligation.lean) test negation, disjunction, G and strong U. Atoms and X impose no local condition. Each rule requests at most four membership tests. An eager scan compares each request with at most D selected payloads. [SATCandidateTable.total](../ATL/Complexity/SATCandidateTable.lean) bounds all such word comparisons by $4D^2 2^D$. [SATMaskTypes.exact_types](../ATL/Complexity/SATMaskTypes.lean) proves exact list agreement with the reference local types. This count excludes decoding, bitwise comparison, motion, writing accepted rows and elimination.
+
+Run `lake env lean --run checks/SATMaskTypes.lean` to compare intermediate masks, local labels and the two binary-input cycles.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Bound candidate row construction, local consistency checks and coalition mask access. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
+2. Implement and charge the local consumer on every mask. Include rejected masks, coalition access, accepted row storage and restoration.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
 
