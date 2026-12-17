@@ -802,3 +802,13 @@ import ATL.Complexity.SATPhysical
 import ATL.Complexity.SATDistinct
 import ATL.Complexity.SATRepresentatives
 import ATL.Complexity.SATClassify
+import ATL.Complexity.SATVirtual
+import ATL.Complexity.SATRetain
+import ATL.Complexity.SATSite
+import ATL.Complexity.SATRoute
+import ATL.Complexity.SATWindow
+import ATL.Complexity.SATLiteral
+import ATL.Complexity.SATMask
+import ATL.Complexity.SATGuard
+import ATL.Complexity.SATDispatch
+import ATL.Complexity.SATEntryTest
