@@ -42,7 +42,28 @@ private def check (text : String) (count : Nat) : IO Unit := do
     (min 5000000 (2112*(w.length+5)^7)) true (some (-3)) output
   IO.println s!"bits={w.length} descriptors={count} ticks={t}"
 
+private def shortWords : IO Unit := do
+  let mut good := 0
+  let mut bad := 0
+  for n in [:10] do
+    for v in [:2^n] do
+      let w := (List.range n).map (fun i => v.testBit i)
+      match SATInput.parse w with
+      | none =>
+        let _ ← run SATCompileRows.machine 0 (Machine.initialTape w) 100000 false none
+          (fun _ => .blank)
+        bad := bad+1
+      | some x =>
+        let o := SATReadRows.output x
+        unless SATRowInterface.expand o n == (TypeElimination.closure x.tree).map SATIntervals.payload do
+          throw (IO.userError "wrong expansion")
+        let _ ← run SATCompileRows.machine 0 (Machine.initialTape w) 500000 true (some (-3)) o
+        good := good+1
+  unless good == 4 && bad == 1019 do throw (IO.userError "short word totals")
+  IO.println s!"short words accepted={good} rejected={bad}"
+
 def main : IO Unit := do
+  shortWords
   let a := "0000"
   let h := "1010"
   check (h ++ a) 2
