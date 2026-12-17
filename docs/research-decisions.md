@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Stable indices for local types
+
+A local test needs membership by payload. A child address may have lost its own descriptor when duplicates were removed. [SATMembership](../ATL/Complexity/SATMembership.lean) therefore searches selected variants at every address and compares the emitted words. The source only needs a mark and a legal variant. A spare pin permits a child query to restore the parent cursor. The second operand starts at the exclusive end of the first.
+
+The local sweep checks every original occurrence and its expansion in reverse address order. Repetitions and order do not affect a conjunction. [SATLocalFilter.agree](../ATL/Complexity/SATLocalFilter.lean) proves agreement with checking the distinct closure once. This separates traversal order from output order.
+
+Each candidate gets an output cell even when rejected. Cell −4−j records the decision for mask j, so clearing a bit can preserve all subsequent subset indices. This choice pays for a full scan of the existing prefix on every append. The resulting quadratic cost in the number of candidates stays single-exponential in the input length. A separate [trace invariant](../ATL/Complexity/SATTypeLoop.lean) tracks the length of the written prefix. The earlier unconstrained accumulator interface would not supply that bound.
+
 ## Why the last descriptor changes first
 
 [Subsets](../ATL/Util/List.lean) lists every subset of the tail before the copies containing the head. A big-endian mask in descriptor order implements exactly that recursion. [SATMaskTrace](../ATL/Complexity/SATMaskTrace.lean) combines the two half cycles. Carry out of the first half sets the head bit and carry out of the second half restores zero. Width zero still has one candidate.

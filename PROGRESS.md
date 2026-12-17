@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,055 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,073 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT local type vector
+
+17 December 2026 · [Blocks 770–789](https://github.com/david-arruga/atl-lean-formalization/commit/b3370bacb7f98494874e53dc852a9de819f08d0f) · [Cost model](docs/satisfiability-upper-bounds.md#constructing-the-local-type-vector)
+
+[SATBuildTypes.complete](ATL/Complexity/SATBuildTypes.lean) constructs the indexed local type vector within $2^{11B+36}$ single-tape transitions from binary input. Its halt bit reports well-formedness. [SATTypeRead.exact_types](ATL/Complexity/SATTypeRead.lean) identifies the decoded rows with the ordered reference types. The clock stops before elimination.
+
+| Blocks | Checked result |
+|---|---|
+| 770–773 | SATPacked, SATQueryTape, SATQueryCell and SATQueryLogic decode sparse slots and compose restoring tests. |
+| 774–777 | SATQueryGroup, SATQueryMotion, SATQuerySweep and SATMembership search selected payloads, including duplicate sources. |
+| 778–781 | SATSibling, SATLocalRead, SATLocalBranch and SATLocalCases locate operands and implement the four local conditions. |
+| 782–784 | SATLocalNode, SATLocalSweep and SATLocalFilter dispatch on tags and restore the delimiter on either answer. |
+| 785–787 | SATTypeBits, SATTypeWriter and SATTypeLoop record every decision and advance past rejected candidates. |
+| 788–789 | SATTypeRead and SATBuildTypes establish exact decoding, binary-input construction and a continuation rule. |
+
+Lean 4.33.1 completed 931 incremental build jobs with 13 pre-existing warnings. Replay covered 929 modules and the separate local type check. The audit covered 3,868 distinct queries, including all 73 new public theorems. The independent dependency walk visited 35,307 declarations from 29,559 roots and found only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATBuildTypes.lean) runs the full machine on an atom and checks the four-bit vector, including a rejected first candidate followed by two accepted candidates. It also exercises local tests for negation, repeated disjuncts, G and strong U with a pre-existing three-bit output prefix, and rejects four malformed words. The native and interpreted executions agree. Each successful parsing or local test run checks the return cursor and all 256 cells of the diagnostic array, including on local rejection.
 
 ## Supplied SAT candidate masks
 

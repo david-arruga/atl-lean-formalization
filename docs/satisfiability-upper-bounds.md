@@ -44,7 +44,7 @@ In [WLWW06 §2](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.p
 
 | Source obligation | Implementation and qualification |
 |---|---|
-| Extended closure and local types | [TypeClosure](../ATL/Satisfiability/TypeClosure.lean) counts raw syntax and single negations. [LocalType](../ATL/Satisfiability/LocalType.lean) filters subsets by Boolean and temporal rules. |
+| Extended closure and local types | [TypeClosure](../ATL/Satisfiability/TypeClosure.lean) counts raw syntax and single negations. [LocalType](../ATL/Satisfiability/LocalType.lean) filters subsets by Boolean and temporal rules. [SATBuildTypes](../ATL/Complexity/SATBuildTypes.lean) constructs their indexed vector on tape. |
 | Realize each relevant next choice | [Voting](../ATL/Satisfiability/Voting.lean) and [OneStepGame](../ATL/Satisfiability/OneStepGame.lean) distinguish signed profiles from legal digits. The latter include an extra digit. A proper coalition's proposal can be answered by an outsider using the residue. |
 | Positive U and negative G | [Witness](../ATL/Satisfiability/Witness.lean) computes one vector per height, using the previous height and the filtered directions. A goal can finish immediately. A pending branch needs a nonempty direction list and a matching marked child for every required direction. |
 | Eliminate simultaneously | [Elimination](../ATL/Satisfiability/Elimination.lean) collects distinct requests, shares their final vectors over all rows, and uses the same input family for the entire round. Its fuel is the initial number of rows. |
@@ -145,18 +145,33 @@ Let D be the number of ordered closure entries. [SATSpan.capacity](../ATL/Comple
 
 The head starts at −3. Each [increment](../ATL/Complexity/SATTableCounter.lean) takes exactly 2B+7 transitions including the return. The [loop](../ATL/Complexity/SATTableLoop.lean) visits all $2^D$ masks and restores zero on overflow. A consumer costing at most C(B) steps per mask, preserving the mask and returning to −3, adds at most $2^D C(B)$ steps. It can change the auxiliary track outside the counter interval. The current interface quantifies over arbitrary auxiliary contents.
 
-[SATEnumerate.run](../ATL/Complexity/SATEnumerate.lean) charges at most $2112(B+5)^7 + 2^{4B}(C(B)+2B+9)$ transitions on raw input. This includes table construction and the loop transfers. The unconditional theorem uses C(B) = 0. Its halt bit still signals well-formedness. The actual consumer for local type selection remains to be implemented.
+[SATEnumerate.run](../ATL/Complexity/SATEnumerate.lean) charges at most $2112(B+5)^7 + 2^{4B}(C(B)+2B+9)$ transitions on raw input. This includes table construction and the loop transfers. The unconditional theorem uses C(B) = 0. Its halt bit still signals well-formedness. The local type construction below specializes the traversal with a bounded output prefix.
 
 [Encoded rules](../ATL/Complexity/SATObligation.lean) test negation, disjunction, G and strong U. Atoms and X impose no local condition. Each rule requests at most four membership tests. An eager scan compares each request with at most D selected payloads. [SATCandidateTable.total](../ATL/Complexity/SATCandidateTable.lean) bounds all such word comparisons by $4D^2 2^D$. [SATMaskTypes.exact_types](../ATL/Complexity/SATMaskTypes.lean) proves exact list agreement with the reference local types. This count excludes decoding, bitwise comparison, motion, writing accepted rows and elimination.
 
 Run `lake env lean --run checks/SATMaskTypes.lean` to compare intermediate masks, local labels and the two binary-input cycles.
+
+### Constructing the local type vector
+
+[SATBuildTypes.complete](../ATL/Complexity/SATBuildTypes.lean) proves a first halt within $2^{11B+36}$ deterministic single-tape transitions on every B-bit input. A malformed word is rejected. On successful parsing the head returns to −3 with a vector representing exactly the ordered list of local types. This is a preprocessing bound. A well-formed contradiction also parses successfully.
+
+| Operation | Upper bound in transitions |
+|---|---:|
+| [Membership by emitted word](../ATL/Complexity/SATMembership.lean) | $501(B+5)^6$ |
+| [Local consistency for one candidate](../ATL/Complexity/SATLocalFilter.lean) | $8400(B+5)^7$ |
+| [Append after j prior candidates](../ATL/Complexity/SATTypeWriter.lean) | $2j+3$ |
+| Counter and control transfers per candidate | $2B+9$ |
+
+Membership is included in the local consistency bound. Let $K=2^{4B}$. The [combined budget](../ATL/Complexity/SATBuildTypes.lean) is $2112(B+5)^7 + K(8400(B+5)^7+2K+2B+12)$. It covers every candidate, including those rejected at an early occurrence. No tightness claim is made.
+
+For an atom p, the closure is p followed by its negation. The masks 00, 01, 10 and 11 produce the bits 0110. The reference types include the row containing only the negation even though it omits the root. [SATTypeRead](../ATL/Complexity/SATTypeRead.lean) recovers accepted masks and their labels from the tape and B. That readout specifies the representation. A continuation must pay for its own access. Run `lake env lean --run checks/SATBuildTypes.lean` for the diagnostic.
 
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Implement and charge the local consumer on every mask. Include rejected masks, coalition access, accepted row storage and restoration.
+2. Relate the fixed subset indices to live rows in each pruning round. Charge scanning, copying, clearing and restoration without changing the prior vector mid-round.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
 
