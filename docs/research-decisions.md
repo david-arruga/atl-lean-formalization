@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Supplied SAT validation
+
+The game tree reader expects three fields. Supplied SAT contains two. Writing a temporary unary one at addresses −2 and −1 makes the same mask and atom readers applicable without moving any input bit. [SATPrefix](../ATL/Complexity/SATPrefix.lean) specializes this operation to a known starting head at zero in four ticks. The existing AuxHeader routine also handles an arbitrary query cursor and needs a tag and a return scan. Translation by two preserves the time of every live step.
+
+A positive signature alone admits a truncated or malformed tree. [SATValidation.agrees](../ATL/Complexity/SATValidation.lean) relates the tree check to the positive-player parser, including exact exhaustion. Zero atoms cannot generate a tree in this grammar. Zero players can parse syntactically but fail the supplied language guard.
+
 ## Supplied SAT input and matching counts
 
 An estimate using the entire closure as the voting alphabet loses the mask accounting. Instead assign each X its operand and each G or U its own continuation. Closure obligations preserve inclusion in this occurrence list, even when the generated next formula repeats its source. Deduplication then charges each distinct slot to an actual mask. The two headers are unary, so unused names still consume bits.

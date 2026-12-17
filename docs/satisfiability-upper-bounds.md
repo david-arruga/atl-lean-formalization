@@ -75,14 +75,20 @@ $$
 
 The estimate also handles a formula with no strategic nodes. The signed and legal menus have different sizes there. The bound depends on charging a full mask at each occurrence. A source encoding with binary agent names or shared subtrees needs its own size proof.
 
+### Validation on the decision tape
+
+[SATHeaders.advance](../ATL/Complexity/SATHeaders.lean) consumes exactly k+p+2 steps on two positive unary fields. A zero value or missing delimiter rejects within B+1 scan steps by [HeaderSequence.failure](../ATL/Complexity/HeaderSequence.lean). [SATPrefix.write](../ATL/Complexity/SATPrefix.lean) first spends four steps preparing the extra field to the left of the word. [TreeReader.reads](../ATL/Complexity/TreeReader.lean) then costs at most 42(B+5)⁵ on the augmented tape. Thus the first halt occurs within 43(B+5)⁵ steps on every word.
+
+[SATValidation.run](../ATL/Complexity/SATValidation.lean) preserves the input and both extra bits on success and exits at address B. [SATValidation.transfer](../ATL/Complexity/SATValidation.lean) handles rejection and absorbs validation into the exponential budget if a single continuation starting there decides every valid instance in at most 2^((B+2)^d) steps for some fixed d. Constructing that continuation remains open.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Parse and validate the input. Reject malformed syntax, invalid atom indices and a zero-player supplied signature. Project the atom vocabulary to occurring atoms. For q = 0 handle the Boolean fragment directly if k is given only by a binary header.
+1. Index the validated syntax and its masks. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
 2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
-4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Prove termination on malformed inputs too.
+4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
 
 This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.
 

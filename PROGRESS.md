@@ -19,7 +19,17 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 2,983 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,987 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT validation
+
+17 December 2026 · [Block 712](https://github.com/david-arruga/atl-lean-formalization/commit/b94adc15ca69cb25c39bc9115a2b5ab75628641d)
+
+[SATValidation.validates](ATL/Complexity/SATValidation.lean) checks a supplied signature and one complete tree in at most 43(B+5)⁵ tape steps for any B-bit input. Its transfer theorem reduces SAT-009 to a bounded continuation on valid words. Type construction and elimination still require machine costs.
+
+Lean 4.33.1 completed 847 incremental build jobs with 13 pre-existing warnings. Replay covered 845 modules plus the separate validation check. The audit covered 3,528 distinct queries. The independent dependency walk visited 32,942 declarations from 27,404 roots and found only propext, Classical.choice and Quot.sound.
+
+[Machine regression](checks/SATValidation.lean) compared interpreted and native execution. Of all 1,023 words of length zero through nine, exactly four were valid. The largest observed time in this family was 417 ticks. Separate fixtures covered all six constructors, 103 strict prefix cuts, 12 trailing-bit cases and five malformed bodies. The checks inspect the header cursor, final cursor and visited tape cells on successful calls.
 
 ## Supplied SAT matching
 

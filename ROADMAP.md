@@ -63,7 +63,7 @@ Read each row after the groups in its third column. These are grouped planning d
 | Polynomial membership | Core | Evaluation, Encoding, Machines | MC-006 | [Proved on all binary words](docs/explicit-completeness.md#first-halt-on-arbitrary-words), including validation, indexing, temporal execution and readout. |
 | Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Proved by [ChallengeBlock.hard](ATL/Complexity/ChallengeBlock.lean) for the fixed-query restriction and the general explicit language. |
 | Model checking | Core | Polynomial membership, Reachability hardness | MC-008 | [Proved on the same language](ATL/Complexity/ExplicitComplete.lean) under logarithmic-space many-one reductions. |
-| Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | [Matching count](ATL/Complexity/SATMatching.lean) bounded on words. Exponential machine time remains open |
+| Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | [Validation](ATL/Complexity/SATValidation.lean) in polynomial time and [matching count](ATL/Complexity/SATMatching.lean) bounded on words. Exponential machine time remains open |
 | CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | EXPTIME-hardness of finite serial AX and AG satisfiability |
 | CTL transfer | Route | CTL hardness, Equivalence, Encoding, Support | SAT-010, SAT-025 | One-player CTL and the mask-preserving transfer with support padding |
 | Fixed and supplied | Core | Satisfiability time, CTL transfer | SAT-013–014 | EXPTIME-completeness for each fixed positive signature and the supplied problem |
