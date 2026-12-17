@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 59 proved entries, five definitions, five partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 59 proved entries, five definitions, six partial results and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -16,10 +16,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 8 | 11 | 31 |
-| **Total** | 5 | 75 | 12 | 26 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 9 | 10 | 31 |
+| **Total** | 5 | 75 | 13 | 25 | 118 |
 
-The catalogue links to 3,772 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,829 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Finite serial CTL translation
+
+17 December 2026 · [Blocks 1024–1038](https://github.com/david-arruga/atl-lean-formalization/commit/f9fbcd6001af9cbe38166622095659b25e21130d) · [Construction](docs/machine-choice.md#exponential-time-to-finite-serial-satisfiability)
+
+**SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 1024–1028 | Carry and borrow, circular offsets, Boolean expansion and guarded successor fields |
+| 1029–1032 | Disjoint atom numbers, one common triple, initial row and global rule |
+| 1033 | Induction on the decoded clock in an arbitrary satisfying graph |
+| 1034–1036 | Finite tagged graph, earlier children and accepting root |
+| 1037–1038 | Equivalence for every EXPTIME language and syntax certificate |
+
+Lean 4.33.1 completed 1,179 build jobs with 13 pre-existing warnings. Kernel replay covered 1,177 modules and the separate [regression](checks/HardCTL.lean). The dependency traversal visited 40,117 declarations from 34,168 roots and found only propext, Classical.choice and Quot.sound. All 4,677 audit queries ran, including 57 new theorems. Interpreted and native checks agreed on all three offsets at 2,044 addresses across nine clock widths and six formula trees. The regression proves the immediate-halt equivalence for either answer and arbitrary input.
 
 ## Supplied SAT in EXPTIME
 

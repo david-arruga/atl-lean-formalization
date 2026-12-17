@@ -26,13 +26,13 @@ The [decision record](docs/research-decisions.md) explains the distinct upper-bo
 
 | Role | Definitions | Proved | Partial | Open | Total |
 |---|---:|---:|---:|---:|---:|
-| Core | 5 | 59 | 5 | 1 | 70 |
+| Core | 5 | 59 | 6 | 0 | 70 |
 | Route | 0 | 10 | 2 | 4 | 16 |
 | Comparison | 0 | 2 | 5 | 20 | 27 |
 | Test | 0 | 4 | 0 | 1 | 5 |
-| Total | 5 | 75 | 12 | 26 | 118 |
+| Total | 5 | 75 | 13 | 25 | 118 |
 
-- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The six partial or open entries are SAT-011, SAT-013–014, SAT-017–018 and SAT-024.
+- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The six partial entries are SAT-011, SAT-013–014, SAT-017–018 and SAT-024.
 - **Route** identifies intermediate results and alternative proofs. The proposed proofs use the arena, elimination and CTL transfer groups. Within these groups SAT-025 needs a writer, SAT-010 supplies an existing special case and SAT-029 is a useful estimate. A direct proof from a machine does not settle a theorem about a different reduction source.
 - **Comparison** marks independent results, variants and extensions. They remain visible even when the original-language proofs do not need them. For example, [abstract validity](docs/implementation-contracts.md#abstract-validity-and-source-safeguards) and exact representation have different hypotheses.
 - **Test** marks mathematical counterexamples. Retain them as checks on changes to definitions or hypotheses.
@@ -64,7 +64,7 @@ Read each row after the groups in its third column. These are grouped planning d
 | Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Proved by [ChallengeBlock.hard](ATL/Complexity/ChallengeBlock.lean) for the fixed-query restriction and the general explicit language. |
 | Model checking | Core | Polynomial membership, Reachability hardness | MC-008 | [Proved on the same language](ATL/Complexity/ExplicitComplete.lean) under logarithmic-space many-one reductions. |
 | Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | [Deterministic EXPTIME upper bound](ATL/Complexity/SATFullDecision.lean) proved on arbitrary words with the [complete witness and elimination clock](docs/satisfiability-upper-bounds.md#full-binary-decision) |
-| CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | EXPTIME-hardness of finite serial AX and AG satisfiability |
+| CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | [Finite serial AX and AG translation](ATL/Complexity/HardReduction.lean) proved. Bound and implement the binary writer to obtain EXPTIME-hardness |
 | CTL transfer | Route | CTL hardness, Equivalence, Encoding, Support | SAT-010, SAT-025 | One-player CTL and the mask-preserving transfer with support padding |
 | Fixed and supplied | Core | Satisfiability time, CTL transfer | SAT-013–014 | EXPTIME-completeness for each fixed positive signature and the supplied problem |
 | Tight and general | Core | Fixed and supplied, Support | SAT-017–018 | EXPTIME-completeness for tight and general signatures |

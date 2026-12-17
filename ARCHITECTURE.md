@@ -8,6 +8,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 ## Modal reduction
 
+**SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open.
+
 **SAT-018.** Prefer the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
 
 In the proof of the arbitrary-agent lower bound, [WLWW06 Lemma 4.10](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf#page=21) translates a modal box into ⟨⟨∅⟩⟩X and expresses global truth via ⟨⟨∅⟩⟩G. This requires care when moving from Kripke structures to the total games used here. Standard [modal K](BIBLIOGRAPHY.md#sep) permits worlds without successors. Every pointed game here has a next state by [moveOutcome_nonempty](ATL/Game/Basic.lean).

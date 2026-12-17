@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 1023.** **SAT-009 proved.** [SATFullDecision.membership](ATL/Complexity/SATFullDecision.lean) places finite CGS satisfiability with a supplied positive player signature in EXPTIME. One deterministic machine handles every binary word, including malformed inputs, with a first halt by 2^(364(B+2)²) transitions for B input bits. There is no restriction on eventuality claims. SAT-011 hardness and the other signature transfers remain separate. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 1038.** **SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open. SAT-009 remains proved for the supplied positive signature. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [cfb238f0](https://github.com/david-arruga/atl-lean-formalization/commit/cfb238f0054c06b86aa52d0c65881a818fb89d98) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/cfb238f0054c06b86aa52d0c65881a818fb89d98/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/cfb238f0054c06b86aa52d0c65881a818fb89d98/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [f9fbcd60](https://github.com/david-arruga/atl-lean-formalization/commit/f9fbcd6001af9cbe38166622095659b25e21130d) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f9fbcd6001af9cbe38166622095659b25e21130d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f9fbcd6001af9cbe38166622095659b25e21130d/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-in-exptime) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#finite-serial-ctl-translation) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -937,17 +937,21 @@ Blocks 996–1023 · [cfb238f0](https://github.com/david-arruga/atl-lean-formali
 
 Lean 4.33.1 completed 1,164 build jobs with 13 pre-existing warnings. Kernel replay covered 1,162 modules and the separate binary SAT regression. All 4,620 distinct audit queries ran, including 78 new public theorems. The independent dependency walk visited 39,662 declarations from 33,809 roots and reported only propext, Classical.choice and Quot.sound.
 
-**Inventory.** 118 unique IDs across all roles: 5 definitions, 75 proved, 12 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 59 proved, 5 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+Blocks 1024–1038 · [f9fbcd60](https://github.com/david-arruga/atl-lean-formalization/commit/f9fbcd6001af9cbe38166622095659b25e21130d). **SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open.
+
+Lean 4.33.1 completed 1,179 build jobs with 13 pre-existing warnings. Kernel replay covered 1,177 modules and the separate [regression](checks/HardCTL.lean). The dependency traversal visited 40,117 declarations from 34,168 roots and found only propext, Classical.choice and Quot.sound. All 4,677 audit queries ran, including 57 new theorems. Interpreted and native checks agreed on all three offsets at 2,044 addresses across nine clock widths and six formula trees. The regression proves the immediate-halt equivalence for either answer and arbitrary input.
+
+**Inventory.** 118 unique IDs across all roles: 5 definitions, 75 proved, 13 partial and 25 open. The core subset contains 70 IDs: 5 definitions, 59 proved, 6 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 1024 · SAT-011. Begin the [finite serial CTL construction](docs/machine-choice.md#exponential-time-to-finite-serial-satisfiability). Use [Clock](ATL/Complexity/Clock.lean) and the existing circular computation. Define the time and address bit predicates, prove decrement under a positive-time guard and prove offsets −1, 0, 1 modulo the tape width, including wraparound. Next connect AX constraints and tagged existential children to one common predecessor triple. Keep the finite serial model construction, reverse implication and polynomial-time word writer as distinct obligations. SAT-014 stays partial until the hardness transfer is proved.
+Block 1039 · SAT-011. Bound [CTL.Formula.payloadBits](ATL/Satisfiability/CTLReduction.lean) on [HardReduction.encode](ATL/Complexity/HardReduction.lean). Prove fold bounds for every and anyOf, charge both copies of each carry test, then include atom widths and headers. For a fixed machine and exponent derive a polynomial in the input length. Separately implement a transducer, prove exact output and polynomial first halt, then transfer to the supplied ATL signature. Keep SAT-014 partial until hardness is proved.
 
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
 - **SAT-011, 013–014, 017–018, 024.** Use the supplied-signature upper bound. Prove hardness via finite serial CTL and polynomial-time writers. Establish EXPTIME-completeness separately for fixed, supplied, tight and general SAT and fixed-player finite validity. Include guarded complementation.
-- **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. Its application to SAT-011 remains a proof plan. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
+- **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure
 

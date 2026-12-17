@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Share cell claims by time, address and incoming tag
+
+A proof tree can duplicate the same earlier cell many times. [HardGraph](../ATL/Complexity/HardGraph.lean) uses a finite product of clock values, circular positions and three tags. Each time-zero vertex loops to itself, including when the input is empty. A positive-time vertex points to the three tagged predecessors. Sharing is sound because the deterministic run fixes a cell independently of the path used to reach it.
+
+[HardSound](../ATL/Complexity/HardSound.lean) allows additional successors and does not assume tag uniqueness. AX constrains every matching successor. Each existential requirement sits inside the same producing triple. The decreasing time field justifies induction on a graph that may contain cycles. The writer must emit these constraints without traversing the witness graph.
+
 ## Recompute witness tables at the requesting row
 
 The reference elimination algorithm shares a table across requests. The [binary machine](../ATL/Complexity/SATFullDecision.lean) checks every relevant temporal occurrence at the current live row. It can discard the table after reading one bit. This trades more scans for a fixed workspace layout. The [per-query bound](../ATL/Complexity/SATLayerClock.lean), [source sweep](../ATL/Complexity/SATFullSweep.lean) and [pruning clock](../ATL/Complexity/SATPruneBound.lean) charge those repetitions explicitly.

@@ -10,6 +10,8 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 [**ATL satisfiability in EXPTIME for a supplied signature**](docs/satisfiability-upper-bounds.md#full-binary-decision) · [Lean theorem](ATL/Complexity/SATFullDecision.lean). A single deterministic tape machine decides finite satisfiability for the full ATL grammar with a positive player count. On every binary input of B bits, including malformed words, it halts within $2^{364(B+2)^2}$ transitions. EXPTIME-hardness remains open in this library.
 
+**SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open.
+
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 
 [Mission](MISSION.md) · [Scope](SCOPE.md) · [Roadmap](ROADMAP.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture notes](ARCHITECTURE.md) · [Research decisions](docs/research-decisions.md) · [Review status](PROGRESS.md)
