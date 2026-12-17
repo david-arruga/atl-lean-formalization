@@ -166,14 +166,31 @@ Membership is included in the local consistency bound. Let $K=2^{4B}$. The [comb
 
 For an atom p, the closure is p followed by its negation. The masks 00, 01, 10 and 11 produce the bits 0110. The reference types include the row containing only the negation even though it omits the root. [SATTypeRead](../ATL/Complexity/SATTypeRead.lean) recovers accepted masks and their labels from the tape and B. That readout specifies the representation. A continuation must pay for its own access. Run `lake env lean --run checks/SATBuildTypes.lean` for the diagnostic.
 
+### Fixed-slot elimination
+
+[Functional elimination](../ATL/Complexity/SATIteration.lean) agrees with the reference survivors and Boolean decision on every positive signature. In a live vector v, the dense index of a live mask is the count of true bits strictly before its position. [SATLiveIndex](../ATL/Complexity/SATLiveIndex.lean) identifies that row and its decision. [SATLive.round](../ATL/Complexity/SATLive.lean) proves list equality with simultaneous pruning, including order. The physical controller takes a row machine as a parameter.
+
+Write $r=2^D$ for the number of slots and C for an upper bound on one restoring row test. The following clocks count deterministic transitions.
+
+| Operation | Upper bound |
+|---|---:|
+| Read or record at index j, returning to −3 | $2j+3$ |
+| [One round](../ATL/Complexity/SATBankRound.lean), including commit | $Q(C)=r(C+4r+2B+15)+2r+3$ |
+| [Pruning through stabilization](../ATL/Complexity/SATBankLoop.lean) | $(r+1)(Q(C)+2)$ |
+| [Final acceptance](../ATL/Complexity/SATPruneMachine.lean) | $Q(2B+7)$ |
+
+[Composition](../ATL/Complexity/SATPruneMachine.lean) includes the initial type vector clock and uses $r≤2^{4B}$. For a row bound $C(B)≤2^{c(B+2)^k}$, [SATPruneBound.clock](../ATL/Complexity/SATPruneBound.lean) gives $2^{7(c+20)(B+2)^{k+1}}$ for the combined machine. The theorem is conditional. The finite machines required by [SATLiveChecks](../ATL/Complexity/SATLiveChecks.lean) have yet to be constructed. They must work at every live row of every reachable vector with any proposed prefix of the appropriate length. The witness test is needed only if the next-state test passes.
+
+Run `lake env lean --run checks/SATBankRound.lean` for controller and acceptance regressions. The reference computation supplies the survivor vectors in the acceptance examples.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Relate the fixed subset indices to live rows in each pruning round. Charge scanning, copying, clearing and restoration without changing the prior vector mid-round.
+2. Implement child lookup and one-step compatibility against the old vector, including processed cells. Restore the parent mask and cursor.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
-4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
+4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 
 This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.
 

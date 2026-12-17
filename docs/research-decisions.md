@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Why a round keeps two versions
+
+A pruning round tests every live row against the same candidate family. For example, with slots 0 and 2 live, deleting slot 0 must leave it available as a potential child while checking slot 2. A processed cell therefore holds both bits until the final reverse pass. [SATSnapshot.snapshot](../ATL/Complexity/SATSnapshot.lean) recovers the old bit independently of the proposed prefix. The boundary between processed and unprocessed cells identifies the current mask.
+
+[Rank](../ATL/Complexity/SATScatter.lean) counts earlier live bits. Slot 2 in the example has dense index 1. Decisions are scattered back into the original slots, consuming no answer for a dead slot. This retains list order even for repeated labels. [SATBankLoop](../ATL/Complexity/SATBankLoop.lean) charges one additional round for detecting stabilization.
+
+The final test is intentionally destructive. The root is first in the closure, so the first mask bit identifies a row containing it. Clearing just those live slots and reading the change flag decides whether any such row existed. This pass is separate from pruning and runs only after stabilization in the composed machine.
+
 ## Stable indices for local types
 
 A local test needs membership by payload. A child address may have lost its own descriptor when duplicates were removed. [SATMembership](../ATL/Complexity/SATMembership.lean) therefore searches selected variants at every address and compares the emitted words. The source only needs a mark and a legal variant. A spare pin permits a child query to restore the parent cursor. The second operand starts at the exclusive end of the first.

@@ -19,7 +19,35 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,073 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,091 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT elimination rounds
+
+17 December 2026 · [Blocks 790–807](https://github.com/david-arruga/atl-lean-formalization/commit/639c79c9362220050c17e52803563ae17ec7034f) · [Cost model](docs/satisfiability-upper-bounds.md#fixed-slot-elimination)
+
+[SATIteration.decision](ATL/Complexity/SATIteration.lean) proves fixed-slot elimination agrees with supplied SAT for positive signatures. [SATPruneMachine.acceptance](ATL/Complexity/SATPruneMachine.lean) implements the final root test on a supplied vector. [SATPruneBound.sufficient](ATL/Complexity/SATPruneBound.lean) proves the EXPTIME upper bound conditional on a restoring row test with a single-exponential clock. The strategic successor and eventuality tests remain machine obligations.
+
+| Blocks | Checked result |
+|---|---|
+| 790–793 | Extra pruning rounds preserve a fixed list. Scattering the decisions preserves slot identities, dense order and the final answer. |
+| 794–798 | Processed cells store two versions. Cursor operations preserve the old vector. A reverse pass installs the new one and reports any change. |
+| 799–802 | The mask and vector advance together. An unchanged round stops the loop. Each changing round removes at least one live slot. |
+| 803–804 | The first occupied mask bit tests root membership. A final clearing pass reports whether a live root occurred. |
+| 805–807 | Composition accounts for input preparation, all rounds and final acceptance. The remaining row contract splits into NextTest and WitnessTest. |
+
+Lean 4.33.1 completed 948 incremental build jobs with 13 pre-existing warnings. Replay covered 946 modules and the separate bank check. The audit covered 3,939 distinct queries, including all 71 new public theorems. The independent dependency walk visited 35,699 declarations from 29,926 roots and found only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATBankRound.lean) exercises all 16 four-bit vectors with constant keep and delete tests, repeated deletion through stabilization, and actual root acceptance. It checks old-bit visibility at every prefix. Five additional inputs compare the functional rounds and survivors with the reference and run physical acceptance on the supplied survivor vector. The native and interpreted executions agree. Constant tests isolate the controller. They do not implement strategic pruning.
+
+| Formula | Local rows | Survivors | Acceptance | Root test ticks |
+|---|---:|---:|---|---:|
+| p | 2 | 2 | True | 190 |
+| ¬(p ∨ ¬p) | 2 | 2 | False | 1,458 |
+| ¬⟨⟨A⟩⟩X(p ∨ ¬p) | 4 | 2 | False | 12,386 |
+| ⟨⟨A⟩⟩G p | 4 | 4 | True | 10,754 |
+| ⟨⟨A⟩⟩(p U p) | 4 | 4 | True | 11,266 |
+
+Here A is the sole player’s coalition. The tick counts cover the final root test on the supplied vector. They exclude the functional reference computation.
 
 ## Supplied SAT local type vector
 
