@@ -916,3 +916,16 @@ import ATL.Complexity.SATSlotScan
 import ATL.Complexity.SATSingleVote
 import ATL.Complexity.SATSingleNext
 import ATL.Complexity.SATSingleDecision
+import ATL.Complexity.SATRankOrder
+import ATL.Complexity.SATRankIndex
+import ATL.Complexity.SATRankPrefix
+import ATL.Complexity.SATRankPrevious
+import ATL.Complexity.SATRankCompare
+import ATL.Complexity.SATRankReturn
+import ATL.Complexity.SATRankGuard
+import ATL.Complexity.SATCommonVotes
+import ATL.Complexity.SATCommonPairs
+import ATL.Complexity.SATCommonGuard
+import ATL.Complexity.SATCommonNext
+import ATL.Complexity.SATCommonClock
+import ATL.Complexity.SATCommonDecision
