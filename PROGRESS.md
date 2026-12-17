@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,275 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,335 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT variable registers
+
+17 December 2026 · [Blocks 860–877](https://github.com/david-arruga/atl-lean-formalization/commit/39f3060107bbb6574631e69ae8c28a2137eb2ee1) · [Transition bounds](docs/satisfiability-upper-bounds.md#variable-registers)
+
+[SATRegisterEqual.index](ATL/Complexity/SATRegisterEqual.lean) checks a slot number supplied on tape. [SATRegisterTeams.call](ATL/Complexity/SATRegisterTeams.lean) verifies that every retained next request has a nonempty proper coalition. Neither loop needs the slot count in finite control. Two distinct coalitions can pass this test. The common-coalition decision still assumes a fixed positive slot count and excludes eventuality claims.
+
+| Blocks | Checked result |
+|---|---|
+| 860–863 | Unary target, counter, return addresses and restoring equality |
+| 864–866 | Write and release a rank, locate a slot and link its address to the request |
+| 867–869 | Traverse retained slots with early exit and cleanup |
+| 870–872 | Read the coalition bit for a supplied player |
+| 873–875 | Detect the end of the player field and quantify over its bits |
+| 876–877 | Check all coalitions for nonempty proper membership and bound transition counts |
+
+Lean 4.33.1 completed 1,018 build jobs with 13 pre-existing warnings. Kernel replay covered 1,016 modules and the separate register regression. All 4,183 distinct audit queries ran, including 60 new public theorems. The independent dependency walk visited 36,922 declarations from 31,105 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [six regression cases](checks/SATRegister.lean) agreed in interpreted and native modes, including transition counts. Each call checks its answer, final head and all 256 fixture cells. Cases include zero slots, two different proper coalitions, a collision between explicit and generated requests, a grand coalition after a proper one, an empty coalition and three slots with three players.
 
 ## Supplied SAT slot indices
 

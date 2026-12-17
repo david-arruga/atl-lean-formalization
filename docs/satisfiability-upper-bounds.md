@@ -247,12 +247,28 @@ When the closure also contains no eventuality claim, [SATCommonDecision.exponent
 
 Run `lake env lean --run checks/SATRank.lean` for the index, pair and boundary checks.
 
+### Variable registers
+
+Let B be the encoded input length. The target k is a unary position on the child tape. [Equality](../ATL/Complexity/SATRegisterEqual.lean) at source i tests its chronological rank against k in at most $17000(B+5)^8$ transitions, restoring the target, both rows and i. [Lookup](../ATL/Complexity/SATRegisterFind.lean) starts at −3, moves to the requested slot on success and returns to −3 if there is no such slot. [Ownership](../ATL/Complexity/SATRegisterOwner.lean) interprets the same register as a player index for a different call. For a valid player it reads the bit at $i+3+k$ and restores i.
+
+The [clock lemmas](../ATL/Complexity/SATRegisterClock.lean) give the following bounds for a visitor of cost at most C.
+
+| Operation | Transition bound |
+|---|---|
+| Lookup | $34003(B+5)^9$ |
+| Player bit | $16(B+5)^2$ |
+| All players at one slot | $60(B+5)^3+(B+1)C$ |
+| All retained slots | $34020(B+5)^{10}+(B+1)C$ |
+| Every coalition nonempty and proper | $52000(B+5)^{10}$ |
+
+The [last test](../ATL/Complexity/SATRegisterTeams.lean) returns to −3 on either answer. It accepts zero slots by vacuity. The pair construction separately needs positive slot count and a single shared coalition. Run `lake env lean --run checks/SATRegister.lean` for the register and traversal cases.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Supply the two restoring vote guards for the verified matching visitor. Compare the recovered slot index against a variable register, extending the fixed-index test.
+2. Supply the two restoring vote guards for the verified matching visitor. Use the variable comparison while preserving the other indices needed by each vote guard.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 

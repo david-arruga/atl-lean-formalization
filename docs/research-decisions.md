@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Sharing a register between slots and players
+
+A fixed comparison constant made the program depend on the requested slot. The [register comparison](../ATL/Complexity/SATRegisterEqual.lean) instead marks the target position on tape. Independent flags let a target, a running count and return addresses occupy the same cell. The remaining rank bounds further increments, so no valid run can overflow the available counter space.
+
+At a slot, its address determines its rank. The [visitor](../ATL/Complexity/SATRegisterVisit.lean) can therefore erase the rank, lend the register to a player loop and recover the rank afterwards. This suffices for properties of one coalition at a time. For two players, the singleton masks 10 and 01 both pass the [proper coalition test](../ATL/Complexity/SATRegisterTeams.lean). They cannot justify the shared-coalition pair reduction. Comparing masks requires carrying information across visits.
+
 ## Slot numbering across two passes
 
 The match visitor checks explicit requests and generated requests in different passes. Numbering requests in visit order could reverse the intended assignment of votes. For example, a G occurrence may generate a continuation before a nested explicit X. Conversely, an explicit X whose body is G can coincide with that continuation. [The order proof](../ATL/Complexity/SATRankOrder.lean) filters the retained table in source order. No address contributes two slots. [The predecessor machine](../ATL/Complexity/SATRankPrevious.lean) recognizes either kind on each earlier mark.
