@@ -221,12 +221,26 @@ For the concrete [slot-free instance](../ATL/Complexity/SATPairFragment.lean), a
 
 Run `lake env lean --run checks/SATPair.lean` for the nested and binary examples.
 
+### Signed matching sweeps
+
+The [site theorem](../ATL/Complexity/SATSlotSite.lean) locates the coalition at source offset 3. For n players an explicit X at i has operand at $i+3+n$. A continuation generated at G or U has its operand at i. The [coverage proof](../ATL/Complexity/SATSlotCoverage.lean) connects the retained words with the distinct slots, including duplicates removed by the compiler.
+
+The [machine](../ATL/Complexity/SATSlotMatch.lean) starts at −3, scans marked constructors once for explicit requests and once for generated continuations, and returns to −3 with both tracks unchanged. An individual pass may stop at its first failure. On typed masks and a positive signature, if each guard costs at most C transitions and restores the pair at its descriptor, the total is bounded by
+
+$$16800(B+5)^7+4BC.$$
+
+This includes navigation and label lookups. [SATSlotScan.call](../ATL/Complexity/SATSlotScan.lean) plugs the visitor into the live scan on reachable vectors. The contract still requires guard programs implementing the supplied signed profile.
+
+With one distinct slot the [strongest profile](../ATL/Complexity/SATSingleVote.lean) permits two constant true guards. [SATSingleNext.clock](../ATL/Complexity/SATSingleNext.lean) bounds the full next test by $2^{15B+41}$ transitions. This covers generated continuations for the one-step condition. For the [binary decision](../ATL/Complexity/SATSingleDecision.lean), every successful parse must additionally have no eventuality claim in its closure. The resulting bound is $2^{287(B+2)^2}$. The theorem assumes the fragment restriction and does not check it at runtime.
+
+Run `lake env lean --run checks/SATSingle.lean` for the binary and visitor regressions.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Instantiate the verified child scan with a restoring one-step compatibility visitor. Charge navigation between the parent and child descriptors.
+2. Supply the two restoring vote guards for the verified matching visitor. Recover the original slot index at each retained address.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 

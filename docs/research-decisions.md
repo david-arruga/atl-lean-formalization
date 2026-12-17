@@ -4,6 +4,16 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Why one slot can use constant guards
+
+Choose the sole positive request for each member of its coalition. The [blocking reply](../ATL/Satisfiability/OneStepGame.lean) preserves those choices and makes the negative condition hold. This includes the grand coalition, where the negative condition holds automatically. Both guards are therefore true under one legal profile. A child meeting both implications meets every weaker combination. Conversely, universal profile success includes this particular profile. [SATSingleVote.equivalent](../ATL/Complexity/SATSingleVote.lean) proves both directions, including empty child lists.
+
+With several slots, the individual replies need not be compatible. For example, a player belonging to two coalitions cannot simultaneously cast two different positive votes. The general visitor therefore takes separate guard procedures. Their contract uses the original slot index even though explicit and generated requests are visited in separate reverse sweeps.
+
+## Why the visitor reads only two labels
+
+The [typed agreement theorem](../ATL/Complexity/SATSlotRule.lean) uses local consistency in both rows. It obtains the negative parent label by complementing the positive next label, and the opposite child label by complementing the body label. If the body is a negation, its opposite is its operand. This avoids looking up a double negation that might be absent from the closure. Reachability of the pruning vector supplies both typing facts. For arbitrary rows use the earlier [encoded test](../ATL/Complexity/SATVoteMatch.lean), which checks the negative labels directly.
+
 ## One sweep with two different return passes
 
 The child and parent sweeps share a cursor and counter. The parent sweep must commit new decisions. A nested child sweep must restore the old vector. [SATPairRound](../ATL/Complexity/SATPairRound.lean) selects the commit pass after the shared sweep and exchanges the roles of the tracks at the boundary of each live-row call.

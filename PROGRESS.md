@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,190 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,228 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT signed matching
+
+17 December 2026 · [Blocks 835–846](https://github.com/david-arruga/atl-lean-formalization/commit/3420e1bca18083461bc812e41f6d6c48823a67db) · [Transition bounds](docs/satisfiability-upper-bounds.md#signed-matching-sweeps)
+
+[SATSlotMatch.call](ATL/Complexity/SATSlotMatch.lean) implements Matches on typed rows given restoring vote guards. [SATSingleNext.call](ATL/Complexity/SATSingleNext.lean) supplies a concrete next test for one slot. [SATSingleDecision.exponential](ATL/Complexity/SATSingleDecision.lean) covers parse failures and one-slot inputs without eventuality claims. General profile generation, vote guards and witness tests remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 835–837 | Retained addresses, coalition and operand positions, slot coverage and typed agreement with Matches |
+| 838–841 | Paired Boolean tests, local lookups, conditional guard calls and restoring traversal |
+| 842–843 | Match visitor clock and composition with the live child scan |
+| 844–846 | Strongest single-slot profile, concrete next test and restricted binary decision |
+
+Lean 4.33.1 completed 987 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 985 modules and the separate matching regression. All 4,076 distinct audit queries ran, including 38 new public theorems. The independent dependency walk visited 36,288 declarations from 30,482 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATSingle.lean) produced identical native and interpreted output. The binary machine accepted an X formula in 197,304 transitions. Six calls exercised both outcomes for a negated operand and the generated G and U continuations. A mixed G and X example used two slots and all five one-player profiles. Its ten calls supplied guard bits from the reference profile, then compared the physical visitor with Matches. The fragment checks also prove that repeating the same X request still qualifies and that a G example falls outside the decision theorem. The reference Boolean test rejects the negation of a strategic next tautology. Each visitor call checked the return to −3 and restoration across 256 cells.
 
 ## Supplied SAT paired controller
 
