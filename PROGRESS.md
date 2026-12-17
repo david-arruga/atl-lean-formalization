@@ -19,7 +19,17 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 2,987 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,992 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT indexing
+
+17 December 2026 · [Block 713](https://github.com/david-arruga/atl-lean-formalization/commit/9e7eb9094a1b73d0ae6b47bbedc2719a8e35adf3)
+
+[SATPrepare.complete](ATL/Complexity/SATPrepare.lean) validates and indexes supplied SAT inputs in at most 89(B+5)⁵ tape steps. [SATMarks](ATL/Complexity/SATMarks.lean) proves exact constructor marks, bit preservation and a linear reverse traversal. Closure construction and elimination still require machine costs.
+
+Lean 4.33.1 completed 850 incremental build jobs with 13 pre-existing warnings. Replay covered 848 modules plus the separate indexing check. The audit covered 3,542 distinct queries. The independent dependency walk visited 32,993 declarations from 27,455 roots and found only propext, Classical.choice and Quot.sound.
+
+[Machine regression](checks/SATPrepare.lean) gave identical native and interpreted results. The four words used 730, 6,518, 6,486 and 3,985 preparation steps. Their reverse traversals took exactly 16, 50, 50 and 35 steps. The test compares the marks to explicit offsets, checks every visited cell after preparation and traversal, and requires rejection of nine invalid inputs.
 
 ## Supplied SAT validation
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Supplied SAT indexing
+
+The validator exits at the end blank with the temporary field already present. [SATIndex](../ATL/Complexity/SATIndex.lean) uses a read-only rewind and scans the three positive fields on this augmented word. Translating the combined path by two preserves the original addresses. A second header insertion would overwrite the existing field and charge unnecessary work.
+
+[The marks](../ATL/Complexity/SATMarks.lean) identify occurrences. Two syntactically identical subtrees still have different starting addresses. The elimination closure instead removes duplicate formulas, so a separate equality argument is needed before assigning closure indices.
+
 ## Supplied SAT validation
 
 The game tree reader expects three fields. Supplied SAT contains two. Writing a temporary unary one at addresses −2 and −1 makes the same mask and atom readers applicable without moving any input bit. [SATPrefix](../ATL/Complexity/SATPrefix.lean) specializes this operation to a known starting head at zero in four ticks. The existing AuxHeader routine also handles an arbitrary query cursor and needs a tag and a return scan. Translation by two preserves the time of every live step.

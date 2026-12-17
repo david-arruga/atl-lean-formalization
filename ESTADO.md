@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 712. SAT-009 remains partial.** [SATValidation.validates](ATL/Complexity/SATValidation.lean) checks a supplied signature and one complete tree in at most 43(B+5)⁵ tape steps for any B-bit input. Its transfer theorem reduces SAT-009 to a bounded continuation on valid words. Type construction and elimination still require machine costs. Scope unchanged from [block 711](https://github.com/david-arruga/atl-lean-formalization/commit/9727cda897921337c655dc8b2252e8462db7823c). MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 713. SAT-009 remains partial.** [SATPrepare.complete](ATL/Complexity/SATPrepare.lean) validates and indexes supplied SAT inputs in at most 89(B+5)⁵ tape steps. [SATMarks](ATL/Complexity/SATMarks.lean) proves exact constructor marks, bit preservation and a linear reverse traversal. Closure construction and elimination still require machine costs. Scope unchanged from [block 712](https://github.com/david-arruga/atl-lean-formalization/commit/df86c6a4561c70cb4dbd028c8df1a3a00db9698e). MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [b94adc15](https://github.com/david-arruga/atl-lean-formalization/commit/b94adc15ca69cb25c39bc9115a2b5ab75628641d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b94adc15ca69cb25c39bc9115a2b5ab75628641d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b94adc15ca69cb25c39bc9115a2b5ab75628641d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [9e7eb909](https://github.com/david-arruga/atl-lean-formalization/commit/9e7eb9094a1b73d0ae6b47bbedc2719a8e35adf3) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9e7eb9094a1b73d0ae6b47bbedc2719a8e35adf3/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9e7eb9094a1b73d0ae6b47bbedc2719a8e35adf3/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-validation) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-indexing) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -845,11 +845,15 @@ Block 712 · [b94adc15](https://github.com/david-arruga/atl-lean-formalization/c
 
 Lean 4.33.1 completed 847 incremental build jobs with 13 pre-existing warnings. Replay covered 845 modules plus the separate validation check. The audit covered 3,528 distinct queries. The independent dependency walk visited 32,942 declarations from 27,404 roots and found only propext, Classical.choice and Quot.sound.
 
+Block 713 · [9e7eb909](https://github.com/david-arruga/atl-lean-formalization/commit/9e7eb9094a1b73d0ae6b47bbedc2719a8e35adf3). [SATPrepare.complete](ATL/Complexity/SATPrepare.lean) validates and indexes supplied SAT inputs in at most 89(B+5)⁵ tape steps. [SATMarks](ATL/Complexity/SATMarks.lean) proves exact constructor marks, bit preservation and a linear reverse traversal. Closure construction and elimination still require machine costs.
+
+Lean 4.33.1 completed 850 incremental build jobs with 13 pre-existing warnings. Replay covered 848 modules plus the separate indexing check. The audit covered 3,542 distinct queries. The independent dependency walk visited 32,993 declarations from 27,455 roots and found only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 713 · SAT-009. Index the validated tree. The head starts on the end blank and cells −2 and −1 already contain 10. Return to the payload, lift validation to the marking alphabet and reuse IndexPass.encoded with an empty gap. Prove a polynomial step bound, preservation of every original bit and exact marks for all constructor starts. Test repeated subtrees, masks, and multi-bit indices. Do not construct the auxiliary header twice. Keep SAT-011 hardness independent.
+Block 714 · SAT-009. Relate marked positions to exact subtree intervals in the original word. Prove that equal encoded intervals at a common signature identify equal subformulas, even at different addresses. Cover unary and binary operands, repeated subtrees, and nested negation. Use this representation for closure entries and generated continuations before charging deduplication and subset generation. Keep SAT-011 hardness independent.
 
 ### What remains after encoding
 

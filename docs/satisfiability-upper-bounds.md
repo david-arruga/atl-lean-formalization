@@ -81,11 +81,17 @@ The estimate also handles a formula with no strategic nodes. The signed and lega
 
 [SATValidation.run](../ATL/Complexity/SATValidation.lean) preserves the input and both extra bits on success and exits at address B. [SATValidation.transfer](../ATL/Complexity/SATValidation.lean) handles rejection and absorbs validation into the exponential budget if a single continuation starting there decides every valid instance in at most 2^((B+2)^d) steps for some fixed d. Constructing that continuation remains open.
 
+### Indexing on the decision tape
+
+For an accepted word of B bits, [SATIndex.index](../ATL/Complexity/SATIndex.lean) starts on the end blank. Rewinding takes B+4 steps on the augmented word. Scanning the three headers takes at most B+2 more. Including the marking pass gives at most 46(B+5)⁵ steps after validation. [SATPrepare.complete](../ATL/Complexity/SATPrepare.lean) gives a first halt within 89(B+5)⁵ on every input, including failures.
+
+The data track preserves all original bits. The mark track records each constructor start, excluding the headers, masks and indices. For L nodes, [SATMarks.traverse](../ATL/Complexity/SATMarks.lean) visits the marks in reverse and stops at address −3 in exactly B+5+3L additional steps. This measures navigation alone. [SATPrepare.compose](../ATL/Complexity/SATPrepare.lean) adds the preparation budget to the cost of a continuation starting at the end blank on the indexed tape.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Index the validated syntax and its masks. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
+1. Identify subtree intervals from the constructor marks and account for comparing formulas. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
 2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
