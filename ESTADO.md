@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 807. SAT-009 remains partial.** [SATIteration.decision](ATL/Complexity/SATIteration.lean) proves fixed-slot elimination agrees with supplied SAT for positive signatures. [SATPruneMachine.acceptance](ATL/Complexity/SATPruneMachine.lean) implements the final root test on a supplied vector. [SATPruneBound.sufficient](ATL/Complexity/SATPruneBound.lean) proves the EXPTIME upper bound conditional on a restoring row test with a single-exponential clock. The strategic successor and eventuality tests remain machine obligations. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 818. SAT-009 remains partial.** [SATVoteTape.correct](ATL/Complexity/SATVoteTape.lean) equates the encoded successor search at any live parent with survivesNext for a vector of the prescribed length. [SATVoteBound.budget](ATL/Complexity/SATVoteBound.lean) bounds abstract events per parent on positive signatures. The [machine theorem](ATL/Complexity/SATPruneBound.lean) still requires restoring successor and witness tests with bounded transition counts. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [639c79c9](https://github.com/david-arruga/atl-lean-formalization/commit/639c79c9362220050c17e52803563ae17ec7034f) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/639c79c9362220050c17e52803563ae17ec7034f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/639c79c9362220050c17e52803563ae17ec7034f/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [56353057](https://github.com/david-arruga/atl-lean-formalization/commit/5635305728ed4500562c2144b18e802c1bd7b3f0) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5635305728ed4500562c2144b18e802c1bd7b3f0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5635305728ed4500562c2144b18e802c1bd7b3f0/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-elimination-rounds) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-successor-search) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -881,11 +881,15 @@ Blocks 790–807 · [639c79c9](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 948 incremental build jobs with 13 pre-existing warnings. Replay covered 946 modules and the separate bank check. The audit covered 3,939 distinct queries, including all 71 new public theorems. The independent dependency walk visited 35,699 declarations from 29,926 roots and found only propext, Classical.choice and Quot.sound.
 
+Blocks 808–818 · [56353057](https://github.com/david-arruga/atl-lean-formalization/commit/5635305728ed4500562c2144b18e802c1bd7b3f0). [SATVoteTape.correct](ATL/Complexity/SATVoteTape.lean) equates the encoded successor search at any live parent with survivesNext for a vector of the prescribed length. [SATVoteBound.budget](ATL/Complexity/SATVoteBound.lean) bounds abstract events per parent on positive signatures. The [machine theorem](ATL/Complexity/SATPruneBound.lean) still requires restoring successor and witness tests with bounded transition counts.
+
+Lean 4.33.1 completed 959 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 957 modules plus the separate vote regression. All 3,983 distinct audit queries ran, including the 44 new public theorems. The independent dependency walk visited 35,878 declarations from 30,083 roots and reported only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 808 · SAT-009. Target [SATLiveChecks.NextTest](ATL/Complexity/SATLiveChecks.lean) first. Relate the ordered slots to the compiled closure, then generate the full vote profiles in the order of [survivesNext](ATL/Satisfiability/OneStepGame.lean). Charge digit extraction, vote decoding, live child lookup and Matches. Use the old component of every processed cell and restore the parent mask, output prefix and head at −3. Count profiles before filtering. The separate WitnessTest needs a bound for all reach and escape requests on a passing row. Keep SAT-011 hardness independent.
+Block 819 · SAT-009. Implement the live child scan for [NextTest](ATL/Complexity/SATLiveChecks.lean). Start with a separate child mask and an old-bit probe returning to −3. Prove that scanning all fixed slots while ignoring dead cells gives the same existential test as [SATVoteSearch.child](ATL/Complexity/SATVoteSearch.lean). Preserve the parent mask and pending prefix, clear scratch and bound actual transitions. The profile register still needs setup, a range check, digit and vote decoding and a restoring Matches visitor. WitnessTest and SAT-011 hardness remain separate.
 
 ### What remains after encoding
 

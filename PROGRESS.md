@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,091 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,135 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT successor search
+
+17 December 2026 · [Blocks 808–818](https://github.com/david-arruga/atl-lean-formalization/commit/5635305728ed4500562c2144b18e802c1bd7b3f0) · [Event model and clock](docs/satisfiability-upper-bounds.md#encoded-successor-search)
+
+[SATVoteTape.correct](ATL/Complexity/SATVoteTape.lean) equates the encoded successor search at any live parent with survivesNext for a vector of the prescribed length. [SATVoteBound.budget](ATL/Complexity/SATVoteBound.lean) bounds abstract events per parent on positive signatures. The [machine theorem](ATL/Complexity/SATPruneBound.lean) still requires restoring successor and witness tests with bounded transition counts.
+
+| Blocks | Checked result |
+|---|---|
+| 808–810 | Ordered next slots, bijective digit enumeration, collective residue and signed votes |
+| 811–813 | Both matching guards, child existence and universal profile search |
+| 814 | Compiled parent, old live vector and dense children |
+| 815–816 | Binary register order, padding and a conditional loop clock |
+| 817–818 | Exact eager event count and input bound |
+
+Lean 4.33.1 completed 959 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 957 modules plus the separate vote regression. All 3,983 distinct audit queries ran, including the 44 new public theorems. The independent dependency walk visited 35,878 declarations from 30,083 roots and reported only propext, Classical.choice and Quot.sound.
+
+[Regression](checks/SATVote.lean) output agreed between the Lean interpreter and the native executable on eight fixtures. The 68,672 singleton comparisons include repeated samples on small closures. Of these, 44,224 succeeded and 24,448 failed. Both searches also agreed with the reference at 176 live parents with inverted earlier output bits. The cases include no slots, all four two-player coalitions, nested X, G and U.
 
 ## Supplied SAT elimination rounds
 

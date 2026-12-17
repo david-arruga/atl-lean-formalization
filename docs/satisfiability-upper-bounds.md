@@ -183,6 +183,20 @@ Write $r=2^D$ for the number of slots and C for an upper bound on one restoring 
 
 Run `lake env lean --run checks/SATBankRound.lean` for controller and acceptance regressions. The reference computation supplies the survivor vectors in the acceptance examples.
 
+### Encoded successor search
+
+Let B be the bit length, n the number of players, D the closure length, m the number of distinct next slots and L the number of live children. The [slot filter](../ATL/Complexity/SATVoteSlots.lean) preserves first occurrence order. The [digit bound](../ATL/Complexity/SATVoteDigits.lean) uses $nm≤B$ to give $q=(2m+1)^n≤2^{2B}$ before any profile is discarded. With zero slots the sole profile requires a nonempty child list.
+
+[Readback](../ATL/Complexity/SATVoteTape.lean) takes the tape and B. It recovers the player count, parent and old live bits. The [eager variant](../ATL/Complexity/SATVoteWork.lean) agrees with short-circuit search. Its [event count](../ATL/Complexity/SATVoteBound.lean) on a correctly sized vector is
+
+$$2^D + q(1+3n+L(1+m)) ≤ 2^{6B}(3+7B).$$
+
+The inequality assumes a positive signature. Charge one read per bank cell, one visit per profile, one digit, contribution and sign per player per profile, one visit per live child per profile and one examination per slot per such child. This schedule counts a sign once per player even if a functional implementation recomputes it. The measure omits arithmetic costs, list traversal, bit comparisons, closure expansion and tape movement.
+
+For a prepared zero register of width $d=\operatorname{indexWidth}(q)$, [SATVoteCounter.run](../ATL/Complexity/SATVoteCounter.lean) gives $t+1≤2q(C+2d+5)$ transitions assuming a visitor costing at most C, including the padding check. The register returns to zero and the right strip contains the accumulated result. This theorem concerns a separate register layout. Integration requires an actual visitor and a proof of restoration on the pruning tape.
+
+Run `lake env lean --run checks/SATVote.lean` for direct comparisons against selectChild and survivesNext.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.

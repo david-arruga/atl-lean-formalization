@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Two orders in successor search
+
+The [register](../ATL/Complexity/SATVoteOrder.lean) visits big-endian bit strings in increasing numerical order. Player zero controls the least significant digit of the resulting profile index. With two players and one slot, index 1 gives digits (1, 0) and index 3 gives (0, 1). Reversing the player order could preserve an exhaustive Boolean result while changing which coalition votes for which request. The [digit theorem](../ATL/Complexity/SATVoteDigits.lean) checks agreement at every index.
+
+A parent may refer to a negative next formula whose body starts with negation. The [encoded operation](../ATL/Complexity/SATVoteSlots.lean) removes that leading tag and otherwise adds one. Always adding a tag could ask for a formula absent from the closure. The [matching theorem](../ATL/Complexity/SATVoteMatch.lean) holds on arbitrary rows, even before local consistency is established.
+
 ## Why a round keeps two versions
 
 A pruning round tests every live row against the same candidate family. For example, with slots 0 and 2 live, deleting slot 0 must leave it available as a potential child while checking slot 2. A processed cell therefore holds both bits until the final reverse pass. [SATSnapshot.snapshot](../ATL/Complexity/SATSnapshot.lean) recovers the old bit independently of the proposed prefix. The boundary between processed and unprocessed cells identifies the current mask.
