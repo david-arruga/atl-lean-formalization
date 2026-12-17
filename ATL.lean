@@ -947,3 +947,12 @@ import ATL.Complexity.SATPlayerCursor
 import ATL.Complexity.SATPlayerAll
 import ATL.Complexity.SATRegisterTeams
 import ATL.Complexity.SATRegisterClock
+import ATL.Complexity.SATLastSlot
+import ATL.Complexity.SATLastBit
+import ATL.Complexity.SATSameTeam
+import ATL.Complexity.SATCommonCheck
+import ATL.Complexity.SATCommonCheckClock
+import ATL.Complexity.SATSlotCount
+import ATL.Complexity.SATBoundedPairs
+import ATL.Complexity.SATBoundedClock
+import ATL.Complexity.SATBoundedDecision

@@ -1,6 +1,6 @@
-import ATL.Complexity.SATRegisterClock
+import ATL.Complexity.SATBoundedDecision
 
-/-! Exercise register lookup, slot and player traversal and restoration. -/
+/-! Exercise register lookup, slot and player traversal, coalition agreement, bounded dispatch and restoration. -/
 open ATL ATL.Encoding ATL.Complexity
 
 private def bits (s : String) : Word := s.toList.map (· == '1')
@@ -70,7 +70,50 @@ private def exercise (label s : String) (expected : Nat) : IO Unit := do
   let good := owners.all fun w => w.contains true && w.contains false
   total := total + (← run SATRegisterTeams.machine.2 (-3) clean
     (min 2000000 (SATRegisterTeams.cost b)) good (some (-3)) clean)
-  IO.println s!"{label} slots={expected} proper={good} ticks={total}"
+  let same := owners.all fun l => owners.all (· == l)
+  let common := same && good && expected != 0
+  total := total + (← run SATSameTeam.machine.2 (-3) clean
+    (min 2000000 (SATSameTeam.clock b)) same (some (-3)) clean)
+  total := total + (← run SATCommonCheck.machine.2 (-3) clean
+    (min 2000000 (SATCommonCheck.clock b)) common (some (-3)) clean)
+  for k in [:4] do
+    total := total + (← run (SATSlotCount.machine k).2 (-3) clean
+      (min 2000000 (SATSlotCount.clock b k)) (expected == k+1) (some (-3)) clean)
+  IO.println s!"{label} slots={expected} proper={good} same={same} common={common} ticks={total}"
+
+private def dispatch (s : String) : IO Unit := do
+  let some x := SATInput.parse (bits s) | throw (IO.userError "dispatch")
+  let f := x.tree
+  let rs := types f
+  let cells := baseOf x
+  let base : SATCanvas.Base := fun i => if i < -3 then .blank else cells[(i+3).toNat]?.getD .blank
+  let masks := SATChoices.masks (closure f).length
+  for ans in [true,false] do
+    let some p := rs.find? (fun p => survivesNext f p [p] == ans)
+      | throw (IO.userError "missing singleton")
+    let mask := (closure f).map (p.contains ·)
+    let v := masks.map (· == mask)
+    let d := List.replicate (masks.idxOf mask) false
+    let data := cache (SATChildView.clean (SATCanvas.board base
+      (SATCanvas.paint base (-2) (s.length+2) mask (SATSnapshot.bank v d))))
+    let tape := fun i : Int => data[(i+128).toNat]?.getD .blank
+    for limit in [1,2] do
+      let m := (slots f).length
+      let ok := decide (m ≤ limit) && ans
+      let t ← run (SATBoundedPairs.machine limit).2 (-3) tape 5000000 ok (some (-3)) tape
+      IO.println s!"slots={m} limit={limit} next={ans} guarded={ok} ticks={t}"
+
+private def binary (s : String) : IO Unit := do
+  let w := bits s
+  let some x := SATInput.parse w | throw (IO.userError "binary")
+  let rs := survivors x.tree
+  let flags := (SATLive.candidates x).map fun r => rs.contains r
+  let out := SATPairLayout.outer (SATCanvas.board (SATReadRows.output x)
+    (SATTypeBits.bits (SATRootSlot.result x flags)))
+  unless x.sat do throw (IO.userError "reference answer")
+  let t ← run (SATBoundedDecision.machine 2) 0 (Machine.initialTape w) 5000000 true (some (-3))
+    (SATPairLayout.image SATPairInput.wire out)
+  IO.println s!"binary slots={(slots x.tree).length} ticks={t}"
 
 def main : IO Unit := do
   let c := "11010"
@@ -81,3 +124,9 @@ def main : IO Unit := do
   exercise "grand" (c ++ "01110" ++ "01111" ++ a) 2
   exercise "empty" (c ++ "10100" ++ a ++ a) 1
   exercise "three" ("111010" ++ "011101" ++ "011001" ++ "011010" ++ a) 3
+  exercise "last-bit" ("111010" ++ "011100" ++ "011101" ++ a) 2
+  exercise "equal" (c ++ "01110" ++ "01110" ++ a) 2
+  exercise "generated" (c ++ "10010" ++ "01110" ++ a) 2
+  dispatch (c ++ "01110" ++ a)
+  dispatch (c ++ "01110" ++ "01110" ++ a)
+  binary (c ++ "01110" ++ a)
