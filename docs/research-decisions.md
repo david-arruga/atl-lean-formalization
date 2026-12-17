@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Keep parent liveness independent of witness height
+
+At height one, only goal rows can enter the witness table. At height two, a pending parent can use a goal child even though the parent had a false bit at height one. Requiring a true parent bit in the restricted bank would prevent this first propagation. [SATWitnessScan.call](../ATL/Complexity/SATWitnessScan.lean) takes the parent from the original live bank and checks child membership in the scattered previous layer. A true child bit implies original liveness, so the existing typing proof applies.
+
+[The pending-row proof](../ATL/Complexity/SATWitnessPending.lean) supplies a retained continuation from the closure. A positive reach direction can assign the target to every voter. An escape direction uses a refuting profile for a proper coalition. For the grand coalition every profile meets the negative condition. This justifies a universal implication scan without a second search for nonemptiness on typed pending rows.
+
 ## Preserve the profile across the child scan
 
 A profile is needed again after each matching attempt. Erasing its digits during a guard call would invalidate the counter step on return. [SATAdapterBridge](../ATL/Complexity/SATAdapterBridge.lean) represents the profile workspace and the initial digit strip in the same symbol. The guard sees its own writable fields. The original workspace remains available when the guard finishes. [SATAdapterCodec.call](../ATL/Complexity/SATAdapterCodec.lean) preserves the transition count because it changes how a single cell is read and written in finite control. The physical scans for ranks and coalition membership are charged separately.

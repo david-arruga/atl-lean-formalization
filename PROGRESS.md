@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,625 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,655 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT witness layers
+
+17 December 2026 · [Blocks 969–978](https://github.com/david-arruga/atl-lean-formalization/commit/9ad7cb964cf7ded9756111a783d78aa4ff637f12) · [Transition bounds](docs/satisfiability-upper-bounds.md#witness-layers)
+
+[SATWitnessLayers.correct](ATL/Complexity/SATWitnessLayers.lean) connects two Boolean buffers to finite witnesses for until and negated always. [SATWitnessScan.call](ATL/Complexity/SATWitnessScan.lean) checks a child on a prepared previous-layer bank. A complete restoring controller for witness layers and SAT-011 hardness remain open. The binary time theorem still assumes no eventuality claims.
+
+| Blocks | Checked result |
+|---|---|
+| 969–970 | Signed trigger decoding, exact coverage and empty direction sets when there are no slots |
+| 971–972 | Previous-layer child selection and simultaneous updates at every height |
+| 973–974 | Fixed subset addresses and a physical scan that can start outside the previous layer |
+| 975–976 | Restoring trigger at the continuation address and nonempty directions for typed pending rows |
+| 977–978 | Goal-free rejection, agreement with elimination and an aggregate budget for two subroutines |
+
+Lean 4.33.1 completed 1,119 build jobs with 13 pre-existing warnings. Kernel replay covered 1,117 modules and the separate witness regression. All 4,503 distinct audit queries ran, including 30 new public theorems. The independent dependency walk visited 38,822 declarations from 32,972 roots and reported only propext, Classical.choice and Quot.sound.
+
+Run `lake env lean --run checks/SATWitness.lean`. Interpreted and native executions agree on 272 row updates across both eventualities and all four two-player coalitions. A self-loop passes the next test but never establishes the goal. Adding a goal row lets the pending parent pass at height two. The [regression](checks/SATWitness.lean) also checks reordered and duplicate rows, elimination decisions and empty direction sets.
 
 ## Supplied SAT general next
 

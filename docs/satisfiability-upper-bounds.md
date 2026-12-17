@@ -320,13 +320,21 @@ The visitor cost C still includes constructing that board, moving between the ma
 
 For a parsed input with no eventuality claim in its closure, the witness conjunct in the elimination test is vacuous. [SATAdapterDecision.exponential](../ATL/Complexity/SATAdapterDecision.lean) proves first halt and the correct answer within $2^{350(B+2)^2}$ transitions, including rejection of malformed words. This is a promise on parsed inputs. The machine has no obligation to detect a violation of the promise. Run `lake env lean --run checks/SATAdapter.lean` for the regression.
 
+### Witness layers
+
+[SATWitnessDirections.covers](../ATL/Complexity/SATWitnessDirections.lean) characterizes the signed profiles selected by the digit filter. The spare digit may duplicate a direction. Existence and universal tests are unchanged. With no slots the filter is empty. A typed pending row always has a retained continuation and a triggered direction, so the universal test cannot succeed vacuously in that case.
+
+For $r$ live rows, [SATWitnessLayers.buffers](../ATL/Complexity/SATWitnessLayers.lean) starts with two false words of length $r$. Each pass computes a fresh word from the previous one. At height $r$ the bit agrees with finite witness existence. [SATWitnessPass.noGoal](../ATL/Complexity/SATWitnessPass.lean) rules out acceptance at every height when no row contains the goal.
+
+For one eventuality and $m$ retained slots over $n$ players, the rectangular schedule allows $r^2(2m+1)^n$ profile visits. [SATWitnessClock.bound](../ATL/Complexity/SATWitnessClock.lean) bounds the sum of the guard and child-scan budgets over these visits by $2^{28B+54}$ transitions for $B$ input bits and positive player count. The guard starts at the active continuation. The child scan starts at the row delimiter with the previous layer already scattered. This estimate excludes the movements between these interfaces, profile control, layer storage, addressing and elimination.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. For each eventuality, enumerate the triggered directions and check that a pending branch has at least one such direction.
-3. Restrict matching children to the previous witness layer and charge all reads and updates. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
+2. Locate the continuation and compose the restoring guard and restricted child scan inside the profile loop.
+3. Implement the two layer words on tape. Preserve the original live bank and charge initialization, reads, writes, swaps and final consultation.
 4. Combine the restoring next test with a restoring witness test and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 
 This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.
