@@ -888,3 +888,12 @@ import ATL.Complexity.SATVoteOrder
 import ATL.Complexity.SATVoteCounter
 import ATL.Complexity.SATVoteWork
 import ATL.Complexity.SATVoteBound
+import ATL.Complexity.SATChildView
+import ATL.Complexity.SATChildRestore
+import ATL.Complexity.SATChildVisit
+import ATL.Complexity.SATChildSweep
+import ATL.Complexity.SATChildAny
+import ATL.Complexity.SATChildSearch
+import ATL.Complexity.SATChildQueries
+import ATL.Complexity.SATChildConcrete
+import ATL.Complexity.SATChildClock
