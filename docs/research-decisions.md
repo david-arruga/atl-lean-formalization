@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## The continuation can move during deduplication
+
+For a temporal occurrence under an explicit X with the same coalition, the generated request can coincide with the outer X. The physical guard requires the address of the retained copy. [SATDirectionCompare](../ATL/Complexity/SATDirectionCompare.lean) pins the temporal source and compares its generated step with either kind of retained request. [SATDirectionLocate](../ATL/Complexity/SATDirectionLocate.lean) proves that a failed comparison decreases the remaining rank while the target remains in range. The marker is installed once per cell and survives profile carries.
+
+[The typed-row rule](../ATL/Complexity/SATDirectionRule.lean) derives the pending continuation from a present claim and an absent goal. For negated always, the stopping condition is the complement of the invariant, including when the invariant already starts with negation. The controller reads the two labels and runs the universal test. It skips a child search for an untriggered profile and can exit enumeration on the first failed implication.
+
 ## Keep parent liveness independent of witness height
 
 At height one, only goal rows can enter the witness table. At height two, a pending parent can use a goal child even though the parent had a false bit at height one. Requiring a true parent bit in the restricted bank would prevent this first propagation. [SATWitnessScan.call](../ATL/Complexity/SATWitnessScan.lean) takes the parent from the original live bank and checks child membership in the scattered previous layer. A true child bit implies original liveness, so the existing typing proof applies.

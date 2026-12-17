@@ -328,12 +328,18 @@ For $r$ live rows, [SATWitnessLayers.buffers](../ATL/Complexity/SATWitnessLayers
 
 For one eventuality and $m$ retained slots over $n$ players, the rectangular schedule allows $r^2(2m+1)^n$ profile visits. [SATWitnessClock.bound](../ATL/Complexity/SATWitnessClock.lean) bounds the sum of the guard and child-scan budgets over these visits by $2^{28B+54}$ transitions for $B$ input bits and positive player count. The guard starts at the active continuation. The child scan starts at the row delimiter with the previous layer already scattered. This estimate excludes the movements between these interfaces, profile control, layer storage, addressing and elimination.
 
+### Physical witness cell
+
+[SATDirectionCell.call](../ATL/Complexity/SATDirectionCell.lean) starts at an occurrence of the until or always formula for the chosen eventuality. It assumes a reachable original live bank, its current row and a prepared child bank containing the scattered previous witness bits. Local reads use the original parent mask. The source tag determines the sign. A reverse lookup finds the retained continuation, and a separate track holds its signed address for every profile. The controller restores the entire input tape and exits at the delimiter on either answer.
+
+For an input of $B$ bits, [SATDirectionClock.bound](../ATL/Complexity/SATDirectionClock.lean) gives $2^{20B+55}$ transitions per cell including setup, profile visits and cleanup. [SATDirectionLayer.call](../ATL/Complexity/SATDirectionLayer.lean) identifies its answer with layer $h+1$ when the prepared bits come from layer $h$. The sum of the cell budgets over $r$ rows and $r$ layers for one eventuality is at most $2^{28B+55}$. This includes the movement between the signed guard and child search omitted from the earlier estimate. It excludes preparing the bank, moving to the source before each call, writing answers, iterating layers and consulting the final table.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Locate the continuation and compose the restoring guard and restricted child scan inside the profile loop.
+2. Preserve the temporal source address across the layer sweep and move the head to it before each live cell call.
 3. Implement the two layer words on tape. Preserve the original live bank and charge initialization, reads, writes, swaps and final consultation.
 4. Combine the restoring next test with a restoring witness test and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 

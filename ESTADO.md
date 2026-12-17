@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 978. SAT-009 remains partial.** [SATWitnessLayers.correct](ATL/Complexity/SATWitnessLayers.lean) connects two Boolean buffers to finite witnesses for until and negated always. [SATWitnessScan.call](ATL/Complexity/SATWitnessScan.lean) checks a child on a prepared previous-layer bank. A complete restoring controller for witness layers and SAT-011 hardness remain open. The binary time theorem still assumes no eventuality claims. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 995. SAT-009 remains partial.** [SATDirectionLayer.call](ATL/Complexity/SATDirectionLayer.lean) computes one witness cell for either until or negated always within 2^(20B+55) transitions. It starts at the temporal occurrence with the previous layer already scattered, restores the tape and exits at −3. The layer sweep and its integration into elimination remain open. The binary decision bound still assumes no eventuality claims. SAT-011 hardness remains independent. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [9ad7cb96](https://github.com/david-arruga/atl-lean-formalization/commit/9ad7cb964cf7ded9756111a783d78aa4ff637f12) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9ad7cb964cf7ded9756111a783d78aa4ff637f12/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9ad7cb964cf7ded9756111a783d78aa4ff637f12/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [6cf79c6a](https://github.com/david-arruga/atl-lean-formalization/commit/6cf79c6a979af9dac93c4c429a5b1474b5ee83f4) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/6cf79c6a979af9dac93c4c429a5b1474b5ee83f4/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/6cf79c6a979af9dac93c4c429a5b1474b5ee83f4/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-witness-layers) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-witness-cell) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -929,11 +929,15 @@ Blocks 969–978 · [9ad7cb96](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 1,119 build jobs with 13 pre-existing warnings. Kernel replay covered 1,117 modules and the separate witness regression. All 4,503 distinct audit queries ran, including 30 new public theorems. The independent dependency walk visited 38,822 declarations from 32,972 roots and reported only propext, Classical.choice and Quot.sound.
 
+Blocks 979–995 · [6cf79c6a](https://github.com/david-arruga/atl-lean-formalization/commit/6cf79c6a979af9dac93c4c429a5b1474b5ee83f4). [SATDirectionLayer.call](ATL/Complexity/SATDirectionLayer.lean) computes one witness cell for either until or negated always within 2^(20B+55) transitions. It starts at the temporal occurrence with the previous layer already scattered, restores the tape and exits at −3. The layer sweep and its integration into elimination remain open. The binary decision bound still assumes no eventuality claims. SAT-011 hardness remains independent.
+
+Lean 4.33.1 completed 1,136 build jobs with 13 pre-existing warnings. Kernel replay covered 1,134 modules and the separate witness-cell regression. All 4,542 distinct audit queries ran, including 39 new public theorems. The independent dependency walk visited 39,090 declarations from 33,240 roots and reported only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 979 · SAT-009. Compose [SATWitnessPort.guard](ATL/Complexity/SATWitnessPort.lean) and [SATWitnessScan.call](ATL/Complexity/SATWitnessScan.lean) into one restoring implication visitor. Begin with a supplied continuation marker on an independent track. From head zero find the marker, run the signed guard, return to the delimiter and run the restricted child scan only on a hit. Return to zero on either answer and charge all movements. Then connect the profile loop, derive the marker from the current claim, and implement synchronous layer reads and writes with the live bank preserved. Keep SAT-011 independent.
+Block 996 · SAT-009. Build a synchronous witness sweep. Keep a persistent temporal-source marker and the original live bits on independent tracks. Adapt [SATBankVisit](ATL/Complexity/SATBankVisit.lean) so the cursor uses original liveness even when the previous witness bit is false. Start at −3, seek the temporal source, invoke [SATDirectionCell.call](ATL/Complexity/SATDirectionCell.lean), then append the answer without changing previous-layer bits. Prove the scatter invariant for every prefix, including dead slots and the first goal propagation. Charge the reverse commit and height loop before connecting witness checks to elimination. Keep SAT-011 independent.
 
 ### What remains after encoding
 

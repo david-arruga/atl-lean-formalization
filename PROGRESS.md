@@ -19,7 +19,33 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,655 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,694 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT witness cell
+
+17 December 2026 · [Blocks 979–995](https://github.com/david-arruga/atl-lean-formalization/commit/6cf79c6a979af9dac93c4c429a5b1474b5ee83f4) · [Transition bounds](docs/satisfiability-upper-bounds.md#physical-witness-cell)
+
+[SATDirectionLayer.call](ATL/Complexity/SATDirectionLayer.lean) computes one witness cell for either until or negated always within 2^(20B+55) transitions. It starts at the temporal occurrence with the previous layer already scattered, restores the tape and exits at −3. The layer sweep and its integration into elimination remain open. The binary decision bound still assumes no eventuality claims. SAT-011 hardness remains independent.
+
+| Blocks | Checked result |
+|---|---|
+| 979–981 | Signed marker, passive tape views and branching with different control sizes |
+| 982–985 | Restoring implication visitor, profile loop, workspace preparation and erasure |
+| 986–989 | Compare the generated continuation to retained requests and find the unique copy even after deduplication |
+| 990–993 | Install and clear the marker, read the claim and goal, and compute a typed row update |
+| 994–995 | Transition bounds and agreement with the next witness layer at every height |
+
+Lean 4.33.1 completed 1,136 build jobs with 13 pre-existing warnings. Kernel replay covered 1,134 modules and the separate witness-cell regression. All 4,542 distinct audit queries ran, including 39 new public theorems. The independent dependency walk visited 39,090 declarations from 33,240 roots and reported only propext, Classical.choice and Quot.sound.
+
+Run `lake env lean --run checks/SATDirection.lean`. The [regression](checks/SATDirection.lean) compares answers, final head positions and all 256 fixture cells. Native and interpreted transition counts agree.
+
+| Fixture | Answer or destination | Transitions |
+|---|---|---:|
+| Generated continuation with an earlier explicit X | Address 4 from address 8 | 3,141 |
+| Until at height one | False | 28,662 |
+| Until at height two | True | 51,767 |
+| Negated always at height one | False | 23,784 |
+| Negated always at height two | True | 51,115 |
 
 ## Supplied SAT witness layers
 
