@@ -197,6 +197,20 @@ For a prepared zero register of width $d=\operatorname{indexWidth}(q)$, [SATVote
 
 Run `lake env lean --run checks/SATVote.lean` for direct comparisons against selectChild and survivesNext.
 
+### Restoring live child scans
+
+For one fixed profile, let C bound a restoring visitor at a live child and let $r=2^D$ be the number of fixed slots. The [scan](../ATL/Complexity/SATChildAny.lean) starts at −3 with blank scratch. It visits all r slots, runs the visitor only on live ones and returns to −3 with both tracks restored. The [old-bit probe](../ATL/Complexity/SATChildConcrete.lean) costs $2j+3$ transitions at index j. The [rollback](../ATL/Complexity/SATChildRestore.lean) costs $2r+3$.
+
+The [transition bounds](../ATL/Complexity/SATChildClock.lean) for a correctly sized vector are
+
+$$Q(C)=r(C+4r+2B+15)+2r+3 ≤ 2^{8B+5}(C+1).$$
+
+On a positive signature, charging one such scan for every profile gives $qQ(C)≤2^{10B+5}(C+1)$. This product excludes the external profile loop. The [one-profile theorem](../ATL/Complexity/SATChildSearch.lean) assumes a visitor for the given digits. A uniform machine still has to generate and retain the profile, decode the votes and implement that visitor.
+
+[Paired queries](../ATL/Complexity/SATChildQueries.lean) compare membership at a valid descriptor in at most $2·501(B+5)^6$ transitions on positive signatures. The head begins and ends at the descriptor. Navigation from −3 is separate. A concrete comparison of the two root bits costs at most $2(2B+7)$ from −3. When there are no next slots, a live parent itself supplies a child, so the [shortcut](../ATL/Complexity/SATChildConcrete.lean) returns true in zero transitions given the empty-slot hypothesis. Detecting that hypothesis is separate.
+
+Run `lake env lean --run checks/SATChild.lean` for the controller regression.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.

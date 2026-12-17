@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Why child scans roll back
+
+A parent may already have rejected the first row in its pending output. That first row can still be the only matching child of a later parent. The [overlay](../ATL/Complexity/SATChildView.lean) presents the old component of every bank cell to a second mask counter. It uses the descriptor capacity to distinguish membership chunks from bank data. This matters because the same work symbols encode both kinds of information.
+
+A match temporarily clears the corresponding live bit on the child track. Continuing through overflow resets the mask. The [return pass](../ATL/Complexity/SATChildRestore.lean) records any difference and reinstalls the old bits. Keeping the changed bits as in an outer pruning round would leave information on scratch. Restoring the virtual initial state makes the auxiliary track physically blank again.
+
+The product alphabet is finite and larger than the current pruning alphabet. The existing conditional pruning theorem requires its own alphabet. Integration therefore needs a lifted outer controller or a separately verified representation.
+
 ## Two orders in successor search
 
 The [register](../ATL/Complexity/SATVoteOrder.lean) visits big-endian bit strings in increasing numerical order. Player zero controls the least significant digit of the resulting profile index. With two players and one slot, index 1 gives digits (1, 0) and index 3 gives (0, 1). Reversing the player order could preserve an exhaustive Boolean result while changing which coalition votes for which request. The [digit theorem](../ATL/Complexity/SATVoteDigits.lean) checks agreement at every index.

@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,135 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,164 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT live child scans
+
+17 December 2026 · [Blocks 819–827](https://github.com/david-arruga/atl-lean-formalization/commit/bb9f2d01636880b15f1eefa2ceb7d684b4852479) · [Transition bounds](docs/satisfiability-upper-bounds.md#restoring-live-child-scans)
+
+[SATChildAny.call](ATL/Complexity/SATChildAny.lean) scans the old live vector and restores the parent, scratch track and head. [SATChildSearch.profile](ATL/Complexity/SATChildSearch.lean) recovers the one-profile decision given a restoring matching visitor. [SATChildClock.all_scans](ATL/Complexity/SATChildClock.lean) bounds the scan transitions. Profile control, matching, extended alphabet integration and eventuality witnesses remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 819–820 | Blank scratch exposes the old snapshot. Rollback restores it and reports changes. |
+| 821–823 | A synchronized scan skips dead children and returns the existential answer. |
+| 824 | The answer agrees with selectChild for a visitor implementing the encoded test. |
+| 825–826 | Paired membership queries, a concrete comparison of root bits and the empty-slot shortcut |
+| 827 | One-profile and aggregate bounds for scan transitions |
+
+Lean 4.33.1 completed 968 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 966 modules and the separate child regression. All 4,012 distinct audit queries ran, including the 29 new public theorems. The independent dependency walk visited 36,018 declarations from 30,220 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [transition regression](checks/SATChild.lean) agreed in interpreted and native runs. The two visitors accept every live child or compare the parent and child root bits for inequality. The four-slot case exhausts all live vectors, parent masks and prefix lengths with inverted earlier bits. The 16- and 64-slot cases sample those inputs. Across 748 calls, 612 returned true and 136 returned false. Each execution mode took 795,052 simulated transitions. Each call checked the bound, the final head at −3 and equality of all 128 array cells. Another 32 paired membership queries took 41,600 transitions per execution mode. They check both signed atom descriptors over all ordered pairs of two-bit masks using an asymmetric predicate. These tests exercise the controller and queries independently of vote matching.
 
 ## Supplied SAT successor search
 
