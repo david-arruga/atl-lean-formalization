@@ -95,11 +95,17 @@ The data track preserves all original bits. The mark track records each construc
 
 For B input bits and L nodes, [volume](../ATL/Complexity/SATReadback.lean) bounds the raw list by 4L words and 4L(2B+6) payload bits. Each word copies at most B original bits plus a mask and two three-bit tags. This estimate excludes separators, temporary storage and execution costs.
 
+### Cost of one subtree endpoint
+
+[SATPending.first_zero](../ATL/Complexity/SATPending.lean) starts at one, consumes one pending operand per token and adds its arity. After n tokens the count is at most 1+n. It first reaches zero after exactly the subtree node count. The bound concerns completed token updates. The machine pushes the children before popping the parent.
+
+[SATScan.subtree](../ATL/Complexity/SATScan.lean) allows an arbitrary suffix after the tree. Its concrete loop charges the token reader and the bank operations. [SATEnd.prepared](../ATL/Complexity/SATEnd.lean) applies that loop to the actual tape returned by preparation. Starting at a marked address i, a call takes at most 42(B+5)⁵ steps and exits at the exclusive end given by SATIntervals.stop. This is a later constructor mark or the end blank. The output tape equals the input tape at every address.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Implement the interval endpoints and comparisons on tape and bound their running time. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
+1. Select marked starts, position the head for each endpoint query and charge comparison and cleanup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
 2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.

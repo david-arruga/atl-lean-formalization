@@ -19,7 +19,19 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 2,998 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,003 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT subtree endpoints
+
+17 December 2026 · [Block 715](https://github.com/david-arruga/atl-lean-formalization/commit/ddc4b4dfc55677f1391fd2596a35540831c63c36)
+
+[SATEnd.prepared](ATL/Complexity/SATEnd.lean) locates the exclusive end of any marked subtree in at most 42(B+5)⁵ steps from its start. The scan restores both tracks. The caller must pay for selecting the start and moving between calls.
+
+Lean 4.33.1 completed 857 incremental build jobs with 13 pre-existing warnings. Replay covered 855 modules plus the separate endpoint check. The audit covered 3,568 distinct queries. The independent dependency walk visited 33,156 declarations from 27,613 roots and found only propext, Classical.choice and Quot.sound.
+
+[Endpoint regression](checks/SATEnd.lean) called the reader at all 25 constructor positions across five prepared inputs. Ten queries reached a later mark and fifteen reached the end blank. The expected addresses were specified independently. Each query reused the preceding output tape and checked all visited cells against the original. Native and interpreted executions agreed on the summed query times of 3,075, 8,985, 12,714, 6,932 and 17,119 ticks. The harness placed the head at each start.
+
+An additional native comparison used every formula of depth at most one with two players and three atoms (75 inputs), plus nine nested formulas with player counts 1, 3 and 5 and atom counts 2, 5 and 9. The 264 calls agreed with SATIntervals.stop, including 81 internal boundaries. This comparison used the reference positions and endpoints, while the five fixtures above used manually specified offsets.
 
 ## Supplied SAT closure words
 
