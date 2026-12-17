@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,360 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,419 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT uniform common coalition
+
+17 December 2026 · [Blocks 887–906](https://github.com/david-arruga/atl-lean-formalization/commit/8072d1c326f672cd3b513ad1c4f5c58558dcb40d) · [Transition bounds](docs/satisfiability-upper-bounds.md#uniform-common-coalition-decision)
+
+[SATUniformCommon.exponential](ATL/Complexity/SATUniformCommon.lean) removes the slot ceiling. The same binary machine works for every positive number of retained next requests sharing one nonempty proper coalition, provided the closure has no eventuality claims. It also rejects malformed words. General coalitions and eventuality witnesses remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 887–888 | Independent register workspaces and sign-selective rank queries |
+| 889–891 | Matching over both descriptor passes with the saved pair |
+| 892–896 | Live-child traversal, rollback and agreement with the ordered-pair test |
+| 897–899 | Delimiter probes, nested quantifiers and a uniform next test |
+| 900–904 | Tape permutations, pruning, binary input and acceptance |
+| 905–906 | Row clock and first halt under the fragment hypothesis |
+
+Lean 4.33.1 completed 1,047 build jobs with 13 pre-existing warnings. Kernel replay covered 1,045 modules and the separate matrix regression. All 4,267 distinct audit queries ran, including 59 new public theorems. The independent dependency walk visited 37,413 declarations from 31,596 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [matrix regression](checks/SATMatrix.lean) agreed in interpreted and native modes, including exact transition counts. On an asymmetric singleton the ordered pairs (0,1) and (1,0) returned false and true respectively. The same next machine produced both answers for one and two slots. Three malformed inputs were rejected. A full binary run for one slot accepted in 234,839 transitions and matched the output tape. Restoring calls check the head and all 256 fixture cells.
 
 ## Supplied SAT coalition agreement
 

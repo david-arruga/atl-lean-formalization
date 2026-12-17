@@ -271,12 +271,27 @@ For a fixed ceiling L, [SATSlotCount](../ATL/Complexity/SATSlotCount.lean) recog
 
 The [row clock](../ATL/Complexity/SATBoundedClock.lean) includes all count probes and is bounded by $2^{(5L+50)(B+2)}$. For words whose successful parses satisfy the structural condition and ceiling and have no eventuality claims, [SATBoundedDecision.exponential](../ATL/Complexity/SATBoundedDecision.lean) proves the correct first halt within $2^{7(5L+70)(B+2)^2}$ transitions. Invalid words are covered by the parse condition. Choosing L separately for each input would change the machine and does not prove a uniform time bound.
 
+### Uniform common coalition decision
+
+[SATUniformCommon.exponential](../ATL/Complexity/SATUniformCommon.lean) proves a first halt for one fixed binary machine within $2^{336(B+2)^2}$ transitions, where B is the input length. On every successful parse, the theorem assumes a positive number of retained next slots, a shared nonempty proper coalition and no eventuality claim in the closure. Parse failures are rejected. The theorem leaves the answer unspecified on valid inputs outside this domain.
+
+The [pair visitor](../ATL/Complexity/SATMatrixPair.lean) compares each retained rank with the register selected by the sign. Both registers survive every trial and the final child rollback. The [nested loops](../ATL/Complexity/SATMatrixNext.lean) start at zero and stop on the first missing slot or failed test. Their result agrees with the semantic next condition by the ordered-pair theorem.
+
+| Stage | Transition bound |
+|---|---|
+| Match visitor including one additional tick | $2^{10B+48}$ |
+| Live-child search for a pair | $2^{18B+53}$ |
+| One universal loop with visitor cost C | $2^{10B+48}+(B+1)C$ |
+| Both loops including all searches | $2^{28(B+2)}$ |
+
+The [clock proof](../ATL/Complexity/SATMatrixClock.lean) includes register setup, probes, increments and cleanup. [Binary composition](../ATL/Complexity/SATMatrixDecision.lean) also charges parsing, type construction, pruning to stability and root readout. Run `lake env lean --run checks/SATMatrix.lean` for the sign, restoration and binary regressions.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Supply the two restoring vote guards for the verified matching visitor. Use the variable comparison while preserving the other indices needed by each vote guard.
+2. Supply the two restoring vote guards for the verified matching visitor. The common-coalition case now preserves two indices. General guards must implement the full signed vote rule.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 

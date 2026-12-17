@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Removing the slot ceiling
+
+The bounded controller compiled one matrix per size. Replacing those matrices requires both indices to survive changes to the candidate child. [SATMatrixTape](../ATL/Complexity/SATMatrixTape.lean) uses two saved workspaces on the same head. Their default content comes from the working pair. The overlay re-encodes the saved symbols when the working child changes. The proof of restoration therefore includes the physical representation.
+
+The [positive and negative queries](../ATL/Complexity/SATMatrixLogic.lean) select different workspaces. Reversing the pair can change the answer. The [universal loop](../ATL/Complexity/SATMatrixAll.lean) probes for the next index and releases its pin on exhaustion or early failure. Nesting two copies costs two factors polynomial in the input length. This removes the ceiling without changing the hypothesis of [SATCommonPairs.all_pairs](../ATL/Complexity/SATCommonPairs.lean). Arbitrary coalitions can require different combinations of obligations.
+
 ## Comparing every coalition with the last one
 
 Two proper coalitions may differ in one bit. [SATLastSlot](../ATL/Complexity/SATLastSlot.lean) searches the parent from the payload end while the child retains the original address, player target and zero counter. The [offset walk](../ATL/Complexity/SATLastBit.lean) starts at the last slot and returns to the original address. This also handles a slot compared with itself. Agreement with a single reference implies pairwise equality by transitivity. For zero slots equality is vacuous, so the structural test checks existence separately.
