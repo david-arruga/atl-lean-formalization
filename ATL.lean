@@ -1038,3 +1038,13 @@ import ATL.Complexity.SATAdapterLoop
 import ATL.Complexity.SATAdapterNext
 import ATL.Complexity.SATAdapterClock
 import ATL.Complexity.SATAdapterDecision
+import ATL.Complexity.SATWitnessTrigger
+import ATL.Complexity.SATWitnessDirections
+import ATL.Complexity.SATWitnessChildren
+import ATL.Complexity.SATWitnessLayers
+import ATL.Complexity.SATWitnessBank
+import ATL.Complexity.SATWitnessScan
+import ATL.Complexity.SATWitnessPort
+import ATL.Complexity.SATWitnessPending
+import ATL.Complexity.SATWitnessPass
+import ATL.Complexity.SATWitnessClock
