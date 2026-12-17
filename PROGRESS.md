@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 9 | 10 | 31 |
 | **Total** | 5 | 75 | 13 | 25 | 118 |
 
-The catalogue links to 3,829 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,862 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Polynomial SAT output length
+
+17 December 2026 · [Blocks 1039–1045](https://github.com/david-arruga/atl-lean-formalization/commit/e3651240b1fd2c02b573e174a43ffbdab5588569) · [Size and hypotheses](docs/machine-choice.md#binary-output-length)
+
+**SAT-011 and SAT-014 remain partial.** [HardPolynomial.translation](ATL/Complexity/HardPolynomial.lean) maps every EXPTIME language to supplied-signature ATL satisfiability on binary words. It preserves membership and bounds output length by a polynomial. The target uses one player. [HardWriter.complete_of_writer](ATL/Complexity/HardWriter.lean) still requires a transducer that emits those bits and first halts in polynomial time.
+
+| Blocks | Checked result |
+|---|---|
+| 1039–1040 | Expanded Boolean folds and bit comparisons, including both polarities of each update |
+| 1041–1042 | Machine tables, initial row, three offsets and the full payload |
+| 1043 | Exact parse, binary length and preservation of finite satisfiability |
+| 1044 | Polynomial in the original input length, including constant exponents and empty inputs |
+| 1045 | First-halt requirement, logarithmic-space sufficient condition and conditional completeness |
+
+Lean 4.33.1 completed 1,186 build jobs with 13 pre-existing warnings. Kernel replay covered 1,184 modules and the [binary regression](checks/HardWord.lean). The dependency traversal visited 40,239 declarations from 34,290 roots and found only propext, Classical.choice and Quot.sound. All 4,710 audit queries ran, including 33 new theorems. Interpreted and native executions agreed on 18 examples. Each round trip preserved the word, and the parser rejected both a missing last bit and an extra trailing bit.
 
 ## Finite serial CTL translation
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Fix the target word before building the writer
+
+[HardWord](../ATL/Complexity/HardWord.lean) packages the finite serial translation as an ordinary supplied-signature input. One player suffices for the existing CTL embedding. This fixes both headers, the atom width, the mask at every modality and the parser's end-of-word condition. The output has a [polynomial length bound](machine-choice.md#binary-output-length) without any assumption about the writer.
+
+Each machine transition emits at most one bit. [HardWriter.necessary](../ATL/Complexity/HardWriter.lean) therefore derives a length bound from a clock. A short word can still take a long time to produce. A sufficient next result is a logarithmic-space writer for this exact word, since the existing configuration count bounds its first halt.
+
 ## Share cell claims by time, address and incoming tag
 
 A proof tree can duplicate the same earlier cell many times. [HardGraph](../ATL/Complexity/HardGraph.lean) uses a finite product of clock values, circular positions and three tags. Each time-zero vertex loops to itself, including when the input is empty. A positive-time vertex points to the three tagged predecessors. Sharing is sound because the deterministic run fixes a cell independently of the path used to reach it.

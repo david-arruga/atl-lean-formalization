@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 1038.** **SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open. SAT-009 remains proved for the supplied positive signature. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 1045.** **SAT-011 and SAT-014 remain partial.** [HardPolynomial.translation](ATL/Complexity/HardPolynomial.lean) maps every EXPTIME language to supplied-signature ATL satisfiability on binary words. It preserves membership and bounds output length by a polynomial. The target uses one player. [HardWriter.complete_of_writer](ATL/Complexity/HardWriter.lean) still requires a transducer that emits those bits and first halts in polynomial time. SAT-009 remains proved for the supplied positive signature. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [f9fbcd60](https://github.com/david-arruga/atl-lean-formalization/commit/f9fbcd6001af9cbe38166622095659b25e21130d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f9fbcd6001af9cbe38166622095659b25e21130d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f9fbcd6001af9cbe38166622095659b25e21130d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [e3651240](https://github.com/david-arruga/atl-lean-formalization/commit/e3651240b1fd2c02b573e174a43ffbdab5588569) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e3651240b1fd2c02b573e174a43ffbdab5588569/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e3651240b1fd2c02b573e174a43ffbdab5588569/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#finite-serial-ctl-translation) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#polynomial-sat-output-length) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -941,11 +941,15 @@ Blocks 1024–1038 · [f9fbcd60](https://github.com/david-arruga/atl-lean-formal
 
 Lean 4.33.1 completed 1,179 build jobs with 13 pre-existing warnings. Kernel replay covered 1,177 modules and the separate [regression](checks/HardCTL.lean). The dependency traversal visited 40,117 declarations from 34,168 roots and found only propext, Classical.choice and Quot.sound. All 4,677 audit queries ran, including 57 new theorems. Interpreted and native checks agreed on all three offsets at 2,044 addresses across nine clock widths and six formula trees. The regression proves the immediate-halt equivalence for either answer and arbitrary input.
 
+Blocks 1039–1045 · [e3651240](https://github.com/david-arruga/atl-lean-formalization/commit/e3651240b1fd2c02b573e174a43ffbdab5588569). **SAT-011 and SAT-014 remain partial.** [HardPolynomial.translation](ATL/Complexity/HardPolynomial.lean) maps every EXPTIME language to supplied-signature ATL satisfiability on binary words. It preserves membership and bounds output length by a polynomial. The target uses one player. [HardWriter.complete_of_writer](ATL/Complexity/HardWriter.lean) still requires a transducer that emits those bits and first halts in polynomial time.
+
+Lean 4.33.1 completed 1,186 build jobs with 13 pre-existing warnings. Kernel replay covered 1,184 modules and the [binary regression](checks/HardWord.lean). The dependency traversal visited 40,239 declarations from 34,290 roots and found only propext, Classical.choice and Quot.sound. All 4,710 audit queries ran, including 33 new theorems. Interpreted and native executions agreed on 18 examples. Each round trip preserved the word, and the parser rejected both a missing last bit and an extra trailing bit.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 75 proved, 13 partial and 25 open. The core subset contains 70 IDs: 5 definitions, 59 proved, 6 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 1039 · SAT-011. Bound [CTL.Formula.payloadBits](ATL/Satisfiability/CTLReduction.lean) on [HardReduction.encode](ATL/Complexity/HardReduction.lean). Prove fold bounds for every and anyOf, charge both copies of each carry test, then include atom widths and headers. For a fixed machine and exponent derive a polynomial in the input length. Separately implement a transducer, prove exact output and polynomial first halt, then transfer to the supplied ATL signature. Keep SAT-014 partial until hardness is proved.
+Block 1046 · SAT-011 and SAT-014. Start a streaming specification for [HardWriter.target](ATL/Complexity/HardWriter.lean). Reuse [Stream.header and Stream.index](ATL/Complexity/ClaimStream.lean) for unary headers and binary identifiers. Prove that the prefix tags, empty-coalition masks and expanded Boolean folds act on every consumer exactly as folding over the encoded word. Then specialize the loops to the machine clauses without materializing the tree. Implement the transducer and prove Timed, directly or via ofSpace. A stream identity alone leaves writer time open.
 
 ### What remains after encoding
 

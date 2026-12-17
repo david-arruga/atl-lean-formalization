@@ -8,7 +8,7 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 ## Modal reduction
 
-**SAT-011 partial.** [HardReduction.semantic](ATL/Complexity/HardReduction.lean) gives each EXPTIME language a fixed machine and exponent. For every input, the resulting formula has a finite serial model exactly when the machine accepts. [HardFragment.fragment](ATL/Complexity/HardFragment.lean) restricts the syntax to Booleans, AX and AG. The polynomial-time binary writer and the charged transfer to ATL remain open.
+**SAT-011 and SAT-014 remain partial.** [HardPolynomial.translation](ATL/Complexity/HardPolynomial.lean) maps every EXPTIME language to supplied-signature ATL satisfiability on binary words. It preserves membership and bounds output length by a polynomial. The target uses one player. [HardWriter.complete_of_writer](ATL/Complexity/HardWriter.lean) still requires a transducer that emits those bits and first halts in polynomial time.
 
 **SAT-018.** Prefer the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
 

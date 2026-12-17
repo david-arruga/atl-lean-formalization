@@ -118,6 +118,18 @@ A decrement flips a bit precisely when all lower bits are zero. An increment use
 
 With a fixed machine there are constantly many triple alternatives. Explicit carry and borrow tests take $O(d^2)$ syntax occurrences, and initial-row tests take $O((n+1)(d+2))$. Binary atom identifiers and fixed constructor tags cost a further logarithmic factor. A polynomial-time writer can calculate d, loop over bit positions and input indices and emit the clauses without enumerating time rows, tape positions or models. Connect to [SAT-025](reduction-sources.md#one-translation-for-four-signature-conventions) by empty-coalition X and G, preserving support as specified there.
 
+## Binary output length
+
+Let $N$ be the original word length, $d=(N+2)^k+N+2$, and $n,a$ the state and extra symbol counts. Write $c=(3+a)(1+n)$ for the cell count. The translation uses $p=2d+5+c$ atoms. Set $h=n+a+c+c^3+30$, $r=2d+h$ and $b=\mathrm{indexWidth}(p)$.
+
+[HardPayload.bound](../ATL/Complexity/HardPayload.lean) gives at most $220r^2(b+20)$ payload bits. The two polarities of a successor bit duplicate its carry test. An empty fold still writes its terminal Boolean formula. The movement rule repeats exactly three times, so it leaves the quadratic factor unchanged.
+
+[HardWord.exactLength](../ATL/Complexity/HardWord.lean) adds $p+3$ bits for the unary player and atom headers. The payload already includes each one-bit coalition mask. Since $b+20\le r$, the entire word has at most $221r^3$ bits. [HardPolynomial.length](../ATL/Complexity/HardPolynomial.lean) bounds this by
+
+$$221(4+h)^3(N+2)^{3\max(k,1)}.$$
+
+The bound uses a linear majorant for the atom width. The earlier quadratic estimate with a logarithmic factor describes the finer dependence. [HardWriter](../ATL/Complexity/HardWriter.lean) specifies a separate first-halt condition on a deterministic transducer. It can also be met by proving logarithmic work space for a total writer.
+
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. [HardReduction.semantic](../ATL/Complexity/HardReduction.lean) proves the SAT-011 semantic equivalence with exponent $(n+2)^k$. [HardFragment](../ATL/Complexity/HardFragment.lean) checks the syntax after expansion. This matches the model and operator conventions of [MMTV08 §2 and Theorem 3.2](../BIBLIOGRAPHY.md#mmtv08). The construction here uses deterministic cell claims. The size estimates above and the polynomial-time writer remain proof obligations. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. [HardReduction.semantic](../ATL/Complexity/HardReduction.lean) proves the SAT-011 semantic equivalence with exponent $(n+2)^k$. [HardFragment](../ATL/Complexity/HardFragment.lean) checks the syntax after expansion. This matches the model and operator conventions of [MMTV08 §2 and Theorem 3.2](../BIBLIOGRAPHY.md#mmtv08). The construction here uses deterministic cell claims. The polynomial word bound is verified. The polynomial-time writer remains open. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
