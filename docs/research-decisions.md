@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Supplied SAT input and matching counts
+
+An estimate using the entire closure as the voting alphabet loses the mask accounting. Instead assign each X its operand and each G or U its own continuation. Closure obligations preserve inclusion in this occurrence list, even when the generated next formula repeats its source. Deduplication then charges each distinct slot to an actual mask. The two headers are unary, so unused names still consume bits.
+
+Use the existing deterministic tape machine for SAT-009. [The transfer lemma](../ATL/Complexity/SATInput.lean) requires an answer on every word by a uniform deadline. The [matching count](../ATL/Complexity/SATMatching.lean) charges shared witness sweeps and per-row next scans along pruning. Recomputing a table per row or assuming unit-cost list operations would require a separate argument.
+
 ## Explicit model checking
 
 ### Why keep the successor stream contiguous

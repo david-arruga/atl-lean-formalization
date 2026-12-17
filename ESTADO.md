@@ -1,15 +1,15 @@
 # ATL Lean Formalization · Project checkpoint
 
-## Start here · 16 December 2026
+## Start here · 17 December 2026
 
-**Status through block 710. MC-005 through MC-008 proved under their stated conventions.** The [indexed upper bound](docs/ahk52.md) uses indexed word and handle operations. [AHK52](ATL/Complexity/AHK52.lean) separates uniform indexed queries from dense preparation and binary P-completeness. The mathematical scope of [block 688](https://github.com/david-arruga/atl-lean-formalization/commit/ac067a77c69c336a43dd03622dc3582baf1dbf05) is unchanged. Next tackle SAT-009.
+**Status through block 711.** [SATInput](ATL/Complexity/SATInput.lean) bounds the unary headers, constructor tags and distinct voting masks together. [SATMatching.encoded](ATL/Complexity/SATMatching.lean) bounds the counted schedule by 2^(7B) candidate/profile tests on B-bit words. SAT-009 remains partial. No machine time is assigned to parsing, table construction or the inside of a test. Scope unchanged from [block 710](https://github.com/david-arruga/atl-lean-formalization/commit/7c337ca546a06a1d6f24dde7082c131bbc3e94b5). MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [1960a261](https://github.com/david-arruga/atl-lean-formalization/commit/1960a261d9f7db1ff983d364d21ba2ef8f7900cd) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/1960a261d9f7db1ff983d364d21ba2ef8f7900cd/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/1960a261d9f7db1ff983d364d21ba2ef8f7900cd/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [caf58759](https://github.com/david-arruga/atl-lean-formalization/commit/caf587595478015eb0a5a001afc6620c95da618f) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/caf587595478015eb0a5a001afc6620c95da618f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/caf587595478015eb0a5a001afc6620c95da618f/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#indexed-time-checkpoint) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-matching) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -837,11 +837,15 @@ Blocks 689–710 · [1960a261](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 842 clean jobs, 840 module replays, 3,503 distinct axiom queries and the independent walk over 32,805 declarations. The [verification record](PROGRESS.md#indexed-time-checkpoint) covers 60 new theorems and four new diagnostics.
 
+Block 711 · [caf58759](https://github.com/david-arruga/atl-lean-formalization/commit/caf587595478015eb0a5a001afc6620c95da618f). [SATInput](ATL/Complexity/SATInput.lean) bounds the unary headers, constructor tags and distinct voting masks together. [SATMatching.encoded](ATL/Complexity/SATMatching.lean) bounds the counted schedule by 2^(7B) candidate/profile tests on B-bit words. SAT-009 remains partial. No machine time is assigned to parsing, table construction or the inside of a test.
+
+Lean 4.33.1 completed an incremental build of 844 jobs with 13 existing warnings. Replay covered 842 modules and the separate SAT check. The audit covered 3,514 distinct queries. The independent dependency walk visited 32,889 declarations from 27,351 roots and found only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 711 · SAT-009. Read [machine time obligations](docs/satisfiability-upper-bounds.md#what-would-establish-machine-time), [signature conventions](SCOPE.md) and [the supplied language](ATL/Encoding/FormulaLanguages.lean). State the target on arbitrary input words. Audit the existing type-elimination estimates and select a costed machine with a verified time transfer. Start by relating parsed headers and formula size to the input length, with a rejecting path for invalid signatures and malformed syntax. Test empty support, no strategic occurrences, zero players and unused atom names. Separate the upper bound from SAT-011 hardness.
+Block 712 · SAT-009. Implement the two unary headers on the deterministic tape machine. Prove a linear scan bound, rejection of missing delimiters and zero signatures, and an exact cursor at the first tree bit. Separate syntax validation from signature rejection. Then account for tree validation, subset generation, matches, cache sharing and the first halt via SATInput.transfer. Keep SAT-011 hardness independent.
 
 ### What remains after encoding
 

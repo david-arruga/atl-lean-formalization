@@ -52,7 +52,7 @@ In [WLWW06 §2](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.p
 
 ### A global bound on matching calls
 
-This is a new paper estimate for the control flow above. It counts only calls of Matches in the scans, using the sharing in kept. It is not a timing theorem for compiled Lean.
+The table gives a paper estimate. [SATMatching.encoded](../ATL/Complexity/SATMatching.lean) proves the same final bit bound with a slightly looser intermediate exponent. The unit is a candidate/profile test.
 
 Write $R_0$ for the initial row count, R for the current count, m for the number of distinct next slots, E for the number of different witness requests in one round, and $P=(2m+1)^k$. By [types_length_le](../ATL/Satisfiability/LocalType.lean#L54) and deletion, $R\le R_0\le 2^{4L}$. Each row is contained in the closure. Each requested formula produces at most one eventuality, so $E\le 4L$. A signed direction list has length at most $(2m)^k\le P$.
 
@@ -63,9 +63,9 @@ Write $R_0$ for the initial row count, R for the current count, m for the number
 | All witness requests in a round | $4L R^3 P$ | Each distinct request has one shared sweep. |
 | All rounds | $(4L+1)R_0^4 P$ | At most $R_0$ invocations of prune, with no invocations when $R_0=0$. |
 
-The two scan estimates are [table_spec and next_spec](../ATL/Satisfiability/MatchingCost.lean). The last two rows still require a formal accounting of shared execution. In particular a mathematical equality with the individual predicate does not bound the cost of recomputing that predicate.
+The two scan estimates are [table_spec and next_spec](../ATL/Satisfiability/MatchingCost.lean). The Lean recurrence charges a shared table for each distinct request, scans next for each row and follows prune until equality or fuel exhaustion. It includes the stationary round. The list of requests is defined by the same expression as in elimination. An implementation still has to realize this sharing.
 
-**A sharper count for explicit masks.** The current [slots_size](../ATL/Satisfiability/MatchingSearch.lean#L36) proves $m\le 4L$. The defining list gives a sharper target $m\le q$. Before deduplication each original X contributes one positive X entry. Each G or U contributes one positive X continuation. Atoms, negations and disjunctions add no positive X entries of their own. This follows constructor by constructor from [entries](../ATL/Satisfiability/TypeClosure.lean#L20). The filter selects positive X only, and the two deduplication steps cannot increase that count.
+**A sharper count for explicit masks.** [SATInput.slots_le](../ATL/Complexity/SATInput.lean) proves $m ≤ q$ by closure induction. Each X contributes its operand, each G or U contributes its continuation. The parser bound includes both terminated unary headers and gives $k+p+2+3L+km ≤ B$ for p declared atoms. The formal proof uses $4L ≤ 2^{4L}$ and adds the two parts of a round by doubling their common bound. Over all rounds the exponent is at most $20L+2mk+1 ≤ 7B$. The sharper paper estimate below is optional.
 
 Since $2m+1\le 3^m\le 2^{2q}$, we have $P\le 2^{2kq}$. For $L\ge 1$, $4L+1\le 2^{3L}$. Combining these inequalities with the header-independent lower bound on B gives
 

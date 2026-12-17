@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-16 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+17 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,17 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 2,980 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,983 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT matching
+
+17 December 2026 · [Block 711](https://github.com/david-arruga/atl-lean-formalization/commit/caf587595478015eb0a5a001afc6620c95da618f)
+
+[SATInput](ATL/Complexity/SATInput.lean) bounds the unary headers, constructor tags and distinct voting masks together. [SATMatching.encoded](ATL/Complexity/SATMatching.lean) bounds the counted schedule by 2^(7B) candidate/profile tests on B-bit words. SAT-009 remains partial. No machine time is assigned to parsing, table construction or the inside of a test.
+
+Lean 4.33.1 completed an incremental build of 844 jobs with 13 existing warnings. Replay covered 842 modules and the separate SAT check. The audit covered 3,514 distinct queries. The independent dependency walk visited 32,889 declarations from 27,351 roots and found only propext, Classical.choice and Quot.sound.
+
+[Regression](checks/SATMatching.lean) ran six valid inputs and seven rejections. An atom with seven unused names and a Boolean contradiction both charged zero matches. Duplicating the same next formula kept one slot and 18 tests. Negative G and positive U charged 34 and 24. Zero players parsed syntactically but failed signature validation.
 
 ## Indexed time checkpoint
 

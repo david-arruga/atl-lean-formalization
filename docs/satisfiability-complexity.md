@@ -14,7 +14,7 @@ For a fixed signature, the payload budget uses three bits per constructor and a 
 
 ## Upper-bound targets
 
-The [upper-bound review](satisfiability-upper-bounds.md) traces the automaton and elimination arguments separately. Its [aggregate count](satisfiability-upper-bounds.md#a-global-bound-on-matching-calls) combines the scan bounds below on paper. Lean still needs the sharper slot estimate, the shared execution count and the resource proof on encoded inputs.
+The [upper-bound review](satisfiability-upper-bounds.md) traces the automaton and elimination arguments separately. [SATMatching.encoded](../ATL/Complexity/SATMatching.lean) now combines the scans along pruning. The remaining machine costs are listed in the [upper-bound review](satisfiability-upper-bounds.md#what-would-establish-machine-time).
 
 | Agent signature | Literature route | Outstanding formal work |
 |---|---|---|
