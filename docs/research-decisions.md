@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Supplied SAT closure words
+
+[WLWW06, Definition 4.1](../BIBLIOGRAPHY.md#wlww06) specifies an extended closure as a set. Our implementation uses its enumeration to address rows. Equality of sets would leave the order unspecified. [TypeClosure.closure_preorder](../ATL/Satisfiability/TypeClosure.lean) exposes the existing order without modifying the original enumeration. [SATClosure.deduplicate](../ATL/Complexity/SATClosure.lean) shows that encoding commutes with keeping the first occurrence.
+
+Equality of payloads is a syntax test only under a common signature. Each generated X copies the coalition mask of its own G or U. Generated words and words read directly from the input use one representation, so an explicit copy of a continuation shares the same closure index. The specification uses the tree parser to determine exclusive ends. A tape implementation must still pay for locating them.
+
 ## Supplied SAT indexing
 
 The validator exits at the end blank with the temporary field already present. [SATIndex](../ATL/Complexity/SATIndex.lean) uses a read-only rewind and scans the three positive fields on this augmented word. Translating the combined path by two preserves the original addresses. A second header insertion would overwrite the existing field and charge unnecessary work.

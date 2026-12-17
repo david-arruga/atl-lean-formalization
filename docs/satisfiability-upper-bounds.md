@@ -87,11 +87,19 @@ For an accepted word of B bits, [SATIndex.index](../ATL/Complexity/SATIndex.lean
 
 The data track preserves all original bits. The mark track records each constructor start, excluding the headers, masks and indices. For L nodes, [SATMarks.traverse](../ATL/Complexity/SATMarks.lean) visits the marks in reverse and stops at address −3 in exactly B+5+3L additional steps. This measures navigation alone. [SATPrepare.compose](../ATL/Complexity/SATPrepare.lean) adds the preparation budget to the cost of a continuation starting at the end blank on the indexed tape.
 
+### From marked positions to closure words
+
+[SATIntervals](../ATL/Complexity/SATIntervals.lean) reads each marked address i as a prefix tree. Its half-open interval ends at the word length minus the remaining suffix length. Reading all marks in ascending order recovers the preorder list with repetitions. Two such slices at a common signature agree exactly when the subformulas agree syntactically.
+
+[SATClosure](../ATL/Complexity/SATClosure.lean) emits each slice and, unless it starts with negation, its negation. For G and U it also emits X with the same mask applied to the slice and the negation of this continuation. [SATReadback.prepared](../ATL/Complexity/SATReadback.lean) proves that the first successful halt supplies enough information to recover the exact ordered closure after removing duplicates. The function reconstructs the two headers from the data track.
+
+For B input bits and L nodes, [volume](../ATL/Complexity/SATReadback.lean) bounds the raw list by 4L words and 4L(2B+6) payload bits. Each word copies at most B original bits plus a mask and two three-bit tags. This estimate excludes separators, temporary storage and execution costs.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Identify subtree intervals from the constructor marks and account for comparing formulas. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
+1. Implement the interval endpoints and comparisons on tape and bound their running time. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
 2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.

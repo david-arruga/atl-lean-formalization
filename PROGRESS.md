@@ -19,7 +19,19 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 2,992 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 2,998 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT closure words
+
+17 December 2026 · [Block 714](https://github.com/david-arruga/atl-lean-formalization/commit/2aa580a1f55d18c54b5ff0096f070ecbadb75c72)
+
+[SATIntervals](ATL/Complexity/SATIntervals.lean) identifies each marked subtree and compares syntax at a common signature. [SATReadback.prepared](ATL/Complexity/SATReadback.lean) reconstructs the ordered closure from the first successful halt by a separate function. The machine time for that function remains open.
+
+Lean 4.33.1 completed 853 incremental build jobs with 13 pre-existing warnings. Replay covered 851 modules plus the separate closure check. The audit covered 3,559 distinct queries. The independent dependency walk visited 33,111 declarations from 27,569 roots and found only propext, Classical.choice and Quot.sound.
+
+[Regression](checks/SATReadback.lean) inspected the actual prepared tape. Interpreted and native executions agreed on 18 start/end pairs across four inputs. Nested negation, repeated next, an explicit copy of a generated continuation and unequal masks on nested until and always gave 4, 10, 16 and 12 raw entries and 3, 6, 8 and 10 distinct entries respectively.
+
+An additional native comparison used all 28,803 formulas of depth at most two with two players and three atoms (atoms have depth zero). Starting with three atoms, each layer of size n gives 3 + 9n + 5n² trees at the next depth bound. For each tree, reading the specified SATIndex.result tape and removing duplicates agreed with the original ordered closure. The totals were 465,174 raw and 402,039 retained words. This comparison used the specified tape directly, while the four regression cases above ran the preparation machine.
 
 ## Supplied SAT indexing
 
