@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## The first outsider determines the negative target
+
+The direct signed search can include several outsiders voting for different negative targets. Comparing every outsider with the same target would reject profiles accepted by the signed rule. [SATGuardRule.first](../ATL/Complexity/SATGuardRule.lean) identifies the first nonmember in player order. A separate complete scan compares the low-vote mask with the coalition. The designated outsider determines the target only when those masks agree. Grand coalitions always meet the negative guard.
+
+The [size controller](../ATL/Complexity/SATSizePrepare.lean) counts retained slots after duplicate removal. Its two arguments are the player count and twice the retained count. The [guard layout](../ATL/Complexity/SATDigitLayout.lean) additionally needs the retained count itself and the current rank. Keeping these contracts explicit exposes the remaining conversion cost.
+
 ## Why direct signed votes suffice for universal search
 
 The legal arena uses a collective residue to select negative votes. Computing that residue on tape would require extra arithmetic. [SATProfileCover.legal](../ATL/Complexity/SATProfileCover.lean) proves that each abstract signed profile has a legal profile preserving every low vote and every negative match. If there is a refutation, its coalition equals the set of low voters. Any other refutation must have the same coalition and hence the same target. Fix its members’ low digits and use the existing blocking reply for outsiders. Without a refutation, simply keep the low votes. Grand-coalition negative obligations hold in either case.

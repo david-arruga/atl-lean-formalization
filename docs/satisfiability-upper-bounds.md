@@ -298,13 +298,25 @@ $$110(B+5)^3 + 2^{2B}(C+4B+7).$$
 
 Both calls assume a visitor and prepared unary arguments. The clock excludes producing those arguments from the encoded input. Run `lake env lean --run checks/SATProfile.lean` for the physical and semantic regressions.
 
+### Derived sizes and physical vote guards
+
+[SATSizePrepare.build](../ATL/Complexity/SATSizePrepare.lean) starts at −3 on prepared rows with blank auxiliary tracks. A header probe appends one unit per player. A restoring rank search appends two units per retained request. The controller reaches the profile guard at zero, even when the first slot probe fails. [SATSizeNext.nextTest](../ATL/Complexity/SATSizeNext.lean) invokes the profile loop and restores the original row, blank tracks and head on either answer. With B input bits and visitor budget C, [SATSizeClock.bound](../ATL/Complexity/SATSizeClock.lean) gives
+
+$$68300(B+5)^{10}+2^{2B}(C+4B+7).$$
+
+For player a and m slots, the separator address is $1+a(2m+1)$. The [digit query](../ATL/Complexity/SATDigitQuery.lean) inspects the two cells straddling a threshold in this field. The positive target j uses threshold j. The negative target uses m+j and also accepts digit 2m when j is zero. Sign is determined by comparison with m.
+
+[SATGuardContract.semantic](../ATL/Complexity/SATGuardContract.lean) proves that either signed test returns the corresponding obligation on a prepared board within $1000(B+5)^4$ transitions. The board contains the profile digits, width, slot count, rank, an initial player index of zero and the coalition mask beginning at cell three. Every test restores the board. The result applies to direct signed profiles, whose universal search was proved equivalent to the legal search.
+
+The visitor cost C still includes constructing that board, moving between the marked source and the guard origin, and completing the live-child scan. Run `lake env lean --run checks/SATGuard.lean` for the separate setup and guard tests.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Supply the two restoring vote guards for the verified matching visitor. The common-coalition case now preserves two indices. The general visitor can now use the direct signed guards.
-3. Supply the unary sizes and charge the physical digit-to-vote tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
+2. Prepare the physical guard board from each active request and adapt the signed machines to the matching visitor.
+3. Charge the complete visitor, including all board conversions and physical digit tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 
 This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.

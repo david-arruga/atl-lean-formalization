@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,484 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,572 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT physical vote guards
+
+17 December 2026 · [Blocks 927–950](https://github.com/david-arruga/atl-lean-formalization/commit/eb1a243c22c455f56521a316b670eb45284a01ef) · [Transition bounds](docs/satisfiability-upper-bounds.md#derived-sizes-and-physical-vote-guards)
+
+[SATSizeNext.nextTest](ATL/Complexity/SATSizeNext.lean) derives both unary sizes and restores a clean live row given a profile visitor. [SATGuardContract.semantic](ATL/Complexity/SATGuardContract.lean) verifies both signed guards for any active request on prepared tracks. The guard board still needs to be constructed inside the live-child scan. Eventuality witnesses and SAT-011 hardness remain separate.
+
+| Blocks | Checked result |
+|---|---|
+| 927–932 | Probe header and retained ranks, write unary arguments, restore both tracks and the head |
+| 933–934 | Conditional next test on a clean row with size extraction and cleanup charged |
+| 935–940 | Construct a player address, extend it by a count or rank, test the unary boundary and erase scratch |
+| 941–943 | Detect rank zero, handle the spare digit and bound local queries |
+| 944–948 | Move the player index, inspect membership, stop at the designated outsider and prove the scan rules |
+| 949–950 | Positive and negative guard machines, semantic agreement and transition bounds |
+
+Lean 4.33.1 completed 1,091 build jobs with 13 pre-existing warnings. Kernel replay covered 1,089 modules and the separate guard regression. All 4,420 distinct audit queries ran, including 88 new public theorems. The independent dependency walk visited 38,291 declarations from 32,442 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [guard regression](checks/SATGuard.lean) agreed in interpreted and native modes, including exact transition counts. Four size fixtures cover zero slots, a collision, mixed explicit and generated requests, and a three-player header. They use constant visitors to exercise both exits. Of 572 separate signed guard calls, 400 cover every mask, digit pair, target and sign for two agents and two slots. Another 12 cover one player and one slot, and 160 cover five selected profiles with three players. Each call checks its final head and all 256 fixture cells.
 
 ## Supplied SAT profile enumeration
 
