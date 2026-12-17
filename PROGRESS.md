@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,335 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,360 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT coalition agreement
+
+17 December 2026 · [Blocks 878–886](https://github.com/david-arruga/atl-lean-formalization/commit/ecfc98ccd394a0e12ffaab09349ea6397f00b536) · [Transition bounds](docs/satisfiability-upper-bounds.md#coalition-agreement-and-bounded-dispatch)
+
+[SATCommonCheck.spec](ATL/Complexity/SATCommonCheck.lean) characterizes a positive number of retained slots sharing one nonempty proper coalition. [SATBoundedDecision.exponential](ATL/Complexity/SATBoundedDecision.lean) covers all such inputs up to a fixed slot ceiling without eventuality claims. The structural test works for arbitrary counts. The decision machine still depends on the ceiling.
+
+| Blocks | Checked result |
+|---|---|
+| 878–879 | Locate the final retained request and read a player bit there while preserving the original address |
+| 880–882 | Pairwise equality, recognition of the full common-coalition hypothesis and a polynomial clock |
+| 883–884 | Exact positive count test and selection of the matching pair matrix |
+| 885–886 | Single-exponential bound and binary decision under the fragment hypothesis |
+
+Lean 4.33.1 completed 1,027 build jobs with 13 pre-existing warnings. Kernel replay covered 1,025 modules and the separate register regression. All 4,208 distinct audit queries ran, including 25 new public theorems. The independent dependency walk visited 37,098 declarations from 31,281 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [register regression](checks/SATRegister.lean) agreed in interpreted and native modes. Nine structural fixtures include masks 100 and 101 differing only at the last player, equal masks on distinct requests and a generated continuation. Eight row calls exercise both semantic answers with one or two slots and ceilings one and two. A complete binary run with one slot and ceiling two accepted in 244,823 transitions and matched the expected output tape.
 
 ## Supplied SAT variable registers
 

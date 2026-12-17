@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Comparing every coalition with the last one
+
+Two proper coalitions may differ in one bit. [SATLastSlot](../ATL/Complexity/SATLastSlot.lean) searches the parent from the payload end while the child retains the original address, player target and zero counter. The [offset walk](../ATL/Complexity/SATLastBit.lean) starts at the last slot and returns to the original address. This also handles a slot compared with itself. Agreement with a single reference implies pairwise equality by transitivity. For zero slots equality is vacuous, so the structural test checks existence separately.
+
+[Bounded dispatch](../ATL/Complexity/SATBoundedPairs.lean) reuses the already verified fixed matrices. Every candidate count incurs a test and only a matching count incurs a matrix run. A ceiling of one blocks a two-slot row even when its semantic next test succeeds. Consequently the binary decision theorem explicitly requires the size bound. A single uniform decision still needs to retain two variable indices during child scans.
+
 ## Sharing a register between slots and players
 
 A fixed comparison constant made the program depend on the requested slot. The [register comparison](../ATL/Complexity/SATRegisterEqual.lean) instead marks the target position on tape. Independent flags let a target, a running count and return addresses occupy the same cell. The remaining rank bounds further increments, so no valid run can overflow the available counter space.

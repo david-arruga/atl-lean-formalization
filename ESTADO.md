@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 877. SAT-009 remains partial.** [SATRegisterEqual.index](ATL/Complexity/SATRegisterEqual.lean) checks a slot number supplied on tape. [SATRegisterTeams.call](ATL/Complexity/SATRegisterTeams.lean) verifies that every retained next request has a nonempty proper coalition. Neither loop needs the slot count in finite control. Two distinct coalitions can pass this test. The common-coalition decision still assumes a fixed positive slot count and excludes eventuality claims. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 886. SAT-009 remains partial.** [SATCommonCheck.spec](ATL/Complexity/SATCommonCheck.lean) characterizes a positive number of retained slots sharing one nonempty proper coalition. [SATBoundedDecision.exponential](ATL/Complexity/SATBoundedDecision.lean) covers all such inputs up to a fixed slot ceiling without eventuality claims. The structural test works for arbitrary counts. The decision machine still depends on the ceiling. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [39f30601](https://github.com/david-arruga/atl-lean-formalization/commit/39f3060107bbb6574631e69ae8c28a2137eb2ee1) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/39f3060107bbb6574631e69ae8c28a2137eb2ee1/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/39f3060107bbb6574631e69ae8c28a2137eb2ee1/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [ecfc98cc](https://github.com/david-arruga/atl-lean-formalization/commit/ecfc98ccd394a0e12ffaab09349ea6397f00b536) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/ecfc98ccd394a0e12ffaab09349ea6397f00b536/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/ecfc98ccd394a0e12ffaab09349ea6397f00b536/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-variable-registers) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-coalition-agreement) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -905,11 +905,15 @@ Blocks 860–877 · [39f30601](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 1,018 build jobs with 13 pre-existing warnings. Kernel replay covered 1,016 modules and the separate register regression. All 4,183 distinct audit queries ran, including 60 new public theorems. The independent dependency walk visited 36,922 declarations from 31,105 roots and reported only propext, Classical.choice and Quot.sound.
 
+Blocks 878–886 · [ecfc98cc](https://github.com/david-arruga/atl-lean-formalization/commit/ecfc98ccd394a0e12ffaab09349ea6397f00b536). [SATCommonCheck.spec](ATL/Complexity/SATCommonCheck.lean) characterizes a positive number of retained slots sharing one nonempty proper coalition. [SATBoundedDecision.exponential](ATL/Complexity/SATBoundedDecision.lean) covers all such inputs up to a fixed slot ceiling without eventuality claims. The structural test works for arbitrary counts. The decision machine still depends on the ceiling.
+
+Lean 4.33.1 completed 1,027 build jobs with 13 pre-existing warnings. Kernel replay covered 1,025 modules and the separate register regression. All 4,208 distinct audit queries ran, including 25 new public theorems. The independent dependency walk visited 37,098 declarations from 31,281 roots and reported only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 878 · SAT-009. Compare coalition bits across slots. Preserve an agent index while moving between two retained requests. Prove agreement with the semantic masks, charge all head movements and restore both rows on both answers. Test distinct proper coalitions, equal coalitions and a single differing last bit. Then remove the fixed count from the pair controller. General coalitions still require profile generation and decoding or another proved equivalence. Keep eventuality witnesses and SAT-011 hardness separate.
+Block 887 · SAT-009. Remove the ceiling from the common-coalition pair scan. Start by lifting a restoring visitor through two independent index tracks. Preserve both indices during child enumeration and compare the current request with either index without changing the saved pair. Prove restoration for both answers and a bound including setup and cleanup. Then enumerate all ordered pairs with the actual slot count and compare with SATCommonPairs.all_pairs. Keep arbitrary-coalition profile generation and decoding, eventuality witnesses and SAT-011 hardness separate.
 
 ### What remains after encoding
 

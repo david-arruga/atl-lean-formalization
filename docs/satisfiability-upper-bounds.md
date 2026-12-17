@@ -263,6 +263,14 @@ The [clock lemmas](../ATL/Complexity/SATRegisterClock.lean) give the following b
 
 The [last test](../ATL/Complexity/SATRegisterTeams.lean) returns to −3 on either answer. It accepts zero slots by vacuity. The pair construction separately needs positive slot count and a single shared coalition. Run `lake env lean --run checks/SATRegister.lean` for the register and traversal cases.
 
+### Coalition agreement and bounded dispatch
+
+For input length B, [SATSameTeam.spec](../ATL/Complexity/SATSameTeam.lean) identifies agreement at every player with equality of every pair of owner vectors. [SATCommonCheck.row](../ATL/Complexity/SATCommonCheck.lean) also checks existence of a retained slot and nonempty proper membership. It restores the live row and the head at −3. The [structural clock](../ATL/Complexity/SATCommonCheckClock.lean) is at most $137000(B+5)^{10}$ transitions for arbitrary slot counts.
+
+For a fixed ceiling L, [SATSlotCount](../ATL/Complexity/SATSlotCount.lean) recognizes exactly k+1 slots by comparing the rank of the last retained request with k. [SATBoundedPairs.call](../ATL/Complexity/SATBoundedPairs.lean) returns the conjunction of structural eligibility, slot count at most L and the semantic next test on a reachable live row. Out-of-range rejection cannot establish unsatisfiability.
+
+The [row clock](../ATL/Complexity/SATBoundedClock.lean) includes all count probes and is bounded by $2^{(5L+50)(B+2)}$. For words whose successful parses satisfy the structural condition and ceiling and have no eventuality claims, [SATBoundedDecision.exponential](../ATL/Complexity/SATBoundedDecision.lean) proves the correct first halt within $2^{7(5L+70)(B+2)^2}$ transitions. Invalid words are covered by the parse condition. Choosing L separately for each input would change the machine and does not prove a uniform time bound.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
