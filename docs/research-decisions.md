@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Comparing an explicit and a generated continuation
+
+A G formula at one address can generate exactly the same word as an explicit X G at a different address. A comparison of addresses or constructor kinds would miss this case. [SATVirtual](../ATL/Complexity/SATVirtual.lean) specifies the emitted bits. [SATDispatch](../ATL/Complexity/SATDispatch.lean) removes shared prefixes, checks any remaining explicit tags and compares intervals on the original input. For X G the coalition of X must agree with the coalition used to generate the continuation, even if both children are identical. In the negated case the reader descends through the outer negation first.
+
+The caller can keep the variants in finite control. The address pins survive both answers, and the next seek must allow any exit head from zero through B. The [selection specification](../ATL/Complexity/SATRetain.lean) keeps the first matching descriptor even when a later match has another kind.
+
 ## First occurrences and generated words
 
 A selected address can lie inside the other interval, and two nested subtrees can end together. [SATPins](../ATL/Complexity/SATPins.lean) assigns independent Boolean flags to each cell. The reader distinguishes an exclusive end from either bit, even if another token starts there. A second flag track lets [SATTrial](../ATL/Complexity/SATTrial.lean) recover its cursor after comparison clears the work flags. Every seek and cleanup is charged.

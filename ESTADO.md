@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 731. SAT-009 remains partial.** [SATClassify.complete](ATL/Complexity/SATClassify.lean) classifies first occurrences of original subformulas from raw input within 91(B+5)⁷ steps. The head exits at −3 on success. [SATRepresentatives.recover_eq](ATL/Complexity/SATRepresentatives.lean) justifies expanding only first occurrences. This readback remains outside the machine clock. Scope unchanged from [block 715](https://github.com/david-arruga/atl-lean-formalization/commit/4043aeb08671034bfd31f4ebc2fe1308db7705ee). MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 741. SAT-009 remains partial.** [SATRetain.ordered](ATL/Complexity/SATRetain.lean) recovers the ordered closure by keeping the earliest descriptor for each emitted word. [SATEntryTest.call](ATL/Complexity/SATEntryTest.lean) compares two entries on the classified tape in at most 84(B+5)⁵ + 8B² + 107B + 227 transitions, given both address pins and variant choices. It restores the tape. Selecting the pairs and recording the retained entries still need machine proofs. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [15af47f8](https://github.com/david-arruga/atl-lean-formalization/commit/15af47f8e8660e6c8f002e65e27894443c98ae5c) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/15af47f8e8660e6c8f002e65e27894443c98ae5c/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/15af47f8e8660e6c8f002e65e27894443c98ae5c/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [77e83020](https://github.com/david-arruga/atl-lean-formalization/commit/77e83020ad34b5c245c86f09bcc44e159a1e690d) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/77e83020ad34b5c245c86f09bcc44e159a1e690d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/77e83020ad34b5c245c86f09bcc44e159a1e690d/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-first-occurrences) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-entry-comparisons) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -861,11 +861,15 @@ Blocks 716–731 · [15af47f8](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 873 incremental build jobs with 13 pre-existing warnings. Replay covered 871 modules plus the separate comparison and classification check. The audit covered 3,627 distinct queries, including all 59 new public theorems. The independent dependency walk visited 33,629 declarations from 28,030 roots and found only propext, Classical.choice and Quot.sound.
 
+Blocks 732–741 · [77e83020](https://github.com/david-arruga/atl-lean-formalization/commit/77e83020ad34b5c245c86f09bcc44e159a1e690d). [SATRetain.ordered](ATL/Complexity/SATRetain.lean) recovers the ordered closure by keeping the earliest descriptor for each emitted word. [SATEntryTest.call](ATL/Complexity/SATEntryTest.lean) compares two entries on the classified tape in at most 84(B+5)⁵ + 8B² + 107B + 227 transitions, given both address pins and variant choices. It restores the tape. Selecting the pairs and recording the retained entries still need machine proofs.
+
+Lean 4.33.1 completed 883 incremental build jobs with 13 pre-existing warnings. Replay covered 881 modules and the separate entry comparison check. The audit covered 3,676 distinct queries, including all 49 new public theorems. The independent dependency walk visited 34,017 declarations from 28,408 roots and found only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 732 · SAT-009. Represent a generated closure entry by an original representative address plus a finite choice of prefix. Prove the emitted bits and their order agree with SATClosure.emit, including no extra negation for negated inputs. Compare virtual entries with original and generated entries, including an explicit X G matching the continuation of G. Preserve the earliest entry across kinds. Implement the necessary scans and charge every move from the classified tape before enumerating types. Keep SAT-011 hardness independent.
+Block 742 · SAT-009. Starting at the −3 exit of SATClassify, select a flagged address and identify its legal variants from its tag. Install the two persistent pins, iterate through earlier descriptors in address and variant order, and return from SATEntryTest.call at an arbitrary head in [0,B]. Record one freshness bit per variant. Charge all motion, cleanup and iteration and prove the resulting order matches SATRetain.ordered before enumerating types. Keep SAT-011 hardness independent.
 
 ### What remains after encoding
 

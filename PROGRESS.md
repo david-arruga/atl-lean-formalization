@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,013 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,025 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT entry comparisons
+
+17 December 2026 · [Blocks 732–741](https://github.com/david-arruga/atl-lean-formalization/commit/77e83020ad34b5c245c86f09bcc44e159a1e690d) · [Cost model](docs/satisfiability-upper-bounds.md#comparing-generated-entries)
+
+[SATRetain.ordered](ATL/Complexity/SATRetain.lean) recovers the ordered closure by keeping the earliest descriptor for each emitted word. [SATEntryTest.call](ATL/Complexity/SATEntryTest.lean) compares two entries on the classified tape in at most 84(B+5)⁵ + 8B² + 107B + 227 transitions, given both address pins and variant choices. It restores the tape. Selecting the pairs and recording the retained entries still need machine proofs.
+
+| Blocks | Checked result |
+|---|---|
+| 732–733 | SATVirtual and SATRetain establish the expansion order, linear descriptor count and first occurrence across variants. |
+| 734–736 | SATSite, SATRoute and SATWindow locate children and compare intervals without disturbing persistent pins. |
+| 737–739 | SATLiteral, SATMask and SATGuard check constructor tags, coalition bits and child words. |
+| 740–741 | SATDispatch and SATEntryTest cover every variant pair on the physical tape. |
+
+Lean 4.33.1 completed 883 incremental build jobs with 13 pre-existing warnings. Replay covered 881 modules and the separate entry comparison check. The audit covered 3,676 distinct queries, including all 49 new public theorems. The independent dependency walk visited 34,017 declarations from 28,408 roots and found only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATEntryTest.lean) ran 361 ordered comparisons across five inputs. Native and interpreted executions agreed on all answers, the 14 matches between distinct descriptors and the maximum tick counts per input (2,219, 11,310, 5,752, 4,813 and 8,254). Each run checked the head range and every cell of a 256-cell test array. The theorem quantifies over the full tape.
 
 ## Supplied SAT first occurrences
 

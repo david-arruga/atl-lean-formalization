@@ -114,13 +114,21 @@ The following bounds count transitions of fixed deterministic machines on a B-bi
 
 The full bound includes validation, indexing, selecting pairs, motion, temporary storage operations and cleanup. [SATDistinct.complete](../ATL/Complexity/SATDistinct.lean) characterizes a true flag by absence of an equal earlier subtree. The halt bit still means successful parsing. In particular a well-formed contradiction also reaches the successful exit.
 
-[The recovery function](../ATL/Complexity/SATRepresentatives.lean) reads only flagged occurrences before expansion. It yields the same ordered closure after removing duplicates. The cost of this function is outside the bound above. Generated negations and strategic continuations still need comparisons across kinds.
+[The recovery function](../ATL/Complexity/SATRepresentatives.lean) reads only flagged occurrences before expansion. It yields the same ordered closure after removing duplicates. The cost of this function is outside the bound above. The next bound covers one comparison during this expansion.
+
+### Comparing generated entries
+
+For an input with B bits and ℓ formula nodes, [expansion](../ATL/Complexity/SATVirtual.lean) produces at most 4ℓ descriptors. Each stores a representative address and one of four variants. A negation emits only the original. G and U emit the original, its negation, its strategic continuation and the negation of that continuation. Other nodes emit the original and its negation. [Stable selection](../ATL/Complexity/SATRetain.lean) yields exactly the ordered closure.
+
+[SATEntryTest.call](../ATL/Complexity/SATEntryTest.lean) assumes a positive player count, valid descriptors, two persistent pins, clean work flags and a head in [0,B]. A fixed machine for each variant pair compares the emitted words in at most **84(B+5)⁵ + 8B² + 107B + 227** transitions. Both exits restore every cell and leave the head in [0,B]. The two fifth-degree contributions come from locating subtree ends. A generated mask is compared directly between the end of the tag and the first child mark. No variable-length prefix enters the finite control.
+
+The [regression](../checks/SATEntryTest.lean) exercises all sixteen variant pairs, shared addresses, nested negations, an explicit continuation, a mask mismatch and both G and U. Run it with `lake env lean --run checks/SATEntryTest.lean`.
 
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
-1. Represent generated prefixes and charge comparisons between generated and original entries. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
+1. Schedule the pinned comparisons from the classified tape and charge pin placement, motion between tests and writing the retained variants. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
 2. Bound construction of entries, equality, deduplication, rows and masks. Enumerate all candidate subsets, including those rejected locally. The surviving row count alone cannot pay for this phase.
 3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove correspondence with pruning and acceptance, including table lookups, copying, stopping tests and final membership. Scan and space bounds must refer to the same representation. Use the validation theorem above for malformed inputs.
