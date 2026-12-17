@@ -812,3 +812,15 @@ import ATL.Complexity.SATMask
 import ATL.Complexity.SATGuard
 import ATL.Complexity.SATDispatch
 import ATL.Complexity.SATEntryTest
+import ATL.Complexity.SATVariant
+import ATL.Complexity.SATGroupTest
+import ATL.Complexity.SATVisit
+import ATL.Complexity.SATPrior
+import ATL.Complexity.SATStable
+import ATL.Complexity.SATKeep
+import ATL.Complexity.SATStamp
+import ATL.Complexity.SATMarkSweep
+import ATL.Complexity.SATLayout
+import ATL.Complexity.SATReadRows
+import ATL.Complexity.SATCompileRows
+import ATL.Complexity.SATRowInterface
