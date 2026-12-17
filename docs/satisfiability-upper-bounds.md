@@ -310,14 +310,24 @@ For player a and m slots, the separator address is $1+a(2m+1)$. The [digit query
 
 The visitor cost C still includes constructing that board, moving between the marked source and the guard origin, and completing the live-child scan. Run `lake env lean --run checks/SATGuard.lean` for the separate setup and guard tests.
 
+### General next test
+
+[SATAdapterGuard.call](../ATL/Complexity/SATAdapterGuard.lean) starts at the active request. Backward traversal counts the earlier retained requests and a second pass counts the whole table. The owner bits start at cell three. The machine returns to the same address with both rows and the profile unchanged. Including preparation and erasure, a guard costs at most $40000(B+5)^8$ transitions.
+
+[SATAdapterScan.call](../ATL/Complexity/SATAdapterScan.lean) searches live children for one profile. If there are no slots, the parent already witnesses a nonempty bank. Otherwise the two signed sweeps plus one transition cost at most $137000(B+5)^{10}$ per matching test. The complete bank scan fits in $2^{18B+53}$ transitions. Returning to the digit strip and entering the scan cost seven additional moves in total, apart from the slot existence probe.
+
+[SATAdapterClock.bound](../ATL/Complexity/SATAdapterClock.lean) combines the visitor bound with size extraction, enumeration and cleanup. The resulting next test takes at most $2^{30(B+2)}$ transitions per live row. It handles arbitrary coalitions even when the closure contains eventuality claims.
+
+For a parsed input with no eventuality claim in its closure, the witness conjunct in the elimination test is vacuous. [SATAdapterDecision.exponential](../ATL/Complexity/SATAdapterDecision.lean) proves first halt and the correct answer within $2^{350(B+2)^2}$ transitions, including rejection of malformed words. This is a promise on parsed inputs. The machine has no obligation to detect a violation of the promise. Run `lake env lean --run checks/SATAdapter.lean` for the regression.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Prepare the physical guard board from each active request and adapt the signed machines to the matching visitor.
-3. Charge the complete visitor, including all board conversions and physical digit tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
-4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
+2. For each eventuality, enumerate the triggered directions and check that a pending branch has at least one such direction.
+3. Restrict matching children to the previous witness layer and charge all reads and updates. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
+4. Combine the restoring next test with a restoring witness test and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 
 This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.
 

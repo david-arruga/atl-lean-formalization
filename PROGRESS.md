@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,572 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,625 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT general next
+
+17 December 2026 · [Blocks 951–968](https://github.com/david-arruga/atl-lean-formalization/commit/86d17496f9f3c747f0ff2ba31302e1de3b9ab743) · [Transition bounds](docs/satisfiability-upper-bounds.md#general-next-test)
+
+[SATAdapterNext.call](ATL/Complexity/SATAdapterNext.lean) checks every required successor on a live row, including zero retained requests and arbitrary coalitions. [SATAdapterDecision.exponential](ATL/Complexity/SATAdapterDecision.lean) decides supplied inputs whose closure contains no eventuality claim within 2^(350(B+2)²) transitions for B input bits. Eventuality witnesses and SAT-011 hardness remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 951–954 | Align the owner mask at cell three, initialize the unary tracks and preserve both rows |
+| 955–958 | Count preceding requests, derive the total and width, copy the owner and erase the guard workspace on either answer |
+| 959–962 | Embed both tape layouts in the matrix alphabet and connect the guard ports to matching |
+| 963–966 | Scan live children, return to the profile, advance or stop early and restore the row delimiter |
+| 967–968 | Bound every transition and compose with binary parsing, elimination and root acceptance under the closure hypothesis |
+
+Lean 4.33.1 completed 1,109 build jobs with 13 pre-existing warnings. Kernel replay covered 1,107 modules and the separate adapter regression. All 4,473 distinct audit queries ran, including 53 new public theorems. The independent dependency walk visited 38,659 declarations from 32,810 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [adapter regression](checks/SATAdapter.lean) agreed in interpreted and native modes on all answers and transition counts. It rejects three malformed words and accepts an atom in 8,842 transitions. The 56 signed tests include generated and explicit requests, empty and grand coalitions. The one-slot scans take 57,681 and 51,854 transitions for success and failure respectively. The two-slot scan with different owners rejects in 154,567 transitions. These row tests check the final head and all 256 fixture cells.
 
 ## Supplied SAT physical vote guards
 

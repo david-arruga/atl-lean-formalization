@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 950. SAT-009 remains partial.** [SATSizeNext.nextTest](ATL/Complexity/SATSizeNext.lean) derives both unary sizes and restores a clean live row given a profile visitor. [SATGuardContract.semantic](ATL/Complexity/SATGuardContract.lean) verifies both signed guards for any active request on prepared tracks. The guard board still needs to be constructed inside the live-child scan. Eventuality witnesses and SAT-011 hardness remain separate. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 968. SAT-009 remains partial.** [SATAdapterNext.call](ATL/Complexity/SATAdapterNext.lean) checks every required successor on a live row, including zero retained requests and arbitrary coalitions. [SATAdapterDecision.exponential](ATL/Complexity/SATAdapterDecision.lean) decides supplied inputs whose closure contains no eventuality claim within 2^(350(B+2)²) transitions for B input bits. Eventuality witnesses and SAT-011 hardness remain open. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [eb1a243c](https://github.com/david-arruga/atl-lean-formalization/commit/eb1a243c22c455f56521a316b670eb45284a01ef) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/eb1a243c22c455f56521a316b670eb45284a01ef/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/eb1a243c22c455f56521a316b670eb45284a01ef/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [86d17496](https://github.com/david-arruga/atl-lean-formalization/commit/86d17496f9f3c747f0ff2ba31302e1de3b9ab743) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/86d17496f9f3c747f0ff2ba31302e1de3b9ab743/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/86d17496f9f3c747f0ff2ba31302e1de3b9ab743/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-physical-vote-guards) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-general-next) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -921,11 +921,15 @@ Blocks 927–950 · [eb1a243c](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 1,091 build jobs with 13 pre-existing warnings. Kernel replay covered 1,089 modules and the separate guard regression. All 4,420 distinct audit queries ran, including 88 new public theorems. The independent dependency walk visited 38,291 declarations from 32,442 roots and reported only propext, Classical.choice and Quot.sound.
 
+Blocks 951–968 · [86d17496](https://github.com/david-arruga/atl-lean-formalization/commit/86d17496f9f3c747f0ff2ba31302e1de3b9ab743). [SATAdapterNext.call](ATL/Complexity/SATAdapterNext.lean) checks every required successor on a live row, including zero retained requests and arbitrary coalitions. [SATAdapterDecision.exponential](ATL/Complexity/SATAdapterDecision.lean) decides supplied inputs whose closure contains no eventuality claim within 2^(350(B+2)²) transitions for B input bits. Eventuality witnesses and SAT-011 hardness remain open.
+
+Lean 4.33.1 completed 1,109 build jobs with 13 pre-existing warnings. Kernel replay covered 1,107 modules and the separate adapter regression. All 4,473 distinct audit queries ran, including 53 new public theorems. The independent dependency walk visited 38,659 declarations from 32,810 roots and reported only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 951 · SAT-009. Connect [SATGuardContract.board](ATL/Complexity/SATGuardContract.lean) to a live profile visit. Derive unary m and j alongside the existing width 2m. Start with the rank of an active request and prove that the copied owner field starts at position three for explicit and generated slots. Preserve both rows and the current profile through entry, either guard answer and exit. Charge setup and cleanup before integrating the child scan with SATSizeNext.nextTest. Keep the zero-slot case, eventuality witnesses and SAT-011 hardness separate.
+Block 969 · SAT-009. Start with [Eventuality.growWith](ATL/Satisfiability/Witness.lean) and [SATProfileDirect.onto](ATL/Complexity/SATProfileDirect.lean). Prove that scanning the direct digit codes selects exactly the triggered directions for positive slot counts. Preserve both nonemptiness and the universal test with a matching child in the previous layer. Treat zero slots separately for positive player counts. Cover reach and escape, including a pending cycle with no goal. Then implement the two layer vectors and a restoring witness test on the matrix tape. Keep SAT-011 hardness independent.
 
 ### What remains after encoding
 

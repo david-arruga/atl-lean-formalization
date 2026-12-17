@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Preserve the profile across the child scan
+
+A profile is needed again after each matching attempt. Erasing its digits during a guard call would invalidate the counter step on return. [SATAdapterBridge](../ATL/Complexity/SATAdapterBridge.lean) represents the profile workspace and the initial digit strip in the same symbol. The guard sees its own writable fields. The original workspace remains available when the guard finishes. [SATAdapterCodec.call](../ATL/Complexity/SATAdapterCodec.lean) preserves the transition count because it changes how a single cell is read and written in finite control. The physical scans for ranks and coalition membership are charged separately.
+
+Zero retained slots leave no rank to read. A live parent supplies the nonempty bank required by the zero-slot specification. This argument depends on liveness. For a pending eventuality, the direction set must itself be nonempty and every required successor must belong to the previous witness layer. An arbitrary live row cannot discharge that obligation.
+
 ## The first outsider determines the negative target
 
 The direct signed search can include several outsiders voting for different negative targets. Comparing every outsider with the same target would reject profiles accepted by the signed rule. [SATGuardRule.first](../ATL/Complexity/SATGuardRule.lean) identifies the first nonmember in player order. A separate complete scan compares the low-vote mask with the coalition. The designated outsider determines the target only when those masks agree. Grand coalitions always meet the negative guard.
