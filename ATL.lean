@@ -897,3 +897,10 @@ import ATL.Complexity.SATChildSearch
 import ATL.Complexity.SATChildQueries
 import ATL.Complexity.SATChildConcrete
 import ATL.Complexity.SATChildClock
+import ATL.Complexity.SATPairLayout
+import ATL.Complexity.SATPairRound
+import ATL.Complexity.SATPairLoop
+import ATL.Complexity.SATPairInput
+import ATL.Complexity.SATPairDecision
+import ATL.Complexity.SATPairChecks
+import ATL.Complexity.SATPairFragment
