@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,228 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,275 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT slot indices
+
+17 December 2026 · [Blocks 847–859](https://github.com/david-arruga/atl-lean-formalization/commit/70a9ba3e0d5e62c8901662592e3f194797d10303) · [Transition bounds](docs/satisfiability-upper-bounds.md#slot-indices-and-a-common-coalition)
+
+[SATRankIndex.index](ATL/Complexity/SATRankIndex.lean) identifies the slot number from earlier retained words. [SATRankGuard.index](ATL/Complexity/SATRankGuard.lean) checks a fixed index and restores both rows. [SATCommonDecision.exponential](ATL/Complexity/SATCommonDecision.lean) gives one machine per fixed positive slot count for a shared nonempty proper coalition without eventuality claims. Uniform guards, profile control and witnesses remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 847–849 | Retained word order, prefix rank and reverse mark invariant |
+| 850–853 | Previous slot, finite threshold test, source restoration and rank clock |
+| 854–855 | Realizability and sufficiency of all ordered pairs for a shared nonempty proper coalition |
+| 856–857 | Physical vote guards and a fixed-size matrix of live child scans |
+| 858–859 | Transition bounds and conditional binary decision for the fragment |
+
+Lean 4.33.1 completed 1,000 incremental build jobs with 13 pre-existing warnings. Kernel replay covered 998 modules and the separate rank regression. All 4,123 distinct audit queries ran, including 47 new public theorems. The independent dependency walk visited 36,531 declarations from 30,715 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATRank.lean) agreed in interpreted and native modes. It checks 32 index comparisons including a repeated request and an explicit X coinciding with a G continuation. For two nested X operators with the same one-player coalition in a two-player signature, all 8 parent types and 256 subsets of child types gave 2,048 agreements between the four-pair test and all 25 digit profiles. The physical two-slot next test accepted and rejected singleton cases in 61,468 and 109,546 transitions respectively, restoring the head and 256 cells. These runs exercise the next test. Binary composition is covered by the theorem. Three negative controls exhibit failures of unrestricted pair reduction.
 
 ## Supplied SAT signed matching
 

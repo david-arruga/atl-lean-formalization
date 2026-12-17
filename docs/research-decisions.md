@@ -4,6 +4,16 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Slot numbering across two passes
+
+The match visitor checks explicit requests and generated requests in different passes. Numbering requests in visit order could reverse the intended assignment of votes. For example, a G occurrence may generate a continuation before a nested explicit X. Conversely, an explicit X whose body is G can coincide with that continuation. [The order proof](../ATL/Complexity/SATRankOrder.lean) filters the retained table in source order. No address contributes two slots. [The predecessor machine](../ATL/Complexity/SATRankPrevious.lean) recognizes either kind on each earlier mark.
+
+## Why ordered pairs suffice for one shared coalition
+
+A member of the common coalition cannot vote positively for two different slots. An outsider prevents the grand-coalition exception, so a negative guard can hold only for the unique slot selected by refutation. For every choice of a positive slot and a negative slot, the blocking reply to the members' unanimous positive move realizes both. Profiles with a missing guard impose weaker conditions. [The equivalence](../ATL/Complexity/SATCommonPairs.lean) permits a different child for every pair, including pairs with equal indices.
+
+The [negative controls](../checks/SATRank.lean) use two nested X requests and children where exactly one of the two bodies holds. Empty or disjoint coalitions can activate both positive demands together. Grand coalitions can activate both negative demands together. In each example, testing the pairs separately misses the simultaneous requirement and accepts a family that fails the original profile test.
+
 ## Why one slot can use constant guards
 
 Choose the sole positive request for each member of its coalition. The [blocking reply](../ATL/Satisfiability/OneStepGame.lean) preserves those choices and makes the negative condition hold. This includes the grand coalition, where the negative condition holds automatically. Both guards are therefore true under one legal profile. A child meeting both implications meets every weaker combination. Conversely, universal profile success includes this particular profile. [SATSingleVote.equivalent](../ATL/Complexity/SATSingleVote.lean) proves both directions, including empty child lists.
