@@ -225,4 +225,33 @@ example :
     let row := (closure u).filter fun x => decide (x ∈ [a, .neg b, u, .next #v[true] u])
     survivesNext u row [row] = true ∧ prune u [row] = [] := by decide
 
+/-- A fixed number of rounds is enough when an implementation does
+not detect early stabilization. Extra rounds leave a fixed list intact. -/
+def rounds (root : InputFormula n p) : Nat → List (List (InputFormula n p)) →
+    List (List (InputFormula n p))
+  | 0, rows => rows
+  | k+1, rows => rounds root k (prune root rows)
+
+theorem rounds_survivors (root : InputFormula n p) (fuel : Nat)
+    (room : (types root).length ≤ fuel) :
+    rounds root fuel (types root) = survivors root := by
+  have stable (rows) (fixed : prune root rows = rows) (k : Nat) :
+      rounds root k rows = rows := by
+    induction k <;> simp_all only [rounds]
+  have eq (k : Nat) (rows) : rounds root k rows = iterate root k rows := by
+    induction k generalizing rows with
+    | zero => rfl
+    | succ k ih =>
+      rw [rounds,iterate]
+      by_cases h : prune root rows = rows
+      · rw [if_pos h,h,stable rows h]
+      · rw [if_neg h,ih]
+  have add (i j : Nat) (rows) :
+      rounds root (i+j) rows = rounds root j (rounds root i rows) := by
+    induction i generalizing rows with
+    | zero => simp [rounds]
+    | succ i ih => rw [Nat.succ_add,rounds,rounds,ih]
+  rw [← Nat.add_sub_of_le room,add,eq (types root).length]
+  exact stable _ (survivors_fixed root) _
+
 end ATL.TypeElimination
