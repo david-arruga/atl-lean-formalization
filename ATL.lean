@@ -771,3 +771,5 @@ import ATL.Complexity.FiniteInstruction
 import ATL.Complexity.IndexedWidth
 import ATL.Complexity.FormulaLength
 import ATL.Complexity.AHK52
+import ATL.Complexity.SATInput
+import ATL.Complexity.SATMatching

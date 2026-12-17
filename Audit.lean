@@ -5833,3 +5833,14 @@ end PrefixRegression
 #print axioms ATL.Complexity.AHK52.modelChecking_linear
 #print axioms ATL.Complexity.AHK52.dense
 #print axioms ATL.Complexity.AHK52.classification
+#print axioms ATL.Complexity.SATInput.parse_iff
+#print axioms ATL.Complexity.SATInput.rejected
+#print axioms ATL.Complexity.SATInput.transfer
+#print axioms ATL.Complexity.SATInput.slots_le
+#print axioms ATL.Complexity.SATInput.payload
+#print axioms ATL.Complexity.SATInput.size
+#print axioms ATL.Complexity.SATMatching.requests_le
+#print axioms ATL.Complexity.SATMatching.profiles
+#print axioms ATL.Complexity.SATMatching.round_le
+#print axioms ATL.Complexity.SATMatching.cost_le
+#print axioms ATL.Complexity.SATMatching.encoded
