@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 58 proved entries, five definitions, six partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 59 proved entries, five definitions, five partial results and one open result. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -16,10 +16,35 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
-| **Total** | 5 | 74 | 13 | 26 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 8 | 11 | 31 |
+| **Total** | 5 | 75 | 12 | 26 | 118 |
 
-The catalogue links to 3,694 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,772 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT in EXPTIME
+
+17 December 2026 · [Blocks 996–1023](https://github.com/david-arruga/atl-lean-formalization/commit/cfb238f0054c06b86aa52d0c65881a818fb89d98) · [Proof and cost model](docs/satisfiability-upper-bounds.md#full-binary-decision)
+
+**SAT-009 proved.** [SATFullDecision.membership](ATL/Complexity/SATFullDecision.lean) places finite CGS satisfiability with a supplied positive player signature in EXPTIME. One deterministic machine handles every binary word, including malformed inputs, with a first halt by 2^(364(B+2)²) transitions for B input bits. There is no restriction on eventuality claims. SAT-011 hardness and the other signature transfers remain separate.
+
+| Blocks | Checked result |
+|---|---|
+| 996–1000 | Freeze the original live bank, seek the temporal source and append a new bit for each subset in order |
+| 1001–1003 | Commit a synchronous layer, prove stability and stop on the first unchanged round |
+| 1004–1012 | Read the parent's witness, erase the table, restore the source and bound one complete query |
+| 1013–1018 | Share the alphabet with the next test, cover all claims by a reverse source sweep and decide the full row predicate |
+| 1019–1023 | Prune through equality, validate binary input, test the root and prove deterministic EXPTIME membership |
+
+Lean 4.33.1 completed 1,164 build jobs with 13 pre-existing warnings. Kernel replay covered 1,162 modules and the separate binary SAT regression. All 4,620 distinct audit queries ran, including 78 new public theorems. The independent dependency walk visited 39,662 declarations from 33,809 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATFull.lean) runs the actual binary machine. It checks four invalid or zero-player inputs, an atom, a contradiction, strong until and negated always. For valid inputs it compares the answer to the semantic decision and checks the final head and all 256 fixture cells. The [earlier witness tests](checks/SATWitness.lean) distinguish a pending cycle from a goal reachable in two layers. These experiments supplement the proof over all words.
+
+| Valid input | Answer | Machine transitions |
+|---|---|---:|
+| Atom | True | 8,394 |
+| Negated excluded middle | False | 476,313 |
+| Strong until with identical operands | True | 2,163,026 |
+| Negated always with an empty coalition | True | 3,316,600 |
 
 ## Supplied SAT witness cell
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Recompute witness tables at the requesting row
+
+The reference elimination algorithm shares a table across requests. The [binary machine](../ATL/Complexity/SATFullDecision.lean) checks every relevant temporal occurrence at the current live row. It can discard the table after reading one bit. This trades more scans for a fixed workspace layout. The [per-query bound](../ATL/Complexity/SATLayerClock.lean), [source sweep](../ATL/Complexity/SATFullSweep.lean) and [pruning clock](../ATL/Complexity/SATPruneBound.lean) charge those repetitions explicitly.
+
+Elimination can only remove rows. Witness layers can add a previously false bit. [SATLayerWrite](../ATL/Complexity/SATLayerWrite.lean) preserves the old witness bit while writing a fresh answer. [SATLayerVisit](../ATL/Complexity/SATLayerVisit.lean) checks original liveness. After the last subset, the reverse pass restores the original bank and installs the new witness vector. This keeps first goal propagation possible and prevents a pending cycle from justifying itself.
+
 ## The continuation can move during deduplication
 
 For a temporal occurrence under an explicit X with the same coalition, the generated request can coincide with the outer X. The physical guard requires the address of the retained copy. [SATDirectionCompare](../ATL/Complexity/SATDirectionCompare.lean) pins the temporal source and compares its generated step with either kind of retained request. [SATDirectionLocate](../ATL/Complexity/SATDirectionLocate.lean) proves that a failed comparison decreases the remaining rank while the target remains in range. The marker is installed once per cell and survives profile carries.
@@ -162,7 +168,7 @@ A positive signature alone admits a truncated or malformed tree. [SATValidation.
 
 An estimate using the entire closure as the voting alphabet loses the mask accounting. Instead assign each X its operand and each G or U its own continuation. Closure obligations preserve inclusion in this occurrence list, even when the generated next formula repeats its source. Deduplication then charges each distinct slot to an actual mask. The two headers are unary, so unused names still consume bits.
 
-Use the existing deterministic tape machine for SAT-009. [The transfer lemma](../ATL/Complexity/SATInput.lean) requires an answer on every word by a uniform deadline. The [matching count](../ATL/Complexity/SATMatching.lean) charges shared witness sweeps and per-row next scans along pruning. Recomputing a table per row or assuming unit-cost list operations would require a separate argument.
+Use the existing deterministic tape machine for SAT-009. [The transfer lemma](../ATL/Complexity/SATInput.lean) requires an answer on every word by a uniform deadline. The [matching count](../ATL/Complexity/SATMatching.lean) charges shared witness sweeps and per-row next scans along pruning. The separate recomputation bound is now proved by SATFullDecision.exponential.
 
 ## Explicit model checking
 

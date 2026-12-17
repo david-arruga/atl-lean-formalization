@@ -4,7 +4,7 @@
 
 The class target is deterministic EXPTIME on finite encodings. Let k be the positive number of agents, L the original formula tree node count, q the number of occurrences of strategic X, G or U, and B the bit length including headers. Use the original grammar, dense masks and a common atom width as in [payloadBits](../ATL/Satisfiability/CTLReduction.lean). Then $B\ge 3L+kq$. Cost claims about the source's formula length and this payload need separate statements.
 
-**Decision.** Use type elimination for a uniform CGS upper bound. Keep the automaton characterization as a separate classical theorem with a fixed-signature time analysis. The procedures below are mathematical constructions, with links identifying the parts already in Lean. The [certificate search](../ATL/Satisfiability/Decision.lean) is a separate terminating decision procedure with no discovery-time estimate here.
+**Decision.** [The full binary decision](#full-binary-decision) proves the uniform supplied-signature CGS upper bound by type elimination. Keep the automaton characterization as a separate classical theorem with a fixed-signature time analysis. The procedures below are mathematical constructions, with links identifying the parts already in Lean. The [certificate search](../ATL/Satisfiability/Decision.lean) is a separate terminating decision procedure with no discovery-time estimate here.
 
 ## Fixed player set and tree automata
 
@@ -215,7 +215,7 @@ Run `lake env lean --run checks/SATChild.lean` for the controller regression.
 
 The [input conversion](../ATL/Complexity/SATPairInput.lean) maps ordinary bits onto the paired alphabet and restores the indexed vector at −3 after successful parsing. [SATPairDecision.onWord](../ATL/Complexity/SATPairDecision.lean) needs a row test only for the input that actually parsed. On parse failure its premise is vacuous. The [outer round](../ATL/Complexity/SATPairRound.lean) and [stabilization loop](../ATL/Complexity/SATPairLoop.lean) retain the bounds in [fixed-slot elimination](#fixed-slot-elimination). The finite control relabels symbols in each transition without a tape sweep.
 
-For the general theorem, supply two fixed machines and two budgets whose sum is bounded by $2^{a(B+2)^k}$. At every reachable live row, the first must decide survivesNext. After a successful first test, the second must decide all required eventuality witnesses. Both return to −3 with the exact original tape. [SATPairChecks.sufficient](../ATL/Complexity/SATPairChecks.lean) then yields membership in EXPTIME.
+For this earlier conditional route, supply two fixed machines and two budgets whose sum is bounded by $2^{a(B+2)^k}$. At every reachable live row, the first must decide survivesNext. After a successful first test, the second must decide all required eventuality witnesses. Both return to −3 with the exact original tape. [SATPairChecks.sufficient](../ATL/Complexity/SATPairChecks.lean) then yields membership in EXPTIME.
 
 For the concrete [slot-free instance](../ATL/Complexity/SATPairFragment.lean), an until claim or a negated always claim would force a next slot through closure. Hence the witness condition is vacuous. The sole profile accepts exactly when a live child exists, and the current parent supplies one. The row test uses a full child scan with cost $Q(0)$ evaluated at $r=2^{4B}$. The theorem assumes the parsed formula has no next slots. The machine does not enforce that restriction on other well-formed words.
 
@@ -334,23 +334,30 @@ For one eventuality and $m$ retained slots over $n$ players, the rectangular sch
 
 For an input of $B$ bits, [SATDirectionClock.bound](../ATL/Complexity/SATDirectionClock.lean) gives $2^{20B+55}$ transitions per cell including setup, profile visits and cleanup. [SATDirectionLayer.call](../ATL/Complexity/SATDirectionLayer.lean) identifies its answer with layer $h+1$ when the prepared bits come from layer $h$. The sum of the cell budgets over $r$ rows and $r$ layers for one eventuality is at most $2^{28B+55}$. This includes the movement between the signed guard and child search omitted from the earlier estimate. It excludes preparing the bank, moving to the source before each call, writing answers, iterating layers and consulting the final table.
 
-### What would establish machine time?
+### Full binary decision
 
-A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
+[SATFullDecision.membership](../ATL/Complexity/SATFullDecision.lean) proves `InEXPTIME SATInput.language`. For each word of length $B$, the same deterministic machine first halts by $2^{364(B+2)^2}$ transitions and accepts exactly the canonical encodings of formulas satisfiable in a finite CGS. The formula word supplies its player and atom counts in unary and explicitly records each coalition mask. Malformed words and zero-player inputs are rejected.
 
-1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Preserve the temporal source address across the layer sweep and move the head to it before each live cell call.
-3. Implement the two layer words on tape. Preserve the original live bank and charge initialization, reads, writes, swaps and final consultation.
-4. Combine the restoring next test with a restoring witness test and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
+| Component | Checked guarantee |
+|---|---|
+| [Layer sweep](../ATL/Complexity/SATLayerSweep.lean) | Each mask uses the original liveness bit and the previous witness layer. Both processed prefixes advance together. |
+| [Stationary round](../ATL/Complexity/SATLayerLoop.lean) | With $r$ live rows, at most $r+1$ rounds suffice, including the equality check. |
+| [Witness query](../ATL/Complexity/SATLayerClock.lean) | At most $2^{28B+59}$ transitions. The caller's cursor selects the output bit. The tape and temporal-source position are restored. |
+| [Full row](../ATL/Complexity/SATFullRow.lean) | At most $2^{32(B+2)}$ transitions. After a successful next test, inspect the source positions in reverse order and check each requested witness. |
+| [Pruning and acceptance](../ATL/Complexity/SATFullDecision.lean) | Charge parsing, type enumeration, every elimination round including equality, and the final root check. The [pruning bound](../ATL/Complexity/SATPruneBound.lean) gives coefficient $7(32+20)=364$. |
 
-This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.
+[Coverage of claims](../ATL/Complexity/SATFullClaims.lean) uses the preorder expansion of the closure. A negative always claim may come from the single negation added at the always occurrence. Repeated occurrences can cause repeated witness queries. The clock allows a full recomputation at each occurrence and each live parent. All alphabets and control sizes are fixed independently of the input. The large constants in this bound are proof estimates.
+
+[WLWW06](../BIBLIOGRAPHY.md#wlww06), Lemmas 4.7–4.9, gives the witness, correctness and time arguments behind this route. The formal theorem uses the project's finite CGSs and counts transitions on the encoded word. The paper states its problems using ATSs and measures formula size. The coefficient above belongs to the Lean implementation. SAT-011 hardness, an exact cross-semantics comparison and the time costs of other signature transfers remain separate.
+
+Run `lake env lean --run checks/SATFull.lean` for the binary regression. It checks final cells against the semantic elimination result on the valid fixtures and includes malformed words. The finite fixture array and test timeout are external to the theorem.
 
 ## Signature boundaries
 
 | Input | Membership route under positive-player CGS semantics |
 |---|---|
 | Fixed | Specialize elimination, or use the fixed-player automaton construction. |
-| Supplied | Use the actual signature. With a strategic node its explicit mask already pays for k. |
+| Supplied | [Verified EXPTIME membership](../ATL/Complexity/SATFullDecision.lean) with the actual supplied signature. |
 | Tight | [Compute the support and reindex](../ATL/Satisfiability/Tight.lean). Empty support gives no positive tight model and the decision returns false. |
 | General | One fresh player beyond the support suffices. The [implemented writer](../ATL/Encoding/SignatureWords.lean) keeps unused positions and adds one fresh player, which gives the same answer. A model over the support expands by a dummy. For a strict extension bundle the outsiders' moves using [GS09 Thm. 2.24](../BIBLIOGRAPHY.md#gs09). With empty support any positive carrier is already a strict extension. |
 
