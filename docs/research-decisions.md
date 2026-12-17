@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Why direct signed votes suffice for universal search
+
+The legal arena uses a collective residue to select negative votes. Computing that residue on tape would require extra arithmetic. [SATProfileCover.legal](../ATL/Complexity/SATProfileCover.lean) proves that each abstract signed profile has a legal profile preserving every low vote and every negative match. If there is a refutation, its coalition equals the set of low voters. Any other refutation must have the same coalition and hence the same target. Fix its members’ low digits and use the existing blocking reply for outsiders. Without a refutation, simply keep the low votes. Grand-coalition negative obligations hold in either case.
+
+A witness for the covering profile satisfies the original requirements. Conversely every legal profile is signed. Thus universal quantification over signed profiles is exact, even for arbitrary candidate rows. [SATProfileDirect.onto](../ATL/Complexity/SATProfileDirect.lean) encodes every signed profile in the same radix used by the legal arena. The direct interpretation of a particular digit vector need not agree with its legal interpretation. Use this equivalence only at the universal next test. Eventuality paths may depend on particular choices and need a separate argument.
+
 ## Removing the slot ceiling
 
 The bounded controller compiled one matrix per size. Replacing those matrices requires both indices to survive changes to the candidate child. [SATMatrixTape](../ATL/Complexity/SATMatrixTape.lean) uses two saved workspaces on the same head. Their default content comes from the working pair. The overlay re-encodes the saved symbols when the working child changes. The proof of restoration therefore includes the physical representation.

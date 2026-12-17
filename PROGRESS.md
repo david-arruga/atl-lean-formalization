@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 11 | 9 | 11 | 31 |
 | **Total** | 5 | 74 | 13 | 26 | 118 |
 
-The catalogue links to 3,419 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,484 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT profile enumeration
+
+17 December 2026 · [Blocks 907–926](https://github.com/david-arruga/atl-lean-formalization/commit/c3bcc563ac44bf9093289c54005979b225067440) · [Transition bounds](docs/satisfiability-upper-bounds.md#physical-profile-enumeration)
+
+[SATProfileDirect.all_signed](ATL/Complexity/SATProfileDirect.lean) equates universal legal successor search with universal signed matching for arbitrary coalitions and a positive slot count. [SATProfileSearch.call](ATL/Complexity/SATProfileSearch.lean) includes zero slots and implements profile enumeration given two unary sizes and a restoring child test. Producing those sizes from the input, implementing physical guards, integrating the visitor and checking eventualities remain open.
+
+| Blocks | Checked result |
+|---|---|
+| 907–910 | Unary fields, arithmetic increment, carry, overflow and agreement with profile indices |
+| 911–913 | Reset, field addresses and reversible digit readout |
+| 914–918 | Append, repeat, build fields from two unary arguments and erase the workspace |
+| 919–922 | Context track, early termination, conditional next test and transition bounds |
+| 923–926 | Legal coverage, direct signed profiles, guard correctness and universal search equivalence |
+
+Lean 4.33.1 completed 1,067 build jobs with 13 pre-existing warnings. Kernel replay covered 1,065 modules and the separate profile regression. All 4,332 distinct audit queries ran, including 65 new public theorems. The independent dependency walk visited 37,797 declarations from 31,952 roots and reported only propext, Classical.choice and Quot.sound.
+
+The [regression](checks/SATProfile.lean) agreed in interpreted and native modes. Seven layouts covered 205 counter states, including zero players, radix one, full overflow and carry across several fields. Physical checks compare the head and 256 cells. Across four formulas, 6,152 comparisons of direct and original universal search agreed for every local parent and subset of candidate types. Cases cover no requests, disjoint coalitions, empty and grand coalitions, and repeated use of the same coalition. The comparison uses the functional child predicate.
 
 ## Supplied SAT uniform common coalition
 

@@ -286,13 +286,25 @@ The [pair visitor](../ATL/Complexity/SATMatrixPair.lean) compares each retained 
 
 The [clock proof](../ATL/Complexity/SATMatrixClock.lean) includes register setup, probes, increments and cleanup. [Binary composition](../ATL/Complexity/SATMatrixDecision.lean) also charges parsing, type construction, pruning to stability and root readout. Run `lake env lean --run checks/SATMatrix.lean` for the sign, restoration and binary regressions.
 
+### Physical profile enumeration
+
+Write n for the number of players, m for the number of retained slots and B for the encoded input length. [SATProfileBuild.call](../ATL/Complexity/SATProfileBuild.lean) takes unary arguments n and 2m. It builds n fields of 2m unary bits with a separator before each field and one at the end. The body occupies $n(2m+1)+1$ cells, at most $2B+1$ on a successful parse. Player zero is least significant. From the separator of a field holding d, [read and return](../ATL/Complexity/SATProfileRead.lean) take d+2 transitions each.
+
+A [carry](../ATL/Complexity/SATProfileCounter.lean) costs at most $2n(2m+1)+5$ transitions. The last carry restores zero. [SATProfileLoop.call](../ATL/Complexity/SATProfileLoop.lean) stops at the first rejection or after the final profile. It erases the workspace on both exits and restores both size arguments, the head and the context. For a restoring visitor costing at most C, [SATProfileClock.total](../ATL/Complexity/SATProfileClock.lean) bounds construction, iteration and erasure by
+
+$$110(B+5)^3 + 2^{2B}(C+4B+7).$$
+
+[SATProfileNext.call](../ATL/Complexity/SATProfileNext.lean) uses the original legal decoding. [SATProfileSearch.call](../ATL/Complexity/SATProfileSearch.lean) instead assigns positive votes to digits below m and negative votes to the next m digits. The spare digit repeats negative slot zero when m is positive. [Universal equivalence](../ATL/Complexity/SATProfileDirect.lean) justifies the substitution. For m equal to zero there is one profile and the test checks whether a candidate child exists.
+
+Both calls assume a visitor and prepared unary arguments. The clock excludes producing those arguments from the encoded input. Run `lake env lean --run checks/SATProfile.lean` for the physical and semantic regressions.
+
 ### What would establish machine time?
 
 A direct implementation can assign dense indices to the closure, use bit vectors for rows and masks, and generate subsets and profiles with counters. Let $H=1+B+R_0+2^{4L}+P$. A constant number of nested loops polynomial in H remains single-exponential in B. Even sequential scans for vector lookup and duplicate removal are admissible for this target. The following items must be proved on a machine or on a costed language with a verified simulation.
 
 1. Read the retained descriptors and account for each row or source lookup. Both supplied headers are unary, so the declared atom and player counts are bounded by B even for q = 0.
-2. Supply the two restoring vote guards for the verified matching visitor. The common-coalition case now preserves two indices. General guards must implement the full signed vote rule.
-3. Charge profile generation before filtering, the digit-to-vote mapping, finite quantification, and tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
+2. Supply the two restoring vote guards for the verified matching visitor. The common-coalition case now preserves two indices. The general visitor can now use the direct signed guards.
+3. Supply the unary sizes and charge the physical digit-to-vote tests inside Matches. A compressed representation must preserve each one-step condition. Store one prior vector and one new vector per active sweep, and retain the final vectors for consultation.
 4. Prove the two restoring row contracts with single-exponential clocks and instantiate the conditional composition. Charge witness layers and all accesses to temporary tables.
 
 This explains the uniform EXPTIME route. The estimate on matching calls alone does not establish that class membership.

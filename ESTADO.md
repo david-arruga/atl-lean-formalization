@@ -2,14 +2,14 @@
 
 ## Start here · 17 December 2026
 
-**Status through block 906. SAT-009 remains partial.** [SATUniformCommon.exponential](ATL/Complexity/SATUniformCommon.lean) removes the slot ceiling. The same binary machine works for every positive number of retained next requests sharing one nonempty proper coalition, provided the closure has no eventuality claims. It also rejects malformed words. General coalitions and eventuality witnesses remain open. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 926. SAT-009 remains partial.** [SATProfileDirect.all_signed](ATL/Complexity/SATProfileDirect.lean) equates universal legal successor search with universal signed matching for arbitrary coalitions and a positive slot count. [SATProfileSearch.call](ATL/Complexity/SATProfileSearch.lean) includes zero slots and implements profile enumeration given two unary sizes and a restoring child test. Producing those sizes from the input, implementing physical guards, integrating the visitor and checking eventualities remain open. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [8072d1c3](https://github.com/david-arruga/atl-lean-formalization/commit/8072d1c326f672cd3b513ad1c4f5c58558dcb40d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8072d1c326f672cd3b513ad1c4f5c58558dcb40d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8072d1c326f672cd3b513ad1c4f5c58558dcb40d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [c3bcc563](https://github.com/david-arruga/atl-lean-formalization/commit/c3bcc563ac44bf9093289c54005979b225067440) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c3bcc563ac44bf9093289c54005979b225067440/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c3bcc563ac44bf9093289c54005979b225067440/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-uniform-common-coalition) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#supplied-sat-profile-enumeration) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -913,11 +913,15 @@ Blocks 887–906 · [8072d1c3](https://github.com/david-arruga/atl-lean-formaliz
 
 Lean 4.33.1 completed 1,047 build jobs with 13 pre-existing warnings. Kernel replay covered 1,045 modules and the separate matrix regression. All 4,267 distinct audit queries ran, including 59 new public theorems. The independent dependency walk visited 37,413 declarations from 31,596 roots and reported only propext, Classical.choice and Quot.sound.
 
+Blocks 907–926 · [c3bcc563](https://github.com/david-arruga/atl-lean-formalization/commit/c3bcc563ac44bf9093289c54005979b225067440). [SATProfileDirect.all_signed](ATL/Complexity/SATProfileDirect.lean) equates universal legal successor search with universal signed matching for arbitrary coalitions and a positive slot count. [SATProfileSearch.call](ATL/Complexity/SATProfileSearch.lean) includes zero slots and implements profile enumeration given two unary sizes and a restoring child test. Producing those sizes from the input, implementing physical guards, integrating the visitor and checking eventualities remain open.
+
+Lean 4.33.1 completed 1,067 build jobs with 13 pre-existing warnings. Kernel replay covered 1,065 modules and the separate profile regression. All 4,332 distinct audit queries ran, including 65 new public theorems. The independent dependency walk visited 37,797 declarations from 31,952 roots and reported only propext, Classical.choice and Quot.sound.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 74 proved, 13 partial and 26 open. The core subset contains 70 IDs: 5 definitions, 58 proved, 6 partial and 1 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 907 · SAT-009. Move from two stored indices to arbitrary coalitions. Start from [SATVoteDigits](ATL/Complexity/SATVoteDigits.lean). Give a physical representation of n digits in base 2m+1 for n players and m retained slots. Prove initialization, read, carry, overflow, restoration and a clock, then connect enumeration to profileOfIndex. Decode signedVotes including the collective residue and grand-coalition case before reusing the matching visitor. Preserve the zero-slot branch separately. Keep eventuality witnesses and SAT-011 hardness independent.
+Block 927 · SAT-009. Produce the unary size arguments for [SATProfileBuild.input](ATL/Complexity/SATProfileBuild.lean) from the supplied header and retained slot traversal. Append one unit per player and two per retained slot. Account for the delimiter offset, empty slot list, cleanup and restoration. Then implement the local positive and negative tests of [SATProfileGuard.correct](ATL/Complexity/SATProfileGuard.lean) across player fields, including grand coalitions and the designated outsider, and connect them to the child scan. Keep eventuality witnesses and SAT-011 hardness separate.
 
 ### What remains after encoding
 
