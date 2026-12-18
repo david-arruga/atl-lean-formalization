@@ -91,6 +91,10 @@ Read each row after the groups in its third column. These are grouped planning d
 | Counterexamples | Test | Foundation | SEM-016, SEM-018–019, FP-016 | Merged moves, overlapping promises, simultaneous choices and distinct safety witnesses |
 | Fixed coalition | Test | Foundation | EQ-007 | Row matching can miss the complementary column power |
 
+## Classical ATL coverage after the core
+
+The [fifth literature review](docs/coverage-review-5.md) proposes priorities for all 32 unresolved entries, three candidate consequences and a stopping rule. Keep the distinctions between semantic preservation, indexed running time and binary complexity explicit throughout.
+
 ## Core checkpoint
 
 18 December 2026 · [Verification record](PROGRESS.md#tight-satisfiability-and-core-inventory)

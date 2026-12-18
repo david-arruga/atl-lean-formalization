@@ -4,6 +4,8 @@
 
 **Status through block 1165.** **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. The [coverage review](ROADMAP.md#core-checkpoint) identifies the 32 partial or open entries outside the core and the boundary of this milestone.
 
+**Scope proposal after block 1165.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. Documentation only. Proof counts and the next block remain unchanged.
+
 | Anchor | Revision or evidence |
 |---|---|
 | Last checked Lean sources and baseline before the documentation update | [b086c7b4](https://github.com/david-arruga/atl-lean-formalization/commit/b086c7b4aca6b111fc4f0aa7bafccb4b0e908e69) · Lean 4.33.1 |
