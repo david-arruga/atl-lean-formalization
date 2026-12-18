@@ -232,6 +232,10 @@ import ATL.CTL.Expressiveness
 import ATL.Model.FiniteTurnBased
 import ATL.Game.Release
 import ATL.Expressiveness.FiniteRelease
+import ATL.Expressiveness.AMC
+import ATL.Expressiveness.AMCSemantics
+import ATL.Expressiveness.AMCTranslation
+import ATL.Expressiveness.AMCStrictness
 import ATL.Complexity.BinaryCounter
 import ATL.Complexity.CounterControl
 import ATL.Complexity.LengthRegister
