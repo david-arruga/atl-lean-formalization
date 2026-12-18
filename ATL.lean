@@ -1115,3 +1115,15 @@ import ATL.Complexity.HardPayload
 import ATL.Complexity.HardWord
 import ATL.Complexity.HardPolynomial
 import ATL.Complexity.HardWriter
+import ATL.Complexity.HardPrefix
+import ATL.Complexity.HardLoop
+import ATL.Complexity.HardEmitField
+import ATL.Complexity.HardEmitStep
+import ATL.Complexity.HardEmitTable
+import ATL.Complexity.HardEmitSeed
+import ATL.Complexity.HardStream
+import ATL.Complexity.HardCollect
+import ATL.Complexity.HardAccumulator
+import ATL.Complexity.HardDouble
+import ATL.Complexity.HardHeader
+import ATL.Complexity.HardHeaderMachine
