@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
 
 /-! Inspect the full path from lists to the existing binary model checker.
@@ -66,4 +67,54 @@ theorem results :
 #guard_msgs in
 #eval summary row
 
+section
+set_option maxRecDepth 16384
+set_option maxHeartbeats 6000000
+
+theorem bad_fields :
+    (Field.dest 3 |>.run [true,true]).1.isNone ∧
+    ((Wire.menu 4).run [false]).1.isNone ∧
+    (Wire.execute [false]).1 = .malformed ∧
+    (Wire.execute []).1 = .malformed := by decide +kernel
+
+theorem framing :
+    (Wire.execute ((Wire.encode column).dropLast)).1 = .malformed ∧
+    (Wire.execute (Wire.encode column ++ [false])).1 = .malformed := by decide +kernel
+
+theorem binary_results :
+    (Wire.encode column).length = 161 ∧
+    Wire.decideWord (Wire.encode column) = some true ∧
+    Wire.decideWord (Wire.encode row) = some false ∧
+    (Wire.execute (Wire.encode column)).2 = ⟨66,10,12,24,28,752,60,81⟩ := by
+  rw [Wire.process_on, Wire.decide_eq, Wire.decide_eq, Wire.check, Wire.check, Wire.run_encode, Wire.run_encode]
+  simp only [Wire.process, Wire.batch_eq]
+  decide +kernel
+
+theorem repeated_index :
+    let x := source [1,3,3] #v[false,true]
+    (Wire.encode x).length = 173 ∧
+    (Wire.execute (Wire.encode x)).1 = (Wire.execute (Wire.encode column)).1 ∧
+    (Wire.execute (Wire.encode x)).2.inspections = 784 := by
+  dsimp only
+  rw [Wire.process_on, Wire.process_on]
+  simp only [Wire.process, Wire.batch_eq]
+  decide +kernel
+
+theorem intersection_failures :
+    (Wire.execute (Wire.encode (source [] #v[false,true]))).1 = .invalidIntersection ∧
+    (Wire.execute (Wire.encode late)) =
+      (.invalidIntersection, ⟨67,10,12,24,28,760,58,0⟩) := by
+  rw [Wire.process_on, Wire.process_on]
+  simp only [Wire.process, Wire.batch_eq]
+  decide +kernel
+
+open Wire.Growth in
+theorem sizes :
+    (Wire.encode (Wire.Growth.source 10)).length = 254 ∧
+    (encodeGame (Wire.Growth.source 10).target).length = 2136 ∧
+    (encodeGame (small 10)).length = 45 := by
+  rw [source_length, target_size, small_length]
+  decide
+
+end
 end ATL.Checks.ListedATS
