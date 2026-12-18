@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Test dependencies along each binder path
+
+18 December 2026 · Blocks 1176–1179 · [Alternation-free AMC](amc.md)
+
+Use positive normal form so that variable occurrences are monotone by construction. A de Bruijn index identifies the binder even inside a repeated binder kind. Entering a binder deletes access to older variables of the opposite kind. Every translated operand is closed, so a nested independent binder is harmless. The checked dual complements free valuations as well as flipping constructors. For strictness, reuse the existing finite release separation and expose the table size in the public theorem.
+
 ## Separate exact local representation from ATL validity
 
 18 December 2026 · Blocks 1171–1175 · [Effectivity](effectivity.md)

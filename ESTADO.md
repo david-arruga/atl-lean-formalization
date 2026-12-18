@@ -2,16 +2,16 @@
 
 ## Start here · 18 December 2026
 
-**Status through block 1175.** [REP-001–003 and REP-007–008](docs/effectivity.md) are proved. Exact game representation requires true playability for positive finite indexed players. Ordinary playability suffices for the validity comparison under the finite completeness hypotheses. The 70 core entries remain unchanged.
+**Status through block 1179.** [EXP-005 and EXP-006](docs/amc.md) are proved. The translation maps every original ATL formula to a closed alternation-free AMC sentence. One release sentence separates the languages already on finite games with two players and two atoms. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 26 partial or open entries after ten follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 24 partial or open entries after fourteen follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [55d8c550](https://github.com/david-arruga/atl-lean-formalization/commit/55d8c550ea5c19a174d8ae866245834dfb60c5df) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/55d8c550ea5c19a174d8ae866245834dfb60c5df/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/55d8c550ea5c19a174d8ae866245834dfb60c5df/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [09f39c23](https://github.com/david-arruga/atl-lean-formalization/commit/09f39c2305a0ebd365947fb2f05a2eae1fa012a1) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/09f39c2305a0ebd365947fb2f05a2eae1fa012a1/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/09f39c2305a0ebd365947fb2f05a2eae1fa012a1/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#effectivity-and-atl-validity) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#alternation-free-amc) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -985,9 +985,15 @@ Lean 4.33.1 completed 1,318 build jobs with 13 unchanged warnings. Kernel replay
 
 **Inventory.** 118 unique IDs across all roles with 5 definitions, 87 proved, 8 partial and 18 open. The core subset contains 70 IDs: 5 definitions, 65 proved, 0 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
+**Blocks 1176–1179** · [09f39c23](https://github.com/david-arruga/atl-lean-formalization/commit/09f39c2305a0ebd365947fb2f05a2eae1fa012a1) · [Proof record](PROGRESS.md#alternation-free-amc). [The embedding](ATL/Expressiveness/AMCTranslation.lean) quantifies over all valuations. [Strictness](ATL/Expressiveness/AMCStrictness.lean) reuses the release family on 4m+1 states for an ATL candidate of m nodes. No comparison for ATL* is claimed.
+
+Lean 4.33.1 completed 1,322 build jobs with 13 unchanged warnings. Kernel replay matched all 1,320 expected modules. The separate [binding regression](checks/AMC.lean) compiled and passed replay. All 5,256 distinct axiom queries ran, including 23 new public results. The dependency traversal visited 43,128 declarations from 37,144 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory after block 1179.** 118 unique IDs with 5 definitions, 89 proved, 6 partial and 18 open.
+
 ### Next block
 
-Block 1176 · EXP-005. Compare the alternating μ-calculus target of AHK02 Theorem 6.1 with the present ATL grammar. Fix variable scope, valuations, monotonicity and the alternation-free criterion. Test nested G and U with opposite binder kinds and independent variables. Require a checked syntactic fragment result and truth preservation before promoting the row. Keep strictness (EXP-006) separate.
+Block 1180 · EXP-007. Recheck LMO08 §4.2.2. Use [the one-player bridge](ATL/CTL/Expressiveness.lean) to distinguish existential recurrence (EGF p) and universal persistence (AFG p) from their CTL-definable counterparts. Prove the path duality with the negated atom. For a finite separation, supply a checked finite CTL non-definability argument before promoting either claim. Do not infer this separation from release alone.
 
 ### What remains after encoding
 

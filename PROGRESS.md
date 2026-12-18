@@ -12,14 +12,27 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 |---|---:|---:|---:|---:|---:|
 | [Games and semantics](THEOREM_CATALOGUE.md#games-and-semantics) | 4 | 15 | 0 | 0 | 19 |
 | [Fixed points, strategies and dualities](THEOREM_CATALOGUE.md#fixed-points-strategies-and-dualities) | 0 | 15 | 0 | 1 | 16 |
-| [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 10 | 3 | 1 | 14 |
+| [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 12 | 1 | 1 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 5 | 2 | 1 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 18 | 3 | 10 | 31 |
-| **Total** | 5 | 87 | 8 | 18 | 118 |
+| **Total** | 5 | 89 | 6 | 18 | 118 |
 
-The catalogue links to 4,356 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,373 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Alternation-free AMC
+
+18 December 2026 · [Blocks 1176–1179](https://github.com/david-arruga/atl-lean-formalization/tree/09f39c2305a0ebd365947fb2f05a2eae1fa012a1) · [Argument and scope](docs/amc.md)
+
+| Block | Checked claim |
+|---|---|
+| 1176 | Positive-normal-form syntax, binding, the dependency test and duality of the fragment |
+| 1177 | Monotonicity, fixed-point equations, valuation independence for sentences and semantic duality |
+| 1178 · EXP-005 | Every original ATL formula translates to a closed alternation-free sentence with the same truth set |
+| 1179 · EXP-006 | A fixed strategic release property separates the languages on finite two-player games with two atoms |
+
+Lean 4.33.1 completed 1,322 build jobs with 13 unchanged warnings. Kernel replay matched all 1,320 expected modules. The separate [binding regression](checks/AMC.lean) compiled and passed replay. All 5,256 distinct axiom queries ran, including 23 new public results. The dependency traversal visited 43,128 declarations from 37,144 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Effectivity and ATL validity
 

@@ -28,9 +28,9 @@ The [decision record](docs/research-decisions.md) explains the distinct upper-bo
 |---|---:|---:|---:|---:|---:|
 | Core | 5 | 65 | 0 | 0 | 70 |
 | Route | 0 | 10 | 2 | 4 | 16 |
-| Comparison | 0 | 7 | 6 | 14 | 27 |
+| Comparison | 0 | 9 | 4 | 14 | 27 |
 | Test | 0 | 5 | 0 | 0 | 5 |
-| Total | 5 | 87 | 8 | 18 | 118 |
+| Total | 5 | 89 | 6 | 18 | 118 |
 
 - **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. All 65 claims have proofs under the conventions of the individual rows.
 - **Route** identifies intermediate results and alternative proofs. The proposed proofs use the arena, elimination and CTL transfer groups. Within these groups SAT-025 needs a writer, SAT-010 supplies an existing special case and SAT-029 is a useful estimate. A direct proof from a machine does not settle a theorem about a different reduction source.
@@ -101,15 +101,15 @@ The [fifth literature review](docs/coverage-review-5.md) proposes priorities for
 
 The 70 core entries have five definitions and 65 proved claims. All four finite CGS satisfiability languages have EXPTIME-completeness proofs. [Tight](ATL/Complexity/TightComplete.lean) and [general](ATL/Complexity/GeneralComplete.lean) differ even on empty support. [Fixed](ATL/Complexity/FixedComplete.lean) and [supplied](ATL/Complexity/SuppliedComplete.lean) differ in where the signature is chosen. The [validity theorem](ATL/Complexity/ValidComplete.lean) fixes a positive player count. For model checking, preserve the distinction between [indexed time](docs/ahk52.md) and [binary decision complexity](docs/explicit-completeness.md).
 
-The review matched the 118 catalogue IDs to the dependency map without overlaps or omissions. The four interface groups have no catalogue IDs. Outside the core, 22 entries are proved and the following 26 remain after block 1175.
+The review matched the 118 catalogue IDs to the dependency map without overlaps or omissions. The four interface groups have no catalogue IDs. Outside the core, 24 entries are proved and the following 24 remain after block 1179.
 
 | Role | Partial | Open |
 |---|---|---|
 | Route | SAT-025, SAT-029 | MC-012–013, SAT-027, SAT-031 |
-| Comparison | EQ-006, EXP-005–006, REP-004, REP-006, SAT-012 | FP-014, EXP-007, REP-005, MC-009–011, SAT-019–023, SAT-026, SAT-028, SAT-030 |
+| Comparison | EQ-006, REP-004, REP-006, SAT-012 | FP-014, EXP-007, REP-005, MC-009–011, SAT-019–023, SAT-026, SAT-028, SAT-030 |
 | Test | None | None |
 
-The [fixed-coalition test](docs/model-representations.md#which-coalitions-must-be-matched) is proved. The pointwise simulation and bisimulation results distinguish the coalition families. The [arrival construction](docs/model-representations.md#cgs-to-ats-with-coverage-of-every-state) covers both carriers. Keep output size, encoded costs and relation-testing complexity separate from semantic preservation. The [five effectivity claims](docs/effectivity.md) are proved. Next, delimit the alternation-free target of EXP-005 and verify the binding discipline before proving truth preservation.
+The [fixed-coalition test](docs/model-representations.md#which-coalitions-must-be-matched) is proved. The pointwise simulation and bisimulation results distinguish the coalition families. The [arrival construction](docs/model-representations.md#cgs-to-ats-with-coverage-of-every-state) covers both carriers. Keep output size, encoded costs and relation-testing complexity separate from semantic preservation. The [five effectivity claims](docs/effectivity.md) are proved. The [alternation-free AMC comparison](docs/amc.md) now includes strictness. Next, isolate the finite CTL separation needed for EXP-007.
 
 ## Evidence for a completed checkpoint
 

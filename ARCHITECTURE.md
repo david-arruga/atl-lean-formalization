@@ -65,15 +65,15 @@ The [temporal duals](ATL/Game/CoStrategyDuality.lean) use [one-step responses](A
 
 Use [GJT13 Props. 4–6 and Thm. 1](BIBLIOGRAPHY.md#gjt13) when reading the older representation claim in [GJ04 Thm. 5](BIBLIOGRAPHY.md#gj04). Exact representation requires true playability in general. Ordinary playability suffices on finite outcome domains. Equality of ATL validities is a distinct statement for which GJT13 Remark 2 suggests a soundness and completeness argument. The number of players alone cannot settle this distinction.
 
-## A shorter strictness argument to investigate
+## Alternation-free AMC and strictness
 
-**EXP-005–006.** [AHK02 Thm. 6.1](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=31) includes the strict comparison between original ATL and alternation-free alternating μ-calculus. The embedding uses ν for G and μ for U. For strictness, the existing release separation suggests a direct witness using one greatest fixed point
+**EXP-005–006.** [AHK02 Thm. 6.1](https://www.cis.upenn.edu/~alur/Jacm02.pdf#page=31) includes the strict comparison between original ATL and alternation-free alternating μ-calculus. The embedding uses ν for G and μ for U. For strictness, [the formal argument](docs/amc.md) uses the existing release separation as a direct witness using one greatest fixed point
 
 $$
 \nu Z.\bigl(Q \land (P \lor \langle\!\langle A\rangle\!\rangle X Z)\bigr).
 $$
 
-Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease.lean). Its [unfolding and coinduction](ATL/Game/Release.lean#L75) characterize that greatest fixed point. [LMO08 Thm. 4.3](BIBLIOGRAPHY.md#lmo08) and the finite Lean witness then exclude every equivalent original formula. This route needs the target calculus, binding, positivity, alternation-freedom and its semantics. The full ATL* comparison need not enter the proof.
+Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease.lean). Its [unfolding and coinduction](ATL/Game/Release.lean#L75) characterize that greatest fixed point. [LMO08 Thm. 4.3](BIBLIOGRAPHY.md#lmo08) and the finite Lean witness then exclude every equivalent original formula. [AMCStrictness](ATL/Expressiveness/AMCStrictness.lean) gives a separating pair on a table of 4m+1 states for each proposed ATL definition of m nodes. The full ATL* comparison is outside this result.
 
 ## Encoding and execution
 

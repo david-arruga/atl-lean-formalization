@@ -4,7 +4,7 @@
 
 This is a proposed work programme following block 1165. The checkpoint records 65 proved claims and five definitions in the core. The 16 proved entries outside it retain their status. This review changes no theorem status and certifies no implementation cost.
 
-**Follow-up through block 1175.** The inventory below is the original baseline. EQ-007, REP-001–003 and REP-007–008 are now proved. EQ-006 and REP-004 are partial. See the [current inventory](../ROADMAP.md#core-checkpoint).
+**Follow-up through block 1179.** The inventory below is the original baseline. EQ-007, EXP-005–006, REP-001–003 and REP-007–008 are now proved. EQ-006 and REP-004 are partial. See the [current inventory](../ROADMAP.md#core-checkpoint).
 
 ## Admission and stopping rule
 
