@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-17 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+18 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 9 | 10 | 31 |
 | **Total** | 5 | 75 | 13 | 25 | 118 |
 
-The catalogue links to 3,862 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 3,917 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Streaming SAT translation
+
+18 December 2026 · [Blocks 1046–1057](https://github.com/david-arruga/atl-lean-formalization/commit/f81db1ae6e044f5731ec2e4bbe8d198e37c03c62) · [Stream and machine](docs/machine-choice.md#streaming-the-reduction)
+
+**SAT-011 and SAT-014 remain partial.** [HardStream.exactStream](ATL/Complexity/HardStream.lean) emits the entire polynomial-length one-player ATL translation in canonical order without building the formula tree. [HardHeaderMachine](ATL/Complexity/HardHeaderMachine.lean) proves logarithmic work space and polynomial time for both headers. The payload still needs a transducer with a proved first-halt bound.
+
+| Blocks | Checked result |
+|---|---|
+| 1046–1047 | Prefix tags and masks, left-to-right loops for right-associated Boolean syntax |
+| 1048–1049 | Deadline, bit tests, carry and borrow expressions, time and position updates |
+| 1050–1051 | Fixed transition tables, accepting cells and a sequential initial row including the final blank |
+| 1052–1053 | Equality for every consumer and initial state, collection and counting |
+| 1054–1055 | Four source-preserving additions compute twice the clock width on tape |
+| 1056–1057 | Canonical header prefix, scratch restoration and a polynomial first halt for the header machine |
+
+Lean 4.33.1 completed 1,198 build jobs with 13 pre-existing warnings. Kernel replay covered 1,196 modules and the [stream regression](checks/HardStream.lean). The dependency traversal visited 40,389 declarations from 34,440 roots and found only propext, Classical.choice and Quot.sound. All 4,765 audit queries ran, including 55 new theorems. Interpreted and native executions agreed on 19 complete stream comparisons and six header simulations.
 
 ## Polynomial SAT output length
 

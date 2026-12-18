@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Separate the order of emission from the tape implementation
+
+[HardPrefix.Writes](../ATL/Complexity/HardPrefix.lean) quantifies over the initial consumer state and a trailing word. This allows a prefix emitter to be composed with an arbitrary next clause. The order matters because the wire format associates Boolean folds to the right. [HardLoop](../ATL/Complexity/HardLoop.lean) prints the beginning of each conjunction during an increasing scan and terminates with one tautology. [HardEmitSeed](../ATL/Complexity/HardEmitSeed.lean) consumes the input in order and processes one final blank. The blank receives the initial control when the input is empty.
+
+[The header machine](machine-choice.md#streaming-the-reduction) uses the polynomial power before rounding. This keeps both the input length plus two and its power available. Consuming the temporary sum restores the power bank exactly, allowing later routines to reuse those values.
+
 ## Fix the target word before building the writer
 
 [HardWord](../ATL/Complexity/HardWord.lean) packages the finite serial translation as an ordinary supplied-signature input. One player suffices for the existing CTL embedding. This fixes both headers, the atom width, the mask at every modality and the parser's end-of-word condition. The output has a [polynomial length bound](machine-choice.md#binary-output-length) without any assumption about the writer.
