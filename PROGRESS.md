@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,475 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,504 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS source traversal
+
+18 December 2026 · [Blocks 1203–1209](https://github.com/david-arruga/atl-lean-formalization/tree/77e7e4a1b5a91076ddbd8ccbfcaf548bd3ad0927) · [Accounting and tests](docs/listed-ats.md#source-traversal)
+
+| Block | Checked result |
+|---|---|
+| 1203 | Count source bits pulled by unary and bounded prefix readers. Recover the previous field results and attempts. |
+| 1204 | Compose list, menu, row and frame reads with counters retained on failure. |
+| 1205 | Replace the suffix length guard with bounded mask reads and preserve the syntax pass for arbitrary fuel. |
+| 1206 | Count completed directories exactly for every suffix of a complete frame. |
+| 1207 | Recover the original compiler output and meter, with one source bit pulled per input bit on decoded words. |
+| 1208 | Bound packed slots by source bits and replace the old directory term. Prove the malformed and all-input bounds. |
+| 1209 | Prove quadratic guard traversal and linear source extraction for nested strategic G formulas. |
+
+The old compiler remains a reference. Pull.compile is the refined entry point. REP-004 remains partial because these event counts omit local operations and machine costs. The scope and inventory are unchanged.
+
+Lean 4.33.1 completed 1,354 build jobs with 13 unchanged warnings. Kernel replay matched all 1,352 expected modules. The separate [listed ATS regression](checks/ListedATS.lean) compiled and passed replay. All 5,519 distinct axiom queries ran, including 54 new public results. The dependency traversal visited 44,538 declarations from 38,466 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Binary ATS input
 

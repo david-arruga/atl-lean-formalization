@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Charge completed directories before query validation
+
+18 December 2026 · Blocks 1203–1209 · [Source traversal](listed-ats.md#source-traversal)
+
+A bad last row may discard already packed menu directories. An invalid query discards all directories. The refined meter records both cases and replaces the previous directory term to prevent counting accepted input twice. Its two new units are extracted source bits and packed slots. Partial staging lists remain a separate cost.
+
+The previous field attempt count cannot distinguish a bounded mask scan from a full suffix length check. The nested G family witnesses quadratic guard traversal. Pull.compile uses bounded mask reads and proves erasure to the earlier checker. The old entry point stays available as a reference. No machine-time claim follows from replacing the guard alone.
+
 ## Distinguish profile preservation from ATL equivalence
 
 18 December 2026 · Blocks 1195–1202 · [Binary source and growth](listed-ats.md#binary-source)

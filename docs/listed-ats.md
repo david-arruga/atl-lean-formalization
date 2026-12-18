@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#binary-ats-input)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-source-traversal)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -66,13 +66,40 @@ In the [two-state family](../ATL/Encoding/ListedGrowth.lean), player zero offers
 
 The last game has one move per player. The full relation is an alternating bisimulation, and `same_truth` covers every original ATL formula over the signature. The sizes use the fixed atomic query. This example establishes exponential growth for this compiler while admitting a linear-size equivalent game.
 
+## Source traversal
+
+[Pull.compile](../ATL/Encoding/ListedPullCompiler.lean) is a second executable entry point. It returns the same result and the same original meter as Wire.execute on every word. It also reports source bits extracted by the field and token readers and entries of completed row and menu directories. These counters survive rejection. The fuel calculation traverses the formula suffix separately and remains in the original suffix-cell counter.
+
+[Pull.cut](../ATL/Encoding/ListedTrace.lean) takes at most the requested prefix. Index decoding runs on this local copy. The unary reader stops at the terminator or end of input. [The directory reader](../ATL/Encoding/ListedDirectories.lean) charges each packed directory only after all its elements have been read. If a later row fails, the previously packed menu directories still count. A partially collected list that never reaches packing contributes no packed slots.
+
+For B input bits, let R be the number of bits pulled and S the number of packed slots. [The proofs](../ATL/Encoding/ListedSlotCount.lean) exploit the positive number of labels per row. Each menu pays for its own slot and one label bit per completed row covers the outer directory. Thus $S \le R \le B$ even on failure. After a complete frame the slot count is exactly $q(k+1)$ for every query suffix.
+
+The [refined total](../ATL/Encoding/ListedPullBudget.lean) replaces the old directory term with S and adds R. On every decodable input it is exactly the original total plus B, including rejected intersections. On malformed input it is at most $4B+2$. On arbitrary words it is at most $2^{4B+6}+B$. The sharper malformed bound requires structural failure. An empty intersection alone does not qualify.
+
+### Why change the mask reader
+
+The length guard in RowScan.mask traverses the entire remaining list before dropping the mask. [Pull.skipMask](../ATL/Encoding/ListedTokenPull.lean) stops after the mask or at end of input. The new syntax pass preserves the answer, remainder and token attempt count for all fuel and pending counts.
+
+[Pull.separation](../ATL/Encoding/ListedMaskWork.lean) compares both passes on n nested strategic G operators with a one-bit coalition mask and a single atom. The formula occupies $4n+4$ bits. The successive old length guards traverse 5, 9, …, $4n+1$ list cells in reverse order. Their sum is $2n^2+3n$. The new syntax pass extracts exactly $4n+4$ source bits across all fields. Both accept. This comparison concerns list traversal in the source definitions. It does not measure compiled wall time or establish a lower bound for ATL model checking.
+
 ## What the counts exclude
 
-Field attempts have variable bit costs. The meter omits directory work discarded before syntax rejection and does not fully price allocation, addressing, profile projections, arithmetic, comparisons, singleton classification, concatenation or serialization. The downstream model checker has its own cost. The event bound alone cannot establish machine time for REP-004.
+The slot count measures entries of completed directories. Allocation, partial staging lists, repeated length checks, list-to-array conversion and actual memory accesses still need separate accounting. The bit count excludes local processing of copied prefixes. Arithmetic, profile projections, singleton classification, concatenation and serialization also remain to be priced. The downstream model checker has its own cost. REP-004 remains partial.
 
 ## Regression
 
 Run `lake build` and `lake env lean checks/ListedATS.lean`. The [two-player grid](../checks/ListedATS.lean) has four states, two actions per player and a single atom marking the even column. Its four rows list 32 memberships. The compiler accounts for 28 generated profile cells and 752 inspections and writes 81 bits. The checker accepts the column player's next guarantee and rejects the row player's. One repeated membership preserves the bits but increases the scan count. Empty or ambiguous intersections reject, including failure only at the final profile of the last row.
 
-
 The binary input has 161 bits. Repeating one index per row increases this to 173 and raises inspections to 784 without changing the emitted word. The last-row failure records 58 partial row bits and zero output bits. Field tests cover an out-of-range destination and an empty menu. Whole-word tests also exercise empty input, a zero header, truncation and an extra bit.
+
+The following values come from the same grid. The old directory column is retained for comparison and removed before adding the two new counters.
+
+| Input | Source bits pulled | Packed slots | Old directory count | Refined total |
+|---|---:|---:|---:|---:|
+| Missing final row bit | 151 | 6 | 0 | 221 |
+| Entire query missing | 152 | 12 | 0 | 229 |
+| Extra bit after query | 161 | 12 | 0 | 250 |
+| Column or row query | 161 | 12 | 12 | 1,194 |
+| Bad intersection in final row | 164 | 12 | 12 | 1,123 |
+
+A trailing bit can trigger rejection by a nonempty-list test without extracting its value. Separate tests check an unterminated unary header and an unused binary index pattern with a trailing bit. The depth-100 mask example returns 20,300 guard cells and 404 source bits.

@@ -94,3 +94,5 @@ The [printed clauses on p. 16](https://www.cs.huji.ac.il/~ornak/publications/con
 Run `lake build`, then `lake env lean checks/CoalitionMatrices.lean` and `lake env lean checks/Arrival.lean`. The [matrix regression](../checks/CoalitionMatrices.lean) enumerates 16 valuations with no repetitions. Of 256 ordered pairs, 70 match rows in both directions. Four lose the complementary next property from left to right and four gain it. The count concerns this exact two-by-two shape. The general theorems use independent proofs. The earlier [finite checks](review-checks.md) remain available.
 
 The [binary interface](listed-ats.md#binary-source) distinguishes field errors from failed intersections. Its [growth example](listed-ats.md#growth-with-redundant-choices) admits a one-state alternating-bisimilar model even as the table of profiles grows exponentially.
+
+The [refined reader](listed-ats.md#source-traversal) counts completed directories even when syntax validation rejects the query. The [mask comparison](listed-ats.md#why-change-the-mask-reader) isolates repeated suffix traversal from profile enumeration.
