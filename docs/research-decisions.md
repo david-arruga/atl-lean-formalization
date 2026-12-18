@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Keep the family of coalitions explicit
+
+18 December 2026 · Blocks 1166–1170 · [Representation comparison](model-representations.md)
+
+A response to each column after matching a row does not determine a column chosen before the row. Use a forward and a backward family of allowed modalities and swap them under negation. The positive converse separates a failure of theory inclusion without negating a strategic subformula. The two-way converse reuses the Boolean separator for a single chosen coalition. Image finiteness enters the converse proofs only.
+
+Index ATS proposals by local choices, allowing duplicate indices. Prove a proposal has the required successor through an actual complementary response. Give every original state a start copy so that states without predecessors are represented. Count list memberships before making any claim about writing the encoding.
+
 ## Decide column membership before changing any widths
 
 The tight problem depends on the union of the players named throughout the formula. Separate projections of sibling subtrees could merge distinct players. [ExactCode.tree](../ATL/Complexity/ExactCode.lean) uses one ordered list throughout. The existing [validator and indexer](../ATL/Complexity/SATPrepare.lean) also protect against a malformed input becoming well formed through deletion.

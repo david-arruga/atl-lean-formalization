@@ -2,7 +2,7 @@
 
 [Scope](../SCOPE.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [References](../BIBLIOGRAPHY.md)
 
-**Review status.** The transfer arguments and tests below are on paper. Lean already proves [invariance at related points](../ATL/Model/Bisimulation.lean#L75) for the all-coalition relation. Defining the ATS carrier, constructing the translations and verifying their costs are separate tasks.
+**Review status.** Lean checks the pointwise results, the five-state test, the covering translation to indexed ATSs and the membership count below. Encoded translation costs and relation-testing complexity remain open.
 
 ## From the conference paper to the journal
 
@@ -23,6 +23,8 @@ Keep the [finite CGS](../ATL/Model/FiniteCGS.lean) as the reference model. With 
 **Grammar check for MC-010–011.** The recursive formulas on pp. 10 and 13 of [LMO08](https://arxiv.org/pdf/0804.2435#page=10) start with truth and use a strategic strong U, Boolean operators and two occurrences of EX around one copy of the preceding formula. Here EX is grand-coalition X. The construction already has atoms for a tautology. Thus the hardness instances fit the original grammar, with polynomial tree length even when coalitions are explicit. For membership replace G by strategic release with false left operand in the larger language. This preserves the right operand once. These observations address syntax. The oracle computations and hardness reductions themselves still need proofs.
 
 ## ATS to CGS
+
+[IndexedATS](../ATL/Model/IndexedATS.lean) names each local set by an index, so two indices may describe the same set. A supplied resolver must satisfy the singleton law for every joint choice. The [response theorem](../ATL/Model/IndexedATS.lean#L37) equates actual intersections with complementary proposals to compatible CGS outcomes. This representation requires no algorithm for computing the resolver.
 
 Take one action per available set and map a full profile to the unique member of its intersection. This gives a direct translation at the same states. For a fixed coalition proposal, the possible successors are the states in the proposed intersection **that can be completed**. If an actual successor belongs to all proposed sets, retain the outsiders' choices from a profile reaching that successor and replace the insiders' choices. The new intersection still contains that state and uniqueness forces it. The empty coalition ranges over all actual successors.
 
@@ -49,7 +51,9 @@ $$
 
 Each set is nonempty by completion. Different choices of the same player give disjoint nonempty sets. A complete choice has exactly the record hit(s,m) in its intersection. In particular the successor uses the **new** profile, independently of the profile that produced the current copy. No transition needs to enter a start copy.
 
-Relate s to every copy projecting to s. The start copies cover all original states and every copy has a projection. For each coalition in either direction, match the same local actions. The image of the compatible successor records is precisely the set of compatible CGS successors, including for the empty and grand coalitions. These are the two move clauses of [AlternatingBisimulation](../ATL/Model/Bisimulation.lean#L65) once the ATS is interpreted as above. The existing theorem then transfers every original ATL formula. The extra start copies require no special treatment of histories.
+Relate s to every copy projecting to s. The start copies cover all original states and every copy has a projection. For each coalition in either direction, match the same local actions. The image of the compatible successor records is precisely the set of compatible CGS successors, including for the empty and grand coalitions. These are the two move clauses of [AlternatingBisimulation](../ATL/Model/Bisimulation.lean#L53) once the ATS is interpreted as above. The existing theorem then transfers every original ATL formula. The extra start copies require no special treatment of histories.
+
+[Arrival](../ATL/Model/Arrival.lean) checks the singleton property, matching, coverage and truth transfer for arbitrary nonempty player types. [The finite instance](../ATL/Model/Arrival.lean#L111) supplies a covering enumeration of length n + m. [Arrival regression](../checks/Arrival.lean) checks both the missing label on all hits and its recovery at the start.
 
 **Output accounting.** For n states and k players there are n+m copies. Write rₛ = 1 + the number of profiles arriving at s, counted across all source states. Each of the rₛ copies has kDₛ listed state memberships since each player partitions the Dₛ records. Thus the total is
 
@@ -57,7 +61,7 @@ $$
 k\sum_s r_s D_s \le k(m+m^2).
 $$
 
-This counts memberships only. Under an indexed, explicitly enumerated input of size N charging k, n and m, this part is O(N³). A streaming or array construction must also number records, write menus, copy labels and account for index widths. Under a fixed alphabet and unit-cost indices the displayed memberships can be emitted by visiting each outgoing profile once per copy and appending its record to one list per player. This paper count does not certify the exact printed time estimate under a different cost convention.
+[ArrivalSize](../ATL/Model/ArrivalSize.lean) checks the list contents, local lengths and upper bound directly by separating starts and hits. In particular k ≤ N and m ≤ N imply a bound of 2N³. This counts memberships only. Under an indexed, explicitly enumerated input of size N charging k, n and m, this part is O(N³). A streaming or array construction must also number records, write menus, copy labels and account for index widths. Under a fixed alphabet and unit-cost indices the displayed memberships can be emitted by visiting each outgoing profile once per copy and appending its record to one list per player. The count leaves construction time open.
 
 ## Which coalitions must be matched?
 
@@ -72,8 +76,17 @@ This counts memberships only. Under an indexed, explicitly enumerated input of s
 
 Relate the roots and all pairs of absorbing states with equal labels. For A = {a}, every row offers both labels in both games. For each row on either side take any row on the other side. Each column reply there can be matched here by a column giving the same label. The absorbing states trivially match. This verifies the two printed row conditions. Yet ⟨⟨{b}⟩⟩X p is true only on the left. Exchanging the systems does not exchange the players.
 
-Thus the fixed-A clauses alone do not justify preservation for both coalitions on these ATSs. This is a test of the stated definitions, without assuming an erratum or a particular intended repair. If a fragment mentions both coalitions, require move matching for both. In the repository, [MatchesMovesAt](../ATL/Model/Bisimulation.lean#L13) already quantifies over **every** coalition. This test leaves EQ-001 and EQ-002 intact. A pointwise invariant, a relation covering entire models and a characterization of a restricted positive fragment are three separate claims.
+Thus the fixed-A clauses alone do not justify preservation for both coalitions on these ATSs. This is a test of the stated definitions, without assuming an erratum or a particular intended repair. If a fragment mentions both coalitions, require move matching for both. In the repository, [MatchesMovesAt](../ATL/Model/Bisimulation.lean#L12) already quantifies over **every** coalition. This test leaves EQ-001 and EQ-002 intact. A pointwise invariant, a relation covering entire models and a characterization of a restricted positive fragment are three separate claims.
+
+## Checked preservation statements
+
+The [printed clauses on p. 16](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=16) were checked visually. The [Lean test](../ATL/Model/FixedCoalitionTest.lean) verifies both indexed ATS clauses, atomic agreement, singleton intersections and absorption. The left column player chooses 0. On the right each proposed column is defeated by its opposite row. This is a response to each proposed move, without assuming that one opposing move defeats every column.
+
+- [Transfer](../ATL/Model/CoalitionSimulation.lean#L66) uses a forward family F and a backward family B. Negation exchanges the two. A positive occurrence of a strategic operator requires membership in F, a negative one in B. This suffices for X, G and strong U without finite branching.
+- [Positive inclusion](../ATL/Model/PositiveSimulation.lean#L98) takes B empty. On image-finite games inclusion is equivalent to one-way simulation for F. Negative literals remain available. The finite conjunction used in the converse preserves positive polarity.
+- [Boolean agreement](../ATL/Model/CoalitionFamily.lean#L43) takes B = F. On image-finite games, agreement for Boolean next formulas over F already characterizes bisimilarity for F. The same relation characterizes agreement for the whole classical language restricted to F. Taking every coalition recovers the original definition.
+- [Indexed ATS specializations](../ATL/Model/PositiveSimulation.lean#L113) use responses with complementary witnesses. Choose F containing only A to test the printed matching conditions. Choose F containing A and its complement to require both. This is a sufficient formulation for the restricted classical language. We make no claim about authorial intent, the entire path language, or a published correction.
 
 ## Reproducible checks
 
-The [finite checks](review-checks.md) enumerate the two-state conversion and check the row example. They are independent diagnostics. The general correspondence and the precise complexity bounds remain Lean targets REP-004–005 and EQ-006.
+Run `lake build`, then `lake env lean checks/CoalitionMatrices.lean` and `lake env lean checks/Arrival.lean`. The [matrix regression](../checks/CoalitionMatrices.lean) enumerates 16 valuations with no repetitions. Of 256 ordered pairs, 70 match rows in both directions. Four lose the complementary next property from left to right and four gain it. The count concerns this exact two-by-two shape. The general theorems use independent proofs. The earlier [finite checks](review-checks.md) remain available.

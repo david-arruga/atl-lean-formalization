@@ -1,8 +1,10 @@
 # Architecture notes from the literature review
 
-These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The [roadmap](ROADMAP.md) orders the proofs. The proposed constructions below are mathematical arguments awaiting formalization. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
+These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The [roadmap](ROADMAP.md) orders the proofs. Check the catalogue for the status of each construction. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
 
 ## Representation and signature checks
+
+[CoalitionSimulation](ATL/Model/CoalitionSimulation.lean) isolates one coalition and tracks formula polarity. [CoalitionFamily](ATL/Model/CoalitionFamily.lean) uses Boolean next formulas to characterize the two-way relation. [PositiveSimulation](ATL/Model/PositiveSimulation.lean) uses positive theory inclusion for its one-way counterpart. [IndexedATS](ATL/Model/IndexedATS.lean) relates complementary responses to CGS outcomes. [FixedCoalitionTest](ATL/Model/FixedCoalitionTest.lean) separates exchanging systems from exchanging players. [Arrival](ATL/Model/Arrival.lean) gives a covering relation, and [ArrivalSize](ATL/Model/ArrivalSize.lean) bounds the membership list.
 
 The [model comparison](docs/model-representations.md) gives a CGS-to-ATS construction that covers every original state and distinguishes fixed-coalition matching from all-coalition invariance. The [fragment analysis](docs/fragment-reductions.md) isolates the X-only lower bound for flat inputs and gives separate candidate translations for one-letter CTL and full classical ATL. The [mechanization review](docs/mechanization-review.md) lists transfer assumptions and candidate machine foundations. The [finite diagnostics](docs/review-checks.md) supply reproducible small cases for these arguments.
 

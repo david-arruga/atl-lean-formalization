@@ -2,16 +2,16 @@
 
 ## Start here · 18 December 2026
 
-**Status through block 1165.** **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. The [coverage review](ROADMAP.md#core-checkpoint) identifies the 32 partial or open entries outside the core and the boundary of this milestone.
+**Status through block 1170.** [EQ-007](ATL/Model/FixedCoalitionTest.lean) is proved. Matching one coalition both ways does not preserve the complement's next modality. [EQ-006](ATL/Model/PositiveSimulation.lean) and [REP-004](ATL/Model/Arrival.lean) are partial. Lean checks the pointwise semantic characterizations and a covering construction with bounded membership lists. The encoding costs remain open. The 70 core entries remain unchanged.
 
-**Scope proposal after block 1165.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. Documentation only. Proof counts and the next block remain unchanged.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 31 partial or open entries after the first five follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [b086c7b4](https://github.com/david-arruga/atl-lean-formalization/commit/b086c7b4aca6b111fc4f0aa7bafccb4b0e908e69) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b086c7b4aca6b111fc4f0aa7bafccb4b0e908e69/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b086c7b4aca6b111fc4f0aa7bafccb4b0e908e69/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [3720b9e3](https://github.com/david-arruga/atl-lean-formalization/commit/3720b9e3a62cfcb9988b01fedcaf282430a721da) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/3720b9e3a62cfcb9988b01fedcaf282430a721da/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/3720b9e3a62cfcb9988b01fedcaf282430a721da/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#tight-satisfiability-and-core-inventory) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#coalition-matching-and-its-limits) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -975,11 +975,15 @@ Blocks 1146–1165 · [b086c7b4](https://github.com/david-arruga/atl-lean-formal
 
 Lean 4.33.1 completed 1,306 build jobs with 13 pre-existing warnings. Kernel replay covered 1,304 modules and the separate [regression](checks/TightComplete.lean). The dependency traversal visited 42,597 declarations from 36,616 roots and found only propext, Classical.choice and Quot.sound. All 5,149 audit queries ran, including 67 new theorems. Interpreted and native executions agreed on 340 mask pairs, 511 short words, twelve structured inputs and the empty versus singleton support checks. These runs exercise compression, preparation and small decision predicates. The full exponential decision bound is verified by proof.
 
-**Inventory.** 118 unique IDs across all roles: 5 definitions, 81 proved, 7 partial and 25 open. The core subset contains 70 IDs: 5 definitions, 65 proved, 0 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+**Blocks 1166–1170** · [3720b9e3](https://github.com/david-arruga/atl-lean-formalization/commit/3720b9e3a62cfcb9988b01fedcaf282430a721da) · [Proof record](PROGRESS.md#coalition-matching-and-its-limits). The [fixed-coalition example](docs/model-representations.md#which-coalitions-must-be-matched) separates the two players. Polarity controls preservation. Image finiteness suffices for the converse via positive theory inclusion or Boolean agreement. The [arrival construction](ATL/Model/Arrival.lean) requires a player and covers states without incoming moves. [Output size](ATL/Model/ArrivalSize.lean) counts listed memberships before serialization.
+
+Lean 4.33.1 completed 1,313 build jobs with 13 pre-existing warnings. Kernel replay matched all 1,311 library and example modules, including the import root. The [matrix](checks/CoalitionMatrices.lean) and [arrival](checks/Arrival.lean) regressions also passed separate kernel replay. The 5,194 distinct axiom queries matched the driver exactly. The dependency traversal visited 42,773 declarations from 36,789 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory.** 118 unique IDs across all roles with 5 definitions, 82 proved, 9 partial and 22 open. The core subset contains 70 IDs: 5 definitions, 65 proved, 0 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 1166 · EQ-007. Recheck the [fixed-coalition example](docs/model-representations.md#which-coalitions-must-be-matched) against the printed AHKV98 definitions. Encode the two five-state systems, the label-preserving relation, both fixed-row matching clauses and the distinguishing complementary next formula. Check the singleton intersections and absorbing successors. Preserve the all-coalition hypotheses in EQ-001 and distinguish the exact printed clauses from possible repairs. Then review EQ-006 and the representation comparisons.
+Block 1171 · REP-001. Recheck [playability and true playability](docs/effectivity.md#three-different-statements) against GJT13. Package the existing local CPre laws. Prove that the actual successor set generates the empty-coalition filter and show that the set is nonempty. Test an unreachable outcome. Then isolate [REP-008](docs/effectivity.md#the-localization-lemma) on arbitrary playable frames, keeping the concrete successor assumption out of the proof.
 
 ### What remains after encoding
 

@@ -12,14 +12,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 |---|---:|---:|---:|---:|---:|
 | [Games and semantics](THEOREM_CATALOGUE.md#games-and-semantics) | 4 | 15 | 0 | 0 | 19 |
 | [Fixed points, strategies and dualities](THEOREM_CATALOGUE.md#fixed-points-strategies-and-dualities) | 0 | 15 | 0 | 1 | 16 |
-| [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 9 | 2 | 3 | 14 |
+| [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 10 | 3 | 1 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
-| [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
+| [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 3 | 5 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 18 | 3 | 10 | 31 |
-| **Total** | 5 | 81 | 7 | 25 | 118 |
+| **Total** | 5 | 82 | 9 | 22 | 118 |
 
-The catalogue links to 4,301 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,328 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Coalition matching and its limits
+
+18 December 2026 · [Blocks 1166–1170](https://github.com/david-arruga/atl-lean-formalization/tree/3720b9e3a62cfcb9988b01fedcaf282430a721da) · [Definitions and evidence](docs/model-representations.md#which-coalitions-must-be-matched)
+
+- **1166 · EQ-007.** Two five-state systems match each row in both directions. The positive next formula for the complementary player separates their roots. All formulas using the row coalition alone agree. The test establishes a limit of the fixed-coalition clauses.
+- **1167 · EQ-006.** Transfer follows the polarity of each occurrence. On image-finite games, Boolean next equivalence and full classical ATL equivalence for a chosen family both characterize bisimilarity for that family. The unrestricted family gives the existing relation.
+- **1168 · EQ-006.** Positive theory inclusion characterizes one-way simulation under image finiteness. Both characterizations specialize to indexed ATSs via actual complementary responses. The comparison remains partial. No complexity classification for testing the relations is asserted.
+- **1169 · REP-004.** The arrival construction covers both carriers and preserves every classical ATL formula. A [two-state test](checks/Arrival.lean) isolates a state with no incoming transition.
+- **1170 · REP-004.** An enumeration of length q + m covers the target carrier. The membership list has at most k(m + m²) entries. Neither serialization time nor the reverse translation cost follows from this estimate.
+
+Lean 4.33.1 completed 1,313 build jobs with 13 pre-existing warnings. Kernel replay matched all 1,311 library and example modules, including the import root. The [matrix](checks/CoalitionMatrices.lean) and [arrival](checks/Arrival.lean) regressions also passed separate kernel replay. The 5,194 distinct axiom queries matched the driver exactly. The dependency traversal visited 42,773 declarations from 36,789 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Tight satisfiability and core inventory
 

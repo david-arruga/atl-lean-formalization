@@ -4,6 +4,8 @@
 
 This is a proposed work programme following block 1165. The checkpoint records 65 proved claims and five definitions in the core. The 16 proved entries outside it retain their status. This review changes no theorem status and certifies no implementation cost.
 
+**Follow-up through block 1170.** The inventory below is the original baseline. EQ-007 is now proved. EQ-006 and REP-004 are partial. See the [current inventory](../ROADMAP.md#core-checkpoint).
+
 ## Admission and stopping rule
 
 For each addition, name the classical ATL statement that would be weaker or ambiguous without it. Admit a result if it supplies a missing implication, identifies a necessary hypothesis with a separating example, or makes a semantic witness or complexity claim independently checkable. Give the exact signature, model class, syntax and input convention. Check for an existing theorem before adding an ID.
