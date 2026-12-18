@@ -40,10 +40,10 @@ For a coalition of whole groups, unpacking the strategy preserves exactly the st
 
 Induction on the formula now gives equality of the two truth regions. A subformula only mentions names from the original support. Hence the same r works at every modality. For the final finite satisfiability statement we invoke finite model existence on the target signature. This last step need not preserve the number of states or enumerate the product menu. The pointwise statement concerns the intermediate grouped model.
 
-## Typed decision and open costs
+## Typed decision and complexity
 
 [InputFormula.checkGeneral](../ATL/Satisfiability/General.lean) inserts a false bit at position zero of every coalition mask, shifts old positions by one, and accepts when elimination does not reject. For a namespace of width k this uses k+1 players. If some positions were unused, there may now be several outsiders. The strict-extension theorem makes all such choices equivalent. No witness game is constructed by this translation.
 
 An empty namespace is a legal input for the general problem. One fresh player is enough. An empty support, even in a nonempty namespace, has no positive tight witness. This differs from a formula mentioning a legal empty coalition alongside nonempty ones.
 
-The [tests](../Audit.lean) cover opposite answer polarities, nested modalities, the zero-player exception, the separating example and an empty namespace. [Tight](../ATL/Satisfiability/Tight.lean) computes an exact enumeration with a single list of mentioned players shared by all subformulas. [Binary formula inputs](binary-formulas.md) describes the word decisions and their semantic guarantees. [General satisfiability](machine-choice.md#general-satisfiability) is EXPTIME-complete. [Tight hardness](../ATL/Complexity/TightHard.lean) is proved. Tight membership requires a charged support computation.
+The [tests](../Audit.lean) cover opposite answer polarities, nested modalities, the zero-player exception, the separating example and an empty namespace. [Tight](../ATL/Satisfiability/Tight.lean) computes an exact enumeration with a single list of mentioned players shared by all subformulas. [Binary formula inputs](binary-formulas.md) describes the word decisions and their semantic guarantees. [General satisfiability](machine-choice.md#general-satisfiability) is EXPTIME-complete. [Tight hardness](../ATL/Complexity/TightHard.lean) is proved. [Tight membership](machine-choice.md#tight-satisfiability) follows by validated global compression and the supplied solver.

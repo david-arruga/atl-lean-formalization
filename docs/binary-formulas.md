@@ -62,7 +62,7 @@ All functions here use `ATL.Encoding.Word`, a list of Booleans. A failed parse a
 | `generalSAT w` | Allow arbitrary additional players. One fresh position suffices, even if the namespace already contains unused positions. |
 | `fixedValid k w` | Require a positive matching signature and truth at every state of every finite table over that signature. |
 
-The tight implementation filters player positions once for the entire formula. It selects those columns in every mask, in order. Renumbering children independently could conflate two players. The general implementation shifts every old mask one position and inserts false at position zero. It need not construct the witness models used in the [support theorem](player-support.md).
+The [tight tape machine](machine-choice.md#tight-satisfiability) validates the original word and computes one list of players for the entire formula. It selects those columns in every mask, in order. Renumbering children independently could conflate two players. The general implementation shifts every old mask one position and inserts false at position zero. It need not construct the witness models used in the [support theorem](player-support.md).
 
 For a complete input of length B with t strategic occurrences, compacting produces at most B bits. Adding an outsider produces exactly B + 1 + t bits. Negating the tree produces exactly B + 3 bits. The length of a complete word includes both headers. The total syntax functions map a malformed word to the empty word. The [general tape machine](machine-choice.md#general-satisfiability) may instead pass a malformed stream to the supplied solver, which rejects it. The two routes agree on the decision.
 

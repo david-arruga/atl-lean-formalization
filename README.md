@@ -8,15 +8,21 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 [**ATL model checking in O(mℓ) indexed time**](docs/ahk52.md) · [Lean theorem](ATL/Complexity/AHK52.lean) · [Executable evaluator](ATL/Complexity/ActiveAnswer.lean). Here m counts joint transitions with multiplicity and ℓ counts formula occurrences. The evaluator computes the full truth region using indexed word and handle operations. One constant covers arbitrary signatures with active menus and addressable masks. Starting from dense rows and syntax trees includes preparation for fixed signature bounds, with [explicit extra terms](ATL/Complexity/ModelCheckingDense.lean) for varying signatures.
 
-[**ATL satisfiability in EXPTIME for a supplied signature**](docs/satisfiability-upper-bounds.md#full-binary-decision) · [Lean theorem](ATL/Complexity/SATFullDecision.lean). A single deterministic tape machine decides finite satisfiability for the full ATL grammar with a positive player count. On every binary input of B bits, including malformed words, it halts within $2^{364(B+2)^2}$ transitions.
+## Satisfiability and validity on finite CGSs
 
-**General ATL satisfiability on finite CGSs is EXPTIME-complete.** [GeneralComplete.complete](ATL/Complexity/GeneralComplete.lean) proves SAT-018 for binary inputs that permit additional players. A single tape machine handles every source width, including zero. SAT-017 still needs the upper bound for exactly the players named by the formula. [Scope and proof](docs/machine-choice.md#general-satisfiability)
+All five binary languages below are EXPTIME-complete under polynomial-time many-one reductions. Each proof includes a logarithmic-space reduction and a deterministic time bound on arbitrary binary words. Malformed inputs are rejected.
 
-**Finite ATL validity is EXPTIME-complete for each fixed positive player count.** [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) proves SAT-024 for finite CGSs on binary words. [TightHard.both](ATL/Complexity/TightHard.lean) proves EXPTIME-hardness for both tight and general satisfiability. [Scope and proof](docs/machine-choice.md#finite-validity)
+| Problem | Which players may the model use? | Lean theorem | Proof |
+|---|---|---|---|
+| Fixed SAT | A positive count fixed before the input is read | [FixedComplete.complete](ATL/Complexity/FixedComplete.lean) | [Signature guard](docs/machine-choice.md#fixed-player-satisfiability) |
+| Supplied SAT | The positive count in the header, including unused positions | [SuppliedComplete.complete](ATL/Complexity/SuppliedComplete.lean) | [Direct reduction](docs/machine-choice.md#complete-supplied-sat-reduction) |
+| Tight SAT | Exactly the players mentioned in masks. Empty support rejects | [TightComplete.complete](ATL/Complexity/TightComplete.lean) | [Global compression](docs/machine-choice.md#tight-satisfiability) |
+| General SAT | All named players and possibly others. An empty namespace is allowed | [GeneralComplete.complete](ATL/Complexity/GeneralComplete.lean) | [Fresh player](docs/machine-choice.md#general-satisfiability) |
+| Fixed validity | Every finite model with the fixed positive player count | [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) | [Guarded complement](docs/machine-choice.md#finite-validity) |
 
-**ATL satisfiability on finite CGSs is EXPTIME-complete for every fixed positive player count.** [FixedComplete.complete](ATL/Complexity/FixedComplete.lean) proves SAT-013 on binary words. The machine checks the player header and charges the rewind. The logarithmic-space reduction emits a full empty mask for every strategic operator. Atom counts may vary. [Scope and proof](docs/machine-choice.md#fixed-player-satisfiability)
+The [supplied decision machine](ATL/Complexity/SATFullDecision.lean) halts within $2^{364(B+2)^2}$ transitions on $B$ bits. The [finite serial CTL lower bound](ATL/Complexity/SerialHardness.lean) uses Booleans, AX and AG. The finite CGS classifications and comparisons with other representations have distinct scopes.
 
-**Supplied-signature ATL satisfiability is EXPTIME-complete on finite CGSs.** [SuppliedComplete.complete](ATL/Complexity/SuppliedComplete.lean) combines the deterministic upper bound with a logarithmic-space reduction from every EXPTIME language. The reduction uses one player. [SerialHardness.hard](ATL/Complexity/SerialHardness.lean) proves finite serial CTL hardness with Booleans, AX and AG. Both classifications use polynomial-time many-one reductions. SAT-011 and the CGS formulation of SAT-014 are proved. [Scope and proof](docs/machine-choice.md#complete-supplied-sat-reduction)
+The [core inventory](ROADMAP.md#core-checkpoint) contains 65 proved claims and five definitions. The [verification record](PROGRESS.md#tight-satisfiability-and-core-inventory) describes the checks and the remaining work outside the core.
 
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 
@@ -151,7 +157,7 @@ open ATL.Encoding
   -- (8, true, false, false, true)
 ```
 
-[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. [Explicit pointed games](docs/binary-games.md) now have a verified encoding, exact size and model-checking decision. The [general signature conversion](ATL/Complexity/FreshClock.lean) has a quartic budget. Exact support compression still needs a machine bound.
+[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. [Explicit pointed games](docs/binary-games.md) now have a verified encoding, exact size and model-checking decision. The [general signature conversion](ATL/Complexity/FreshClock.lean) has a quartic budget. [Exact support compression](ATL/Complexity/ExactClock.lean) has a quadratic budget after validation and indexing.
 
 ## Foundations and derived operators
 

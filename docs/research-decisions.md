@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Decide column membership before changing any widths
+
+The tight problem depends on the union of the players named throughout the formula. Separate projections of sibling subtrees could merge distinct players. [ExactCode.tree](../ATL/Complexity/ExactCode.lean) uses one ordered list throughout. The existing [validator and indexer](../ATL/Complexity/SATPrepare.lean) also protect against a malformed input becoming well formed through deletion.
+
+The machine leaves the original field positions intact while computing support. A mark records each temporary selection. The return pass applies the global decision. Only the final packing pass shifts data. This lets the proof reuse the original constructor marks across every column and gives a [quadratic compression bound](machine-choice.md#tight-satisfiability) after indexing.
+
 ## Insert the absent bit before reading a mask
 
 The general signature may have width zero, but the existing counting reader expects a positive width. Adding a one to the unary header and inserting a zero at the front of each mask gives the reader exactly the width it expects. [FreshMask](../ATL/Complexity/FreshMask.lean) proves the correspondence even for short input. The atom field retains its original width.

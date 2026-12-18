@@ -2,7 +2,7 @@
 
 [Mission](MISSION.md) · [Scope](SCOPE.md) · [Catalogue of statements and evidence](THEOREM_CATALOGUE.md) · [Review status](PROGRESS.md)
 
-The four literature reviews support keeping the original grammar, history-based strategic semantics, finite tables, fixed-point theorems and completeness proof. The first public bridge now connects the two verified decision procedures. The largest remaining obligations concern exact signatures, representations and machine costs. None of the four reviews establishes a need to rebuild the semantic core.
+The four literature reviews support keeping the original grammar, history-based strategic semantics, finite tables, fixed-point theorems and completeness proof. The first public bridge now connects the two verified decision procedures. The remaining comparisons include representations, fragments and alternative machine models. None of the four reviews establishes a need to rebuild the semantic core.
 
 This is a proposed order for the next proofs. The catalogue records what has actually been proved. A proof of one formulation can close a second entry only through a checked implication with the right hypotheses.
 
@@ -14,25 +14,25 @@ This is a proposed order for the next proofs. The catalogue records what has act
 
 The [decision record](docs/research-decisions.md) explains the distinct upper-bound routes, the direct lower bound and when to revisit the proof strategy.
 
-1. **Agreement and support.** The semantic results are verified, including arbitrary strict extensions and empty support. The typed general decision uses one extra mask position. [Tight support enumeration](ATL/Satisfiability/Tight.lean) is also verified. Running times remain open.
+1. **Agreement and support.** The semantic results are verified, including arbitrary strict extensions and empty support. The typed general decision uses one extra mask position. [Tight support enumeration](ATL/Satisfiability/Tight.lean) is also verified. The tight conversion has a quadratic bound after indexing.
 2. **Strategic duals.** The [two forms of co-strategy](docs/co-strategies.md), the dual fixed points and the positional result on image-finite games are verified. The timing counterexample is also checked. The comparison with clocked semantic games remains independent.
 3. **Common inputs and machines.** [Formula words](docs/binary-formulas.md) have verified readers, size bounds, SAT and validity specifications. The [explicit pointed game format](docs/binary-games.md) has verified round trips, exact length and a semantic decision on arbitrary words. Deterministic time and complement closure are verified. The finite boundary is verified. The [transducer interface](docs/transducers.md) includes general time and output bounds. Prove concrete writer resource bounds and reduction composition. Keep [machine definitions](docs/machine-choice.md#common-machine-interface) independent of ATL.
-4. **Upper bounds.** The [word decision](docs/explicit-completeness.md) is in P. The [indexed whole-region bound](docs/ahk52.md) now covers all formula occurrences with a separate dense preparation theorem. [SATFullDecision.membership](ATL/Complexity/SATFullDecision.lean) proves supplied-signature SAT in EXPTIME. Charge the signature writers separately.
+4. **Upper bounds.** The [word decision](docs/explicit-completeness.md) is in P. The [indexed whole-region bound](docs/ahk52.md) now covers all formula occurrences with a separate dense preparation theorem. [SATFullDecision.membership](ATL/Complexity/SATFullDecision.lean) proves supplied-signature SAT in EXPTIME. Both signature conversions have verified tape budgets.
 5. **Lower bounds.** The [local computation lemma](docs/machine-choice.md#one-local-computation-lemma) holds on the integer tape and on the [bounded circular simulation](docs/machine-choice.md#verified-finite-boundary) for both reductions. The [reachability game](ATL/Complexity/ClaimTruth.lean) has a verified fixed-query semantics. Its [numbered table and binary map](docs/claim-numbering.md) are verified. The [stream specification](docs/claim-numbering.md#sequential-emission) preserves all output bits and has logarithmic loop counters. The [full writer](docs/transducers.md#complete-reduction) proves MC-007. The finite serial AX and AG writer now covers fixed and supplied signatures. [Direct reductions](ATL/Complexity/TightHard.lean) also establish tight and general hardness. The [finite diagnostics](docs/synthesis-checks.md) only test parts of these constructions.
-6. **Classifications.** MC-008 follows from MC-006 and MC-007 for the same explicit language. SAT-013 and SAT-014 are proved for fixed and supplied signatures on finite CGSs. SAT-024 follows from [guarded complementation](docs/machine-choice.md#finite-validity) and the negated writer. [General satisfiability](ATL/Complexity/GeneralComplete.lean) is EXPTIME-complete. Charge the exact-support transformation for tight satisfiability. Check the final theorem statements against their references and document any representation differences.
+6. **Classifications.** MC-008 follows from MC-006 and MC-007 for the same explicit language. SAT-013 and SAT-014 are proved for fixed and supplied signatures on finite CGSs. SAT-024 follows from [guarded complementation](docs/machine-choice.md#finite-validity) and the negated writer. [General satisfiability](ATL/Complexity/GeneralComplete.lean) is EXPTIME-complete. [Tight satisfiability](ATL/Complexity/TightComplete.lean) is also EXPTIME-complete. Check the final theorem statements against their references and document any representation differences.
 7. **Additional results.** Keep the comparisons and counterexamples below in the research programme. They can proceed as soon as their own prerequisites hold. Revisit sources and missing claims after each group. No claim of exhaustive coverage follows from finishing a fixed list.
 
 ## How to read the inventory
 
 | Role | Definitions | Proved | Partial | Open | Total |
 |---|---:|---:|---:|---:|---:|
-| Core | 5 | 64 | 1 | 0 | 70 |
+| Core | 5 | 65 | 0 | 0 | 70 |
 | Route | 0 | 10 | 2 | 4 | 16 |
 | Comparison | 0 | 2 | 5 | 20 | 27 |
 | Test | 0 | 4 | 0 | 1 | 5 |
-| Total | 5 | 80 | 8 | 25 | 118 |
+| Total | 5 | 81 | 7 | 25 | 118 |
 
-- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The remaining partial entry is SAT-017. Its lower bound is verified.
+- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. All 65 claims have proofs under the conventions of the individual rows.
 - **Route** identifies intermediate results and alternative proofs. The proposed proofs use the arena, elimination and CTL transfer groups. Within these groups SAT-025 needs a writer, SAT-010 supplies an existing special case and SAT-029 is a useful estimate. A direct proof from a machine does not settle a theorem about a different reduction source.
 - **Comparison** marks independent results, variants and extensions. They remain visible even when the original-language proofs do not need them. For example, [abstract validity](docs/implementation-contracts.md#abstract-validity-and-source-safeguards) and exact representation have different hypotheses.
 - **Test** marks mathematical counterexamples. Retain them as checks on changes to definitions or hypotheses.
@@ -67,7 +67,7 @@ Read each row after the groups in its third column. These are grouped planning d
 | CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | [Finite serial AX and AG translation](ATL/Complexity/HardReduction.lean) proved. [Polynomial binary length](ATL/Complexity/HardPolynomial.lean) proved. [Hardness](ATL/Complexity/SerialHardness.lean) proved with a logarithmic-space writer |
 | CTL transfer | Route | CTL hardness, Equivalence, Encoding, Support | SAT-010, SAT-025 | One-player CTL and the mask-preserving transfer with support padding |
 | Fixed and supplied | Core | Satisfiability time, CTL transfer | SAT-013–014 | [Supplied finite CGS completeness](ATL/Complexity/SuppliedComplete.lean) proved. [Each fixed positive signature](ATL/Complexity/FixedComplete.lean) proved |
-| Tight and general | Core | Fixed and supplied, Support | SAT-017–018 | [Both lower bounds proved](ATL/Complexity/TightHard.lean). [General membership proved](ATL/Complexity/GeneralDecision.lean). Prove tight membership |
+| Tight and general | Core | Fixed and supplied, Support | SAT-017–018 | [Both lower bounds proved](ATL/Complexity/TightHard.lean). [General membership proved](ATL/Complexity/GeneralDecision.lean). [Tight membership proved](ATL/Complexity/TightDecision.lean) |
 | Validity | Core | Fixed and supplied, Calculus | SAT-024 | [Fixed-player finite validity proved EXPTIME-complete](ATL/Complexity/ValidComplete.lean) |
 | Image-finite games | Comparison | Regions, Duality | FP-013 | Extend positional truth to image-finite games |
 | μ-calculus | Comparison | Separation, Regions | EXP-005–006 | Alternation-free alternating μ-calculus embedding and strictness |
@@ -90,6 +90,22 @@ Read each row after the groups in its third column. These are grouped planning d
 | Markers | Route | CTL hardness | SAT-027 | Alternative to importing the one-letter CTL result |
 | Counterexamples | Test | Foundation | SEM-016, SEM-018–019, FP-016 | Merged moves, overlapping promises, simultaneous choices and distinct safety witnesses |
 | Fixed coalition | Test | Foundation | EQ-007 | Row matching can miss the complementary column power |
+
+## Core checkpoint
+
+18 December 2026 · [Verification record](PROGRESS.md#tight-satisfiability-and-core-inventory)
+
+The 70 core entries have five definitions and 65 proved claims. All four finite CGS satisfiability languages have EXPTIME-completeness proofs. [Tight](ATL/Complexity/TightComplete.lean) and [general](ATL/Complexity/GeneralComplete.lean) differ even on empty support. [Fixed](ATL/Complexity/FixedComplete.lean) and [supplied](ATL/Complexity/SuppliedComplete.lean) differ in where the signature is chosen. The [validity theorem](ATL/Complexity/ValidComplete.lean) fixes a positive player count. For model checking, preserve the distinction between [indexed time](docs/ahk52.md) and [binary decision complexity](docs/explicit-completeness.md).
+
+The review matched the 118 catalogue IDs to the dependency map without overlaps or omissions. The four interface groups have no catalogue IDs. Outside the core, 16 entries are proved and the following 32 remain.
+
+| Role | Partial | Open |
+|---|---|---|
+| Route | SAT-025, SAT-029 | MC-012–013, SAT-027, SAT-031 |
+| Comparison | EXP-005–006, REP-001, REP-006, SAT-012 | FP-014, EQ-006, EXP-007, REP-002–005, REP-007–008, MC-009–011, SAT-019–023, SAT-026, SAT-028, SAT-030 |
+| Test | None | EQ-007 |
+
+Start with the [fixed-coalition test](docs/model-representations.md#which-coalitions-must-be-matched). It checks a hypothesis needed for comparing model representations. The direct CGS proofs do not establish the corresponding ATS encodings or their resource bounds. Keep the independent automata, tableau, expressiveness and restricted-fragment questions visible. Revisit the source list and hypotheses before making any wider coverage claim.
 
 ## Evidence for a completed checkpoint
 

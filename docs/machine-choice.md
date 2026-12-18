@@ -203,7 +203,7 @@ The [one-player reduction](../ATL/Complexity/FixedMask.lean) only uses empty mas
 
 For [tight satisfiability](../ATL/Complexity/TightPad.lean), empty support cannot name a positive carrier. Let $P$ assert that the only player can enforce a chosen atom at the next state. Add $\neg(P\lor\neg P)$ as the left disjunct of the reduction. This disjunct mentions the player and is false at every state. The original formula determines the answer. [TightWriter](../ATL/Complexity/TightWriter.lean) reuses the center tag atom twice, with the correct index width, before resuming the ordinary reduction.
 
-[TightHard.both](../ATL/Complexity/TightHard.lean) gives the two lower bounds under polynomial-time many-one reductions. Both writers use logarithmic space. The general upper bound follows below. The tight problem still needs a resource bound for exact support. These direct reductions leave the general AX/AG word translation in SAT-025 separate.
+[TightHard.both](../ATL/Complexity/TightHard.lean) gives the two lower bounds under polynomial-time many-one reductions. Both writers use logarithmic space. The general and tight upper bounds follow below. These direct reductions leave the general AX/AG word translation in SAT-025 separate.
 
 ## General satisfiability
 
@@ -223,6 +223,26 @@ $$
 
 [GeneralDecision](../ATL/Complexity/GeneralDecision.lean) links both phases on the same tape. The bound counts transitions up to first halt. It makes no claim about optimal constants or wall-clock execution time.
 
+## Tight satisfiability
+
+[TightComplete.complete](../ATL/Complexity/TightComplete.lean) pairs the [one-player hardness proof](../ATL/Complexity/TightHard.lean) with a deterministic decision machine on the same binary language. The target uses finite CGSs with a positive carrier consisting exactly of the players mentioned in coalition masks. [WLWW06, Theorem 3.1(iii)](../BIBLIOGRAPHY.md#wlww06) states the related ATS problem. The CGS proof gives a direct classification under polynomial-time many-one reductions. The separate ATS comparison remains in the catalogue.
+
+**One list for the whole formula.** Suppose a formula has five player positions. Its left branch uses `01000` and its right branch uses `00010`. The two players occur in different positions. Keeping columns 1 and 3, numbered from zero, gives `10` and `01`. Compacting the two branches independently would give `1` twice, conflating the players. [ExactCode.support](../ATL/Complexity/ExactCode.lean) proves that the disjunction of each column agrees with the typed occurrence test. The projection preserves operator arities, atom indices and the order of the retained names.
+
+**Validate first.** [ExactPrepare.run](../ATL/Complexity/ExactPrepare.lean) checks both headers and the entire original tree before deleting any bits. The indexer marks the first bit of each constructor. [ExactInput](../ATL/Complexity/ExactInput.lean) recovers the marked list from the physical tape. A zero-width source has empty support and rejects immediately. A positive width with all masks empty compacts to a zero-width target, which the supplied decider rejects. This distinction matters because the general convention permits an outsider.
+
+**Column passes.** [ExactControl](../ATL/Complexity/ExactControl.lean) uses finite control and the indexed alphabet. In each pass the header identifies the next unprocessed player. The rightward scan marks the corresponding bit in every strategic field and remembers whether any was set. The leftward scan applies the same keep or delete decision to the header position and all marked bits. [ExactPasses.loop](../ATL/Complexity/ExactPasses.lean) proves that the list of processed positions grows in the original order and that tape length stays constant through these passes.
+
+**Packing.** After all decisions, the machine moves from right to left. At a deleted position the suffix is already binary. [ExactDelete](../ATL/Complexity/ExactDelete.lean) pulls this suffix one cell left and restores the blank at the end. [ExactOutput.output](../ATL/Complexity/ExactOutput.lean) identifies the resulting bits with the canonical encoding of the typed compact tree. [ExactTape.call](../ATL/Complexity/ExactTape.lean) includes erasure of the auxiliary header and restoration of the input head to zero.
+
+**First halt.** On $B$ input bits, [ExactClock](../ATL/Complexity/ExactClock.lean) bounds compression after indexing by $4(B+2)^2$. Including validation and indexing gives at most $93(B+5)^5$ preparation ticks. The output has at most $B$ bits, so the complete machine satisfies
+
+$$
+T_{\mathrm{prepare}}(B)+2^{364(B+2)^2}\le 2^{365(B+2)^2}.
+$$
+
+[TightComplete.pipeline](../ATL/Complexity/TightComplete.lean) supplies a logarithmic-space reduction with a polynomial first-halt bound and a decision clock in the output length. The concrete constants are upper bounds for the chosen machine.
+
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. [HardReduction.semantic](../ATL/Complexity/HardReduction.lean) proves the SAT-011 semantic equivalence with exponent $(n+2)^k$. [HardFragment](../ATL/Complexity/HardFragment.lean) checks the syntax after expansion. This matches the model and operator conventions of [MMTV08 §2 and Theorem 3.2](../BIBLIOGRAPHY.md#mmtv08). The construction here uses deterministic cell claims. The word bound, stream identity and complete transducer are verified. The general machine uses one extra player. The tight machine still needs a verified support computation. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. [HardReduction.semantic](../ATL/Complexity/HardReduction.lean) proves the SAT-011 semantic equivalence with exponent $(n+2)^k$. [HardFragment](../ATL/Complexity/HardFragment.lean) checks the syntax after expansion. This matches the model and operator conventions of [MMTV08 §2 and Theorem 3.2](../BIBLIOGRAPHY.md#mmtv08). The construction here uses deterministic cell claims. The word bound, stream identity and complete transducer are verified. The general machine uses one extra player. The tight machine retains precisely the globally mentioned players. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
