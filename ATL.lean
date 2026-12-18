@@ -217,6 +217,8 @@ import ATL.Model.Bisimulation
 import ATL.Model.CoalitionSimulation
 import ATL.Model.CoalitionFamily
 import ATL.Model.IndexedATS
+import ATL.Model.Arrival
+import ATL.Model.ArrivalSize
 import ATL.Model.PositiveSimulation
 import ATL.Model.FixedCoalitionTest
 import ATL.Model.HennessyMilner
