@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,415 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,442 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Listed ATS compilation
+
+18 December 2026 · [Blocks 1190–1194](https://github.com/david-arruga/atl-lean-formalization/tree/34b14b7db05849529e0baced196ad1161516ebd1) · [Input contract and costs](docs/listed-ats.md)
+
+| Block | Checked result |
+|---|---|
+| 1190 | Select a listed proposal, scan candidate states and accept exactly a singleton intersection. |
+| 1191 | Validate every joint profile of a row and emit labels, menus and destinations in canonical order. |
+| 1192 | Bound scans for arbitrary typed rows and tighten the estimate for valid rows. |
+| 1193 | Compile the pointed input, reject precisely failed intersections and recover the same model for every resolver satisfying the specification. |
+| 1194 | Bound generated profile cells, list inspections, explicit table size and final word length across the input. |
+
+REP-004 remains partial. Neither direction has a complete encoded machine-time proof. The counts in the inventory are unchanged.
+
+Lean 4.33.1 completed 1,337 build jobs with 13 unchanged warnings. Kernel replay matched all 1,335 expected modules. The separate [listed ATS regression](checks/ListedATS.lean) compiled and passed replay. All 5,384 distinct axiom queries ran, including 54 new public results. The dependency traversal visited 43,707 declarations from 37,649 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Independent choices and branching
 

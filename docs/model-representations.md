@@ -2,7 +2,7 @@
 
 [Scope](../SCOPE.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [References](../BIBLIOGRAPHY.md)
 
-**Review status.** Lean checks the pointwise results, the five-state test, the covering translation to indexed ATSs and the membership count below. Encoded translation costs and relation-testing complexity remain open.
+**Review status.** Lean checks the pointwise results, the five-state test, the covering translation to indexed ATSs and the membership count below. The [listed-input compiler](listed-ats.md) validates and emits canonical binary games. Complete machine-time bounds and relation-testing complexity remain open.
 
 ## From the conference paper to the journal
 
@@ -23,6 +23,8 @@ Keep the [finite CGS](../ATL/Model/FiniteCGS.lean) as the reference model. With 
 **Grammar check for MC-010–011.** The recursive formulas on pp. 10 and 13 of [LMO08](https://arxiv.org/pdf/0804.2435#page=10) start with truth and use a strategic strong U, Boolean operators and two occurrences of EX around one copy of the preceding formula. Here EX is grand-coalition X. The construction already has atoms for a tautology. Thus the hardness instances fit the original grammar, with polynomial tree length even when coalitions are explicit. For membership replace G by strategic release with false left operand in the larger language. This preserves the right operand once. These observations address syntax. The oracle computations and hardness reductions themselves still need proofs.
 
 ## ATS to CGS
+
+The [listed interface](listed-ats.md) computes the resolver from local lists instead of asking the caller for it. It checks all profiles. Failure of a singleton test rejects the entire input. On success every independent resolver satisfying the specified intersection law agrees with the emitted transition. The existing binary decoder and model checker apply directly.
 
 [IndexedATS](../ATL/Model/IndexedATS.lean) names each local set by an index, so two indices may describe the same set. A supplied resolver must satisfy the singleton law for every joint choice. The [response theorem](../ATL/Model/IndexedATS.lean#L37) equates actual intersections with complementary proposals to compatible CGS outcomes. This representation requires no algorithm for computing the resolver.
 

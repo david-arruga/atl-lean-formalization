@@ -2,16 +2,16 @@
 
 ## Start here · 18 December 2026
 
-**Status through block 1189.** [SAT-028](docs/satisfiability-upper-bounds.md#why-varying-the-signature-matters) is proved. For positive k the independent-choice formula forces at least 2^k distinct immediate successors. One sparse game simultaneously attains this bound and the minimum of 2^(k+1)−1 joint profiles across the entire table. The 70 core entries remain unchanged.
+**Status through block 1194.** [REP-004](docs/listed-ats.md) remains partial. The listed ATS compiler validates singleton intersections and emits canonical pointed CGS words. Lean checks the decoded semantics, list inspection bounds, profile cell counts and output size. Source decoding and complete machine time remain open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after twenty-four follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after twenty-nine follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [acab8f1d](https://github.com/david-arruga/atl-lean-formalization/commit/acab8f1d763a2ca83662c3d37852c3ac076b5f74) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/acab8f1d763a2ca83662c3d37852c3ac076b5f74/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/acab8f1d763a2ca83662c3d37852c3ac076b5f74/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [34b14b7d](https://github.com/david-arruga/atl-lean-formalization/commit/34b14b7db05849529e0baced196ad1161516ebd1) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/34b14b7db05849529e0baced196ad1161516ebd1/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/34b14b7db05849529e0baced196ad1161516ebd1/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#independent-choices-and-branching) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#listed-ats-compilation) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1003,9 +1003,15 @@ Lean 4.33.1 completed 1,332 build jobs with 13 unchanged warnings. Kernel replay
 
 **Inventory after block 1189.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. Ten of the twelve priority targets are proved. EQ-006 and REP-004 are partial.
 
+**Blocks 1190–1194** · [34b14b7d](https://github.com/david-arruga/atl-lean-formalization/commit/34b14b7db05849529e0baced196ad1161516ebd1) · [Proof record](PROGRESS.md#listed-ats-compilation). The source is typed and contains lists of proposals. For arbitrary rows, the inspection bound charges menu positions even when a proposal is empty. Validity lets listed membership counts bound those positions. [The remaining costs](docs/listed-ats.md#what-the-counts-exclude) prevent promotion of REP-004.
+
+Lean 4.33.1 completed 1,337 build jobs with 13 unchanged warnings. Kernel replay matched all 1,335 expected modules. The separate [listed ATS regression](checks/ListedATS.lean) compiled and passed replay. All 5,384 distinct axiom queries ran, including 54 new public results. The dependency traversal visited 43,707 declarations from 37,649 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory after block 1194.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+
 ### Next block
 
-Block 1190 · REP-004. Recheck LMO08 Theorem 4.2(3–4) against the [representation comparison](docs/model-representations.md). Identify the exact source and target size conventions and the cost of producing indices, menus and labels. For ATS to CGS, derive the resolver from listed proposals with a unique intersection. Account for validation separately if assuming well-formed inputs. Keep the existing semantic transfer and the cubic membership count distinct from an encoded running-time theorem. EQ-006 remains partial pending the exact syntax and complexity comparison.
+Block 1195 · REP-004. Define a finite source layout for [Listed.Source](ATL/Encoding/ListedCompiler.lean), with actual indexed rows and player menus. Reuse the repository field codecs and prove round trip and rejection on malformed fields. Charge preparation, including menu lengths, before relying on indexed access. Check empty proposals, duplicate occurrences, truncation and trailing bits. Keep the two LMO08 size conventions distinct from the bit-level layout. Continue to separate the forward CGS-to-ATS writer and EQ-006.
 
 ### What remains after encoding
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Compute the ATS intersection before applying the CGS checker
+
+18 December 2026 · Blocks 1190–1194 · [Compiler contract](listed-ats.md)
+
+IndexedATS has a resolver as part of its data. A runtime estimate that treats that field as a primitive would hide the intersection. Give the compiler listed proposals and check the intersection of each joint profile by inspecting every candidate state. Test singleton cardinality on the distinct candidate list so duplicates within a proposal cannot affect semantics. Use a separate bound involving the number of menu positions for invalid inputs. Restrict the smaller membership-based bound to valid inputs. Keep the counted operations visible until there is an execution model for the remaining work.
+
 ## Count successor states separately from joint profiles
 
 18 December 2026 · Blocks 1186–1189 · [Independent choices](satisfiability-upper-bounds.md#sharp-bounds-for-independent-choices)
