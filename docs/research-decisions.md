@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Separate exact local representation from ATL validity
+
+18 December 2026 · Blocks 1171–1175 · [Effectivity](effectivity.md)
+
+Use the complete minimal core of the empty coalition as the definition of true playability. Prove its equivalence with a principal filter and with the singleton test for the grand coalition. A local game provides exactly the actual outcomes as generator. In the converse, reuse MoveTable.reply with zero positive digits so that one outsider can choose any admissible outcome while the coalition's ballots remain fixed. Keep the action types unrestricted.
+
+Abstract validity takes a different route. Localize both induction principles using the empty-coalition invariant itself. This avoids inferring a least successor set on infinite carriers. The cofinite regression checks why that distinction matters. The validity theorem concerns individual formulas with the signature assumptions of finite completeness.
+
 ## Keep the family of coalitions explicit
 
 18 December 2026 · Blocks 1166–1170 · [Representation comparison](model-representations.md)

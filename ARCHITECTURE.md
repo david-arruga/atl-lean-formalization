@@ -59,6 +59,8 @@ The [temporal duals](ATL/Game/CoStrategyDuality.lean) use [one-step responses](A
 
 ## Representation of coalition power
 
+[Effectivity](ATL/Model/Effectivity.lean) connects the five abstract laws to CPre. [PowerRepresentation](ATL/Model/PowerRepresentation.lean) uses the existing residue lemma in MoveTable to let an outsider select an admissible outcome. [CofinitePower](ATL/Model/CofinitePower.lean) separates playability from exact representation. [PlayableModel](ATL/Model/PlayableModel.lean) and [PlayableValidity](ATL/Model/PlayableValidity.lean) establish the validity comparison independently of the representation construction.
+
 **REP-001–003, REP-007–008.** See [the full effectivity argument](docs/effectivity.md) for a representation construction, the cofinite counterexample and localization of the two temporal induction schemes. For a state s, put Y in Eₛ(A) exactly when CPre(A,Y) holds at s. The sets in Eₛ(∅) are precisely the supersets of the set of actual successors. That set is a least member, giving a principal filter. This follows directly from [cpre_empty_iff](ATL/Game/Basic.lean). A general abstract playable effectivity function on an infinite outcome set may lack such a member.
 
 Use [GJT13 Props. 4–6 and Thm. 1](BIBLIOGRAPHY.md#gjt13) when reading the older representation claim in [GJ04 Thm. 5](BIBLIOGRAPHY.md#gj04). Exact representation requires true playability in general. Ordinary playability suffices on finite outcome domains. Equality of ATL validities is a distinct statement for which GJT13 Remark 2 suggests a soundness and completeness argument. The number of players alone cannot settle this distinction.

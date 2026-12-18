@@ -14,12 +14,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Fixed points, strategies and dualities](THEOREM_CATALOGUE.md#fixed-points-strategies-and-dualities) | 0 | 15 | 0 | 1 | 16 |
 | [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 10 | 3 | 1 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
-| [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 3 | 5 | 8 |
+| [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 5 | 2 | 1 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 18 | 3 | 10 | 31 |
-| **Total** | 5 | 82 | 9 | 22 | 118 |
+| **Total** | 5 | 87 | 8 | 18 | 118 |
 
-The catalogue links to 4,328 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,356 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Effectivity and ATL validity
+
+18 December 2026 · [Blocks 1171–1175](https://github.com/david-arruga/atl-lean-formalization/tree/55d8c550ea5c19a174d8ae866245834dfb60c5df) · [Argument and scope](docs/effectivity.md)
+
+| Block | Result |
+|---|---|
+| 1171 · REP-001 | CPre is playable. The range of actual joint outcomes generates the empty-coalition filter. |
+| 1172 · REP-007 | The one-player cofinite example is playable and has no representing game. |
+| 1173 · REP-008 | Localization validates guarded safety and strong until without a successor relation. |
+| 1174 · REP-003 | Abstract soundness and finite completeness identify the validities for positive finite player signatures with a base atom. |
+| 1175 · REP-002 | A unanimous-proposal game realizes exactly the truly playable functions for positive finite indexed players. Finite outcomes suffice for playability to imply true playability. |
+
+Lean 4.33.1 completed 1,318 build jobs with 13 unchanged warnings. Kernel replay matched all 1,316 expected modules. The separate [boundary regression](checks/Effectivity.lean) compiled and passed replay. All 5,233 distinct axiom queries ran, including 39 new public results. The dependency traversal visited 42,894 declarations from 36,910 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Coalition matching and its limits
 

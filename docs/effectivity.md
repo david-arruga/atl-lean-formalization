@@ -2,7 +2,15 @@
 
 [REP-001–003](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Sources](../BIBLIOGRAPHY.md) · [Finite checks](fourth-review-checks.md)
 
-**Status.** The arguments below are on paper. Lean has the concrete predecessor laws, path-based fixed points and finite completeness. It still needs an abstract effectivity model and the transfer theorems. No assertion about an infinite outcome space should silently require finite action menus.
+**Status.** Blocks 1171–1175 verify REP-001–003 and REP-007–008. The [boundary checks](../checks/Effectivity.lean) include an unattained outcome and an infinite playable frame with no local game. Action types in the representation theorem may be infinite.
+
+| Statement | Lean evidence |
+|---|---|
+| Five laws and true playability | [Effectivity](../ATL/Model/Effectivity.lean) packages the laws and proves the equivalences between complete minimal core, principal filter and crown under playability. |
+| Exact representation | [PowerRepresentation](../ATL/Model/PowerRepresentation.lean) proves both implications for players indexed by Fin n with n positive. |
+| Infinite obstruction | [CofinitePower](../ATL/Model/CofinitePower.lean) uses tails and unbounded subsets of the naturals. |
+| Temporal principles | [PlayableModel](../ATL/Model/PlayableModel.lean) proves localization, both guarded schemes and agreement with induced game truth. |
+| Validity | [PlayableValidity](../ATL/Model/PlayableValidity.lean) checks every derivation rule and transfers validity and single-formula satisfiability. |
 
 ## Three different statements
 
@@ -44,8 +52,8 @@ For one player and S the natural numbers, let the empty coalition ensure exactly
 
 This project adaptation uses a single proposal per player and a tie-breaking vote. Its target is the corrected representation theorem. Suppose the five laws hold and E(∅) has least member K. Fix a numbering of the n players and a choice function on nonempty subsets of S.
 
-- A player may pass or propose a pair (C,X) with that player in C and X in E(C). Each player also submits a residue modulo n and a preferred outcome in S.
-- Honor a proposal exactly when all members of C submit that pair. Distinct honored coalitions are disjoint, since one player cannot submit two pairs.
+- A player may pass or name a pair (C,X). Only entitled proposals with a nonempty coalition count. Each player also submits a residue modulo n and a preferred outcome in S.
+- Honor such a proposal exactly when all members of C submit that pair. An outsider naming the same pair has no effect on unanimity. Distinct honored coalitions are disjoint, since one player cannot submit two pairs.
 - Start with K and intersect the targets of the honored proposals. Call the result D. Finite superadditivity starting at the empty coalition makes D enforceable by the union of the honored coalitions, so D is nonempty.
 - Sum the residues modulo n. Use the preferred outcome of the selected player if it lies in D, and otherwise apply the choice function to D.
 
@@ -53,7 +61,7 @@ This project adaptation uses a single proposal per player and a tie-breaking vot
 
 **There are no extra powers.** Fix X outside E(C). For C = N, maximality gives the complement of X in E(∅), so all outputs avoid X. Otherwise fix any moves by C. Have all outsiders pass. The honored proposals are now internal to C, so D belongs to E(C) by coalition monotonicity. Upward closure implies there is a point in D outside X. One outsider can adjust its residue to select itself and name that point. The residue and preferred outcome cannot change which proposals are honored. This defeats the proposed guarantee even for C = ∅.
 
-For finite outcomes the action sets in this construction are finite. For arbitrary outcomes they may be infinite. Even a single player with every nonempty subset of an infinite S enforceable needs infinitely many actions, since every singleton must occur. The exact general converse should therefore target a game form with unrestricted nonempty action types. A finite specialization can subsequently enumerate them. No efficiency claim is made for this construction.
+For finite outcomes the action sets in this construction are finite. For arbitrary outcomes they may be infinite. Even a single player with every nonempty subset of an infinite S enforceable needs infinitely many actions, since every singleton must occur. The general converse uses a game form with unrestricted nonempty action types. It is implemented as a game with identical menus and outcome function at every state. The proof uses classical choice and does not enumerate a finite encoding. No efficiency claim is made for this construction.
 
 ## Validity without exact representation
 
@@ -88,4 +96,4 @@ Thus, at states in I, a target can be restricted to I without losing enforceabil
 
 Fix indexed finite player and atom signatures, at least one player and an available base atom. If a formula holds in every finite CGS, [finiteValid_iff_derivable](../ATL/Completeness/FiniteModel.lean) gives a derivation. The preceding argument gives truth in every playable model, including infinite ones. In the reverse direction every finite CGS induces a playable model with matching truth. The same inclusions sandwich truly playable models between the two classes. By negation the corresponding single-formula satisfiability problems have the same yes instances.
 
-This uses neither exact representation of all playable functions nor a compactness argument. It does not assert strong completeness from arbitrary premises. The existing Lean theorem quantifies only over finite tables and requires no narrowing. The new formal work lies in abstract soundness, the induced-model comparison and composition with that theorem.
+This uses neither exact representation of all playable functions nor a compactness argument. It does not assert strong completeness from arbitrary premises. The finite completeness theorem retains its original hypotheses. The separate transfer result quantifies over abstract carriers in Type.

@@ -2,16 +2,16 @@
 
 ## Start here · 18 December 2026
 
-**Status through block 1170.** [EQ-007](ATL/Model/FixedCoalitionTest.lean) is proved. Matching one coalition both ways does not preserve the complement's next modality. [EQ-006](ATL/Model/PositiveSimulation.lean) and [REP-004](ATL/Model/Arrival.lean) are partial. Lean checks the pointwise semantic characterizations and a covering construction with bounded membership lists. The encoding costs remain open. The 70 core entries remain unchanged.
+**Status through block 1175.** [REP-001–003 and REP-007–008](docs/effectivity.md) are proved. Exact game representation requires true playability for positive finite indexed players. Ordinary playability suffices for the validity comparison under the finite completeness hypotheses. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 31 partial or open entries after the first five follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 26 partial or open entries after ten follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [3720b9e3](https://github.com/david-arruga/atl-lean-formalization/commit/3720b9e3a62cfcb9988b01fedcaf282430a721da) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/3720b9e3a62cfcb9988b01fedcaf282430a721da/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/3720b9e3a62cfcb9988b01fedcaf282430a721da/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [55d8c550](https://github.com/david-arruga/atl-lean-formalization/commit/55d8c550ea5c19a174d8ae866245834dfb60c5df) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/55d8c550ea5c19a174d8ae866245834dfb60c5df/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/55d8c550ea5c19a174d8ae866245834dfb60c5df/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#coalition-matching-and-its-limits) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#effectivity-and-atl-validity) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -979,11 +979,15 @@ Lean 4.33.1 completed 1,306 build jobs with 13 pre-existing warnings. Kernel rep
 
 Lean 4.33.1 completed 1,313 build jobs with 13 pre-existing warnings. Kernel replay matched all 1,311 library and example modules, including the import root. The [matrix](checks/CoalitionMatrices.lean) and [arrival](checks/Arrival.lean) regressions also passed separate kernel replay. The 5,194 distinct axiom queries matched the driver exactly. The dependency traversal visited 42,773 declarations from 36,789 roots and found only propext, Classical.choice and Quot.sound.
 
-**Inventory.** 118 unique IDs across all roles with 5 definitions, 82 proved, 9 partial and 22 open. The core subset contains 70 IDs: 5 definitions, 65 proved, 0 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
+**Blocks 1171–1175** · [55d8c550](https://github.com/david-arruga/atl-lean-formalization/commit/55d8c550ea5c19a174d8ae866245834dfb60c5df) · [Proof record](PROGRESS.md#effectivity-and-atl-validity). Exact representation uses unrestricted nonempty action types. A cofinite one-player example rules out representation from playability alone. The abstract soundness proof uses only playability and extremal fixed points. With a positive finite indexed player signature and a base atom, original ATL has the same validities on finite CGSs and playable models.
+
+Lean 4.33.1 completed 1,318 build jobs with 13 unchanged warnings. Kernel replay matched all 1,316 expected modules. The separate [boundary regression](checks/Effectivity.lean) compiled and passed replay. All 5,233 distinct axiom queries ran, including 39 new public results. The dependency traversal visited 42,894 declarations from 36,910 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory.** 118 unique IDs across all roles with 5 definitions, 87 proved, 8 partial and 18 open. The core subset contains 70 IDs: 5 definitions, 65 proved, 0 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 1171 · REP-001. Recheck [playability and true playability](docs/effectivity.md#three-different-statements) against GJT13. Package the existing local CPre laws. Prove that the actual successor set generates the empty-coalition filter and show that the set is nonempty. Test an unreachable outcome. Then isolate [REP-008](docs/effectivity.md#the-localization-lemma) on arbitrary playable frames, keeping the concrete successor assumption out of the proof.
+Block 1176 · EXP-005. Compare the alternating μ-calculus target of AHK02 Theorem 6.1 with the present ATL grammar. Fix variable scope, valuations, monotonicity and the alternation-free criterion. Test nested G and U with opposite binder kinds and independent variables. Require a checked syntactic fragment result and truth preservation before promoting the row. Keep strictness (EXP-006) separate.
 
 ### What remains after encoding
 
