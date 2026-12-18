@@ -136,8 +136,23 @@ The bound uses a linear majorant for the atom width. The earlier quadratic estim
 
 [HardHeaderMachine.prepared](../ATL/Complexity/HardHeaderMachine.lean) starts a deterministic transducer on blank work tape. For $c$ cell symbols the atom count is $2d+5+c$. Finite control prints the one-player header and $5+c$ ones. Four additions first prepare $2d$ in slot three by adding $(N+2)^k$ and $N+2$ twice each. [UnaryOutput](../ATL/Complexity/UnaryOutput.lean) counts down this sum, printing the remaining ones and a terminating zero. Both source registers survive. The head returns to slot four with the input cursor at the left marker.
 
-The resulting prefix is exactly the first $p+3$ bits of the target. For every fixed machine and exponent, [HardHeaderMachine.space and timed](../ATL/Complexity/HardHeaderMachine.lean) prove logarithmic work space and polynomial time for that prefix. [Padded binary emission](transducers.md#padded-binary-emission) is a candidate for the next field. Its marker requires a separate capacity proof.
+The resulting prefix is exactly the first $p+3$ bits of the target. For every fixed machine and exponent, [HardHeaderMachine.space and timed](../ATL/Complexity/HardHeaderMachine.lean) prove logarithmic work space and polynomial time for that prefix. The following construction uses [padded binary emission](transducers.md#padded-binary-emission).
+
+## Atom and guard transducer
+
+For clock width $d$ and $p$ atoms, the register width $W$ satisfies $2p<2^W$. [HardAtomSpace](../ATL/Complexity/HardAtomSpace.lean) proves that the marked identifier fits. The zero-based blocks are as follows.
+
+| Field | Identifier |
+|---|---|
+| Clock bit $j$ | $j$ |
+| Position bit $j$ | $d+j$ |
+| Branch number $b$ | $2d+2+b$ |
+| Cell number $x$ | $2d+5+x$ |
+
+[HardLiveAtom](../ATL/Complexity/HardLiveAtom.lean) reads the loop index from slot four. [HardRange](../ATL/Complexity/HardRange.lean) traverses the indices below $d+z$ in increasing order and clears the counter at the excluded endpoint. The input cursor is unchanged. The deadline and zero guard use $z=0$. Address fields can use $z=2$.
+
+[HardGuardMachine](../ATL/Complexity/HardGuardMachine.lean) starts on blank work tape and emits both headers, the deadline, acceptance, the universal always operator, the one-hot condition and the guard preceding the initial row. It returns with the input head at the left marker and the work head at marker five. The proof covers logarithmic work space and polynomial time for that prefix. [HardGuard.split](../ATL/Complexity/HardGuard.lean) gives the exact remaining suffix. The [local table](../ATL/Complexity/HardStaticRule.lean) is verified as a separate routine.
 
 ## Proof boundary
 
-The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. [HardReduction.semantic](../ATL/Complexity/HardReduction.lean) proves the SAT-011 semantic equivalence with exponent $(n+2)^k$. [HardFragment](../ATL/Complexity/HardFragment.lean) checks the syntax after expansion. This matches the model and operator conventions of [MMTV08 §2 and Theorem 3.2](../BIBLIOGRAPHY.md#mmtv08). The construction here uses deterministic cell claims. The word bound, stream identity and header transducer are verified. The payload transducer remains open. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.
+The [finite checks](synthesis-checks.md#local-computation) cover the recurrence and bit tests on small alphabets. Lean verifies both tape simulations, the backward recurrence and the clock inequalities. The game semantics, numbering and binary map for MC-007 are verified. The MC-007 writer bound is proved. [HardReduction.semantic](../ATL/Complexity/HardReduction.lean) proves the SAT-011 semantic equivalence with exponent $(n+2)^k$. [HardFragment](../ATL/Complexity/HardFragment.lean) checks the syntax after expansion. This matches the model and operator conventions of [MMTV08 §2 and Theorem 3.2](../BIBLIOGRAPHY.md#mmtv08). The construction here uses deterministic cell claims. The word bound, stream identity and prefix through the initial-row guard are verified. The remaining suffix still requires a polynomial-time machine proof. The source-specific circuit theorems MC-013 and SAT-031 retain their own open status. No assertion of novelty is made.

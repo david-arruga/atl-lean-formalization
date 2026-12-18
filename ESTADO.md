@@ -2,14 +2,14 @@
 
 ## Start here · 18 December 2026
 
-**Status through block 1057.** **SAT-011 and SAT-014 remain partial.** [HardStream.exactStream](ATL/Complexity/HardStream.lean) emits the entire polynomial-length one-player ATL translation in canonical order without building the formula tree. [HardHeaderMachine](ATL/Complexity/HardHeaderMachine.lean) proves logarithmic work space and polynomial time for both headers. The payload still needs a transducer with a proved first-halt bound. SAT-009 remains proved for the supplied positive signature. MC-005 through MC-008 remain proved under their stated conventions.
+**Status through block 1077.** **SAT-011 and SAT-014 remain partial.** [HardGuardMachine.timed](ATL/Complexity/HardGuardMachine.lean) gives a polynomial-time tape transducer for the exact prefix through the time-zero guard. [HardGuard.split](ATL/Complexity/HardGuard.lean) identifies the remaining word. It starts with the initial row. The complete writer still needs its own first-halt proof. SAT-009 remains proved for the supplied positive signature. MC-005 through MC-008 remain proved under their stated conventions.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [f81db1ae](https://github.com/david-arruga/atl-lean-formalization/commit/f81db1ae6e044f5731ec2e4bbe8d198e37c03c62) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f81db1ae6e044f5731ec2e4bbe8d198e37c03c62/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f81db1ae6e044f5731ec2e4bbe8d198e37c03c62/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [7bb2b424](https://github.com/david-arruga/atl-lean-formalization/commit/7bb2b4244e8792c2f2616d03bd771459b151e3d8) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/7bb2b4244e8792c2f2616d03bd771459b151e3d8/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/7bb2b4244e8792c2f2616d03bd771459b151e3d8/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#streaming-sat-translation) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#verified-sat-prefix) · [Four literature reviews](BIBLIOGRAPHY.md#search-record) |
 
 ### What we are building
 
@@ -949,11 +949,15 @@ Blocks 1046–1057 · [f81db1ae](https://github.com/david-arruga/atl-lean-formal
 
 Lean 4.33.1 completed 1,198 build jobs with 13 pre-existing warnings. Kernel replay covered 1,196 modules and the [stream regression](checks/HardStream.lean). The dependency traversal visited 40,389 declarations from 34,440 roots and found only propext, Classical.choice and Quot.sound. All 4,765 audit queries ran, including 55 new theorems. Interpreted and native executions agreed on 19 complete stream comparisons and six header simulations.
 
+Blocks 1058–1077 · [7bb2b424](https://github.com/david-arruga/atl-lean-formalization/commit/7bb2b4244e8792c2f2616d03bd771459b151e3d8). **SAT-011 and SAT-014 remain partial.** [HardGuardMachine.timed](ATL/Complexity/HardGuardMachine.lean) gives a polynomial-time tape transducer for the exact prefix through the time-zero guard. [HardGuard.split](ATL/Complexity/HardGuard.lean) identifies the remaining word. It starts with the initial row. The complete writer still needs its own first-halt proof.
+
+Lean 4.33.1 completed 1,218 build jobs with 13 pre-existing warnings. Kernel replay covered 1,216 modules and the [regression](checks/HardGuard.lean). The dependency traversal visited 40,987 declarations from 35,031 roots and found only propext, Classical.choice and Quot.sound. All 4,848 audit queries ran, including 83 new theorems. Interpreted and native executions agreed on 18 word comparisons and two tape simulations. The optional `--extended` simulation through the guard was still pending at the checkpoint and is excluded from these counts.
+
 **Inventory.** 118 unique IDs across all roles: 5 definitions, 75 proved, 13 partial and 25 open. The core subset contains 70 IDs: 5 definitions, 59 proved, 6 partial and 0 open. The four interface groups (agreement, encoding, machines, cell values) sit outside these counts. Counts do not measure percentage completion.
 
 ### Next block
 
-Block 1058 · SAT-011 and SAT-014. Start the atom payload from [HardHeaderMachine.prepared](ATL/Complexity/HardHeaderMachine.lean). Establish capacity for the atom count and [padded identifier](ATL/Complexity/PaddedIndex.lean) including the high marker. The current capacity result covers twice the clock width only. Prove the four atom block offsets from [HardNames](ATL/Complexity/HardNames.lean), then emit the atom tag and index, preserve live registers and return to the home marker. Extend to deadline literals and nested clause loops. Prove [HardWriter.Timed](ATL/Complexity/HardWriter.lean) for the complete target before claiming hardness.
+Block 1078 · SAT-011 and SAT-014. Continue from [HardGuardMachine.prepared](ATL/Complexity/HardGuardMachine.lean) and [HardGuard.split](ATL/Complexity/HardGuard.lean). Implement the [initial row](ATL/Complexity/HardEmitSeed.lean). Use [RootComplete.allocateAt](ATL/Complexity/RootComplete.lean) to hold a second index while the inner loop prints the d+2 address literals. Preserve the outer input position, test the corresponding bit of the outer index, and restore both counters. Cover the empty input, final blank and default clause. Later emit the positive-time clock and offset tests and attach [HardStaticRule.table_ok](ATL/Complexity/HardStaticRule.lean). Keep the full writer obligation open until exact output and polynomial first halt are proved together.
 
 ### What remains after encoding
 

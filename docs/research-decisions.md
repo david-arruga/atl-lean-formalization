@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Keep padding and loop limits on the tape
+
+The first clock atom has identifier zero, so a significant-digit scan alone would print no index bits. [HardAtomMarker](../ATL/Complexity/HardAtomMarker.lean) computes a marker from the predecessor of the atom count. The scanner discards this high bit and emits every lower bit, including leading zeros. [HardAtomBank](../ATL/Complexity/HardAtomBank.lean) proves that the arithmetic preserves both sources.
+
+A bound on space up to a constant factor cannot establish that the next register is blank. The header proofs now retain the supplied space limit. [HardPayloadStart](../ATL/Complexity/HardPayloadStart.lean) instantiates it with the precise boundary and uses [RootComplete.allocateAt](../ATL/Complexity/RootComplete.lean) to allocate a fresh marker. The previous five-slot allocation theorem remains available as a specialization.
+
 ## Separate the order of emission from the tape implementation
 
 [HardPrefix.Writes](../ATL/Complexity/HardPrefix.lean) quantifies over the initial consumer state and a trailing word. This allows a prefix emitter to be composed with an arbitrary next clause. The order matters because the wire format associates Boolean folds to the right. [HardLoop](../ATL/Complexity/HardLoop.lean) prints the beginning of each conjunction during an increasing scan and terminates with one tautology. [HardEmitSeed](../ATL/Complexity/HardEmitSeed.lean) consumes the input in order and processes one final blank. The blank receives the initial control when the input is empty.

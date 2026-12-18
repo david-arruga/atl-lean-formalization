@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 9 | 10 | 31 |
 | **Total** | 5 | 75 | 13 | 25 | 118 |
 
-The catalogue links to 3,917 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,000 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Verified SAT prefix
+
+18 December 2026 · [Blocks 1058–1077](https://github.com/david-arruga/atl-lean-formalization/commit/7bb2b4244e8792c2f2616d03bd771459b151e3d8) · [Proof boundary](docs/machine-choice.md#atom-and-guard-transducer)
+
+**SAT-011 and SAT-014 remain partial.** [HardGuardMachine.timed](ATL/Complexity/HardGuardMachine.lean) gives a polynomial-time tape transducer for the exact prefix through the time-zero guard. [HardGuard.split](ATL/Complexity/HardGuard.lean) identifies the remaining word. It starts with the initial row. The complete writer still needs its own first-halt proof.
+
+| Blocks | Checked result |
+|---|---|
+| 1058–1062 | Atom offsets, capacity, high marker, literal output and fixed atom fields |
+| 1063–1064 | Exact first atom including the all-zero padded identifier |
+| 1065–1067 | Live indices, reversible comparisons and traversal of d+z positions |
+| 1068–1071 | Deadline loop, next-marker allocation and polynomial first halt through the deadline |
+| 1072–1074 | Composition of fixed formulas, accepting cells, uniqueness and the separate local transition table |
+| 1075–1077 | Variable-length Boolean folds, zero test and exact prefix before the initial row |
+
+Lean 4.33.1 completed 1,218 build jobs with 13 pre-existing warnings. Kernel replay covered 1,216 modules and the [regression](checks/HardGuard.lean). The dependency traversal visited 40,987 declarations from 35,031 roots and found only propext, Classical.choice and Quot.sound. All 4,848 audit queries ran, including 83 new theorems. Interpreted and native executions agreed on 18 word comparisons and two tape simulations. The optional `--extended` simulation through the guard was still pending at the checkpoint and is excluded from these counts.
+
+A development version of the range proof produced a warning and a dependency on Lean's placeholder axiom when using local notation in section variable types. The checked version expands those types explicitly. The direct dependency traversal and the individual queries both exclude placeholder axioms.
 
 ## Streaming SAT translation
 

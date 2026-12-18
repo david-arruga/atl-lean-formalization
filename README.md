@@ -10,7 +10,7 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 [**ATL satisfiability in EXPTIME for a supplied signature**](docs/satisfiability-upper-bounds.md#full-binary-decision) · [Lean theorem](ATL/Complexity/SATFullDecision.lean). A single deterministic tape machine decides finite satisfiability for the full ATL grammar with a positive player count. On every binary input of B bits, including malformed words, it halts within $2^{364(B+2)^2}$ transitions. EXPTIME-hardness remains open in this library.
 
-**SAT-011 and SAT-014 remain partial.** [HardStream.exactStream](ATL/Complexity/HardStream.lean) emits the entire polynomial-length one-player ATL translation in canonical order without building the formula tree. [HardHeaderMachine](ATL/Complexity/HardHeaderMachine.lean) proves logarithmic work space and polynomial time for both headers. The payload still needs a transducer with a proved first-halt bound.
+**SAT-011 and SAT-014 remain partial.** [HardGuardMachine.timed](ATL/Complexity/HardGuardMachine.lean) gives a polynomial-time tape transducer for the exact prefix through the time-zero guard. [HardGuard.split](ATL/Complexity/HardGuard.lean) identifies the remaining word. It starts with the initial row. The complete writer still needs its own first-halt proof.
 
 The [mathematical coverage index](docs/coverage.md) links classical results to their Lean declarations and lists open decision and complexity results. The [December 2026 audit](docs/audit-2026-12-13.md) reviews the modules individually and includes reproducible checks of their assumptions.
 
