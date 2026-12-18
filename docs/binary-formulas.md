@@ -75,7 +75,7 @@ For a total reduction, `negateOrTruth k` instead emits a valid tautology on a fa
 - `(!fixedSAT k w) = fixedValid k (r w)`
 - `fixedValid k w = !fixedSAT k (r w)`
 
-The same fallback works both ways because the tautology is valid and satisfiable. The output length is bounded by the maximum of B + 3 and k + 17. [Complement closure](../ATL/Complexity/Decision.lean) is proved separately. Polynomial writer time and EXPTIME-completeness remain open.
+The same fallback works both ways because the tautology is valid and satisfiable. The output length is bounded by the maximum of B + 3 and k + 17. [Complement closure](../ATL/Complexity/Decision.lean) is proved separately. [Fixed-player validity is EXPTIME-complete](machine-choice.md#finite-validity) by a direct writer. A clock for this generic fallback is a separate question.
 
 ## Independent finite check
 

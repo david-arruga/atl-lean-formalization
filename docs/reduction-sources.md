@@ -137,15 +137,15 @@ Translate atoms and Booleans homomorphically. Send AX χ to ⟨⟨∅⟩⟩X T(�
 |---|---|---|
 | Fixed | T(φ) over the given nonempty finite signature | The designated controller is needed only in the forward witness. |
 | Supplied | Supply a singleton signature and T(φ). | The instance fixes the only player. |
-| Tight | T(φ) ∧ ⟨⟨{a}⟩⟩X(p ∨ ¬p) | The extra conjunct is valid and makes the support exactly {a}. |
-| General | Use the same padded formula. | Its support is nonempty and the reverse proof works for every finite extension. |
+| Tight | ¬(P ∨ ¬P) ∨ T(φ), where P = ⟨⟨{a}⟩⟩X p | The false disjunct makes the support exactly {a}. |
+| General | Use T(φ) over a singleton. | Empty support leaves its sole player available as an outsider. |
 
 Reuse an atom p of the configuration formula. The padding avoids dependence on a convention for tight formulas with empty support. It does not make tight and general satisfiability equivalent on arbitrary formulas. The same padding also works for the one-fresh-player convention when a strict extension is required.
 
-For fixed k players, each empty mask uses k zero bits. Otherwise output only a single named player in these reductions. In the general problem, an extended witness is quantified over semantically. The reduction never writes masks for the unknown extension. Define lifting of annotations when the carrier changes. Include headers, atom indices, padding and treatment of malformed source strings in any total reduction. A direct machine-to-formula map takes arbitrary words and always produces well-formed instances.
+For fixed k players, each empty mask uses k zero bits. The other reductions use width one. In the general problem, an extended witness is quantified over semantically. The reduction never writes masks for the unknown extension. Define lifting of annotations when the carrier changes. Include headers, atom indices, padding and treatment of malformed source strings in any total reduction. A direct machine-to-formula map takes arbitrary words and always produces well-formed instances.
 
 ### Proof boundary
 
-- [CTLReduction](../ATL/Satisfiability/CTLReduction.lean) already handles full CTL at one player and compares payload sizes. The general embedding proves satisfaction on a given underlying graph. The fragment restriction, lifting, support, padding and encoded running time remain to be connected.
-- This route establishes a paper argument for CGS hardness without the [unguarded global K transfer](../ARCHITECTURE.md#modal-reduction). Comparison with the ATS statements of WLWW06 still requires a representation bridge or a separate proof on that carrier.
+- [CTLReduction](../ATL/Satisfiability/CTLReduction.lean) already handles full CTL at one player and compares payload sizes. The general embedding proves satisfaction on a given underlying graph. [The direct machine reductions](machine-choice.md#tight-and-general-hardness) now include the fragment proof, lifting, tight padding and polynomial writer time. SAT-025 still calls for a translator on arbitrary encoded AX/AG instances.
+- This route establishes finite CGS hardness without the [unguarded global K transfer](../ARCHITECTURE.md#modal-reduction). Comparison with the ATS statements of WLWW06 still requires a representation bridge or a separate proof on that carrier.
 - Membership for the general problem still needs control of the number of unnamed players, for example SAT-016. The source formula uses a growing atom vocabulary. It does not settle the single-variable target SAT-022.

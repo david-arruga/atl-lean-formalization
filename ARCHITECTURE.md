@@ -8,6 +8,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 ## Modal reduction
 
+**Finite ATL validity is EXPTIME-complete for each fixed positive player count.** [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) proves SAT-024 for finite CGSs on binary words. [TightHard.both](ATL/Complexity/TightHard.lean) proves EXPTIME-hardness for both tight and general satisfiability. SAT-017 and SAT-018 still require upper bounds. [Scope and proof](docs/machine-choice.md#finite-validity)
+
 **ATL satisfiability on finite CGSs is EXPTIME-complete for every fixed positive player count.** [FixedComplete.complete](ATL/Complexity/FixedComplete.lean) proves SAT-013 on binary words. The machine checks the player header and charges the rewind. The logarithmic-space reduction emits a full empty mask for every strategic operator. Atom counts may vary. [Scope and proof](docs/machine-choice.md#fixed-player-satisfiability)
 
 **Supplied-signature ATL satisfiability is EXPTIME-complete on finite CGSs.** [SuppliedComplete.complete](ATL/Complexity/SuppliedComplete.lean) combines the deterministic upper bound with a logarithmic-space reduction from every EXPTIME language. The reduction uses one player. [SerialHardness.hard](ATL/Complexity/SerialHardness.lean) proves finite serial CTL hardness with Booleans, AX and AG. Both classifications use polynomial-time many-one reductions. SAT-011 and the CGS formulation of SAT-014 are proved. [Scope and proof](docs/machine-choice.md#complete-supplied-sat-reduction)

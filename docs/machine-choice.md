@@ -39,7 +39,7 @@ The observation is `none` while the machine runs and `some b` once it halts. A c
 
 `DTime T L` quantifies over one machine before all binary inputs. `InP` uses budgets $(n+2)^k$ and `InEXPTIME` uses $2^{(n+2)^k}$ for a fixed natural k. The shift covers constant overhead at length zero. The two `of_bound` lemmas absorb fixed coefficients, using $c ≤ 2^c ≤ (n+2)^c$. These definitions fix the machine convention for this project. A change to a different machine model needs an appropriate simulation.
 
-Changing each final answer to its opposite preserves every tick, including the first halting time. This proves complement closure at the same budget. For SAT-024, complement is taken on **all** words. An invalid word lies in the complement of SAT, while the validity language rejects it. The [total writer](../ATL/Encoding/Validity.lean) handles this distinction. Its polynomial cost and the transfer of machine bounds under composition still need proofs.
+Changing each final answer to its opposite preserves every tick, including the first halting time. This proves complement closure at the same budget. For SAT-024, complement is taken on **all** words. An invalid word lies in the complement of SAT, while the validity language rejects it. The [total writer](../ATL/Encoding/Validity.lean) handles this distinction. The [direct validity proof](#finite-validity) uses canonical reduction outputs and a guarded solver. The generic repair function retains its separate time question.
 
 The [audit examples](../Audit.lean) include a one-tick decision for words beginning with 1, an initially halted machine and an endless rightward walk. The head displacement and untouched-tape theorems are prerequisites for the simulation below.
 
@@ -182,6 +182,28 @@ For each $r>0$, [FixedComplete.complete](../ATL/Complexity/FixedComplete.lean) c
 **Writing the instance.** For two players, the header starts with `110` and an AX node starts with `01100`. The two trailing zeros encode the empty coalition. Merely changing the player header would shift the parse at the first modal node. [FixedWire.plain](../ATL/Complexity/FixedWire.lean) permits reuse of every Boolean subtree. [FixedBlock.split](../ATL/Complexity/FixedBlock.lean) locates the AG mask and [FixedTemporal](../ATL/Complexity/FixedTemporal.lean) covers the AX fields in the update and transition rules. Each mask is a fixed output routine for the chosen $r$.
 
 [FixedWriter.complete](../ATL/Complexity/FixedWriter.lean) proves first halt with the exact canonical output and an eight-slot work bound. Configuration counting yields polynomial time. [FixedComplete.pipeline](../ATL/Complexity/FixedComplete.lean) connects the writer to the decision machine for the same $r$. Its decision bound uses the output length. The reduction can leave all players unnamed, which explains why tight satisfiability needs a separate argument.
+
+## Finite validity
+
+[ValidComplete.complete](../ATL/Complexity/ValidComplete.lean) classifies exactly the binary words accepted by `fixedValid r` for each fixed $r>0$. The atom alphabet travels with the input. This is the finite CGS validity consequence of the fixed-player satisfiability classification, with the costs of binary input handling included.
+
+**Decision.** The empty word fails both validity and satisfiability. Complementing the entire SAT machine would therefore give a wrong answer. [ValidDecision](../ATL/Complexity/ValidDecision.lean) tests the fixed signature, then [ValidTag](../ATL/Complexity/ValidTag.lean) locates both unary delimiters and inserts `001` before the body. A missing delimiter rejects. Every pass inserts a single bit by carrying displaced bits to the first blank and rewinding. The three passes insert one, zero and zero at the same position, using $6B+15$ steps for an original length $B$.
+
+[ValidSyntax.remove](../ATL/Complexity/ValidSyntax.lean) shows that a canonical transformed word must have come from a canonical word with the same headers. Thus insertion cannot repair a truncated body or hide trailing data. [ValidUnsat](../ATL/Complexity/ValidUnsat.lean) keeps the full parser and flips only the solver after successful validation. The combined clock is
+
+$$
+2r+1+6B+15+2^{364(B+5)^2} \le 2^{(2r+3300)(B+2)^2}.
+$$
+
+**Hardness.** For any EXPTIME language $L$, take a decider for its complement. The SAT reduction yields a satisfiable formula exactly outside $L$. [ValidWriter](../ATL/Complexity/ValidWriter.lean) emits the negation code immediately after the headers. Its output is always a canonical word of the correct signature, and the added routine preserves the eight work slots. The resulting formula is valid exactly on $L$. [The pipeline](../ATL/Complexity/ValidComplete.lean) gives a logarithmic-space map, a polynomial first-halt bound and a decision clock in the output length.
+
+## Tight and general hardness
+
+The [one-player reduction](../ATL/Complexity/FixedMask.lean) only uses empty masks. For [general satisfiability](../ATL/Complexity/GeneralHard.lean), its one player already lies outside the support. The strict-extension theorem therefore applies directly.
+
+For [tight satisfiability](../ATL/Complexity/TightPad.lean), empty support cannot name a positive carrier. Let $P$ assert that the only player can enforce a chosen atom at the next state. Add $\neg(P\lor\neg P)$ as the left disjunct of the reduction. This disjunct mentions the player and is false at every state. The original formula determines the answer. [TightWriter](../ATL/Complexity/TightWriter.lean) reuses the center tag atom twice, with the correct index width, before resuming the ordinary reduction.
+
+[TightHard.both](../ATL/Complexity/TightHard.lean) gives the two lower bounds under polynomial-time many-one reductions. Both writers use logarithmic space. The upper bounds still require charged transformations for arbitrary input formulas. These direct reductions leave the general AX/AG word translation in SAT-025 separate.
 
 ## Proof boundary
 

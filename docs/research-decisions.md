@@ -4,11 +4,19 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Place the validity complement after validation
+
+Validity and satisfiability both reject malformed input. Flipping the entire decision machine would change the verdict on those words. [ValidUnsat](../ATL/Complexity/ValidUnsat.lean) preserves the builder and flips only the successful continuation. [The inverse syntax lemma](../ATL/Complexity/ValidSyntax.lean) permits insertion before full validation. For hardness the complemented source produces a canonical output, so the writer inserts the three bits once and needs no fallback.
+
+## Distinguish the two roles of an unnamed player
+
+A formula using only the empty coalition can already witness general hardness on a one-player carrier. Under the tight convention its support would give zero players, excluded by the reference semantics. [A false disjunct](../ATL/Complexity/TightPad.lean) names one player and preserves the formula at every state. The [writer](../ATL/Complexity/TightWriter.lean) uses an existing atom to keep the atom header unchanged. Neither construction estimates the cost of extracting the support of an arbitrary input.
+
 ## Fix the carrier while preserving empty support
 
 One-player hardness alone leaves larger fixed signatures open. The [expanded fragment](../ATL/Complexity/HardFragment.lean) uses universal next and always. Empty support lets [the semantic transfer](../ATL/Complexity/FixedMask.lean) reuse the strict-extension theorem at every positive width. This also explains the restriction to positive player counts.
 
-Reusing the supplied decision machine requires a charged header guard. Reusing the reduction requires changing the header and every coalition field. [The writer](machine-choice.md#fixed-player-satisfiability) keeps the eight work slots and changes only the relevant output routines. Tight signatures still require an argument that every designated name occurs.
+Reusing the supplied decision machine requires a charged header guard. Reusing the reduction requires changing the header and every coalition field. [The writer](machine-choice.md#fixed-player-satisfiability) keeps the eight work slots and changes only the relevant output routines. The tight reduction above supplies a separate naming clause.
 
 ## Reuse the two counters across the full word
 

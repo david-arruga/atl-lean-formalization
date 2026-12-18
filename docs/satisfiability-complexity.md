@@ -4,7 +4,7 @@ The verified [decision procedure](../ATL/Satisfiability/Decision.lean) searches 
 
 See the [signature conventions](../SCOPE.md#agent-conventions-for-satisfiability) and the [seriality check for the arbitrary-agent reduction](../ARCHITECTURE.md#modal-reduction).
 
-[SuppliedComplete.complete](../ATL/Complexity/SuppliedComplete.lean) proves EXPTIME-completeness for the supplied finite CGS language. [The direct proof](machine-choice.md#complete-supplied-sat-reduction) gives a logarithmic-space writer using only one player. [SerialHardness.hard](../ATL/Complexity/SerialHardness.lean) establishes the finite serial AX/AG source result in the same binary format. [FixedComplete.complete](../ATL/Complexity/FixedComplete.lean) covers every fixed positive player count. Support padding and the [remaining signature transfers](reduction-sources.md#one-translation-for-four-signature-conventions) remain separate.
+[SuppliedComplete.complete](../ATL/Complexity/SuppliedComplete.lean) proves EXPTIME-completeness for the supplied finite CGS language. [The direct proof](machine-choice.md#complete-supplied-sat-reduction) gives a logarithmic-space writer using only one player. [SerialHardness.hard](../ATL/Complexity/SerialHardness.lean) establishes the finite serial AX/AG source result in the same binary format. [FixedComplete.complete](../ATL/Complexity/FixedComplete.lean) covers every fixed positive player count. [Tight and general hardness](machine-choice.md#tight-and-general-hardness) uses two direct reductions. Both membership proofs remain open. [Fixed-player finite validity](machine-choice.md#finite-validity) is EXPTIME-complete.
 
 ## The CTL lower-bound reduction
 
