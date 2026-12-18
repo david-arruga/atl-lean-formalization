@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
 
@@ -117,4 +118,56 @@ theorem sizes :
   decide
 
 end
+namespace InputPull
+open Wire Wire.Pull
+
+def prefixWord := Wire.frame.bits (prefixOf column)
+
+def stats (w : Word) :=
+  let t := Pull.compile w
+  (t.bits,t.slots,t.previous.directories,t.total)
+
+def cutRows := prefixWord.dropLast
+
+def surplus := Wire.encode column ++ [true]
+
+def guardStats (n : Nat) :=
+  let u := chain n
+  let t := u.length / 3
+  ((legacy 1 1 t 1 u).2,(syntaxT 1 1 t 1 u).bits)
+
+
+
+def outOfRange := putHeader 1 (putHeader 1 (putHeader 3 [true,true,false]))
+
+theorem failed_count : stats [true,true,true] = (3,0,0,4) := by decide +kernel
+
+theorem unused_pattern : stats outOfRange = (10,0,0,14) ∧
+    (Pull.compile outOfRange).result = .malformed := by decide +kernel
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 6000000 in
+theorem discarded_directories :
+    stats cutRows = (151,6,0,221) ∧
+    stats prefixWord = (152,12,0,229) ∧
+    stats surplus = (161,12,0,250) ∧
+    (Pull.compile cutRows).result = .malformed ∧
+    (Pull.compile prefixWord).result = .malformed ∧
+    (Pull.compile surplus).result = .malformed := by decide +kernel
+
+theorem guard_sizes (n : Nat) : guardStats n = (2*n*n+3*n,4*n+4) := by
+  have h := separation n
+  exact Prod.ext h.2.2.1 h.2.2.2
+
+theorem guard_example : guardStats 100 = (20300,404) := guard_sizes 100
+
+/-- info: [(161, 12, 12, 1194), (161, 12, 12, 1194), (164, 12, 12, 1123)] -/
+#guard_msgs in
+#eval [column,row,late].map fun x => stats (Wire.encode x)
+
+/-- info: (20300, 404) -/
+#guard_msgs in
+#eval guardStats 100
+
+end InputPull
 end ATL.Checks.ListedATS
