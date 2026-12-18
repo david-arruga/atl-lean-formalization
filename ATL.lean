@@ -158,6 +158,14 @@ import ATL.Encoding.ListedLocalFrame
 import ATL.Encoding.ListedLocalCompiler
 import ATL.Encoding.ListedIndexStaging
 import ATL.Encoding.ListedStagingBalance
+import ATL.Encoding.ListedAccumulator
+import ATL.Encoding.ListedRangeCheck
+import ATL.Encoding.ListedArithmeticIndex
+import ATL.Encoding.ListedIndexCells
+import ATL.Encoding.ListedArithmeticPass
+import ATL.Encoding.ListedArithmeticBudget
+import ATL.Encoding.ListedDigitRegister
+import ATL.Encoding.ListedRegisterReader
 import ATL.Encoding.Skip
 import ATL.Encoding.MenuScan
 import ATL.Encoding.RowScan

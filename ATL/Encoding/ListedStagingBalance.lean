@@ -62,7 +62,7 @@ theorem balanced_pack {f : Word → Job α} (h : ∀ u, Balanced (f u))
   exact ⟨b.copies,b.le,b.full⟩
 
 theorem balanced_idx (q : Nat) (u : Word) : Balanced (idx q u) := by
-  constructor <;> simp [idx,fixedJ,prefixWork]
+  constructor <;> simp [idx,prefixWork]
 
 theorem balanced_menu (q : Nat) (u : Word) : Balanced (menuJ q u) := by
   unfold menuJ
@@ -97,7 +97,7 @@ def Clean (x : Work) := x.copies = x.indexCells + x.labelSlots ∧ x.staged = x.
 
 theorem clean_token (k p : Nat) (u : Word) : Clean (tokenJ k p u).work := by
   unfold tokenJ
-  split <;> simp [Clean,free,idx,fixedJ,prefixWork]
+  split <;> simp [Clean,free,idx,prefixWork]
 
 theorem clean_tree (k p t m : Nat) (u : Word) : Clean (tree k p t m u).work := by
   induction t generalizing m u with

@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedPullBudget
+import ATL.Encoding.ListedArithmeticIndex
 
 namespace ATL.Encoding.Listed.Wire.Pull.Local
 open ScanCost
@@ -90,12 +90,28 @@ theorem fixed_ok (b : Bool) (n : Nat) (f : Word → Option α) (u : Word) :
   · rename_i h; simp [Nat.min_eq_left h]
   · exact Nat.zero_le _
 
-def idx (q : Nat) := fixedJ false (indexWidth q) (fun u => (readIndex q u).map Prod.fst)
+def idx (q : Nat) (w : Word) : Job (Fin q) :=
+  let j := prefixWork false (indexWidth q) w
+  let out := match h : j.trace.out.1 with
+    | none => none
+    | some (u,r) =>
+      (Arithmetic.finishCopy q u (Arithmetic.cut_size _ _ _ _ h)).map fun i => (i,r)
+  ⟨⟨(out,1),j.trace.bits,0⟩,j.work⟩
+
+theorem idx_read (q : Nat) (w : Word) : (idx q w).trace.out.1 = readIndex q w :=
+  Arithmetic.read_eq q w
+
 def label (p : Nat) := fixedJ true p (fun u => if h : u.length = p then
     some (⟨u.toArray,by simp [h]⟩ : Vector Bool p) else none)
 
-theorem idx_ok (q : Nat) (u : Word) : Fits 2 (idx q u) (dest q u) :=
-  fixed_ok false ..
+theorem idx_ok (q : Nat) (u : Word) : Fits 2 (idx q u) (dest q u) := by
+  constructor
+  · have h := (dest_ok q u).erase
+    have e : (idx q u).trace.out = (dest q u).out := by
+      rw [h]
+      exact Prod.ext (idx_read q u) rfl
+    exact congrArg (fun x => Trace.mk x (cut (indexWidth q) u).bits 0) e
+  · exact (fixed_ok false (indexWidth q) (fun v => (readIndex q v).map Prod.fst) u).budget
 
 theorem label_ok (p : Nat) (u : Word) : Fits 3 (label p u) (labels p u) :=
   fixed_ok true ..

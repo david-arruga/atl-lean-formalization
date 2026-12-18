@@ -17,7 +17,7 @@ theorem leading (a : Fin q) (xs : List (Fin q)) (u : Word) :
   · rw [(idx_ok ..).erase,(dest_ok ..).erase]; exact Field.roundTrip ..
   · have le : indexWidth q ≤ ((Field.dest q).bits a ++ (xs.flatMap (Field.dest q).bits ++ u)).length := by
       simp [Field.dest,Block.index,putIndex_length]
-    simp only [idx,fixedJ,prefixWork,cut_spec,if_pos le,Option.isSome_some,if_true]
+    simp only [idx,prefixWork,cut_spec,if_pos le,Option.isSome_some,if_true]
     rfl
 
 theorem late_failure (xs : List (Fin q)) (u : Word) (bad : readIndex q u = none) :
@@ -32,7 +32,7 @@ theorem late_failure (xs : List (Fin q)) (u : Word) (bad : readIndex q u = none)
     change (collect false (idx q) 1 u).trace.out.1 = none ∧ _
     simp only [block,List.flatMap_nil,List.nil_append,List.length_nil,collect,charge,bindJ,no,
       Option.isSome_none,Bool.false_eq_true,if_false,Nat.zero_mul,Nat.zero_add]
-    simp [idx,fixedJ,prefixWork,cut_spec]
+    simp [idx,prefixWork,cut_spec]
   | cons a xs ih =>
     obtain ⟨eq,cost⟩ := leading a xs u
     obtain ⟨none',work⟩ := ih
