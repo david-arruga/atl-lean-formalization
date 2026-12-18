@@ -8,7 +8,7 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 ## Modal reduction
 
-**SAT-011 and SAT-014 remain partial.** [HardGuardMachine.timed](ATL/Complexity/HardGuardMachine.lean) gives a polynomial-time tape transducer for the exact prefix through the time-zero guard. [HardGuard.split](ATL/Complexity/HardGuard.lean) identifies the remaining word. It starts with the initial row. The complete writer still needs its own first-halt proof.
+**Supplied-signature ATL satisfiability is EXPTIME-complete on finite CGSs.** [SuppliedComplete.complete](ATL/Complexity/SuppliedComplete.lean) combines the deterministic upper bound with a logarithmic-space reduction from every EXPTIME language. The reduction uses one player. [SerialHardness.hard](ATL/Complexity/SerialHardness.lean) proves finite serial CTL hardness with Booleans, AX and AG. Both classifications use polynomial-time many-one reductions. SAT-011 and the CGS formulation of SAT-014 are proved. [Scope and proof](docs/machine-choice.md#complete-supplied-sat-reduction)
 
 **SAT-018.** Prefer the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
 

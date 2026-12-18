@@ -4,7 +4,7 @@ The verified [decision procedure](../ATL/Satisfiability/Decision.lean) searches 
 
 See the [signature conventions](../SCOPE.md#agent-conventions-for-satisfiability) and the [seriality check for the arbitrary-agent reduction](../ARCHITECTURE.md#modal-reduction).
 
-For the [direct hardness plan](machine-choice.md#exponential-time-to-finite-serial-satisfiability), [MMTV08 and M11](reduction-sources.md#finite-serial-ctl-satisfiability) supply a finite serial source using AX, AG and Booleans. [The proposed translation](reduction-sources.md#one-translation-for-four-signature-conventions) uses the empty coalition for both temporal operators, with support padding for tight and general inputs. The following full CTL result is the existing Lean component.
+[SuppliedComplete.complete](../ATL/Complexity/SuppliedComplete.lean) proves EXPTIME-completeness for the supplied finite CGS language. [The direct proof](machine-choice.md#complete-supplied-sat-reduction) gives a logarithmic-space writer using only one player. [SerialHardness.hard](../ATL/Complexity/SerialHardness.lean) establishes the finite serial AX/AG source result in the same binary format. Support padding and the [other signature transfers](reduction-sources.md#one-translation-for-four-signature-conventions) remain separate.
 
 ## The CTL lower-bound reduction
 

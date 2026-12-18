@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Reuse the two counters across the full word
+
+The [initial-row writer](../ATL/Complexity/HardSeedMachine.lean) leaves the outer index intact and shifts a temporary copy. Its address test includes every leading zero and ends with both loop counters restored. This permits a second pass for the default clause. The final blank has the head annotation exactly when the input is empty.
+
+The [temporal writer](../ATL/Complexity/HardTemporal.lean) reuses the same slots. The inner bound is the outer bit index, which may be zero. A test before entering the loop handles that case. The exact tape restoration lemmas let the final composition inherit the allocation boundary. The [classification](machine-choice.md#complete-supplied-sat-reduction) uses configuration counting on the resulting total transducer.
+
 ## Keep padding and loop limits on the tape
 
 The first clock atom has identifier zero, so a significant-digit scan alone would print no index bits. [HardAtomMarker](../ATL/Complexity/HardAtomMarker.lean) computes a marker from the predecessor of the atom count. The scanner discards this high bit and emits every lower bit, including leading zeros. [HardAtomBank](../ATL/Complexity/HardAtomBank.lean) proves that the arithmetic preserves both sources.

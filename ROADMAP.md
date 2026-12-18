@@ -19,20 +19,20 @@ The [decision record](docs/research-decisions.md) explains the distinct upper-bo
 3. **Common inputs and machines.** [Formula words](docs/binary-formulas.md) have verified readers, size bounds, SAT and validity specifications. The [explicit pointed game format](docs/binary-games.md) has verified round trips, exact length and a semantic decision on arbitrary words. Deterministic time and complement closure are verified. The finite boundary is verified. The [transducer interface](docs/transducers.md) includes general time and output bounds. Prove concrete writer resource bounds and reduction composition. Keep [machine definitions](docs/machine-choice.md#common-machine-interface) independent of ATL.
 4. **Upper bounds.** The [word decision](docs/explicit-completeness.md) is in P. The [indexed whole-region bound](docs/ahk52.md) now covers all formula occurrences with a separate dense preparation theorem. [SATFullDecision.membership](ATL/Complexity/SATFullDecision.lean) proves supplied-signature SAT in EXPTIME. Charge the signature writers separately.
 5. **Lower bounds.** The [local computation lemma](docs/machine-choice.md#one-local-computation-lemma) holds on the integer tape and on the [bounded circular simulation](docs/machine-choice.md#verified-finite-boundary) for both reductions. The [reachability game](ATL/Complexity/ClaimTruth.lean) has a verified fixed-query semantics. Its [numbered table and binary map](docs/claim-numbering.md) are verified. The [stream specification](docs/claim-numbering.md#sequential-emission) preserves all output bits and has logarithmic loop counters. The [full writer](docs/transducers.md#complete-reduction) proves MC-007. Separately emit the finite serial AX and AG instance in polynomial time and transport it to each ATL signature. Prove semantic equivalence, valid output and writer costs on all source words. The [finite diagnostics](docs/synthesis-checks.md) only test parts of these constructions.
-6. **Classifications.** MC-008 follows from MC-006 and MC-007 for the same explicit language. Combine SAT-009, SAT-011 and the appropriate translations for each positive-player convention. Prove fixed-player validity with [guarded complementation](docs/implementation-contracts.md#validity-and-complements). Check the final theorem statements against their references and document any representation differences.
+6. **Classifications.** MC-008 follows from MC-006 and MC-007 for the same explicit language. SAT-014 is proved for supplied finite CGSs. Extend the argument to the remaining conventions. Prove fixed-player validity with [guarded complementation](docs/implementation-contracts.md#validity-and-complements). Check the final theorem statements against their references and document any representation differences.
 7. **Additional results.** Keep the comparisons and counterexamples below in the research programme. They can proceed as soon as their own prerequisites hold. Revisit sources and missing claims after each group. No claim of exhaustive coverage follows from finishing a fixed list.
 
 ## How to read the inventory
 
 | Role | Definitions | Proved | Partial | Open | Total |
 |---|---:|---:|---:|---:|---:|
-| Core | 5 | 59 | 6 | 0 | 70 |
+| Core | 5 | 61 | 4 | 0 | 70 |
 | Route | 0 | 10 | 2 | 4 | 16 |
 | Comparison | 0 | 2 | 5 | 20 | 27 |
 | Test | 0 | 4 | 0 | 1 | 5 |
-| Total | 5 | 75 | 13 | 25 | 118 |
+| Total | 5 | 77 | 11 | 25 | 118 |
 
-- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The six partial entries are SAT-011, SAT-013–014, SAT-017–018 and SAT-024.
+- **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. The four partial entries are SAT-013, SAT-017–018 and SAT-024.
 - **Route** identifies intermediate results and alternative proofs. The proposed proofs use the arena, elimination and CTL transfer groups. Within these groups SAT-025 needs a writer, SAT-010 supplies an existing special case and SAT-029 is a useful estimate. A direct proof from a machine does not settle a theorem about a different reduction source.
 - **Comparison** marks independent results, variants and extensions. They remain visible even when the original-language proofs do not need them. For example, [abstract validity](docs/implementation-contracts.md#abstract-validity-and-source-safeguards) and exact representation have different hypotheses.
 - **Test** marks mathematical counterexamples. Retain them as checks on changes to definitions or hypotheses.
@@ -64,9 +64,9 @@ Read each row after the groups in its third column. These are grouped planning d
 | Reachability hardness | Core | Cell values, Encoding, Foundation | MC-007 | Proved by [ChallengeBlock.hard](ATL/Complexity/ChallengeBlock.lean) for the fixed-query restriction and the general explicit language. |
 | Model checking | Core | Polynomial membership, Reachability hardness | MC-008 | [Proved on the same language](ATL/Complexity/ExplicitComplete.lean) under logarithmic-space many-one reductions. |
 | Satisfiability time | Core | Agreement, Encoding, Machines | SAT-009 | [Deterministic EXPTIME upper bound](ATL/Complexity/SATFullDecision.lean) proved on arbitrary words with the [complete witness and elimination clock](docs/satisfiability-upper-bounds.md#full-binary-decision) |
-| CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | [Finite serial AX and AG translation](ATL/Complexity/HardReduction.lean) proved. [Polynomial binary length](ATL/Complexity/HardPolynomial.lean) proved. [Prefix through the time-zero guard](ATL/Complexity/HardGuardMachine.lean) verified. Complete the initial row, temporal updates and composition |
+| CTL hardness | Core | Cell values, Encoding, Equivalence | SAT-011 | [Finite serial AX and AG translation](ATL/Complexity/HardReduction.lean) proved. [Polynomial binary length](ATL/Complexity/HardPolynomial.lean) proved. [Hardness](ATL/Complexity/SerialHardness.lean) proved with a logarithmic-space writer |
 | CTL transfer | Route | CTL hardness, Equivalence, Encoding, Support | SAT-010, SAT-025 | One-player CTL and the mask-preserving transfer with support padding |
-| Fixed and supplied | Core | Satisfiability time, CTL transfer | SAT-013–014 | EXPTIME-completeness for each fixed positive signature and the supplied problem |
+| Fixed and supplied | Core | Satisfiability time, CTL transfer | SAT-013–014 | [Supplied finite CGS completeness](ATL/Complexity/SuppliedComplete.lean) proved. Extend one-player hardness and prove membership for each fixed positive signature |
 | Tight and general | Core | Fixed and supplied, Support | SAT-017–018 | EXPTIME-completeness for tight and general signatures |
 | Validity | Core | Fixed and supplied, Calculus | SAT-024 | Fixed-player finite validity via encoded negation and complement closure |
 | Image-finite games | Comparison | Regions, Duality | FP-013 | Extend positional truth to image-finite games |

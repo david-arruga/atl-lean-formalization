@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 59 proved entries, five definitions, six partial results and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 61 proved entries, five definitions, four partial results and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -16,10 +16,29 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 12 | 9 | 10 | 31 |
-| **Total** | 5 | 75 | 13 | 25 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 14 | 7 | 10 | 31 |
+| **Total** | 5 | 77 | 11 | 25 | 118 |
 
-The catalogue links to 4,000 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,082 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Supplied SAT completeness
+
+18 December 2026 · [Blocks 1078–1098](https://github.com/david-arruga/atl-lean-formalization/commit/3efb98463a849dc68e1eb0ebe90e5ac93aaded95) · [Theorem scope and proof](docs/machine-choice.md#complete-supplied-sat-reduction)
+
+**Supplied-signature ATL satisfiability is EXPTIME-complete on finite CGSs.** [SuppliedComplete.complete](ATL/Complexity/SuppliedComplete.lean) combines the deterministic upper bound with a logarithmic-space reduction from every EXPTIME language. The reduction uses one player. [SerialHardness.hard](ATL/Complexity/SerialHardness.lean) proves finite serial CTL hardness with Booleans, AX and AG. Both classifications use polynomial-time many-one reductions. SAT-011 and the CGS formulation of SAT-014 are proved.
+
+| Blocks | Checked result |
+|---|---|
+| 1078–1083 | Right shift, register preservation and complete address equality including leading zeros |
+| 1084–1088 | Probe and rewind, input and default clauses, final blank and initial-row machine |
+| 1089–1095 | Reversible index copies, nested counters, carry and borrow, clock and position updates |
+| 1096 | Exact target at first halt with eight register slots and a uniform logarithmic work-space bound |
+| 1097 | Finite serial AX/AG hardness for the shared binary format |
+| 1098 | Supplied CGS completeness, executable-language equivalence, one-player hardness and composition with the decider |
+
+Lean 4.33.1 completed 1,239 build jobs with 13 pre-existing warnings. Kernel replay covered 1,237 modules and the separate [regression](checks/SuppliedComplete.lean). The dependency traversal visited 41,702 declarations from 35,745 roots and found only propext, Classical.choice and Quot.sound. All 4,930 audit queries ran, including 82 new public theorems. The dependency traversal also checked both private shift lemmas. Interpreted and native executions agreed on 511 shift cases and 19 word comparisons. The full tape writer is verified by proof. The regression executes its shift control and checks the canonical word and stream, without simulating the entire reduction.
+
+The earlier interpreted and native runs of the optional [guard simulation](checks/HardGuard.lean) finished after 408,058 transitions, using 50 cells and emitting the expected 1,519 bits. This measurement concerns the prefix only.
 
 ## Verified SAT prefix
 

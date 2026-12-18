@@ -2,7 +2,7 @@
 
 [Catalogue](../THEOREM_CATALOGUE.md) · [Sources](../BIBLIOGRAPHY.md) · [Encoding conventions](../SCOPE.md#complexity-conventions)
 
-**Status.** These are paper arguments and implementation requirements. The Lean results identified below supply parts of the semantic transfers. Neither machine reduction has been formalized. Hardness, class membership and fine running time have separate entries in the catalogue.
+**Status.** The alternative arguments below provide context for the [direct machine proofs](machine-choice.md). Lean now verifies [explicit model-checking completeness](../ATL/Complexity/ExplicitComplete.lean) and [supplied-signature SAT completeness](../ATL/Complexity/SuppliedComplete.lean) for the project languages. Other signatures and alternative reduction sources have distinct catalogue entries.
 
 | Target | Source | Data produced by the reduction | Acceptance test |
 |---|---|---|---|
