@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#listed-ats-compilation)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#binary-ats-input)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -36,10 +36,43 @@ Here w is the state index width with a one-bit minimum. H includes the three una
 
 In the paper's explicit size convention the target has at most $q+q2^M$ locations plus transition entries. This also follows directly from `Source.explicit_size`.
 
+## Binary source
+
+[Wire.encode](../ATL/Encoding/ListedWire.lean) writes positive unary counts k, p, q and the start index. Each row has p label bits and k menus in player order. A menu starts with its positive proposal count. A proposal starts with its length, possibly zero, followed by that many state indices of width $w=\operatorname{indexWidth}(q)$. A unary count n uses n ones and a terminating zero. The query follows the last row in the existing prefix syntax.
+
+The reader recovers the source with any supplied suffix. Whole-word decoding requires exact consumption, so every strict truncation and every nonempty extension of a code fails. [Wire.run](../ATL/Encoding/ListedBinary.lean) validates the formula with a flat syntax pass and keeps its bits. It distinguishes malformed syntax, an invalid intersection and an emitted word. [Wire.decideWord](../ATL/Encoding/ListedEndpoint.lean) returns no Boolean on either failure. Both true and false answers have semantic specifications.
+
+Let H include the three signature headers, start index and query. The [input length](../ATL/Encoding/ListedLength.lean) and [output length](../ATL/Encoding/ListedEndpoint.lean) for T explicit transitions are
+
+$$B=H+q(p+k)+2D+M(1+w),\qquad L=H+q(p+k)+D+Tw.$$
+
+Each extra membership costs $1+w$ bits. Structural decoding gives $2D\le B$. Validity forces every proposal to contain a member, so $4D\le B$. The [transition bound](../ATL/Encoding/ListedExponential.lean) is $T\le B2^{\lfloor B/4\rfloor}$. This yields $L\le B+B2^{\lfloor B/4\rfloor}\operatorname{indexWidth}(B)$.
+
+## Measured execution
+
+[Wire.execute](../ATL/Encoding/ListedMeter.lean) agrees with Wire.run on every word. It counts field attempts, formula suffix traversal, directory entries on successful validation, menu visits, profile cells, inspections, partial row bits and emitted bits. [Cached lengths](../ATL/Encoding/ListedPrepare.lean) serve both profile generation and menu serialization. Preparation visits $D+qk$ menu cells including list ends. Partial rows and final output are separate counters, so their sum need not equal the output length.
+
+For every B-bit word the sum is at most $2^{4B+6}$. The [malformed case](../ATL/Encoding/ListedWordBound.lean) has at most $2(B+1)$ counted events. A well-formed word with a bad intersection can still force profile enumeration.
+
+## Growth with redundant choices
+
+In the [two-state family](../ATL/Encoding/ListedGrowth.lean), player zero offers only {0}. Each of n further players offers {0} and {0, 1}. Every profile leads to state zero. Both states agree on the sole atom. The compiler preserves the profiles, so its output has $2^{n+1}$ destinations.
+
+| Word | Bits | n = 10 |
+|---|---:|---:|
+| Listed input | $23n+24$ | 254 |
+| Explicit output | $7n+18+2^{n+1}$ | 2,136 |
+| One-state alternative | $3n+15$ | 45 |
+
+The last game has one move per player. The full relation is an alternating bisimulation, and `same_truth` covers every original ATL formula over the signature. The sizes use the fixed atomic query. This example establishes exponential growth for this compiler while admitting a linear-size equivalent game.
+
 ## What the counts exclude
 
-The counters are defined over typed data. Source parsing, building and accessing the indexed directories, computing menu lengths, evaluating profile projections, bit-level comparison, allocation, singleton classification and the time to concatenate and serialize fields are not fully charged. In particular a profile cell is a generated entry, not a proof of constant-time access to a complete action vector. Output length measures emitted bits. The sum in `Source.events` covers the three named quantities only. A complete machine-time claim needs a refinement accounting for the remaining operations.
+Field attempts have variable bit costs. The meter omits directory work discarded before syntax rejection and does not fully price allocation, addressing, profile projections, arithmetic, comparisons, singleton classification, concatenation or serialization. The downstream model checker has its own cost. The event bound alone cannot establish machine time for REP-004.
 
 ## Regression
 
 Run `lake build` and `lake env lean checks/ListedATS.lean`. The [two-player grid](../checks/ListedATS.lean) has four states, two actions per player and a single atom marking the even column. Its four rows list 32 memberships. The compiler accounts for 28 generated profile cells and 752 inspections and writes 81 bits. The checker accepts the column player's next guarantee and rejects the row player's. One repeated membership preserves the bits but increases the scan count. Empty or ambiguous intersections reject, including failure only at the final profile of the last row.
+
+
+The binary input has 161 bits. Repeating one index per row increases this to 173 and raises inspections to 784 without changing the emitted word. The last-row failure records 58 partial row bits and zero output bits. Field tests cover an out-of-range destination and an empty menu. Whole-word tests also exercise empty input, a zero header, truncation and an extra bit.

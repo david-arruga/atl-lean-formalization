@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Distinguish profile preservation from ATL equivalence
+
+18 December 2026 · Blocks 1195–1202 · [Binary source and growth](listed-ats.md#binary-source)
+
+Retain menu order and duplicates so the compiler has a precise input size and preserves profile indices. This choice can force exponentially many destination fields even when all profiles agree. The one-state comparison proves why an output lower bound for this implementation does not settle the cost of arbitrary semantics-preserving translations. Continue to report counted events separately from machine steps.
+
 ## Compute the ATS intersection before applying the CGS checker
 
 18 December 2026 · Blocks 1190–1194 · [Compiler contract](listed-ats.md)

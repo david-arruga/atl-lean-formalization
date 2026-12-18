@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,442 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,475 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Binary ATS input
+
+18 December 2026 · [Blocks 1195–1202](https://github.com/david-arruga/atl-lean-formalization/tree/95d383d7c5030c79ea4391b1f4bc8de3e0c23c88) · [Wire format, counts and examples](docs/listed-ats.md)
+
+| Block | Checked result |
+|---|---|
+| 1195 | Compose bounded field readers and pack indexed directories. |
+| 1196 | Recover the source with any suffix and reject strict truncations and extensions in whole-word mode. |
+| 1197 | Separate syntax failure, invalid intersections and successful compilation. |
+| 1198 | Count input bits exactly, including all repeated memberships. |
+| 1199 | Cache menu widths and prove agreement with the reference row compiler. |
+| 1200 | Erase counters and bound measured events on every word, including failed rows. |
+| 1201 | Derive exponential bounds in input bits, balance input and output lengths and specify both Boolean answers. |
+| 1202 | Exhibit exponential profile expansion and prove alternating bisimilarity to a one-state game. |
+
+REP-004 remains partial. The [exclusions](docs/listed-ats.md#what-the-counts-exclude) prevent a machine-time claim. The scope and inventory are unchanged.
+
+Lean 4.33.1 completed 1,347 build jobs with 13 unchanged warnings. Kernel replay matched all 1,345 expected modules. The separate [listed ATS regression](checks/ListedATS.lean) compiled and passed replay. All 5,465 distinct axiom queries ran, including 81 new public results. The dependency traversal visited 44,202 declarations from 38,135 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Listed ATS compilation
 
