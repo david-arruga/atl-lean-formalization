@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Separate the long-run objectives on finite graphs
+
+18 December 2026 · Blocks 1180–1185 · [Recurrence and persistence](recurrence.md)
+
+LMO08 §4.2.2 appeals to CTL non-definability. Supply the missing finite argument directly with levels, quiet states and pulses. The self-loop and successor closure at quiet states reduce safety and strong until to bounded tests there. Pulses have a unique successor. Preserve paths when numbering the graph and reverse the labels for persistence so both counterexamples use the positive atom. Check the opposite polarities by attaching a new continuation to a finite prefix.
+
 ## Test dependencies along each binder path
 
 18 December 2026 · Blocks 1176–1179 · [Alternation-free AMC](amc.md)

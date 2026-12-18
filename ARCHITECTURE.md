@@ -75,6 +75,10 @@ $$
 
 Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease.lean). Its [unfolding and coinduction](ATL/Game/Release.lean#L75) characterize that greatest fixed point. [LMO08 Thm. 4.3](BIBLIOGRAPHY.md#lmo08) and the finite Lean witness then exclude every equivalent original formula. [AMCStrictness](ATL/Expressiveness/AMCStrictness.lean) gives a separating pair on a table of 4m+1 states for each proposed ATL definition of m nodes. The full ATL* comparison is outside this result.
 
+## Recurrence and persistence
+
+[EXP-007](docs/recurrence.md) uses a separate finite graph argument. [RecurrenceGraph](ATL/Expressiveness/RecurrenceGraph.lean) and [RecurrenceAgreement](ATL/Expressiveness/RecurrenceAgreement.lean) give exact temporal reductions at quiet states and a syntax-size threshold. [RecurrencePaths](ATL/Expressiveness/RecurrencePaths.lean) constructs the CTL separating pair. [RecurrenceTable](ATL/Expressiveness/RecurrenceTable.lean) carries paths and formulas between the graph and an indexed one-player game. [FiniteRecurrence](ATL/Expressiveness/FiniteRecurrence.lean) excludes original ATL definitions. [RecurrencePolarity](ATL/Expressiveness/RecurrencePolarity.lean) proves the opposite cases by path splicing.
+
 ## Encoding and execution
 
 [Fields](ATL/Encoding/Fields.lean) has no dependency on game semantics. The formula parser uses a depth limit obtained from the word length. [SignatureWords](ATL/Encoding/SignatureWords.lean) proves two transfers to supplied SAT on all words, including malformed inputs. [Validity](ATL/Encoding/Validity.lean) handles total negation reductions for positive fixed signatures. These statements do not charge machine time.

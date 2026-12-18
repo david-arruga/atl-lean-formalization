@@ -12,14 +12,29 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 |---|---:|---:|---:|---:|---:|
 | [Games and semantics](THEOREM_CATALOGUE.md#games-and-semantics) | 4 | 15 | 0 | 0 | 19 |
 | [Fixed points, strategies and dualities](THEOREM_CATALOGUE.md#fixed-points-strategies-and-dualities) | 0 | 15 | 0 | 1 | 16 |
-| [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 12 | 1 | 1 | 14 |
+| [Equivalence and expressive power](THEOREM_CATALOGUE.md#equivalence-and-expressive-power) | 0 | 13 | 1 | 0 | 14 |
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 5 | 2 | 1 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 18 | 3 | 10 | 31 |
-| **Total** | 5 | 89 | 6 | 18 | 118 |
+| **Total** | 5 | 90 | 6 | 17 | 118 |
 
-The catalogue links to 4,373 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,395 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Recurrence and persistence
+
+18 December 2026 · [Blocks 1180–1185](https://github.com/david-arruga/atl-lean-formalization/tree/5395e210f50d77e76df67b969118bde6a9786b7d) · [Finite family and scope](docs/recurrence.md)
+
+| Block | Checked claim |
+|---|---|
+| 1180 | Quiet states admit exact one-step descriptions of the CTL temporal operators. |
+| 1181 | Each one-player ATL formula agrees at all sufficiently high states with the same label. |
+| 1182 | Only the top level permits infinitely many pulses. The resulting CTL pair separates existential recurrence and its dual. |
+| 1183 | The indexed tables preserve paths in both directions. The translation to CTL accounts for both label conventions. |
+| 1184 | Grand-coalition recurrence and empty-coalition persistence have no original ATL definitions, already with one player and one atom. |
+| 1185 | The opposite polarities are definable by nested modalities on arbitrary concurrent games. |
+
+Lean 4.33.1 completed 1,328 build jobs with 13 unchanged warnings. Kernel replay matched all 1,326 expected modules. The separate [table regression](checks/Recurrence.lean) compiled and passed replay. All 5,301 distinct axiom queries ran, including 45 new public results. The dependency traversal visited 43,350 declarations from 37,300 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Alternation-free AMC
 
