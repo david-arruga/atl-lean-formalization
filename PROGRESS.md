@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-18 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+19 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,504 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,521 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS local reading costs
+
+18 December 2026 · [Blocks 1210–1215](https://github.com/david-arruga/atl-lean-formalization/tree/e46b9ab11350e840417565f7572e5853f399b484) · [Accounting and tests](docs/listed-ats.md#local-reader-work)
+
+| Block | Checked result |
+|---|---|
+| 1210 | Charge prefix construction, index scans and label copying, including complete invalid indices. |
+| 1211 | Bound retained heads, constructed cells and optional length checks for repeated fields. |
+| 1212 | Compose nested proposals, menus, rows and directories with a frame bound. |
+| 1213 | Include formula indices, recover the original report and bound the combined total on arbitrary words. |
+| 1214 | Compute exact counts for any list of valid indices followed by an unreadable index, and for successful lists. |
+| 1215 | Prove copy and staging invariants on all inputs and equality of staging and construction after any complete frame. |
+
+REP-004 remains partial. The [cost boundary](docs/listed-ats.md#what-the-counts-exclude) records the remaining machine operations. No catalogue status changed.
+
+Verification completed on 19 December 2026. Lean 4.33.1 completed 1,360 build jobs with 13 unchanged warnings. Kernel replay matched all 1,358 expected modules. The [grid regression](checks/ListedATS.lean) and [short input sweep](checks/ListedShort.lean) compiled and passed replay. The executable sweep found zero mismatches on 1,048,575 words. All 5,559 distinct axiom queries ran, including 40 new public results. The dependency traversal visited 44,796 declarations from 38,722 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS source traversal
 

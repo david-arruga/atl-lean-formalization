@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-source-traversal)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-local-reading-costs)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -82,9 +82,32 @@ The length guard in RowScan.mask traverses the entire remaining list before drop
 
 [Pull.separation](../ATL/Encoding/ListedMaskWork.lean) compares both passes on n nested strategic G operators with a one-bit coalition mask and a single atom. The formula occupies $4n+4$ bits. The successive old length guards traverse 5, 9, …, $4n+1$ list cells in reverse order. Their sum is $2n^2+3n$. The new syntax pass extracts exactly $4n+4$ source bits across all fields. Both accept. This comparison concerns list traversal in the source definitions. It does not measure compiled wall time or establish a lower bound for ATL model checking.
 
+## Local reader work
+
+[Local.executeJ](../ATL/Encoding/ListedLocalCompiler.lean) returns the entire Pull.compile report together with six additional counters. The erasure theorem applies to every binary word. The source reader and the formula reader share the same index primitive.
+
+| Counter | Unit |
+|---|---|
+| copies | One cell constructed in a complete fixed-width prefix |
+| indexCells | One cell of a copied state or atom index inspected locally |
+| lengths | One cell in an explicit label, menu or directory length check |
+| staged | One successful element retained while the remainder of a list is read |
+| conses | One output list cell constructed after the recursive tail succeeds |
+| labelSlots | One label entry in a completed label vector |
+
+[Prefix accounting](../ATL/Encoding/ListedLocalWork.lean) follows the return path of Pull.cut. Truncation still consumes source bits. A short cut returns no list and therefore builds no prefix cells. A complete index whose value is out of range incurs both the copy and the local scan. Directory slots already belong to the previous report. The new length counter covers the explicit check before packing them.
+
+[Collection](../ATL/Encoding/ListedStaging.lean) separates retaining a head from constructing the final list. Each element consumes at least one source bit on success. A collection adds at most two events per such element, or three if the completed list undergoes a length check. The [frame](../ATL/Encoding/ListedLocalFrame.lean) bound follows by nesting these estimates. At most two events per bit cover a copied index. Membership collection adds two, proposal collection adds three, and packing player and row directories adds three each. The alternative label path fits the same budget.
+
+Let R count extracted source bits and B count input bits. The extra counters sum to at most $13R$. Adding them to the earlier total gives at most $17B+2$ on structurally malformed words and $2^{4B+6}+14B$ on all words. The first estimate does not cover failed intersections in a decodable structure.
+
+[Balance](../ATL/Encoding/ListedStagingBalance.lean) holds on arbitrary words. Copies equal index cells plus label slots. Constructed cells never exceed retained heads. A strict deficit implies frame failure. Once the frame is complete the two counts agree for every query suffix, even a malformed one. Equality alone does not establish a successful frame.
+
+[The late failure theorem](../ATL/Encoding/ListedIndexStaging.lean) takes an arbitrary list of n valid state indices followed by an unreadable index of width w. Exactly n heads are retained and zero list cells are constructed for that collection. Each of the copy and index counters equals nw for a truncated last index and (n+1)w for a complete invalid code. Successful collection of n indices constructs all n cells and leaves the suffix untouched.
+
 ## What the counts exclude
 
-The slot count measures entries of completed directories. Allocation, partial staging lists, repeated length checks, list-to-array conversion and actual memory accesses still need separate accounting. The bit count excludes local processing of copied prefixes. Arithmetic, profile projections, singleton classification, concatenation and serialization also remain to be priced. The downstream model checker has its own cost. REP-004 remains partial.
+These units describe the Lean source algorithm. They do not measure physical allocation, peak space, runtime representation of continuations, internal array conversion passes, machine addresses, end-of-list tests or bit complexity of arithmetic. In particular index decoding still uses powers of two and comparison. Profile projections, singleton classification, concatenation and serialization require their own costs. The downstream model checker has a separate cost. REP-004 remains partial.
 
 ## Regression
 
@@ -103,3 +126,17 @@ The following values come from the same grid. The old directory column is retain
 | Bad intersection in final row | 164 | 12 | 12 | 1,123 |
 
 A trailing bit can trigger rejection by a nonempty-list test without extracting its value. Separate tests check an unterminated unary header and an unused binary index pattern with a trailing bit. The depth-100 mask example returns 20,300 guard cells and 404 source bits.
+
+The final-index regression uses three states and two-bit indices. After two successful indices the truncated case copies four bits, the complete invalid case copies six, and both retain two heads without building the index list. A valid third index completes three cells.
+
+| Grid case | Copies | Index cells | Length cells | Staged | Conses | Label slots | Total including earlier report |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Missing final row bit | 68 | 64 | 24 | 56 | 50 | 4 | 487 |
+| Empty final menu | 62 | 58 | 24 | 52 | 48 | 4 | 448 |
+| Missing query | 70 | 66 | 32 | 60 | 60 | 4 | 521 |
+| Column query | 71 | 67 | 32 | 60 | 60 | 4 | 1,488 |
+| Bad intersection in final row | 73 | 69 | 32 | 61 | 61 | 4 | 1,423 |
+
+### Exhaustive short inputs
+
+Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the complete previous report, checks the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.

@@ -96,3 +96,5 @@ Run `lake build`, then `lake env lean checks/CoalitionMatrices.lean` and `lake e
 The [binary interface](listed-ats.md#binary-source) distinguishes field errors from failed intersections. Its [growth example](listed-ats.md#growth-with-redundant-choices) admits a one-state alternating-bisimilar model even as the table of profiles grows exponentially.
 
 The [refined reader](listed-ats.md#source-traversal) counts completed directories even when syntax validation rejects the query. The [mask comparison](listed-ats.md#why-change-the-mask-reader) isolates repeated suffix traversal from profile enumeration.
+
+[Local reading costs](listed-ats.md#local-reader-work) extend the traversal report with prefix and staging events. Exact list counts distinguish a truncated index from a complete out-of-range code, while both lead to rejection.

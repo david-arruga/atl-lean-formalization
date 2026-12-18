@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Separate retention from construction
+
+18 December 2026 · Blocks 1210–1215 · [Local reader work](listed-ats.md#local-reader-work)
+
+Pull.many reads the tail before constructing a list cell. A late failure can therefore retain many heads and produce no cells for that list. Track both events. Pull.cut similarly constructs the copied prefix only on success. A complete invalid code still incurs local decoding. Keep source extraction, copy construction, traversal of the copy and completed directory entries distinct. The counters describe source operations without assumptions about compiler optimizations.
+
 ## Charge completed directories before query validation
 
 18 December 2026 · Blocks 1203–1209 · [Source traversal](listed-ats.md#source-traversal)
