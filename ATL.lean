@@ -214,6 +214,10 @@ import ATL.Completeness.FiniteModel
 import ATL.Completeness.Branching
 import ATL.Model.Positional
 import ATL.Model.Bisimulation
+import ATL.Model.CoalitionSimulation
+import ATL.Model.CoalitionFamily
+import ATL.Model.IndexedATS
+import ATL.Model.FixedCoalitionTest
 import ATL.Model.HennessyMilner
 import ATL.Model.BisimulationDepth
 import ATL.CTL.Expressiveness

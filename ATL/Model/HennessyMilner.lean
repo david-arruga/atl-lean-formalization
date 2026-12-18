@@ -99,9 +99,9 @@ private theorem region_formula (p : Atom) (xs : List S) (ys : List T) :
       · obtain ⟨u, hu, eqv⟩ := others t ht yes
         exact ⟨u, .tail _ hu, eqv⟩
 
-theorem match_of_fragment (left : M.ImageFinite) (right : N.ImageFinite) {s t}
-    (lift : ∀ C f, F.mem f → M.Satisfies (.next C f) s → N.Satisfies (.next C f) t)
-    (C : Agent → Prop) (m : M.CoalitionMove C s) : ∃ k : N.CoalitionMove C t,
+theorem match_for_of_fragment (left : M.ImageFinite) (right : N.ImageFinite) {s t}
+    (C : Agent → Prop) (lift : ∀ f, F.mem f → M.Satisfies (.next C f) s → N.Satisfies (.next C f) t)
+    (m : M.CoalitionMove C s) : ∃ k : N.CoalitionMove C t,
       ∀ v, N.moveOutcome C t k v → ∃ u, M.moveOutcome C s m u ∧ M.AgreeOn N F.mem u v := by
   classical
   by_cases inhabited : Nonempty Atom
@@ -111,7 +111,7 @@ theorem match_of_fragment (left : M.ImageFinite) (right : N.ImageFinite) {s t}
     obtain ⟨f, hf, accepts, reflects⟩ := region_formula M N F (Classical.choice inhabited) allowed ys
     have force : M.Satisfies (.next C f) s := (M.satisfies_next_iff_cpre ..).mpr
       ⟨m, fun j hj => accepts _ (List.mem_filter.mpr ⟨allX j, decide_eq_true ⟨j, hj, rfl⟩⟩)⟩
-    obtain ⟨k, wins⟩ := (N.satisfies_next_iff_cpre ..).mp (lift C f hf force)
+    obtain ⟨k, wins⟩ := (N.satisfies_next_iff_cpre ..).mp (lift f hf force)
     refine ⟨k, ?_⟩
     rintro _ ⟨j, hj, rfl⟩
     obtain ⟨u, hu, matchU⟩ := reflects _ (allY j) (wins j hj)
@@ -121,6 +121,12 @@ theorem match_of_fragment (left : M.ImageFinite) (right : N.ImageFinite) {s t}
     obtain ⟨u, hu⟩ := M.moveOutcome_nonempty C s m
     exact ⟨fun a _ => Classical.choice (N.actionNonempty t a), fun _ _ =>
       ⟨u, hu, fun f => (impossible f).elim⟩⟩
+
+theorem match_of_fragment (left : M.ImageFinite) (right : N.ImageFinite) {s t}
+    (lift : ∀ C f, F.mem f → M.Satisfies (.next C f) s → N.Satisfies (.next C f) t)
+    (C : Agent → Prop) (m : M.CoalitionMove C s) : ∃ k : N.CoalitionMove C t,
+      ∀ v, N.moveOutcome C t k v → ∃ u, M.moveOutcome C s m u ∧ M.AgreeOn N F.mem u v :=
+  match_for_of_fragment M N F left right C (lift C) m
 
 private def nextFragment : BooleanFragment Agent Atom :=
   ⟨Formula.NextOnly, fun _ => trivial, fun h => h, fun h k => ⟨h,k⟩⟩

@@ -1,5 +1,4 @@
-import ATL.Game.Always
-import ATL.Game.Until
+import ATL.Model.CoalitionSimulation
 
 /-! Alternating bisimulation for concurrent models with the same agents and
 atoms. The two games may have different states and state-dependent actions.
@@ -20,39 +19,28 @@ def MatchesMoves (G : Game Agent S) (H : Game Agent T) (R : S → T → Prop) : 
 namespace MatchesMoves
 variable {G : Game Agent S} {H : Game Agent T} {R : S → T → Prop}
 
+theorem forCoalition (step : G.MatchesMoves H R) (C : Agent → Prop) :
+    G.MatchesFor H R C :=
+  fun {_ _} h => step h C
+
 theorem cpre (step : G.MatchesMoves H R) (C : Agent → Prop) {P : S → Prop} {Q : T → Prop}
     (lift : ∀ ⦃s t⦄, R s t → P s → Q t) {s t} (rel : R s t) (win : G.cpre C P s) :
-    H.cpre C Q t := by
-  obtain ⟨m, force⟩ := win
-  obtain ⟨k, matchSucc⟩ := step rel C m
-  refine ⟨k, fun j hj => ?_⟩
-  obtain ⟨_, ⟨i, hi, rfl⟩, related⟩ := matchSucc _ ⟨j, hj, rfl⟩
-  exact lift related (force i hi)
+    H.cpre C Q t :=
+  (step.forCoalition C).cpre lift rel win
 
 /-- The relational image of the source safety region is a target invariant. -/
 theorem safe (step : G.MatchesMoves H R) (C : Agent → Prop) {P : S → Prop} {Q : T → Prop}
     (lift : ∀ ⦃s t⦄, R s t → P s → Q t) {s t} (rel : R s t) (win : G.safe C P s) :
-    H.safe C Q t := by
-  let I t := ∃ s, R s t ∧ G.safe C P s
-  apply H.safe_of_invariant C Q I _ t ⟨s, rel, win⟩
-  rintro _ ⟨u, related, safeAt⟩
-  obtain ⟨holds, keep⟩ := G.safe_postfixed safeAt
-  exact ⟨lift related holds, step.cpre C (Q := I) (fun {_ _} hr hs => ⟨_, hr, hs⟩) related keep⟩
+    H.safe C Q t :=
+  (step.forCoalition C).safe lift rel win
 
 /-- Until induction uses all related target states at a source state.
 It requires neither finite branching nor a common deadline for all paths. -/
 theorem reachUntil (step : G.MatchesMoves H R) (C : Agent → Prop)
     {P A : S → Prop} {Q B : T → Prop}
     (guard : ∀ ⦃s t⦄, R s t → P s → Q t) (goal : ∀ ⦃s t⦄, R s t → A s → B t)
-    {s t} (rel : R s t) (win : G.reachUntil C P A s) : H.reachUntil C Q B t := by
-  let Y s := ∀ t, R s t → H.reachUntil C Q B t
-  have closed (u : S) (h : G.untilStep C P A Y u) : Y u := by
-    intro v related
-    apply (H.reachUntil_unfold C Q B v).mpr
-    rcases h with hit | ⟨holds, keep⟩
-    · exact .inl (goal related hit)
-    · exact .inr ⟨guard related holds, step.cpre C (fun {_ _} hr (hy : Y _) => hy _ hr) related keep⟩
-  exact G.reachUntil_induction C P A Y closed win t rel
+    {s t} (rel : R s t) (win : G.reachUntil C P A s) : H.reachUntil C Q B t :=
+  (step.forCoalition C).reachUntil guard goal rel win
 
 end MatchesMoves
 end ATL.Game
