@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Count successor states separately from joint profiles
+
+18 December 2026 · Blocks 1186–1189 · [Independent choices](satisfiability-upper-bounds.md#sharp-bounds-for-independent-choices)
+
+Read each bit back from the target valuation. This proves injectivity for the chosen witnesses without assuming transition injectivity for arbitrary games. The label argument also explains why merging just two destinations can invalidate a guarantee. A root may be one of its own successors. Reuse that state to attain the size bound and let every other state have one legal profile to minimize the total entry count. Use the existing dense-mask grammar and encoder to charge the formula, keeping the three measures distinct.
+
 ## Separate the long-run objectives on finite graphs
 
 18 December 2026 · Blocks 1180–1185 · [Recurrence and persistence](recurrence.md)

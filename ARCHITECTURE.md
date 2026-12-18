@@ -79,6 +79,10 @@ Choose the two label predicates of [FiniteWins](ATL/Expressiveness/FiniteRelease
 
 [EXP-007](docs/recurrence.md) uses a separate finite graph argument. [RecurrenceGraph](ATL/Expressiveness/RecurrenceGraph.lean) and [RecurrenceAgreement](ATL/Expressiveness/RecurrenceAgreement.lean) give exact temporal reductions at quiet states and a syntax-size threshold. [RecurrencePaths](ATL/Expressiveness/RecurrencePaths.lean) constructs the CTL separating pair. [RecurrenceTable](ATL/Expressiveness/RecurrenceTable.lean) carries paths and formulas between the graph and an indexed one-player game. [FiniteRecurrence](ATL/Expressiveness/FiniteRecurrence.lean) excludes original ATL definitions. [RecurrencePolarity](ATL/Expressiveness/RecurrencePolarity.lean) proves the opposite cases by path splicing.
 
+## Independent choices and branching
+
+[Branching](ATL/Satisfiability/Branching.lean) connects a formula on dense singleton masks to legal joint completions. [BranchingWitness](ATL/Satisfiability/BranchingWitness.lean) reuses the base-two instance of MoveTable to encode the complete label vector as a state. [BranchingRows](ATL/Satisfiability/BranchingRows.lean) counts explicit joint profiles across all states, allowing one profile at each non-root state. [BranchingEncoding](ATL/Satisfiability/BranchingEncoding.lean) gives exact lengths and acceptance through the four binary SAT interfaces.
+
 ## Encoding and execution
 
 [Fields](ATL/Encoding/Fields.lean) has no dependency on game semantics. The formula parser uses a depth limit obtained from the word length. [SignatureWords](ATL/Encoding/SignatureWords.lean) proves two transfers to supplied SAT on all words, including malformed inputs. [Validity](ATL/Encoding/Validity.lean) handles total negation reductions for positive fixed signatures. These statements do not charge machine time.

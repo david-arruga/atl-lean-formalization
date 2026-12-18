@@ -16,10 +16,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 5 | 2 | 1 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 18 | 3 | 10 | 31 |
-| **Total** | 5 | 90 | 6 | 17 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
+| **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,395 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,415 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Independent choices and branching
+
+18 December 2026 · [Blocks 1186–1189](https://github.com/david-arruga/atl-lean-formalization/tree/acab8f1d763a2ca83662c3d37852c3ac076b5f74) · [Proof and encoding](docs/satisfiability-upper-bounds.md#why-varying-the-signature-matters)
+
+| Block | Checked claim |
+|---|---|
+| 1186 | Every vector of k independent bits occurs at an immediate successor. Any list covering those successors has length at least 2^k. |
+| 1187 | A table with exactly 2^k states satisfies the formula everywhere and reaches every state in one step. |
+| 1188 | All k players are mentioned. The encoding has 2k² mask bits. Fixed, supplied, tight and general SAT accept the canonical word for each positive k, with the fixed parameter set to k. |
+| 1189 | A sparse table attaining the state minimum also attains the transition minimum of 2^(k+1)−1 entries. |
+
+Lean 4.33.1 completed 1,332 build jobs with 13 unchanged warnings. Kernel replay matched all 1,330 expected modules. The separate [branching regression](checks/Branching.lean) compiled and passed replay. All 5,330 distinct axiom queries ran, including 29 new public results. The dependency traversal visited 43,434 declarations from 37,380 roots and found only propext, Classical.choice and Quot.sound.
 
 ## Recurrence and persistence
 

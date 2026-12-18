@@ -2,16 +2,16 @@
 
 ## Start here · 18 December 2026
 
-**Status through block 1185.** [EXP-007](docs/recurrence.md) is proved. On finite one-player tables grand-coalition recurrence and empty-coalition persistence cannot be defined in original ATL. The two opposite polarities admit nested definitions. The 70 core entries remain unchanged.
+**Status through block 1189.** [SAT-028](docs/satisfiability-upper-bounds.md#why-varying-the-signature-matters) is proved. For positive k the independent-choice formula forces at least 2^k distinct immediate successors. One sparse game simultaneously attains this bound and the minimum of 2^(k+1)−1 joint profiles across the entire table. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 23 partial or open entries after twenty follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after twenty-four follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [5395e210](https://github.com/david-arruga/atl-lean-formalization/commit/5395e210f50d77e76df67b969118bde6a9786b7d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5395e210f50d77e76df67b969118bde6a9786b7d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5395e210f50d77e76df67b969118bde6a9786b7d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [acab8f1d](https://github.com/david-arruga/atl-lean-formalization/commit/acab8f1d763a2ca83662c3d37852c3ac076b5f74) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/acab8f1d763a2ca83662c3d37852c3ac076b5f74/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/acab8f1d763a2ca83662c3d37852c3ac076b5f74/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#recurrence-and-persistence) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#independent-choices-and-branching) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -997,9 +997,15 @@ Lean 4.33.1 completed 1,328 build jobs with 13 unchanged warnings. Kernel replay
 
 **Inventory after block 1185.** 118 unique IDs with 5 definitions, 90 proved, 6 partial and 17 open.
 
+**Blocks 1186–1189** · [acab8f1d](https://github.com/david-arruga/atl-lean-formalization/commit/acab8f1d763a2ca83662c3d37852c3ac076b5f74) · [Proof record](PROGRESS.md#independent-choices-and-branching). The [size result](ATL/Satisfiability/BranchingEncoding.lean) counts the two unary headers, syntax tags, masks and atom indices. The [transition minimum](ATL/Satisfiability/BranchingRows.lean) counts one entry per legal joint profile. These are separate measures.
+
+Lean 4.33.1 completed 1,332 build jobs with 13 unchanged warnings. Kernel replay matched all 1,330 expected modules. The separate [branching regression](checks/Branching.lean) compiled and passed replay. All 5,330 distinct axiom queries ran, including 29 new public results. The dependency traversal visited 43,434 declarations from 37,380 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory after block 1189.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. Ten of the twelve priority targets are proved. EQ-006 and REP-004 are partial.
+
 ### Next block
 
-Block 1186 · SAT-028. Recheck [WLWW06 §2](docs/satisfiability-upper-bounds.md#why-varying-the-signature-matters). For positive k, construct an original ATL formula giving each player the two singleton next guarantees for its own atom. Prove simultaneous realization of every bit vector, injection into the actual immediate successors, and satisfiability in an explicit bit game. Record the dense coalition mask cost separately. Keep the two partial priority comparisons EQ-006 and REP-004 visible.
+Block 1190 · REP-004. Recheck LMO08 Theorem 4.2(3–4) against the [representation comparison](docs/model-representations.md). Identify the exact source and target size conventions and the cost of producing indices, menus and labels. For ATS to CGS, derive the resolver from listed proposals with a unique intersection. Account for validation separately if assuming well-formed inputs. Keep the existing semantic transfer and the cubic membership count distinct from an encoded running-time theorem. EQ-006 remains partial pending the exact syntax and complexity comparison.
 
 ### What remains after encoding
 

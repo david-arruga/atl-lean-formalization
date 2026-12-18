@@ -38,6 +38,36 @@ There are at most $3^h$ pairs and $2^{dh^2}$ possible families of successor rela
 
 In [WLWW06 §2](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf#page=7), each of k players can separately force either value of its own next-state proposition. By combining the disjoint singleton proposals, every bit vector must occur at some immediate successor. Different vectors require different labels, hence at least $2^k$ distinct successors. A simultaneous bit game realizes the requirement. This is a lower bound on branching in terms of **players**. With dense k-bit masks this particular formula already uses $2k^2$ mask bits. It does not show a double-exponential lower bound for satisfiability. It defeats the fixed-degree polynomial argument for that automaton construction.
 
+### Sharp bounds for independent choices
+
+[Branching](../ATL/Satisfiability/Branching.lean) specializes the observation to the repository's original CGS grammar. For positive k the formula is
+
+$
+\bigwedge_{a < k}\left(\langle\!\langle\{a\}\rangle\!\rangle Xp_a
+\land \langle\!\langle\{a\}\rangle\!\rangle X\neg p_a\right).
+$
+
+For a requested bit vector, take each player's move for its own requested bit. The resulting profile completes every chosen singleton move simultaneously. Reading the labels at the resulting state recovers the vector. This gives an injection into the actual successors even when other profiles share destinations. The proof works for arbitrary state and action types.
+
+The following exact minima are consequences of this construction in the explicit CGS convention. [The full bit table](../ATL/Satisfiability/BranchingWitness.lean) uses the base-two code of the profile as its destination. It satisfies the formula at every state. [The sparse table](../ATL/Satisfiability/BranchingRows.lean) keeps those menus at the all-zero root and gives each other state a unique self-loop. The root is itself an outcome. Any finite satisfying table has at least $2^k$ profiles at the root and at least one profile at each of at least $2^k-1$ other states. Both minima hold together in the sparse witness.
+
+| Players | Distinct successors required | Minimum table entries | Syntax nodes | Mask bits | Entire formula word in bits |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 3 | 9 | 2 | 35 |
+| 2 | 4 | 7 | 22 | 8 | 84 |
+| 3 | 8 | 15 | 35 | 18 | 143 |
+| 4 | 16 | 31 | 48 | 32 | 202 |
+
+[Encoding](../ATL/Satisfiability/BranchingEncoding.lean) uses one real conjunct as the seed. Expanding conjunction through negation and disjunction gives $13k-4$ nodes. For $w=\lfloor\log_2(\max(1,k-1))\rfloor+1$ the canonical formula word contains
+
+$
+2(k+1)+3(13k-4)+2k^2+2kw
+$
+
+bits, charging both headers, constructor tags, masks and atom indices respectively. The exact length concerns the formula word alone. The table entry count concerns joint profiles, without charging their binary fields. The bound is exponential in k. It supplies no runtime lower bound for a decision procedure.
+
+The [regression](../checks/Branching.lean) checks the lengths and sparse counts above. For two players, redirecting destination 11 to 00 preserves the number of entries but loses a required successor. The executable checker accepts the two witnesses and rejects the modified table. The general SAT acceptance theorem uses the verified decision interfaces, without executing the exponential search for these examples.
+
 ## Variable player set and elimination
 
 [WLWW06 Def. 4.6 and Lemmas 4.7–4.9](../BIBLIOGRAPHY.md#wlww06) repeatedly remove types that fail a next-state condition or an eventuality witness condition. They work with ATSs. Lean constructs CGSs directly. The [representation comparison](model-representations.md) concerns equality of satisfiability under the game assumptions. Translating an input game is unnecessary for this formula-only decision problem.
