@@ -168,6 +168,11 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.IndexedATS.response_iff
 #print axioms ATL.IndexedATS.matches_iff
 #print axioms ATL.IndexedATS.transfer
+#print axioms ATL.Model.SimulationFor.preserves
+#print axioms ATL.Model.positive_simulation
+#print axioms ATL.Model.positive_iff_simulated
+#print axioms ATL.IndexedATS.positive_iff
+#print axioms ATL.IndexedATS.agree_iff
 #print axioms ATL.FixedCoalitionTest.intersection
 #print axioms ATL.FixedCoalitionTest.absorbing
 #print axioms ATL.FixedCoalitionTest.labels
