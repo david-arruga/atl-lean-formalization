@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 61 proved entries, five definitions, four partial results and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 62 proved entries, five definitions, three partial results and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -16,10 +16,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 14 | 7 | 10 | 31 |
-| **Total** | 5 | 77 | 11 | 25 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 15 | 6 | 10 | 31 |
+| **Total** | 5 | 78 | 10 | 25 | 118 |
 
-The catalogue links to 4,082 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,145 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Fixed SAT completeness
+
+18 December 2026 · [Blocks 1099–1114](https://github.com/david-arruga/atl-lean-formalization/commit/3fed18c9227a9b57c593e34e842de0d0068fb980) · [Theorem scope and proof](docs/machine-choice.md#fixed-player-satisfiability)
+
+**ATL satisfiability on finite CGSs is EXPTIME-complete for every fixed positive player count.** [FixedComplete.complete](ATL/Complexity/FixedComplete.lean) proves SAT-013 on binary words. The machine checks the player header and charges the rewind. The logarithmic-space reduction emits a full empty mask for every strategic operator. Atom counts may vary.
+
+| Blocks | Checked result |
+|---|---|
+| 1099–1101 | Unary header check, rejection and bounded decision on arbitrary words |
+| 1102–1103 | Empty support, semantic transfer and binary masks |
+| 1104–1108 | Boolean composition, transition table, bit loops, clock and position rules |
+| 1109–1112 | Headers, deadline, acceptance, global invariant and initial row |
+| 1113–1114 | Exact first halt, logarithmic space, polynomial time and EXPTIME-completeness |
+
+Lean 4.33.1 completed 1,255 build jobs with 13 pre-existing warnings. Kernel replay covered 1,253 modules and the separate [regression](checks/FixedComplete.lean). The dependency traversal visited 42,048 declarations from 36,091 roots and found only propext, Classical.choice and Quot.sound. All 4,993 audit queries ran, including 63 new theorems. Interpreted and native executions agreed on 3,577 header cases, 20 reduction words and small formula checks. The regression executes the header machine and checks the output decomposition and parser. The full tape reduction and decision bounds are verified by proof.
 
 ## Supplied SAT completeness
 

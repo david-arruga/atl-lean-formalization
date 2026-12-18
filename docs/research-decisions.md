@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Fix the carrier while preserving empty support
+
+One-player hardness alone leaves larger fixed signatures open. The [expanded fragment](../ATL/Complexity/HardFragment.lean) uses universal next and always. Empty support lets [the semantic transfer](../ATL/Complexity/FixedMask.lean) reuse the strict-extension theorem at every positive width. This also explains the restriction to positive player counts.
+
+Reusing the supplied decision machine requires a charged header guard. Reusing the reduction requires changing the header and every coalition field. [The writer](machine-choice.md#fixed-player-satisfiability) keeps the eight work slots and changes only the relevant output routines. Tight signatures still require an argument that every designated name occurs.
+
 ## Reuse the two counters across the full word
 
 The [initial-row writer](../ATL/Complexity/HardSeedMachine.lean) leaves the outer index intact and shifts a temporary copy. Its address test includes every leading zero and ends with both loop counters restored. This permits a second pass for the default clause. The final blank has the head annotation exactly when the input is empty.
