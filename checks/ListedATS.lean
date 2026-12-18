@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedStagingBalance
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
@@ -168,6 +169,42 @@ theorem guard_example : guardStats 100 = (20300,404) := guard_sizes 100
 /-- info: (20300, 404) -/
 #guard_msgs in
 #eval guardStats 100
+
+
+open Wire.Pull.Local
+
+def localStats (w : Word) :=
+  let j := executeJ w
+  (j.work.copies,j.work.indexCells,j.work.lengths,j.work.staged,
+    j.work.conses,j.work.labelSlots,j.report.slots,j.total)
+
+def emptyLastMenu := prefixWord.take 135 ++ [false]
+
+def indexTry (bits : Word) :=
+  let j := collect false (idx 3) 3 bits
+  (j.trace.out.1.isNone,j.trace.bits,j.work)
+
+theorem final_index :
+    indexTry [false,false,true,false,true] =
+      (true,5,⟨4,4,0,2,0,0⟩) ∧
+    indexTry [false,false,true,false,true,true] =
+      (true,6,⟨6,6,0,2,0,0⟩) ∧
+    indexTry [false,false,true,false,false,true] =
+      (false,6,⟨6,6,0,3,3,0⟩) := by decide +kernel
+
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxSize 512 in
+theorem partial_lists :
+    localStats cutRows = (68,64,24,56,50,4,6,487) ∧
+    localStats emptyLastMenu = (62,58,24,52,48,4,6,448) ∧
+    localStats prefixWord = (70,66,32,60,60,4,12,521) ∧
+    (executeJ emptyLastMenu).report.result = .malformed ∧
+    (executeJ cutRows).report.result = .malformed := by decide +kernel
+
+/-- info: [(71, 67, 32, 60, 60, 4, 12, 1488), (73, 69, 32, 61, 61, 4, 12, 1423)] -/
+#guard_msgs in
+#eval [column,late].map fun x => localStats (Wire.encode x)
 
 end InputPull
 end ATL.Checks.ListedATS

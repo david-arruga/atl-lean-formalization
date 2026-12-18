@@ -152,6 +152,12 @@ import ATL.Encoding.ListedSlotCount
 import ATL.Encoding.ListedPullCompiler
 import ATL.Encoding.ListedPullBudget
 import ATL.Encoding.ListedMaskWork
+import ATL.Encoding.ListedLocalWork
+import ATL.Encoding.ListedStaging
+import ATL.Encoding.ListedLocalFrame
+import ATL.Encoding.ListedLocalCompiler
+import ATL.Encoding.ListedIndexStaging
+import ATL.Encoding.ListedStagingBalance
 import ATL.Encoding.Skip
 import ATL.Encoding.MenuScan
 import ATL.Encoding.RowScan
