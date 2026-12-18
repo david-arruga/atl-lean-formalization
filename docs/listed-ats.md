@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-local-reading-costs)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-index-arithmetic)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -105,9 +105,30 @@ Let R count extracted source bits and B count input bits. The extra counters sum
 
 [The late failure theorem](../ATL/Encoding/ListedIndexStaging.lean) takes an arbitrary list of n valid state indices followed by an unreadable index of width w. Exactly n heads are retained and zero list cells are constructed for that collection. Each of the copy and index counters equals nw for a truncated last index and (n+1)w for a complete invalid code. Successful collection of n indices constructs all n cells and leaves the suffix untouched.
 
+## Index arithmetic
+
+[Local.idx](../ATL/Encoding/ListedLocalWork.lean) handles start states, proposal destinations and formula atoms. It cuts the requested prefix once. [Arithmetic.read_eq](../ATL/Encoding/ListedArithmeticIndex.lean) proves equality with readIndex on arbitrary input, including the typed index and the exact remaining suffix. The reference decoder stays available as a specification.
+
+For domain size q let $w=\operatorname{indexWidth}(q)$. The minimum width is one. The [accumulator](../ATL/Encoding/ListedAccumulator.lean) starts at zero and takes digits from most to least significant. Each digit b changes a to $2a+b$. The intermediate double and the sum fit the prefix length after this step. Adding b changes only the low bit. The stored digit list places the least significant digit first.
+
+The [comparator](../ATL/Encoding/ListedRangeCheck.lean) prepares the inclusive bound q−1 by parity and halving. It compares all w digit pairs, letting the more significant unequal pair decide. Using q−1 handles powers of two without truncating q. An explicit nonzero check rejects the empty domain. For q = 1 the zero bit denotes the sole state and the one bit is invalid.
+
+### Counts and register operations
+
+[Arithmetic.field_eq](../ATL/Encoding/ListedArithmeticPass.lean) relates the instrumented arithmetic to the original result and the index-cell counter. Each complete field incurs w doublings, w low-bit additions, w halvings, w parity operations and w digit comparisons. Unused codes pay the same counts as successful fields. A truncated prefix pays for extracting the available bits in the earlier report and performs none of these five operations.
+
+[Arithmetic.cells_input](../ATL/Encoding/ListedIndexCells.lean) bounds the sum of complete field widths by the input length B on every execution path. A positive unary header read at any offset gives $q\le B$. Put $W=\operatorname{indexWidth}(B)+1$. The extra position accommodates the domain itself, including a power of two. The [reservation](../ATL/Encoding/ListedArithmeticBudget.lean) assigns $6W+3$ positions per index digit. Four sweeps cover the arithmetic above, two allow for decrement and zero testing, and three units cover the comparison and two digit-list cells. Reserving the latter two sweeps for every digit overestimates the work done once per field.
+
+| Word class | Upper bound including the previous event total |
+|---|---|
+| Structurally malformed | $(6\operatorname{indexWidth}(B)+26)B+2$ |
+| Arbitrary | $2^{4B+6}+(6\operatorname{indexWidth}(B)+23)B$ |
+
+A separate [digit implementation](../ATL/Encoding/ListedDigitRegister.lean) shifts the contents of a fixed-width register and inserts a bit in one sweep. It propagates a borrow to decrement the binary domain and signals underflow for zero. [Arithmetic.register_eq](../ATL/Encoding/ListedRegisterReader.lean) proves the final register equals the reversed prefix and accounts for exactly $w^2$ digit visits during accumulation. The acceptance test agrees with readIndex on each complete field. With the domain supplied in binary, initialization, shifts, borrow propagation, copying the low part of the bound and comparison together use at most $w^2+4w+1$ positions. Arithmetic.covered proves that this fits the field reservation. The digit implementation checks acceptance. The compiler also returns a natural value wrapped in Fin.
+
 ## What the counts exclude
 
-These units describe the Lean source algorithm. They do not measure physical allocation, peak space, runtime representation of continuations, internal array conversion passes, machine addresses, end-of-list tests or bit complexity of arithmetic. In particular index decoding still uses powers of two and comparison. Profile projections, singleton classification, concatenation and serialization require their own costs. The downstream model checker has a separate cost. REP-004 remains partial.
+The combined budget adds reserved digit positions to earlier source events. It does not measure compiled Lean time or prove a complete machine simulation. Preparing the width and supplying the binary domain from unary headers, conversion to physical addresses, memory allocation, internal array passes, runtime stack representation, profile operations and serialization remain separate. The downstream model checker has its own costs. REP-004 remains partial.
 
 ## Regression
 
@@ -140,3 +161,7 @@ The final-index regression uses three states and two-bit indices. After two succ
 ### Exhaustive short inputs
 
 Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the complete previous report, checks the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
+
+### Index boundaries
+
+Run `lake env lean checks/ListedArithmetic.lean`. The [index sweep](../checks/ListedArithmetic.lean) tests every domain from 0 through 257 and every prefix up to the field width. It finds 43,948 truncated prefixes, 33,153 accepted codes and 11,053 complete rejected codes, with zero mismatches. For complete inputs it also compares a read with the suffix [true, false], checks the register result against reference acceptance, and tests sweep counts and reservations. The finite sweep supplements the general theorems.

@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,521 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,548 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS index arithmetic
+
+19 December 2026 · [Blocks 1216–1223](https://github.com/david-arruga/atl-lean-formalization/tree/357dbb7a5489994bd4241ab1c925055e8964c93f) · [Reader, counts and checks](docs/listed-ats.md#index-arithmetic)
+
+| Block | Checked result |
+|---|---|
+| 1216 | Bound doubles and sums at every prefix and prove the digit representation. |
+| 1217 | Prepare the inclusive limit and compare low digits first with exact pair counts. |
+| 1218 | Recover readIndex with the same suffix and install the reader in Local.idx. |
+| 1219 | Bound aggregate index cells by extracted source bits on all paths. |
+| 1220 | Instrument accumulator and limit preparation and relate the five counts to complete fields. |
+| 1221 | Bound register widths and reserve digit work across the compiler. |
+| 1222 | Implement explicit shifts, carry detection, borrow propagation and low-digit extraction. |
+| 1223 | Prove fixed-register acceptance, exact sweep counts and coverage by the field reservation. |
+
+The combined estimates count source events and reserved digit positions. REP-004 remains partial. No catalogue status changed.
+
+Lean 4.33.1 completed 1,368 build jobs with 13 unchanged warnings. Kernel replay matched all 1,366 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean) and [arithmetic](checks/ListedArithmetic.lean) checks compiled and passed replay. Executable sweeps found zero mismatches on 1,048,575 short words and 88,154 index cases. All 5,624 distinct axiom queries ran, including 65 new public results. The dependency traversal visited 45,103 declarations from 39,027 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS local reading costs
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Compare with the largest legal index
+
+19 December 2026 · Blocks 1216–1223 · [Index arithmetic](listed-ats.md#index-arithmetic)
+
+At powers of two the domain size needs one more bit than its indices. Compare with the inclusive bound q−1 and handle zero explicitly. Reuse the low-end comparison lemma in IndexOrder. Keep the existing typed result for the compiler and check the arithmetic independently on lists of digits. A shift that takes one step in a natural-number expression may traverse a whole register. The digit reservation makes that distinction visible. The binary domain required by the explicit decrement still has to be prepared.
+
 ## Separate retention from construction
 
 18 December 2026 · Blocks 1210–1215 · [Local reader work](listed-ats.md#local-reader-work)
