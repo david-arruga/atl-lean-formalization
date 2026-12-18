@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Insert the absent bit before reading a mask
+
+The general signature may have width zero, but the existing counting reader expects a positive width. Adding a one to the unary header and inserting a zero at the front of each mask gives the reader exactly the width it expects. [FreshMask](../ATL/Complexity/FreshMask.lean) proves the correspondence even for short input. The atom field retains its original width.
+
+The conversion scans tokens without a pending-child counter. [Forest reflection](../ATL/Complexity/FreshCode.lean) justifies leaving the tree check to the supplied solver. This avoids an additional validation pass. For the tight problem, a column can be removed only if it is absent throughout the formula. Its support calculation therefore needs information from the entire stream.
+
 ## Place the validity complement after validation
 
 Validity and satisfiability both reject malformed input. Flipping the entire decision machine would change the verdict on those words. [ValidUnsat](../ATL/Complexity/ValidUnsat.lean) preserves the builder and flips only the successful continuation. [The inverse syntax lemma](../ATL/Complexity/ValidSyntax.lean) permits insertion before full validation. For hardness the complemented source produces a canonical output, so the writer inserts the three bits once and needs no fallback.

@@ -4,7 +4,7 @@
 
 ## Consolidated inventory
 
-The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 63 proved entries, five definitions, two partial results and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
+The [roadmap](ROADMAP.md) assigns all 118 entries to proof groups. The reference targets include 64 proved entries, five definitions, one partial result and no open results. The [full breakdown](ROADMAP.md#how-to-read-the-inventory) separates proof routes, independent comparisons and counterexamples. Four interface groups record additional work outside the catalogue. The agreement interface and the semantic support results are now verified.
 
 The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consulted in 22 works, six are leads and one checks a convention. External code snapshots are listed separately in the [software inventory](docs/mechanization-review.md) and [machine comparison](docs/machine-reductions.md). The [audit](docs/audit-2026-12-13.md) describes the earlier 106-file baseline.
 
@@ -16,10 +16,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Deduction and model existence](THEOREM_CATALOGUE.md#deduction-and-model-existence) | 1 | 16 | 0 | 0 | 17 |
 | [Models and alternative presentations](THEOREM_CATALOGUE.md#models-and-alternative-presentations) | 0 | 0 | 2 | 6 | 8 |
 | [Model checking](THEOREM_CATALOGUE.md#model-checking) | 0 | 8 | 0 | 5 | 13 |
-| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 16 | 5 | 10 | 31 |
-| **Total** | 5 | 79 | 9 | 25 | 118 |
+| [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 17 | 4 | 10 | 31 |
+| **Total** | 5 | 80 | 8 | 25 | 118 |
 
-The catalogue links to 4,192 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,234 distinct Lean declarations, including seven results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## General satisfiability
+
+18 December 2026 · [Blocks 1130–1145](https://github.com/david-arruga/atl-lean-formalization/commit/10dbbcc01ad29ecec9ae8472e20da40ca7d01295) · [Theorem and proof](docs/machine-choice.md#general-satisfiability)
+
+**General ATL satisfiability on finite CGSs is EXPTIME-complete.** [GeneralComplete.complete](ATL/Complexity/GeneralComplete.lean) proves SAT-018 for binary inputs that permit additional players. A single tape machine handles every source width, including zero. SAT-017 still needs the upper bound for exactly the players named by the formula.
+
+| Blocks | Checked result |
+|---|---|
+| 1130–1131 | Mask extension, forest reflection and insertion with cursor recovery |
+| 1132–1135 | Three-bit dispatch, atom range checks and mask reads at the enlarged width |
+| 1136–1138 | Instruction stream uniqueness, progress and bounded traversal |
+| 1139–1142 | Malformed input rejection, tape restoration, header growth and output length |
+| 1143–1145 | Quartic conversion budget, single-tape decision and EXPTIME-completeness |
+
+Lean 4.33.1 completed 1,286 build jobs with 13 pre-existing warnings. Kernel replay covered 1,284 modules and the separate [regression](checks/GeneralComplete.lean). The dependency traversal visited 42,321 declarations from 36,360 roots and found only propext, Classical.choice and Quot.sound. All 5,082 audit queries ran, including 42 new theorems. Interpreted and native executions agreed on the conversion machine for 2,047 binary words of length at most ten and 92 structured cases. They also checked the zero-width language distinction. The exponential decision machine is verified by proof.
 
 ## Finite validity and signature hardness
 

@@ -10,7 +10,9 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 [**ATL satisfiability in EXPTIME for a supplied signature**](docs/satisfiability-upper-bounds.md#full-binary-decision) · [Lean theorem](ATL/Complexity/SATFullDecision.lean). A single deterministic tape machine decides finite satisfiability for the full ATL grammar with a positive player count. On every binary input of B bits, including malformed words, it halts within $2^{364(B+2)^2}$ transitions.
 
-**Finite ATL validity is EXPTIME-complete for each fixed positive player count.** [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) proves SAT-024 for finite CGSs on binary words. [TightHard.both](ATL/Complexity/TightHard.lean) proves EXPTIME-hardness for both tight and general satisfiability. SAT-017 and SAT-018 still require upper bounds. [Scope and proof](docs/machine-choice.md#finite-validity)
+**General ATL satisfiability on finite CGSs is EXPTIME-complete.** [GeneralComplete.complete](ATL/Complexity/GeneralComplete.lean) proves SAT-018 for binary inputs that permit additional players. A single tape machine handles every source width, including zero. SAT-017 still needs the upper bound for exactly the players named by the formula. [Scope and proof](docs/machine-choice.md#general-satisfiability)
+
+**Finite ATL validity is EXPTIME-complete for each fixed positive player count.** [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) proves SAT-024 for finite CGSs on binary words. [TightHard.both](ATL/Complexity/TightHard.lean) proves EXPTIME-hardness for both tight and general satisfiability. [Scope and proof](docs/machine-choice.md#finite-validity)
 
 **ATL satisfiability on finite CGSs is EXPTIME-complete for every fixed positive player count.** [FixedComplete.complete](ATL/Complexity/FixedComplete.lean) proves SAT-013 on binary words. The machine checks the player header and charges the rewind. The logarithmic-space reduction emits a full empty mask for every strategic operator. Atom counts may vary. [Scope and proof](docs/machine-choice.md#fixed-player-satisfiability)
 
@@ -149,7 +151,7 @@ open ATL.Encoding
   -- (8, true, false, false, true)
 ```
 
-[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. [Explicit pointed games](docs/binary-games.md) now have a verified encoding, exact size and model-checking decision. Machine running times remain open.
+[Binary formula inputs](docs/binary-formulas.md) gives the bit layout, the exact length and the five decision predicates. The library proves canonical decoding and rejection of malformed inputs. It also proves length bounds on the signature transformations. [Explicit pointed games](docs/binary-games.md) now have a verified encoding, exact size and model-checking decision. The [general signature conversion](ATL/Complexity/FreshClock.lean) has a quartic budget. Exact support compression still needs a machine bound.
 
 ## Foundations and derived operators
 

@@ -8,13 +8,15 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 ## Modal reduction
 
-**Finite ATL validity is EXPTIME-complete for each fixed positive player count.** [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) proves SAT-024 for finite CGSs on binary words. [TightHard.both](ATL/Complexity/TightHard.lean) proves EXPTIME-hardness for both tight and general satisfiability. SAT-017 and SAT-018 still require upper bounds. [Scope and proof](docs/machine-choice.md#finite-validity)
+**General ATL satisfiability on finite CGSs is EXPTIME-complete.** [GeneralComplete.complete](ATL/Complexity/GeneralComplete.lean) proves SAT-018 for binary inputs that permit additional players. A single tape machine handles every source width, including zero. SAT-017 still needs the upper bound for exactly the players named by the formula. [Scope and proof](docs/machine-choice.md#general-satisfiability)
+
+**Finite ATL validity is EXPTIME-complete for each fixed positive player count.** [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) proves SAT-024 for finite CGSs on binary words. [TightHard.both](ATL/Complexity/TightHard.lean) proves EXPTIME-hardness for both tight and general satisfiability. [Scope and proof](docs/machine-choice.md#finite-validity)
 
 **ATL satisfiability on finite CGSs is EXPTIME-complete for every fixed positive player count.** [FixedComplete.complete](ATL/Complexity/FixedComplete.lean) proves SAT-013 on binary words. The machine checks the player header and charges the rewind. The logarithmic-space reduction emits a full empty mask for every strategic operator. Atom counts may vary. [Scope and proof](docs/machine-choice.md#fixed-player-satisfiability)
 
 **Supplied-signature ATL satisfiability is EXPTIME-complete on finite CGSs.** [SuppliedComplete.complete](ATL/Complexity/SuppliedComplete.lean) combines the deterministic upper bound with a logarithmic-space reduction from every EXPTIME language. The reduction uses one player. [SerialHardness.hard](ATL/Complexity/SerialHardness.lean) proves finite serial CTL hardness with Booleans, AX and AG. Both classifications use polynomial-time many-one reductions. SAT-011 and the CGS formulation of SAT-014 are proved. [Scope and proof](docs/machine-choice.md#complete-supplied-sat-reduction)
 
-**SAT-018.** Prefer the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
+**SAT-018.** The proof uses the [finite serial CTL construction](docs/reduction-sources.md#finite-serial-ctl-satisfiability) for CGS hardness. It works for all four signature conventions and needs no extension of the ATL grammar. The comparison below explains the issue with a different source problem.
 
 In the proof of the arbitrary-agent lower bound, [WLWW06 Lemma 4.10](https://www.cs.ox.ac.uk/people/michael.wooldridge/pubs/jlc2006.pdf#page=21) translates a modal box into ⟨⟨∅⟩⟩X and expresses global truth via ⟨⟨∅⟩⟩G. This requires care when moving from Kripke structures to the total games used here. Standard [modal K](BIBLIOGRAPHY.md#sep) permits worlds without successors. Every pointed game here has a next state by [moveOutcome_nonempty](ATL/Game/Basic.lean).
 
@@ -37,7 +39,7 @@ $$
 - **Backward.** Restrict to marked worlds reachable from the root by a path entirely in marked worlds. Keep edges between these worlds, allowing dead ends. Every marked successor of a retained world is retained. The same induction applies. The outer empty-coalition G supplies φ at each retained world while the root violates ψ.
 - **Still required for this alternative.** Prove the finite source hardness or a finite countermodel transfer for global K, prove the encoding and translation cost, and track complement polarity. Global consequence maps to unsatisfiability. A hardness proof for satisfiability can start from nonconsequence using closure of EXPTIME under complement.
 
-The repository’s [CTL reduction](ATL/Satisfiability/CTLReduction.lean) assumes a finite serial source explicitly. Its full language can also name the grand coalition. Its proof covers a different interface and does not discharge SAT-018. Fresh r changes the propositional signature, so this repair alone would not prove the single-variable claim.
+The repository’s [CTL reduction](ATL/Satisfiability/CTLReduction.lean) assumes a finite serial source explicitly. Its full language can also name the grand coalition. Its proof covers a different interface from the direct reduction used for SAT-018. Fresh r changes the propositional signature, so this repair alone would not prove the single-variable claim.
 
 ## Agent support and renaming
 
