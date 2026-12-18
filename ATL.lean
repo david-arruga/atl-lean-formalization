@@ -181,6 +181,10 @@ import ATL.Satisfiability.TypeClosure
 import ATL.Satisfiability.CTLReduction
 import ATL.Satisfiability.Decision
 import ATL.Satisfiability.Certificate
+import ATL.Satisfiability.Branching
+import ATL.Satisfiability.BranchingWitness
+import ATL.Satisfiability.BranchingEncoding
+import ATL.Satisfiability.BranchingRows
 import ATL.Satisfiability.Tautology
 import ATL.Satisfiability.Search
 import ATL.Satisfiability.Candidate
