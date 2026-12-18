@@ -236,6 +236,12 @@ import ATL.Expressiveness.AMC
 import ATL.Expressiveness.AMCSemantics
 import ATL.Expressiveness.AMCTranslation
 import ATL.Expressiveness.AMCStrictness
+import ATL.Expressiveness.RecurrenceGraph
+import ATL.Expressiveness.RecurrenceAgreement
+import ATL.Expressiveness.RecurrencePaths
+import ATL.Expressiveness.RecurrenceTable
+import ATL.Expressiveness.FiniteRecurrence
+import ATL.Expressiveness.RecurrencePolarity
 import ATL.Complexity.BinaryCounter
 import ATL.Complexity.CounterControl
 import ATL.Complexity.LengthRegister
