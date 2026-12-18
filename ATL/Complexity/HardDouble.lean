@@ -21,14 +21,14 @@ def machine (c k : Nat) :=
   let base := add k 0
   ((((ClockPower.machine c k).chain step).chain base).chain step).chain base
 
-theorem load (s : ClockPower.Finished (ClockPower.machine c k) c k w (budget c w.length))
+theorem load {limit : Nat} (s : ClockPower.Finished (ClockPower.machine c k) c k w limit)
     (fit : 2*span k w.length < 2^widthAt c w) :
-    ∃ t, ClockPower.Ready c k w t ∧ Stage (machine c k) c w t (budget c w.length)
+    ∃ t, ClockPower.Ready c k w t ∧ Stage (machine c k) c w t limit
       (2*span k w.length) := by
   obtain ⟨b,h,i,p,ready,o,l⟩ := s
   refine ⟨_,ready,?_⟩
   have start : Stage (ClockPower.machine c k) c w ((ClockPower.machine c k).run w b).tape
-      (budget c w.length) 0 := by
+      limit 0 := by
     obtain ⟨_,_,data,_,_⟩ := ready.registers
     exact ⟨b,h,i,p,o,l,data.add.valid,fun _ _ _ => rfl,
       Multiply.cleared c w,List.length_replicate,data.add.tmp,Transfer.zeros _⟩

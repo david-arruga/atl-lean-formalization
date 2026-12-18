@@ -39,29 +39,29 @@ theorem extended (ready : Ready c k w t 0 0) :
   intro x hx
   exact BinaryCounter.frame _ _ _ _ (.inl (by unfold offset at *; omega))
 
-theorem allocate (first : M.FirstHalt w b) (pos : (M.run w b).input = 0)
-    (head : (M.run w b).head = offset c 4 w)
-    (ready : Ready c k w (M.run w b).tape 0 0)
-    (bound : M.space w b ≤ offset c 5 w) :
+theorem allocateAt {j : Nat} (first : M.FirstHalt w b) (pos : (M.run w b).input = 0)
+    (head : (M.run w b).head = offset c j w)
+    (valid : Valid c (j+1) w (M.run w b).tape)
+    (bound : M.space w b ≤ offset c (j+1) w) :
     let N := M.chain extend
-    ∃ d, N.FirstHalt w d ∧ (N.run w d).input = 0 ∧ (N.run w d).head = offset c 5 w ∧
-      (N.run w d).tape = RegisterLoop.cleared c 5 w (M.run w b).tape ∧
-      N.output w d = M.output w b ∧ N.space w d ≤ offset c 6 w := by
-  obtain ⟨ds,len,hold⟩ := ready.counters.valid 4 (by decide)
-  have old : layout (offset c 4 w) ds (M.run w b).tape = (M.run w b).tape := hold
+    ∃ d, N.FirstHalt w d ∧ (N.run w d).input = 0 ∧ (N.run w d).head = offset c (j+1) w ∧
+      (N.run w d).tape = RegisterLoop.cleared c (j+1) w (M.run w b).tape ∧
+      N.output w d = M.output w b ∧ N.space w d ≤ offset c (j+2) w := by
+  obtain ⟨ds,len,hold⟩ := valid j (Nat.lt_succ_self _)
+  have old : layout (offset c j w) ds (M.run w b).tape = (M.run w b).tape := hold
   obtain ⟨eq,oe,sz⟩ := Simulates.prefix (chain_left M extend) rfl first b (Nat.le_refl _)
   have entry : (M.chain extend).run w b =
       relabel (rightLabel r) (cell (0 : Position w) extend.start
-        (offset c 4 w) (M.run w b).tape) := by
+        (offset c j w) (M.run w b).tape) := by
     rw [eq]
     have stop := first.1
     unfold Halted at stop
     unfold relabel leftLabel
     rw [if_pos stop,pos,head]
     rfl
-  have path := Adjacent.append (0 : Position w) (offset c 4 w) (M.run w b).tape ds
-    (fun x hx => M.blank_outside w b x (Nat.le_trans bound (by rw [stride c 4]; rwa [len] at hx)))
-  rw [ScratchBlock.pair,old,len,← stride c 4 w] at path
+  have path := Adjacent.append (0 : Position w) (offset c j w) (M.run w b).tape ds
+    (fun x hx => M.blank_outside w b x (Nat.le_trans bound (by rw [stride c j]; rwa [len] at hx)))
+  rw [ScratchBlock.pair,old,len,← stride c j w] at path
   have transfer := path.transfer (chain_right M extend) (by
     intro e
     have ne := congrArg (fun x => x.control.val) e
@@ -80,10 +80,20 @@ theorem allocate (first : M.FirstHalt w b) (pos : (M.run w b).input = 0)
   · rw [← fr,last]; rfl
   · rw [← fr,last]; rfl
   · have := (M.chain extend).space_mono (w := w) le
-    rw [stride c 5]
+    rw [stride c (j+1)]
     refine Nat.le_trans this (Nat.le_trans budget (Nat.max_le.mpr ⟨?_,?_⟩))
     · rw [sz]; omega
     · exact Nat.le_refl _
+
+theorem allocate (first : M.FirstHalt w b) (pos : (M.run w b).input = 0)
+    (head : (M.run w b).head = offset c 4 w)
+    (ready : Ready c k w (M.run w b).tape 0 0)
+    (bound : M.space w b ≤ offset c 5 w) :
+    let N := M.chain extend
+    ∃ d, N.FirstHalt w d ∧ (N.run w d).input = 0 ∧ (N.run w d).head = offset c 5 w ∧
+      (N.run w d).tape = RegisterLoop.cleared c 5 w (M.run w b).tape ∧
+      N.output w d = M.output w b ∧ N.space w d ≤ offset c 6 w :=
+  allocateAt first pos head ready.counters.valid bound
 
 theorem space_bound (c : Nat) (w : Word) :
     offset c 6 w ≤ (4+6*(3*c+2))*(w.length+2).log2 := by

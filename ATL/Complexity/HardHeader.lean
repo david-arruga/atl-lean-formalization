@@ -33,13 +33,13 @@ theorem target (M : Machine n a) (k : Nat) (w : Word) :
 def finish {s : Nat} (T : Transducer s 1) (n a : Nat) :=
   (T.chain (FixedOutput.machine 1 (fixed n a))).chain (UnaryOutput.machine 1)
 
-theorem restore {s : Nat} {T : Transducer s 1} (n a : Nat)
+theorem restore {s limit : Nat} {T : Transducer s 1} (n a : Nat)
     (ready : ClockPower.Ready c k w t)
-    (stage : Stage T c w t (budget c w.length) (2*span k w.length)) :
+    (stage : Stage T c w t limit (2*span k w.length)) :
     let N := finish T n a
     ∃ d, N.FirstHalt w d ∧ N.output w d = bits n a k w.length ∧
       (N.run w d).input = 0 ∧ (N.run w d).head = offset c 4 w ∧
-      (N.run w d).tape = t ∧ N.space w d ≤ budget c w.length := by
+      (N.run w d).tape = t ∧ N.space w d ≤ limit := by
   obtain ⟨b,h,i,p,o,l,valid,frame,xs,len,stored,val⟩ := stage.done
   obtain ⟨halt,out,peak,last⟩ := FixedOutput.chain_word (fixed n a) h
   rw [o,List.nil_append] at out
