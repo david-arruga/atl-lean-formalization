@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedRequestWidths
+import ATL.Encoding.ListedProfileEmit
 
 namespace ATL.Encoding.Listed.Wire.Pull.Schedule
 open Block
@@ -18,7 +18,7 @@ theorem measured (r : Row k p q) (tag : Fin k → Log) (a : Fin k) :
     (measureAll (model r tag))[a.val] = (r.cache[a.val],tag a) := by
   simp [measureAll,model,Row.cache]
 
-def finish (read : Read k p q) (labels : Vector Bool p) (d : Menus k) (visited : Nat) :
+def reference (read : Read k p q) (labels : Vector Bool p) (d : Menus k) (visited : Nat) :
     Output × Log :=
   let build := (generate d).1
   let t := emit read (d := d) build.1
@@ -26,12 +26,28 @@ def finish (read : Read k p q) (labels : Vector Bool p) (d : Menus k) (visited :
     ⟨t.1.ok,labels.toList ++ (headers d (List.finRange k)).1 ++ t.1.bits,t.1.inspections⟩
   ((row,visited,build.2),t.2)
 
+def finishWith (m : Path.Walk) (read : Read k p q) (labels : Vector Bool p)
+    (d : Menus k) (visited : Nat) : Output × Log :=
+  let t := Path.run m read d
+  let row : Row.Report :=
+    ⟨t.report.ok,labels.toList ++ (headers d (List.finRange k)).1 ++ t.report.bits,
+      t.report.inspections⟩
+  ((row,visited,t.cells),t.log)
+
+def finish := @finishWith k p q .cursor
+
+theorem finish_reference (m : Path.Walk) (read : Read k p q) (labels : Vector Bool p)
+    (d : Menus k) (visited : Nat) :
+    finishWith m read labels d visited = reference read labels d visited := by
+  simp only [finishWith,Path.run_eq,reference]
+
 theorem finish_eq (r : Row k p q) (tag : Fin k → Log) :
     finish (model r tag) r.labels r.menus (Row.visits r.cache) =
       (r.prepared,repeatLog ((List.finRange k).flatMap tag) (entries r.menus)) := by
   have e := emit_eq r tag r.build.1
   rw [r.build_profiles,fullProfiles_length] at e
-  unfold finish
+  rw [finish,finish_reference]
+  unfold reference
   rw [Row.prepared_eq,Row.visits_cache]
   simp only [generate_eq,headers_eq,ProfileCost.erase]
   simp only [fullProfiles] at e

@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedRequestComparison
+import ATL.Encoding.ListedProfileWitness
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
@@ -247,6 +247,18 @@ def scheduleStats (w : Word) :=
 /-- info: (800, 980) -/
 #guard_msgs in
 #eval (Schedule.extra .direct (Wire.encode column),Schedule.extra .buffered (Wire.encode column))
+
+def profileStats (w : Word) :=
+  let a := Path.meter .direct w
+  (a == Path.meter .buffered w,a.nodes,a.options,a.projections,a.extra)
+
+/-- info: [(true, 24, 16, 32, 112), (true, 36, 20, 48, 160), (true, 24, 16, 32, 112)] -/
+#guard_msgs in
+#eval [column,repeatedMenu,late].map fun x => profileStats (Wire.encode x)
+
+/-- info: [(true, 0, 0, 0, 0), (true, 0, 0, 0, 0), (true, 0, 0, 0, 0)] -/
+#guard_msgs in
+#eval [cutRows,prefixWord,surplus].map profileStats
 
 end InputPull
 end ATL.Checks.ListedATS
