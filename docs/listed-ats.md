@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-lookup-schedules)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-profile-traversal)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -206,9 +206,36 @@ All flat coordinates are valid. With $C=2D(S)+2$ and $A=D(B)+1$, [the exact flat
 
 [On arbitrary B-bit words](../ATL/Encoding/ListedRequestBound.lean), the external trace is empty exactly on syntax failure. A structurally valid encoding with a failed intersection still runs the entire schedule. Buffered flat requests are bounded by B. Direct requests and buffered local menu reads are bounded by $B+B2^{\lfloor B/2\rfloor}$, with divisor 4 in the exponent on valid inputs. Schedule.concrete applies Directory.with_requests to the generated trace. The two budget theorems include the vector term separately.
 
+## Explicit profile traversal
+
+[Schedule.finish](../ATL/Encoding/ListedRequestRow.lean) now uses the cursor implementation in both directory modes. Each joint profile is a [list of local action indices](../ATL/Encoding/ListedProfileSpine.lean) in player order. The specification remains a dependent function with a separate legal range at each player. Every generated list is the encoding of such a function. The proofs of membership, injectivity and order exclude missing, duplicated or reordered profiles. Two equal proposals at distinct menu positions still give distinct action indices.
+
+[Path.build](../ATL/Encoding/ListedProfileBuild.lean) generates each suffix list once. Extending an alternative prepends its index to each existing suffix and constructs one outer enumeration cell. The builder passes the rest of the output as an accumulator instead of copying a completed block. The empty signature has one empty profile and no action nodes. For a source with q states the number of action nodes N plus q is exactly the previous profileCells count. The latter already includes the outer enumeration cells.
+
+### Retrieving actions
+
+The [two traversals](../ATL/Encoding/ListedProfileWalk.lean) differ only in how they obtain each player's action. Seeking from the start to zero-based position i visits i+1 cells. An out-of-range seek returns no value after visiting all cells. For generated profiles, every selection succeeds at the requested position. The cursor consumes the first remaining action and forwards the tail. Player order and the menu request sequence are unchanged.
+
+| Action reads | Per profile | Across T profiles |
+|---|---:|---:|
+| Restart at the head | $k(k+1)/2$ | $Tk(k+1)/2$ |
+| Advance the cursor | k | Tk |
+
+[Path.emit_eq](../ATL/Encoding/ListedProfileEmit.lean) checks the selected proposal lists, emitted results, inspection counts and ordered log through the recursive evaluation. Failure to resolve a profile does not skip later profiles. [Path.restart_formula](../ATL/Encoding/ListedProfileAccounting.lean) proves the aggregate identity. One player gives equal costs. At least two players give a strict saving on a decoded source. These counts compare two explicit list algorithms. They make no assumption about the runtime complexity of the original compiled Fin.cases functions.
+
+### Reading the receipt
+
+[Path.meter](../ATL/Encoding/ListedProfileReceipt.lean) reconstructs the counts from a single instrumented execution. On a decodable source the new action count is profileCells minus q. The number of menu alternatives D is menuVisits minus qk. The cursor reads equal the length of the direct trace, or the buffered internal trace, minus the q(k+1) label and measurement requests. On syntax failure all three new counts vanish. This statement concerns profile work only. Earlier input costs still apply.
+
+[Path.total](../ATL/Encoding/ListedProfileBudget.lean) adds $2N+2D+Tk$ to the schedule reservation. Each new action costs one suffix visit and one action write. The option list costs one entry and one iteration per alternative. The two directory modes pay the same addition, so their comparison remains unchanged. For B-bit input this addition is bounded by $3B2^{\lfloor B/2\rfloor}+B$, with divisor 4 in the exponent for a valid source. These are counts of logical list operations. Representation of action integers, physical sharing and traversal of nested radix functions still need independent costs.
+
+### A single-profile witness
+
+[Path.single](../ATL/Encoding/ListedProfileWitness.lean) gives each of k positive players one proposal containing the sole state. The atomic query and the game together occupy $6k+11$ bits. There is exactly one profile. Its action list has k nodes. The cursor takes k reads and the full additional reservation is 5k. Restarting takes $k(k+1)/2$ reads. Path.no_linear_restart constructs a valid source for every natural coefficient C on which restarting exceeds C times the input length. The lower bound concerns this retrieval algorithm only.
+
 ## What the counts exclude
 
-The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. The same applies to building intermediate lists for the flat image, runtime stack representation, storage and concatenation of the diagnostic request lists, profile projections and serialization and the downstream model checker. REP-004 remains partial.
+The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. Further costs include building intermediate lists for the flat image, runtime stack representation, storage and concatenation of diagnostic logs, radix lookup, serialization and the downstream model checker. REP-004 remains partial.
 
 ## Regression
 
@@ -278,3 +305,14 @@ The [family regression](../checks/ListedRequests.lean) constructs the expected o
 | Family, n = 10 | 22,552 | 22 | 271,614 | 204,618 |
 
 These are event and digit reservations. They do not predict elapsed time.
+
+### Profile checks
+
+Run `lake env lean checks/ListedProfiles.lean` and `lake env lean checks/ListedATS.lean`. The [profile regression](../checks/ListedProfiles.lean) checks a three-player game with menu sizes 2, 1 and 3, first and last actions, one-past rejection and the empty product. The executable tests compare the product with independent nested loops for all 216 triples of menu sizes from 1 through 6 and test the single-profile family from 1 through 128 players.
+
+| Grid case | Action nodes | Menu alternatives | Cursor reads | Added events |
+|---|---:|---:|---:|---:|
+| Column query | 24 | 16 | 32 | 112 |
+| Additional duplicate proposal per row | 36 | 20 | 48 | 160 |
+| Last intersection fails | 24 | 16 | 32 | 112 |
+| Truncated or surplus input | 0 | 0 | 0 | 0 |

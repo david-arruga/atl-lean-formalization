@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,635 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,669 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS profile traversal
+
+19 December 2026 · [Blocks 1251–1258](https://github.com/david-arruga/atl-lean-formalization/tree/9e78c404d8bbd6db22b58bacfa575bf6dd529ce7) · [Representation, bounds and tests](docs/listed-ats.md#explicit-profile-traversal)
+
+| Block | Checked result |
+|---|---|
+| 1251 | Encode profiles as ordered action lists and count indexed seeks, including one-past failure. |
+| 1252 | Enumerate by suffix extension and prove order, coverage, uniqueness and construction counts. |
+| 1253 | Compare repeated head seeks with one cursor pass. |
+| 1254 | Preserve selected proposals, row reports and logs and use the cursor in both directory modes. |
+| 1255 | Relate action nodes to profile cells and aggregate visits over all rows. |
+| 1256 | Recover the counts from a receipt, including semantic rejection and syntax failure. |
+| 1257 | Extend both budgets and preserve the comparison between schedules. |
+| 1258 | Exhibit valid linear-size games with one profile and quadratic restarting. |
+
+The counterexample applies to restarting the explicit list traversal. The theorem makes no native-time claim. REP-004 remains partial. No catalogue status changed.
+
+Lean 4.33.1 completed 1,403 build jobs with 13 unchanged warnings. Kernel replay matched all 1,401 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean) and [profile](checks/ListedProfiles.lean) checks compiled and passed replay. Executable sweeps covered 1,048,575 short words, request family parameters 0 through 10, 216 menu triples and one-profile games with 1 through 128 players without discrepancies. All 5,851 distinct axiom queries ran, including 54 new public results. The dependency traversal visited 46,339 declarations from 40,237 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS lookup schedules
 

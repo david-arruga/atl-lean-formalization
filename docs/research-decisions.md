@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Consume each joint action in player order
+
+19 December 2026 · Blocks 1251–1258 · [Profile representation](listed-ats.md#explicit-profile-traversal)
+
+A generated function describes the correct action but gives no primitive cost for evaluating it. The explicit list permits two measured implementations. Restarting each lookup incurs quadratic visits even with one possible profile. The selector already visits players in order, so it can forward the remaining tail. Keep the dependent function as the specification. The cursor proof preserves complete request logs, including late failures. Radix access during generation and action access during selection are separate operations.
+
 ## Trace the requests that produce each report
 
 19 December 2026 · Blocks 1241–1250 · [Compiler lookup schedules](listed-ats.md#compiler-lookup-schedules)
