@@ -19,7 +19,27 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,576 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,605 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS directory access
+
+19 December 2026 · [Blocks 1232–1240](https://github.com/david-arruga/atl-lean-formalization/tree/533ffb0e2bf4c958b9f3dc659805cb71a24226a6) · [Layout, reservations and tests](docs/listed-ats.md#directory-access)
+
+| Block | Checked result |
+|---|---|
+| 1232 | Append array entries, preserve old cells and implement the nested packed reader. |
+| 1233 | Lay out menu blocks and state bases without aliasing. |
+| 1234 | Recover every state and menu and characterize all invalid raw coordinates. |
+| 1235 | Compute fixed-width sums and retain the final carry. |
+| 1236 | Prove two-probe reads with bounded addresses and agreement with direct lookup. |
+| 1237 | Use the flat image for row processing and recover the original receipt on all words. |
+| 1238 | Count completed menu slots exactly when the last row fails. |
+| 1239 | Bound address increments, construction reservations and supplied requests. |
+| 1240 | Combine the construction subtotal with the cached estimate and a separate request term. |
+
+The construction subtotal excludes the actual sequence of compiler requests. REP-004 remains partial. No catalogue status changed.
+
+Lean 4.33.1 completed 1,385 build jobs with 13 unchanged warnings. Kernel replay matched all 1,383 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean) and [directory](checks/ListedDirectory.lean) checks compiled and passed replay. Executable sweeps covered 1,048,575 short words, 28,900 coordinates across 289 shapes and 87,381 pairs of adder operands without discrepancies. All 5,735 distinct axiom queries ran, including 59 new public results. The dependency traversal visited 45,696 declarations from 39,611 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS header preparation
 

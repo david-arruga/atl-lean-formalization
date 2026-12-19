@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Store the menu base with each state
+
+19 December 2026 · Blocks 1232–1240 · [Directory access](listed-ats.md#directory-access)
+
+The parser completes each menu directory before the outer state directory. Preserve that order in the nested writer. The separate flat view places menu blocks first and stores each base with its state. This makes the addressing operations explicit and permits an independent comparison with the nested representation. Charge the second image as an additional construction. Reserve enough address bits for the one-past cursor and reject a bad column before it can cross a row boundary. A per-request bound still needs a proof of which requests the compiler issues.
+
 ## Retain the previous binary counter
 
 19 December 2026 · Blocks 1224–1231 · [Unary header preparation](listed-ats.md#unary-header-preparation)

@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-header-preparation)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-directory-access)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -149,9 +149,40 @@ Write $B$ for the input length and $W=\operatorname{indexWidth}(B)+1$. The [revi
 | Structurally malformed | $(4\operatorname{indexWidth}(B)+27)B+2$ |
 | Arbitrary | $2^{4B+6}+(4\operatorname{indexWidth}(B)+24)B$ |
 
+## Directory access
+
+The [array writer](../ATL/Encoding/ListedArrayWriter.lean) appends into an array with a requested capacity. Each append records one logical write and one advance. A block preserves every earlier cell. At offset i from the previous end the new array returns exactly element i of the input list, including failure beyond its end. Local.packJ now uses this writer in both directory layers. The resulting accessor equals Field.pack.
+
+[Directory.executeFlat](../ATL/Encoding/ListedDirectoryFrame.lean) is a second entry point. It first reads the nested directories. After successful syntax validation it creates a [flat image](../ATL/Encoding/ListedDirectoryImage.lean) for the row compiler. It returns the same receipt and header count as Header.execute on every word. Account for the extra construction separately via Directory.constructionReserve.
+
+For q states and k players the image contains $S=q(k+1)$ cells.
+
+| Region | Address | Content |
+|---|---|---|
+| Menus | $ik+j$ | Listed proposals of player j at state i |
+| States | $qk+i$ | Label vector of state i and pointer $ik$ |
+
+The [layout proof](../ATL/Encoding/ListedDirectoryLayout.lean) establishes distinct menu addresses for distinct pairs. The state entries store successive bases starting at zero and advancing by k. Lookup uses the stored base, so it avoids multiplying the state number by k at each query. Checking the player number prevents reading a different state's menu. The raw lookup rejects exactly when the state or player index is out of range, including either empty dimension.
+
+### Address arithmetic
+
+Let $D(N)=\operatorname{indexWidth}(N+1)$. The extra representable address is the cursor just beyond the last write. For example, an eight-cell array has a last index of seven and a final cursor of eight. The [binary adder](../ATL/Encoding/ListedAddressAdder.lean) propagates the carry across D positions and returns an overflow flag. Both additions for a valid lookup fit. [Directory.access](../ATL/Encoding/ListedDirectoryAccess.lean) returns the same answer as the natural-index implementation. It charges two array probes and $2D(S)$ adder columns on success. A rejected coordinate incurs neither of those charges. The dimension checks still perform work.
+
+The [construction schedule](../ATL/Encoding/ListedDirectoryBudget.lean) charges $(S+q)D(S)$ adder columns for advancing through S cells and forming q successive bases. The nested writes already belong to the previous report. On malformed syntax the additional reservation covers only advances for completed nested directories. With n complete rows followed by a failed final row, [Directory.broken_compiler](../ATL/Encoding/ListedDirectoryFailure.lean) proves rejection with exactly nk packed slots. No partial outer array is charged. A failed intersection after successful syntax still pays for the second image.
+
+For B input bits, [the construction subtotal](../ATL/Encoding/ListedDirectoryEndpoint.lean) includes the earlier cached reservation and the new write and advance budget.
+
+| Case | Upper bound |
+|---|---|
+| Malformed syntax | $(5D(B)+27)B+2$ |
+| Arbitrary input | $2^{4B+6}+(7D(B)+25)B$ |
+| Additional charge for r supplied requests on an encoded frame | $r(2D(B)+2)$ |
+
+Directory.with_requests takes an explicit request list. The compiler's own sequence of accesses has yet to be extracted and bounded. The construction subtotal alone cannot support a time bound for the full execution.
+
 ## What the counts exclude
 
-The combined budget adds reserved digit positions to source events. It does not measure compiled Lean time or prove a complete machine simulation. Pointer and address conversion, memory allocation, internal array passes, runtime stack representation, profile operations and serialization remain separate. The downstream model checker has its own costs. REP-004 remains partial.
+The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. The same applies to building intermediate lists for the flat image, runtime stack representation, profile operations, serialization and the downstream model checker. REP-004 remains partial.
 
 ## Regression
 
@@ -183,7 +214,7 @@ The final-index regression uses three states and two-bit indices. After two succ
 
 ### Exhaustive short inputs
 
-Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the cached and original receipts, checks the preparation bound, verifies the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
+Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the flat, cached and original receipts, checks the preparation bound, verifies the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
 
 ### Index boundaries
 
@@ -201,3 +232,9 @@ Run `lake env lean checks/ListedHeaders.lean`. The [header check](../checks/List
 | 9 | 16 | 4 | 29 |
 
 For the two-player grid, preparation contributes 22 events. The revised combined reservation is 4,902 for either query and 4,922 for the final-row failure. The earlier totals in the grid tables record narrower sets of events.
+
+### Directory checks
+
+Run `lake env lean checks/ListedDirectory.lean`. The [directory regression](../checks/ListedDirectory.lean) checks all 289 shapes with q and k from 0 to 16. For each shape it tests both implementations at every valid coordinate and two additional indices on each axis, covering 28,900 coordinate pairs in total. The adder sweep covers all 87,381 pairs of operands at widths 0 through 8. Separate kernel examples cover the first and last cells, crossing a row boundary, empty dimensions, a large invalid index and overflow.
+
+The [grid](../checks/ListedATS.lean) has four states and two players. The extra construction reservation is 300 for either query and for the invalid final intersection. Truncating the last row leaves six packed slots and a reservation of 48. Omitting the query leaves twelve packed slots and a reservation of 96. These figures exclude lookup requests.
