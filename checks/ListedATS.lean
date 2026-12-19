@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedDirectoryEndpoint
+import ATL.Encoding.ListedRequestComparison
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
@@ -221,6 +221,32 @@ def directoryStats (w : Word) :=
 /-- info: [(true, 12, 300), (true, 12, 300), (true, 12, 300), (true, 6, 48), (true, 12, 96)] -/
 #guard_msgs in
 #eval [Wire.encode column,Wire.encode row,Wire.encode late,cutRows,prefixWord].map directoryStats
+
+def repeatedRow (s : Fin 4) : Row 2 1 4 where
+  labels := (grid [1,3] s).labels
+  moves a := if a = 0 then [[0,1],[2,3]] else [[0,2],[1,3],[1,3]]
+  positive _ := by split <;> simp
+
+def repeatedMenu : Source := { column with rows := repeatedRow }
+
+def scheduleStats (w : Word) :=
+  let d := Schedule.execute .direct w
+  let b := Schedule.execute .buffered w
+  (d.1 == b.1 && d.1 == Directory.executeFlat w && d.2.external == b.2.internal,
+    d.2.external.length,b.2.external.length,d.2.charge,b.2.charge)
+
+/-- info: [(true, 44, 8, 440, 80), (true, 44, 8, 440, 80), (true, 60, 8, 600, 80), (true, 44, 8, 440, 80)] -/
+#guard_msgs in
+#eval [column,source [1,3,3] #v[false,true],repeatedMenu,late].map fun x =>
+  scheduleStats (Wire.encode x)
+
+/-- info: [(true, 0, 0, 0, 0), (true, 0, 0, 0, 0), (true, 0, 0, 0, 0)] -/
+#guard_msgs in
+#eval [cutRows,prefixWord,surplus].map scheduleStats
+
+/-- info: (800, 980) -/
+#guard_msgs in
+#eval (Schedule.extra .direct (Wire.encode column),Schedule.extra .buffered (Wire.encode column))
 
 end InputPull
 end ATL.Checks.ListedATS

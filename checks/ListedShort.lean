@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedDirectoryEndpoint
+import ATL.Encoding.ListedRequestComparison
 
 /-! Exhaustive executable check through 19 bits. Counts are mismatches, malformed
 words, failed intersections and emitted games, in that order. -/
@@ -8,6 +8,12 @@ open ATL.Encoding ATL.Encoding.Listed ATL.Encoding.Listed.Wire ATL.Encoding.List
 def verifyWord (u : Word) (j : Local.Receipt) : Bool :=
   let prepared := Header.execute u
   let w := j.work
+  let a := Schedule.execute .direct u
+  let b := Schedule.execute .buffered u
+  a.1 == prepared && b.1 == prepared &&
+  a.2.internal.isEmpty && b.2.internal == a.2.external &&
+  b.2.external.length == a.2.pairs && decide (b.2.pairs ≤ u.length) &&
+  a.2.external.isEmpty == (j.report.result == .malformed) &&
   Directory.executeFlat u == prepared && prepared.1 == j && decide (prepared.2 ≤ 4*u.length) &&
   j.report == Pull.compile u &&
   w.copies == w.indexCells + w.labelSlots &&
