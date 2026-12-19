@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-profile-traversal)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-menu-cursor)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -184,7 +184,7 @@ Directory.with_requests takes an explicit request list. The instrumented compile
 
 [Schedule.execute](../ATL/Encoding/ListedRequestCompiler.lean) offers two executable schedules. Both return the exact Directory.executeFlat receipt and header count on every word. The additional record contains the ordered flat requests, the ordered local menu reads, the flat charge and the number of state-player pairs. These are source-level traces of the instrumented schedules. Equality of receipts does not determine the memory accesses of optimized native code.
 
-[Selection](../ATL/Encoding/ListedRequestTrace.lean) logs one coordinate for each player, in order, even when the profile has no unique destination. [Row preparation](../ATL/Encoding/ListedRequestRow.lean) fetches the label using player zero, then measures each menu once. The size vector supplies one [radix read](../ATL/Encoding/ListedRequestWidths.lean) per player for generation and one for the unary output headers. It also supplies the visit and log projections. The generator constructs the tail once. It does not reread all menu lengths for each profile.
+[Selection](../ATL/Encoding/ListedRequestTrace.lean) logs one coordinate for each player, in order, even when the profile has no unique destination. [Row preparation](../ATL/Encoding/ListedRequestRow.lean) fetches the label using player zero, then measures each menu once. In the reference implementation `viaVector`, the size vector supplies one [radix read](../ATL/Encoding/ListedRequestWidths.lean) per player for generation and one for the unary output headers. It also supplies the visit and log projections. The generator constructs the tail once. It does not reread all menu lengths for each profile.
 
 Let T be the sum of profile counts over all q states with k players. This definition also applies to failed intersections. Write $H=qk$ and $L=q(k+1)+kT$.
 
@@ -208,7 +208,7 @@ All flat coordinates are valid. With $C=2D(S)+2$ and $A=D(B)+1$, [the exact flat
 
 ## Explicit profile traversal
 
-[Schedule.finish](../ATL/Encoding/ListedRequestRow.lean) now uses the cursor implementation in both directory modes. Each joint profile is a [list of local action indices](../ATL/Encoding/ListedProfileSpine.lean) in player order. The specification remains a dependent function with a separate legal range at each player. Every generated list is the encoding of such a function. The proofs of membership, injectivity and order exclude missing, duplicated or reordered profiles. Two equal proposals at distinct menu positions still give distinct action indices.
+[Schedule.finish](../ATL/Encoding/ListedRequestRow.lean) uses the action cursor in the vector reference. The current row writer retains this action traversal and changes how it obtains sizes. Each joint profile is a [list of local action indices](../ATL/Encoding/ListedProfileSpine.lean) in player order. The specification remains a dependent function with a separate legal range at each player. Every generated list is the encoding of such a function. The proofs of membership, injectivity and order exclude missing, duplicated or reordered profiles. Two equal proposals at distinct menu positions still give distinct action indices.
 
 [Path.build](../ATL/Encoding/ListedProfileBuild.lean) generates each suffix list once. Extending an alternative prepends its index to each existing suffix and constructs one outer enumeration cell. The builder passes the rest of the output as an accumulator instead of copying a completed block. The empty signature has one empty profile and no action nodes. For a source with q states the number of action nodes N plus q is exactly the previous profileCells count. The latter already includes the outer enumeration cells.
 
@@ -227,15 +227,29 @@ The [two traversals](../ATL/Encoding/ListedProfileWalk.lean) differ only in how 
 
 [Path.meter](../ATL/Encoding/ListedProfileReceipt.lean) reconstructs the counts from a single instrumented execution. On a decodable source the new action count is profileCells minus q. The number of menu alternatives D is menuVisits minus qk. The cursor reads equal the length of the direct trace, or the buffered internal trace, minus the q(k+1) label and measurement requests. On syntax failure all three new counts vanish. This statement concerns profile work only. Earlier input costs still apply.
 
-[Path.total](../ATL/Encoding/ListedProfileBudget.lean) adds $2N+2D+Tk$ to the schedule reservation. Each new action costs one suffix visit and one action write. The option list costs one entry and one iteration per alternative. The two directory modes pay the same addition, so their comparison remains unchanged. For B-bit input this addition is bounded by $3B2^{\lfloor B/2\rfloor}+B$, with divisor 4 in the exponent for a valid source. These are counts of logical list operations. Representation of action integers, physical sharing and traversal of nested radix functions still need independent costs.
+For the vector reference, [Path.total](../ATL/Encoding/ListedProfileBudget.lean) adds $2N+2D+Tk$ to the schedule reservation. Each new action costs one suffix visit and one action write. The option list costs one entry and one iteration per alternative. The two directory modes pay the same addition, so their comparison remains unchanged. For B-bit input this addition is bounded by $3B2^{\lfloor B/2\rfloor}+B$, with divisor 4 in the exponent for a valid source. These are counts of logical list operations. Representation of action integers, physical sharing and traversal of nested radix functions still need independent costs.
 
 ### A single-profile witness
 
 [Path.single](../ATL/Encoding/ListedProfileWitness.lean) gives each of k positive players one proposal containing the sole state. The atomic query and the game together occupy $6k+11$ bits. There is exactly one profile. Its action list has k nodes. The cursor takes k reads and the full additional reservation is 5k. Restarting takes $k(k+1)/2$ reads. Path.no_linear_restart constructs a valid source for every natural coefficient C on which restarting exceeds C times the input length. The lower bound concerns this retrieval algorithm only.
 
+## Shared menu cursor
+
+[Schedule.runRow](../ATL/Encoding/ListedRequestRow.lean) fetches the label separately, then [walks the player indices](../ATL/Encoding/ListedRadixCursor.lean) in order. Each frame measures one menu and keeps its size while the remaining players are processed. On return it uses the same size twice. The [first countdown](../ATL/Encoding/ListedRadixExpand.lean) prepends action blocks from the largest action to zero, so the final order is ascending. The second writes the unary field onto the header suffix. The empty suffix contributes one empty profile and no header bits. [Agreement](../ATL/Encoding/ListedRadixFold.lean) and `runRow_eq` give the same reports and ordered requests as `viaVector` for any reader.
+
+For a row with k players, sizes $d_i$ and $D_s=\sum_i d_i$, the [charge](../ATL/Encoding/ListedRadixCharge.lean) is
+
+$2V(k)+3\sum_i V(d_i)+(2D_s+3k+1)+k.$
+
+[Binary decrement](../ATL/Encoding/ListedRadixBorrow.lean) from n to zero visits $V(n)=2n-\operatorname{popcount}(n)$ digit positions, exactly as many as incrementing from zero to n. [Register replay](../ATL/Encoding/ListedRadixRegister.lean) relates the two countdowns to the generated blocks and fields. The first term covers the player counters. The second covers size measurement and both countdowns. The remaining terms count control tests, including termination, and one retained size per player. Lean uses natural numbers here. The digit model specifies the arithmetic work independently of their runtime representation.
+
+Write $D=\sum_s D_s$ and $H=qk$ for q states. Positive sizes give $H\le D$ and the B-bit source satisfies $2D+H+q\le B$. Thus the reservation $8D+8H+q$ is at most $6B$. [Radix.total](../ATL/Encoding/ListedRadixBudget.lean) removes the old five vector operations per pair at the reserved width and two list operations per alternative before adding this reservation. Menu scans, emitted bits, profile cells and directory reads retain their separate charges. Syntax failure incurs no menu allowance. A decoded input with a failed intersection still pays for preparation. The buffered and direct totals change by the same amount.
+
+[Projection comparison](../ATL/Encoding/ListedRadixForward.lean) counts one base fetch and each forwarding layer during profile generation. Nested tails take $k(k+1)/2$ steps in that model. The cursor takes k player steps. Even with one profile the distinction persists, with a new reservation of $16k+1$ for the one-state family. This comparison concerns generation only. The reference header already accessed the vector directly.
+
 ## What the counts exclude
 
-The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. Further costs include building intermediate lists for the flat image, runtime stack representation, storage and concatenation of diagnostic logs, radix lookup, serialization and the downstream model checker. REP-004 remains partial.
+The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. Further costs include building intermediate lists for the flat image, runtime stack representation, storage and concatenation of diagnostic logs, physical storage for retained sizes, serialization and the downstream model checker. REP-004 remains partial.
 
 ## Regression
 
@@ -316,3 +330,7 @@ Run `lake env lean checks/ListedProfiles.lean` and `lake env lean checks/ListedA
 | Additional duplicate proposal per row | 36 | 20 | 48 | 160 |
 | Last intersection fails | 24 | 16 | 32 | 112 |
 | Truncated or surplus input | 0 | 0 | 0 | 0 |
+
+### Radix checks
+
+Run `lake env lean checks/ListedRadix.lean`. The [regression](../checks/ListedRadix.lean) compares generation against the vector reference and exercises the empty suffix, asymmetric sizes, 216 positive size triples and countdowns from 0 through 257. On the [grid](../checks/ListedATS.lean), menu operations cost 164 against a reservation of 196, including the late failure case. Duplicating a proposal raises the charge to 184 against 228. The grid totals change from 6,114 to 5,918 in direct mode and from 6,294 to 6,098 in buffered mode. These numbers compare accounting rules, not elapsed times.

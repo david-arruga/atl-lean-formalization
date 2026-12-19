@@ -19,7 +19,24 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,669 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,700 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS menu cursor
+
+19 December 2026 · [Blocks 1259–1266](https://github.com/david-arruga/atl-lean-formalization/tree/718e2957e59f475141ea32b28e82eb3f2897f5ad) · [Reader, counts and checks](docs/listed-ats.md#shared-menu-cursor)
+
+| Block | Checked result |
+|---|---|
+| 1259 | [RadixExpand](ATL/Encoding/ListedRadixExpand.lean) builds ordered action blocks and unary headers by countdown. |
+| 1260 | [RadixCursor](ATL/Encoding/ListedRadixCursor.lean) reads the players in order and shares each measured size. |
+| 1261 | [RadixFold](ATL/Encoding/ListedRadixFold.lean) recovers the product, headers and ordered logs of the reference row. |
+| 1262 | [RadixBorrow](ATL/Encoding/ListedRadixBorrow.lean) equates the digit visits of counting up and counting down. |
+| 1263 | [RadixRegister](ATL/Encoding/ListedRadixRegister.lean) connects binary registers to both countdowns and bounds widths. |
+| 1264 | [RadixCharge](ATL/Encoding/ListedRadixCharge.lean) bounds the menu operations across all states. |
+| 1265 | [RadixBudget](ATL/Encoding/ListedRadixBudget.lean) replaces the vector and option charges in both schedule bounds. |
+| 1266 | [RadixForward](ATL/Encoding/ListedRadixForward.lean) compares nested size projections with one pass over the players. |
+
+Lean 4.33.1 completed 1,411 build jobs with 13 unchanged warnings. Kernel replay matched all 1,409 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean), [profile](checks/ListedProfiles.lean) and [radix](checks/ListedRadix.lean) checks compiled and passed replay. Executable sweeps covered 1,048,575 short words, request family parameters 0 through 10, 216 menu triples, one-profile games with 1 through 128 players and binary countdowns from 0 through 257. All 5,902 distinct axiom queries ran, including 51 new public results. The dependency traversal visited 46,591 declarations from 40,485 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS profile traversal
 

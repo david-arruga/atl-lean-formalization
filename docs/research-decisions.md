@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Share a menu size across two consumers
+
+19 December 2026 · Blocks 1259–1266 · [Shared menu cursor](listed-ats.md#shared-menu-cursor)
+
+A single logical size lookup can traverse several nested projections. Passing the player index explicitly exposes each read. Retaining the size across the recursive call lets the generator prepend ordered action blocks and the writer prepend the unary field. The old vector path remains available for comparison. Replace its storage and alternative-list allowances to avoid charging both implementations. Keep digit visits separate from any claim about native execution time.
+
 ## Consume each joint action in player order
 
 19 December 2026 · Blocks 1251–1258 · [Profile representation](listed-ats.md#explicit-profile-traversal)
