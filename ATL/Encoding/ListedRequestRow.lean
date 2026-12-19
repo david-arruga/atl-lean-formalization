@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedProfileEmit
+import ATL.Encoding.ListedRadixFold
 
 namespace ATL.Encoding.Listed.Wire.Pull.Schedule
 open Block
@@ -54,13 +54,29 @@ theorem finish_eq (r : Row k p q) (tag : Fin k → Log) :
   rw [e]
   rfl
 
-def runRow (first : Fin k) (read : Read k p q) : Output × Log :=
+def viaVector (first : Fin k) (read : Read k p q) : Output × Log :=
   let l := read first
   let sizes := measureAll read
   let d : Menus k := fun a => sizes[a.val].1.1
   let visited := ((List.finRange k).map fun a => sizes[a.val].1.2).sum
   let t := finish read l.1.1 d visited
   (t.1,l.2 ++ ((List.finRange k).flatMap fun a => sizes[a.val].2) ++ t.2)
+
+/-- The measured radix is consumed in the same recursion that extends
+the suffix profiles and prepends the unary menu header. -/
+def runRow (first : Fin k) (read : Read k p q) : Output × Log :=
+  let l := read first
+  let b := Radix.prepare read
+  let t := Path.emit .cursor read b.product.items
+  let row : Row.Report :=
+    ⟨t.1.1.ok,l.1.1.toList ++ b.prefixBits ++ t.1.1.bits,t.1.1.inspections⟩
+  ((row,b.visits,b.product.cells),l.2 ++ b.log ++ t.1.2)
+
+theorem runRow_eq (first : Fin k) (read : Read k p q) :
+    runRow first read = viaVector first read := by
+  obtain ⟨prod,head,vis,log,_⟩ := Radix.ready read
+  simp only [runRow,prod,head,vis,log,viaVector,measureAll,Vector.getElem_ofFn,Fin.eta]
+  rfl
 
 theorem run_eq (r : Row k p q) (tag : Fin k → Log) (first : Fin k) :
     runRow first (model r tag) =
@@ -70,7 +86,8 @@ theorem run_eq (r : Row k p q) (tag : Fin k → Log) (first : Fin k) :
     funext a
     rw [measured]
     rfl
-  unfold runRow
+  rw [runRow_eq]
+  unfold viaVector
   dsimp only
   rw [d]
   simp only [measured]

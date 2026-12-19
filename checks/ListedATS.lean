@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedProfileWitness
+import ATL.Encoding.ListedRadixForward
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
@@ -259,6 +259,22 @@ def profileStats (w : Word) :=
 /-- info: [(true, 0, 0, 0, 0), (true, 0, 0, 0, 0), (true, 0, 0, 0, 0)] -/
 #guard_msgs in
 #eval [cutRows,prefixWord,surplus].map profileStats
+
+theorem radix_row_cost :
+    Radix.rowCharge (grid [1,3] 0).menus = 41 ∧
+    Radix.rowCharge (repeatedRow 0).menus = 46 := by decide +kernel
+
+def radixStats (x : Source) :=
+  let w := Wire.encode x
+  (Radix.sourceCharge x,Radix.allowance .direct w,Radix.allowance .buffered w)
+
+/-- info: [(164, 196, 196), (164, 196, 196), (184, 228, 228), (164, 196, 196)] -/
+#guard_msgs in
+#eval [column,row,repeatedMenu,late].map radixStats
+
+/-- info: (5918, 6098) -/
+#guard_msgs in
+#eval (Radix.total .direct (Wire.encode column),Radix.total .buffered (Wire.encode column))
 
 end InputPull
 end ATL.Checks.ListedATS
