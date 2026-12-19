@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Trace the requests that produce each report
+
+19 December 2026 · Blocks 1241–1250 · [Compiler lookup schedules](listed-ats.md#compiler-lookup-schedules)
+
+Directory.with_requests takes a list supplied by the caller. Generate this list during selection, report preparation and row traversal. Retain the full trace even when a profile fails its intersection test. The buffered schedule illustrates why a smaller flat bill alone cannot establish a smaller total reservation. Charge its local vector reads as well, and keep both modes available. Neither the trace nor its erasure theorem specifies native memory traffic.
+
 ## Store the menu base with each state
 
 19 December 2026 · Blocks 1232–1240 · [Directory access](listed-ats.md#directory-access)

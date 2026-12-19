@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-directory-access)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-lookup-schedules)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -178,11 +178,37 @@ For B input bits, [the construction subtotal](../ATL/Encoding/ListedDirectoryEnd
 | Arbitrary input | $2^{4B+6}+(7D(B)+25)B$ |
 | Additional charge for r supplied requests on an encoded frame | $r(2D(B)+2)$ |
 
-Directory.with_requests takes an explicit request list. The compiler's own sequence of accesses has yet to be extracted and bounded. The construction subtotal alone cannot support a time bound for the full execution.
+Directory.with_requests takes an explicit request list. The instrumented compilers below supply this list directly. The construction subtotal excludes those reads.
+
+## Compiler lookup schedules
+
+[Schedule.execute](../ATL/Encoding/ListedRequestCompiler.lean) offers two executable schedules. Both return the exact Directory.executeFlat receipt and header count on every word. The additional record contains the ordered flat requests, the ordered local menu reads, the flat charge and the number of state-player pairs. These are source-level traces of the instrumented schedules. Equality of receipts does not determine the memory accesses of optimized native code.
+
+[Selection](../ATL/Encoding/ListedRequestTrace.lean) logs one coordinate for each player, in order, even when the profile has no unique destination. [Row preparation](../ATL/Encoding/ListedRequestRow.lean) fetches the label using player zero, then measures each menu once. The size vector supplies one [radix read](../ATL/Encoding/ListedRequestWidths.lean) per player for generation and one for the unary output headers. It also supplies the visit and log projections. The generator constructs the tail once. It does not reread all menu lengths for each profile.
+
+Let T be the sum of profile counts over all q states with k players. This definition also applies to failed intersections. Write $H=qk$ and $L=q(k+1)+kT$.
+
+| Schedule | Flat requests | Local menu reads | Reserved vector operations |
+|---|---:|---:|---:|
+| Direct | L | 0 | 5H |
+| Buffered | H | L | 7H + L |
+
+In [direct mode](../ATL/Encoding/ListedRequestModes.lean), each state contributes one label request, k size requests and one sweep of k players per profile. Player zero is deliberately read twice before the profiles. Buffered mode materializes the k label/menu pairs of each row in a vector. It reads the same coordinates from the vector in exactly the original order. [The count proof](../ATL/Encoding/ListedRequestCount.lean) shows that the reduction in flat requests is $q+kT$. The transfer to local reads is explicit. The common five vector operations per pair cover size storage, two size reads and two accounting projections. Buffering adds a write and a log projection per pair. This reservation includes instrumentation work.
+
+All flat coordinates are valid. With $C=2D(S)+2$ and $A=D(B)+1$, [the exact flat charge](../ATL/Encoding/ListedRequestBill.lean) is C per request. The [vector reservation](../ATL/Encoding/ListedRequestBudget.lean) assigns A per operation. The following terms are added to the same construction subtotal on decodable inputs.
+
+| Schedule | Additional reservation |
+|---|---:|
+| Direct | $LC + 5HA$ |
+| Buffered | $HC + (7H+L)A$ |
+
+[The exact comparison](../ATL/Encoding/ListedRequestComparison.lean) favors buffering precisely when $(2H+L)A < (q+kT)C$. The flat charge always decreases, while either combined reservation can be smaller. No automatic selection is assumed. The comparison uses the known profile count and does not price a preliminary pass to obtain it.
+
+[On arbitrary B-bit words](../ATL/Encoding/ListedRequestBound.lean), the external trace is empty exactly on syntax failure. A structurally valid encoding with a failed intersection still runs the entire schedule. Buffered flat requests are bounded by B. Direct requests and buffered local menu reads are bounded by $B+B2^{\lfloor B/2\rfloor}$, with divisor 4 in the exponent on valid inputs. Schedule.concrete applies Directory.with_requests to the generated trace. The two budget theorems include the vector term separately.
 
 ## What the counts exclude
 
-The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. The same applies to building intermediate lists for the flat image, runtime stack representation, profile operations, serialization and the downstream model checker. REP-004 remains partial.
+The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. The same applies to building intermediate lists for the flat image, runtime stack representation, storage and concatenation of the diagnostic request lists, profile projections and serialization and the downstream model checker. REP-004 remains partial.
 
 ## Regression
 
@@ -214,7 +240,7 @@ The final-index regression uses three states and two-bit indices. After two succ
 
 ### Exhaustive short inputs
 
-Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the flat, cached and original receipts, checks the preparation bound, verifies the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
+Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares both traced schedules with the flat, cached and original receipts, checks the preparation bound, verifies the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
 
 ### Index boundaries
 
@@ -238,3 +264,17 @@ For the two-player grid, preparation contributes 22 events. The revised combined
 Run `lake env lean checks/ListedDirectory.lean`. The [directory regression](../checks/ListedDirectory.lean) checks all 289 shapes with q and k from 0 to 16. For each shape it tests both implementations at every valid coordinate and two additional indices on each axis, covering 28,900 coordinate pairs in total. The adder sweep covers all 87,381 pairs of operands at widths 0 through 8. Separate kernel examples cover the first and last cells, crossing a row boundary, empty dimensions, a large invalid index and overflow.
 
 The [grid](../checks/ListedATS.lean) has four states and two players. The extra construction reservation is 300 for either query and for the invalid final intersection. Truncating the last row leaves six packed slots and a reservation of 48. Omitting the query leaves twelve packed slots and a reservation of 96. These figures exclude lookup requests.
+
+### Schedule regressions
+
+Run `lake env lean checks/ListedATS.lean`, `lake env lean checks/ListedRequests.lean` and `lake env lean checks/ListedShort.lean`. The [grid](../checks/ListedATS.lean) has 16 profiles across its four rows. The direct and buffered traces have 44 and 8 flat requests respectively. A repeated membership preserves both counts. Adding one duplicate proposal to the second player's menu in every row raises the direct count to 60 while the buffered count remains 8. The late failed intersection produces the same trace lengths as the original grid. Truncation, a missing query and a trailing bit produce empty traces.
+
+The [family regression](../checks/ListedRequests.lean) constructs the expected ordered requests independently for n from 0 through 10. For these games $q=2$, $k=n+1$ and $T=2^{n+1}$. The following figures exclude the common subtotal.
+
+| Case | Direct flat reads | Buffered flat reads | Direct reservation | Buffered reservation |
+|---|---:|---:|---:|---:|
+| Grid | 44 | 8 | 800 | 980 |
+| Family, n = 0 | 6 | 2 | 108 | 136 |
+| Family, n = 10 | 22,552 | 22 | 271,614 | 204,618 |
+
+These are event and digit reservations. They do not predict elapsed time.

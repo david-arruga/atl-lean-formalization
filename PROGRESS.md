@@ -19,7 +19,28 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,605 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,635 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS lookup schedules
+
+19 December 2026 · [Blocks 1241–1250](https://github.com/david-arruga/atl-lean-formalization/tree/eb99b7a11f943270297bc82bc0d9c94374664909) · [Schedules, reservations and tests](docs/listed-ats.md#compiler-lookup-schedules)
+
+| Block | Checked result |
+|---|---|
+| 1241 | Record ordered lookups during profile selection and preserve failed evaluations. |
+| 1242 | Count width reads for generation and serialization and preserve the original profile order. |
+| 1243 | Recover row reports with one label read, one measurement sweep and one sweep per profile. |
+| 1244 | Implement both the direct and buffered schedules and recover the same batch. |
+| 1245 | Compute exact counts and identify the buffered internal sequence with the direct external sequence. |
+| 1246 | Prove all generated coordinates valid and compute the exact flat bill. |
+| 1247 | Recover the full previous compiler receipt and characterize empty traces on syntax errors. |
+| 1248 | Bound request counts in input bits and tighten the estimate for valid inputs. |
+| 1249 | Apply the supplied-request theorem and include separate vector reservations for both modes. |
+| 1250 | Prove the comparison criterion and exhibit opposite outcomes within one family. |
+
+These are source schedules. Physical storage, instrumentation overhead and native time remain separate. REP-004 stays partial. No catalogue status changed.
+
+Lean 4.33.1 completed 1,395 build jobs with 13 unchanged warnings. Kernel replay matched all 1,393 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean) and [request](checks/ListedRequests.lean) checks compiled and passed replay. Executable sweeps checked 1,048,575 short words and the ordered traces for family parameters 0 through 10 without discrepancies. All 5,797 distinct axiom queries ran, including 62 new public results. The dependency traversal visited 46,012 declarations from 39,911 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS directory access
 
