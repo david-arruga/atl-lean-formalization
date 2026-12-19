@@ -19,7 +19,26 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,548 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,576 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS header preparation
+
+19 December 2026 · [Blocks 1224–1231](https://github.com/david-arruga/atl-lean-formalization/tree/ea06970cba004dc5d9f6a8e875f271d7c73c4e20) · [Reader, counts and checks](docs/listed-ats.md#unary-header-preparation)
+
+| Block | Checked result |
+|---|---|
+| 1224 | Prove minimal binary counters and exact amortized carry visits. |
+| 1225 | Reuse the pre-increment digits for the inclusive limit and minimum positive width. |
+| 1226 | Read terminated, zero and truncated headers with charges retained. |
+| 1227 | Compose prepared headers and preserve prior costs on failure. |
+| 1228 | Share the state reader across destinations and the atom reader across the formula. |
+| 1229 | Recover the complete original receipt and bound extra preparation events. |
+| 1230 | Prove exact signature charges for arbitrary suffixes and failed third fields. |
+| 1231 | Compare old and cached reservations and bound the typed counter width. |
+
+The combined estimates count source events and reserved digit positions. REP-004 remains partial. No catalogue status changed.
+
+Lean 4.33.1 completed 1,376 build jobs with 13 unchanged warnings. Kernel replay matched all 1,374 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean) and [header](checks/ListedHeaders.lean) checks compiled and passed replay. The executable checks found zero mismatches on 1,048,575 short words and tested terminated and unterminated headers from 0 through 1,025. All 5,676 distinct axiom queries ran, including 52 new public results. The dependency traversal visited 45,413 declarations from 39,332 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS index arithmetic
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Retain the previous binary counter
+
+19 December 2026 · Blocks 1224–1231 · [Unary header preparation](listed-ats.md#unary-header-preparation)
+
+The final increment gives the domain size and its input gives the largest legal index. A one-bit minimum handles size one. This construction removes repeated preparation from the state and atom readers. The potential given by the number of set bits pays for long carry chains. Keep the extra natural successor for dependent types visible and reserve digit work for it. Very short inputs may still cost more under the new reservation.
+
 ## Compare with the largest legal index
 
 19 December 2026 · Blocks 1216–1223 · [Index arithmetic](listed-ats.md#index-arithmetic)

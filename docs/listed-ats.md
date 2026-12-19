@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-index-arithmetic)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-header-preparation)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -126,9 +126,32 @@ The [comparator](../ATL/Encoding/ListedRangeCheck.lean) prepares the inclusive b
 
 A separate [digit implementation](../ATL/Encoding/ListedDigitRegister.lean) shifts the contents of a fixed-width register and inserts a bit in one sweep. It propagates a borrow to decrement the binary domain and signals underflow for zero. [Arithmetic.register_eq](../ATL/Encoding/ListedRegisterReader.lean) proves the final register equals the reversed prefix and accounts for exactly $w^2$ digit visits during accumulation. The acceptance test agrees with readIndex on each complete field. With the domain supplied in binary, initialization, shifts, borrow propagation, copying the low part of the bound and comparison together use at most $w^2+4w+1$ positions. Arithmetic.covered proves that this fits the field reservation. The digit implementation checks acceptance. The compiler also returns a natural value wrapped in Fin.
 
+## Unary header preparation
+
+[Header.execute](../ATL/Encoding/ListedCachedCompiler.lean) reads the three unary signature fields and returns the previous Local.executeJ receipt plus a separate preparation count. Equality holds for every word. The [scanner](../ATL/Encoding/ListedHeaderScan.lean) accounts for each leading one, the terminator if present and every binary increment. The original receipt already counts the source bits and field attempts. Zero is rejected as a signature value. A missing terminator still incurs all increments on the return path.
+
+The [binary counter](../ATL/Encoding/ListedCarry.lean) keeps its low digit first and extends on overflow. Let V(n) count visited positions, including a new high digit when needed. A carry through t ones clears those t positions and sets one more. Consequently
+
+$$V(n)+\operatorname{popcount}(n)=2n.$$
+
+Each increment can touch several digits. Their sum is bounded by twice the unary value. The [width proof](../ATL/Encoding/ListedHeaderWidth.lean) shows that the counter has minimal length. The reader retains the previous digits, representing n−1 for a positive header n. Padding the empty list to a single zero supplies both the minimum width and the inclusive limit for the one-state case. Neither a logarithm nor repeated division is needed to construct the cache.
+
+For a positive terminated header, the [extra count](../ATL/Encoding/ListedHeaderExact.lean) is $F(n)=n+V(n)+\operatorname{indexWidth}(n)$. The terms count natural successors, digit visits and the traversal that measures the padded limit. A complete signature costs $F(k)+F(p)+F(q)$ for every suffix. If the third header ends after n ones without a terminator, its extra count is $n+V(n)$. A zero third header adds no extra events. The original meter records its terminating zero and failed field attempt.
+
+### Reuse and scope
+
+[Header.stage](../ATL/Encoding/ListedHeaderBind.lean) keeps preparation work on failure. The [cached frame](../ATL/Encoding/ListedCachedFrame.lean) shares the state reader between the start index and all proposal destinations. The atom reader is retained for every atom in the query. The same preparation procedure measures the player header. Coalition masks use the player count directly.
+
+Write $B$ for the input length and $W=\operatorname{indexWidth}(B)+1$. The [revised reservation](../ATL/Encoding/ListedCachedBudget.lean) allows $3W+2$ positions per complete index digit for the shift, addition, nonzero guard, comparison and digit construction. This removes $3W+1$ positions per digit from the previous arithmetic reservation. The preparation count adds at most $4B$ events. An additional $WB$ positions cover the separate natural counter maintained for typed sizes. The balance theorem relates both budgets exactly, so the new budget need not be smaller for a short or malformed input.
+
+| Word class | Combined upper bound |
+|---|---|
+| Structurally malformed | $(4\operatorname{indexWidth}(B)+27)B+2$ |
+| Arbitrary | $2^{4B+6}+(4\operatorname{indexWidth}(B)+24)B$ |
+
 ## What the counts exclude
 
-The combined budget adds reserved digit positions to earlier source events. It does not measure compiled Lean time or prove a complete machine simulation. Preparing the width and supplying the binary domain from unary headers, conversion to physical addresses, memory allocation, internal array passes, runtime stack representation, profile operations and serialization remain separate. The downstream model checker has its own costs. REP-004 remains partial.
+The combined budget adds reserved digit positions to source events. It does not measure compiled Lean time or prove a complete machine simulation. Pointer and address conversion, memory allocation, internal array passes, runtime stack representation, profile operations and serialization remain separate. The downstream model checker has its own costs. REP-004 remains partial.
 
 ## Regression
 
@@ -160,8 +183,21 @@ The final-index regression uses three states and two-bit indices. After two succ
 
 ### Exhaustive short inputs
 
-Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the complete previous report, checks the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
+Run `lake env lean checks/ListedShort.lean` after building the library. The [executable sweep](../checks/ListedShort.lean) visits the empty word and both one-bit extensions at every level through depth 19. It compares the cached and original receipts, checks the preparation bound, verifies the copy identity and staging inequality, and tests the local work and malformed bounds. Among 1,048,575 inputs, 1,048,525 are malformed, 38 fail the intersection test and 12 produce a game. There are zero discrepancies. This finite check complements the general proofs above. The kernel checks the definitions, while the message assertion tests the evaluated counts.
 
 ### Index boundaries
 
 Run `lake env lean checks/ListedArithmetic.lean`. The [index sweep](../checks/ListedArithmetic.lean) tests every domain from 0 through 257 and every prefix up to the field width. It finds 43,948 truncated prefixes, 33,153 accepted codes and 11,053 complete rejected codes, with zero mismatches. For complete inputs it also compares a read with the suffix [true, false], checks the register result against reference acceptance, and tests sweep counts and reservations. The finite sweep supplements the general theorems.
+
+### Header checks
+
+Run `lake env lean checks/ListedHeaders.lean`. The [header check](../checks/ListedHeaders.lean) covers counts 0 through 1,025 with a suffix after a terminator and with no terminator. Separate kernel examples cover the third header failing after two successful reads.
+
+| Header | Digit visits | Padded width | Extra events |
+|---|---:|---:|---:|
+| 1 | 1 | 1 | 3 |
+| 7 | 11 | 3 | 21 |
+| 8 | 15 | 3 | 26 |
+| 9 | 16 | 4 | 29 |
+
+For the two-player grid, preparation contributes 22 events. The revised combined reservation is 4,902 for either query and 4,922 for the final-row failure. The earlier totals in the grid tables record narrower sets of events.

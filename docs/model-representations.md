@@ -99,4 +99,4 @@ The [refined reader](listed-ats.md#source-traversal) counts completed directorie
 
 [Local reading costs](listed-ats.md#local-reader-work) extend the traversal report with prefix and staging events. Exact list counts distinguish a truncated index from a complete out-of-range code, while both lead to rejection.
 
-[Index arithmetic](listed-ats.md#index-arithmetic) gives a bounded accumulator, an equivalent register acceptance test and a digit budget for all complete indices. Width preparation from the unary signature remains separate.
+[Index arithmetic](listed-ats.md#index-arithmetic) gives a bounded accumulator, an equivalent register acceptance test and a digit budget for all complete indices. [Header preparation](listed-ats.md#unary-header-preparation) supplies binary domains and widths from the unary signature. Physical addressing remains separate.

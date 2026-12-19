@@ -2,16 +2,16 @@
 
 ## Start here · 19 December 2026
 
-**Status through block 1223.** [REP-004](docs/listed-ats.md) remains partial. The [index reader](docs/listed-ats.md#index-arithmetic) uses bounded accumulation and digit comparison. A second implementation checks acceptance with fixed-width registers. Lean bounds digit positions under the stated reservation. Width and domain preparation remain open, as does machine time in both directions. The 70 core entries remain unchanged.
+**Status through block 1231.** [REP-004](docs/listed-ats.md) remains partial. [Unary header preparation](docs/listed-ats.md#unary-header-preparation) yields minimal binary widths and shared state and atom limits. Lean checks the exact carry count and preserves the earlier receipt on every input. Machine time remains open in both directions. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after fifty-eight follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after sixty-six follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [357dbb7a](https://github.com/david-arruga/atl-lean-formalization/commit/357dbb7a5489994bd4241ab1c925055e8964c93f) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/357dbb7a5489994bd4241ab1c925055e8964c93f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/357dbb7a5489994bd4241ab1c925055e8964c93f/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [ea06970c](https://github.com/david-arruga/atl-lean-formalization/commit/ea06970cba004dc5d9f6a8e875f271d7c73c4e20) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/ea06970cba004dc5d9f6a8e875f271d7c73c4e20/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/ea06970cba004dc5d9f6a8e875f271d7c73c4e20/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#ats-index-arithmetic) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#ats-header-preparation) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1023,11 +1023,15 @@ Verification completed on 19 December 2026. Lean 4.33.1 completed 1,360 build jo
 
 Lean 4.33.1 completed 1,368 build jobs with 13 unchanged warnings. Kernel replay matched all 1,366 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean) and [arithmetic](checks/ListedArithmetic.lean) checks compiled and passed replay. Executable sweeps found zero mismatches on 1,048,575 short words and 88,154 index cases. All 5,624 distinct axiom queries ran, including 65 new public results. The dependency traversal visited 45,103 declarations from 39,027 roots and found only propext, Classical.choice and Quot.sound.
 
-**Inventory after block 1223.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1224–1231** · [ea06970c](https://github.com/david-arruga/atl-lean-formalization/commit/ea06970cba004dc5d9f6a8e875f271d7c73c4e20) · [Proof record](PROGRESS.md#ats-header-preparation). The [header fee](ATL/Encoding/ListedHeaderExact.lean) for a complete signature is independent of every later field. Failed final headers preserve prior work. The [reservation](docs/listed-ats.md#reuse-and-scope) includes separate digit sweeps for the typed natural counter. See [remaining costs](docs/listed-ats.md#what-the-counts-exclude).
+
+Lean 4.33.1 completed 1,376 build jobs with 13 unchanged warnings. Kernel replay matched all 1,374 expected modules. The [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean) and [header](checks/ListedHeaders.lean) checks compiled and passed replay. The executable checks found zero mismatches on 1,048,575 short words and tested terminated and unterminated headers from 0 through 1,025. All 5,676 distinct axiom queries ran, including 52 new public results. The dependency traversal visited 45,413 declarations from 39,332 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory after block 1231.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1224 · REP-004. Construct the binary domain and minimal positive index width from unary signature fields. Account for increments, carry propagation, the terminator and a failed final header. Prove agreement with indexWidth and [the comparison limit](ATL/Encoding/ListedRangeCheck.lean). Test zero, one and both sides of powers of two. Make reuse across state and atom indices explicit. Keep address conversion, the forward writer and EQ-006 separate.
+Block 1232 · REP-004. Refine directory construction and indexed lookup starting at [Field.pack](ATL/Encoding/ListedFields.lean). Specify a layout for the state and menu entries, count writes and address calculations, and prove lookup agreement with packed vectors. Cover first and last indices, empty intermediate directories and a failed final row. Keep pointer storage, profile enumeration, serialization, the forward writer and EQ-006 separate.
 
 ### What remains after encoding
 
