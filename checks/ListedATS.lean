@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedStagingBalance
+import ATL.Encoding.ListedCachedBudget
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
@@ -205,6 +205,14 @@ theorem partial_lists :
 /-- info: [(71, 67, 32, 60, 60, 4, 12, 1488), (73, 69, 32, 61, 61, 4, 12, 1423)] -/
 #guard_msgs in
 #eval [column,late].map fun x => localStats (Wire.encode x)
+
+def preparedStats (w : Word) :=
+  let t := Header.execute w
+  (t.1 == Local.executeJ w,t.2,Header.reserved w)
+
+/-- info: [(true, 22, 4902), (true, 22, 4902), (true, 22, 4922)] -/
+#guard_msgs in
+#eval [column,row,late].map fun x => preparedStats (Wire.encode x)
 
 end InputPull
 end ATL.Checks.ListedATS

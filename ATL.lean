@@ -166,6 +166,14 @@ import ATL.Encoding.ListedArithmeticPass
 import ATL.Encoding.ListedArithmeticBudget
 import ATL.Encoding.ListedDigitRegister
 import ATL.Encoding.ListedRegisterReader
+import ATL.Encoding.ListedCarry
+import ATL.Encoding.ListedHeaderWidth
+import ATL.Encoding.ListedHeaderScan
+import ATL.Encoding.ListedHeaderBind
+import ATL.Encoding.ListedCachedFrame
+import ATL.Encoding.ListedCachedCompiler
+import ATL.Encoding.ListedHeaderExact
+import ATL.Encoding.ListedCachedBudget
 import ATL.Encoding.Skip
 import ATL.Encoding.MenuScan
 import ATL.Encoding.RowScan
