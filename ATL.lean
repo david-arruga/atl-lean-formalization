@@ -174,6 +174,15 @@ import ATL.Encoding.ListedCachedFrame
 import ATL.Encoding.ListedCachedCompiler
 import ATL.Encoding.ListedHeaderExact
 import ATL.Encoding.ListedCachedBudget
+import ATL.Encoding.ListedArrayWriter
+import ATL.Encoding.ListedDirectoryLayout
+import ATL.Encoding.ListedDirectoryImage
+import ATL.Encoding.ListedAddressAdder
+import ATL.Encoding.ListedDirectoryAccess
+import ATL.Encoding.ListedDirectoryFrame
+import ATL.Encoding.ListedDirectoryFailure
+import ATL.Encoding.ListedDirectoryBudget
+import ATL.Encoding.ListedDirectoryEndpoint
 import ATL.Encoding.Skip
 import ATL.Encoding.MenuScan
 import ATL.Encoding.RowScan

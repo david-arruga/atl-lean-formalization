@@ -34,6 +34,7 @@ theorem collect_cap {f : Word → Job α} (h : ∀ u, Cap (f u))
 
 theorem pack_cap {f : Word → Job α} (h : ∀ u, Cap (f u))
     (n : Nat) (u : Word) : Cap (packJ f n u) := by
+  simp only [packJ,Directory.indexed_eq]
   have b := bind_cap (collect_cap h true n u)
     (f := fun xs r => free (if e : xs.length = n then pureT (Field.pack xs e) r else failT))
     (fun _ _ => free_cap _)

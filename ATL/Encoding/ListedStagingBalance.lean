@@ -56,6 +56,7 @@ theorem balanced_collect {f : Word → Job α} (h : ∀ u, Balanced (f u))
 
 theorem balanced_pack {f : Word → Job α} (h : ∀ u, Balanced (f u))
     (n : Nat) (u : Word) : Balanced (packJ f n u) := by
+  simp only [packJ,Directory.indexed_eq]
   have b := balanced_bind (balanced_collect h true n u)
     (f := fun xs r => free (if e : xs.length = n then pureT (Field.pack xs e) r else failT))
     (fun _ _ => balanced_free _)

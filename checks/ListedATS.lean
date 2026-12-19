@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedCachedBudget
+import ATL.Encoding.ListedDirectoryEndpoint
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
 import ATL.Encoding.ListedBudget
@@ -213,6 +213,14 @@ def preparedStats (w : Word) :=
 /-- info: [(true, 22, 4902), (true, 22, 4902), (true, 22, 4922)] -/
 #guard_msgs in
 #eval [column,row,late].map fun x => preparedStats (Wire.encode x)
+
+def directoryStats (w : Word) :=
+  let t := Directory.executeFlat w
+  (t == Header.execute w,t.1.report.slots,Directory.constructionReserve w)
+
+/-- info: [(true, 12, 300), (true, 12, 300), (true, 12, 300), (true, 6, 48), (true, 12, 96)] -/
+#guard_msgs in
+#eval [Wire.encode column,Wire.encode row,Wire.encode late,cutRows,prefixWord].map directoryStats
 
 end InputPull
 end ATL.Checks.ListedATS

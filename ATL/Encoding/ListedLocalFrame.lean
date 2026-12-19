@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedArrayWriter
 import ATL.Encoding.ListedStaging
 
 namespace ATL.Encoding.Listed.Wire.Pull.Local
@@ -26,7 +27,7 @@ theorem menu_ok (q : Nat) (u : Word) : Fits 7 (menuJ q u) (choices q u) := by
 
 def packJ {α : Type} (j : Word → Job α) (n : Nat) (u : Word) : Job (Fin n → α) :=
   let t := bindJ (collect true j n u) fun xs r =>
-    free (if h : xs.length = n then pureT (Field.pack xs h) r else failT)
+    free (if h : xs.length = n then pureT (Directory.indexed xs h) r else failT)
   ⟨{t.trace with slots := t.trace.slots + if t.trace.out.1.isSome then n else 0},t.work⟩
 
 theorem pack_ok {α : Type} {d : Nat} {f : Word → Job α} {g : Word → Trace α}
@@ -38,8 +39,9 @@ theorem pack_ok {α : Type} {d : Nat} {f : Word → Job α} {g : Word → Trace 
     (g := fun xs r => if e : xs.length = n then pureT (Field.pack xs e) r else failT)
     (f := fun xs r => free (if e : xs.length = n then pureT (Field.pack xs e) r else failT))
     (fun _ _ => free_ok _)
+  simp only [packJ,Directory.indexed_eq]
   refine ⟨?_,b.budget⟩
-  simp only [packJ,directory,b.erase]
+  simp only [directory,b.erase]
 
 def rowJ (k p q : Nat) (u : Word) : Job (Row k p q) :=
   bindJ (bindJ (label p u) fun l v =>
