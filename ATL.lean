@@ -222,6 +222,13 @@ import ATL.Encoding.ListedPickMirror
 import ATL.Encoding.ListedPickSource
 import ATL.Encoding.ListedPickBudget
 import ATL.Encoding.ListedPickWitness
+import ATL.Encoding.ListedSetMenu
+import ATL.Encoding.ListedSetRows
+import ATL.Encoding.ListedSetBisimulation
+import ATL.Encoding.ListedSetSize
+import ATL.Encoding.ListedSetOutput
+import ATL.Encoding.ListedSetRepetition
+import ATL.Encoding.ListedSetEndpoint
 import ATL.Encoding.Skip
 import ATL.Encoding.MenuScan
 import ATL.Encoding.RowScan
