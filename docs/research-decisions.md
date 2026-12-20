@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Charge state equality by fields and by total payload
+
+20 December 2026 · Blocks 1267–1272 · [Comparison accounting](listed-ats.md#state-identifier-comparisons)
+
+A membership scan visits a cell even when its suffix already contains the target. Preserve that inspection and skip the redundant equality test. For each comparison, reserve both fields and count paired digits through the first mismatch. This keeps the report and ordered requests intact. Summing the selected membership lengths row by row bounds their weighted total by the input payload per profile layer. Validity supplies a sharper profile bound that would fail for arbitrary collections of empty proposals.
+
+The [remaining obligations](listed-ats.md#remaining-proof-obligations) specify the stopping point for REP-004. For the exponential direction, a proved polynomial simulation overhead can absorb representation costs. Preserve the degree in the cubic direction.
+
 ## Share a menu size across two consumers
 
 19 December 2026 · Blocks 1259–1266 · [Shared menu cursor](listed-ats.md#shared-menu-cursor)

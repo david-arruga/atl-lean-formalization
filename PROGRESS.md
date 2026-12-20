@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-19 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+20 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,22 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,700 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,731 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS state comparison
+
+20 December 2026 · [Blocks 1267–1272](https://github.com/david-arruga/atl-lean-formalization/tree/008819c0f82c4301318bc476d06391befab1f497) · [State identifier comparisons](docs/listed-ats.md#state-identifier-comparisons)
+
+| Block | Checked result |
+|---|---|
+| 1267 | [ListedStateDigits](ATL/Encoding/ListedStateDigits.lean) compares the two canonical fields up to the first unequal digit. |
+| 1268 | [ListedStateProbe](ATL/Encoding/ListedStateProbe.lean) separates suffix hits from list inspections and covers empty proposals. |
+| 1269 | [ListedStateScan](ATL/Encoding/ListedStateScan.lean) recovers the unique successor and both components of the original resolver. |
+| 1270 | [ListedStateRows](ATL/Encoding/ListedStateRows.lean) bounds the comparison work of the row writer for arbitrary request tags. |
+| 1271 | [ListedStateMass](ATL/Encoding/ListedStateMass.lean) sums row weights against the encoded payload for decoded and valid sources. |
+| 1272 | [ListedStateBudget](ATL/Encoding/ListedStateBudget.lean) adds a common reservation to both modes and preserves their strict comparison. |
+
+Lean 4.33.1 completed 1,417 build jobs with 13 existing warnings. Kernel replay matched all 1,415 modules. The [state comparison](checks/ListedStateDigits.lean), [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean), [profile](checks/ListedProfiles.lean) and [radix](checks/ListedRadix.lean) regressions compiled and passed replay. Executable sweeps included 93,665 identifier pairs, 14,641 pairs of proposals and 1,048,575 short words. All 5,939 distinct axiom queries ran, including 37 new results. The dependency traversal visited 46,710 declarations from 40,604 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS menu cursor
 

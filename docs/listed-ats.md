@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-menu-cursor)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-state-comparison)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -247,9 +247,37 @@ Write $D=\sum_s D_s$ and $H=qk$ for q states. Positive sizes give $H\le D$ and t
 
 [Projection comparison](../ATL/Encoding/ListedRadixForward.lean) counts one base fetch and each forwarding layer during profile generation. Nested tails take $k(k+1)/2$ steps in that model. The cursor takes k player steps. Even with one profile the distinction persists, with a new reservation of $16k+1$ for the one-state family. This comparison concerns generation only. The reference header already accessed the vector directly.
 
+## State identifier comparisons
+
+[Path.evaluate](../ATL/Encoding/ListedProfileEmit.lean) uses [intersection](../ATL/Encoding/ListedStateScan.lean) for each profile. Its first projection returns exactly the previous destination and inspection count, including rejection. The second projection measures work on identifier fields. [The comparator](../ATL/Encoding/ListedStateDigits.lean) uses the same fixed-width encoding as the wire reader. For q states let $w=1+\lfloor\log_2(\max(1,q-1))\rfloor$. Even a one-state game has one digit per identifier. Each comparison reserves $2w$ positions for the two fields and tests paired digits through the first mismatch. A match costs exactly $3w$ units.
+
+[Search](../ATL/Encoding/ListedStateProbe.lean) visits the suffix before deciding whether to compare the head. For example, searching for 2 in [2,2,2] examines all three cells and the end marker but performs one equality comparison. A failed proposal does not cancel the inspection count of the others. Repeated identifiers cannot manufacture a second successor because candidates come from the distinct state list.
+
+For selected lists of total length L, at most $qL$ comparisons occur. [Row aggregation](../ATL/Encoding/ListedStateRows.lean) works with arbitrary request tags. The comparison charge is at most $3w$ times the reported inspections. A second [bound by payload](../ATL/Encoding/ListedStateMass.lean) uses the fact that the selected length in row s is at most its total membership count $M_s$. If each row generates at most N profiles, summing over the rows gives
+
+$3Nq\sum_s M_s w \le 3NB^2.$
+
+Here B is the bit length of the input. All membership fields together occupy at most B bits, and $q\le B$. Decoding alone gives $N=2^{\lfloor B/2\rfloor}$. Validity improves this to $2^{\lfloor B/4\rfloor}$ because every listed proposal then contains a state. The latter bound applies to the measured work and requires the validity hypothesis.
+
+[StateWork.total](../ATL/Encoding/ListedStateBudget.lean) adds the smaller of the inspection allowance at width indexWidth(B) and the decoded payload bound to Radix.total. It uses the decoded bound even if validation fails after the last profile. Syntax failure incurs no comparison allowance. The direct and buffered modes receive the same increment. This preserves their strict ordering. The source sum describes the intersections used by the writer. It is not a second pass required of the compiler.
+
+## Remaining proof obligations
+
+The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18). Keep the following acceptance questions separate.
+
+| Obligation | Evidence needed to close it |
+|---|---|
+| Input and model sizes | Relate the paper’s size conventions to the chosen representation in each direction. Treat labels, player count, formula payload, duplicates and input validity explicitly. A bound on binary length alone cannot establish the cubic claim. |
+| ATS to CGS selection | Account for obtaining and decrementing each action index in [pick](../ATL/Encoding/ListedScan.lean), then aggregate over profiles. Use the existing cursor and intersection equalities. |
+| ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
+| CGS to ATS execution | Implement the [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state) with start copies, initial data and output included. Prove cubic time under the stated convention. A generic polynomial simulation need not preserve degree three. |
+| Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |
+
+A costed implementation of one suitable algorithm per direction suffices. Alternative schedules, native benchmarks, the downstream model checker and the cost of deciding bisimulation are outside this acceptance test.
+
 ## What the counts exclude
 
-The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. Further costs include building intermediate lists for the flat image, runtime stack representation, storage and concatenation of diagnostic logs, physical storage for retained sizes, serialization and the downstream model checker. REP-004 remains partial.
+The combined budget adds reserved digit positions to source events. The directory charge counts adder columns and array probes. Dimension checks, preparing address operands, converting a binary result to a natural index, physical pointer storage, copying payloads, array allocation and internal resizing remain separate. Further costs include building intermediate lists for the flat image, runtime stack representation, storage and concatenation of diagnostic logs, physical storage for retained sizes, arithmetic inside putBits, serialization and the downstream model checker. REP-004 remains partial.
 
 ## Regression
 
@@ -334,3 +362,7 @@ Run `lake env lean checks/ListedProfiles.lean` and `lake env lean checks/ListedA
 ### Radix checks
 
 Run `lake env lean checks/ListedRadix.lean`. The [regression](../checks/ListedRadix.lean) compares generation against the vector reference and exercises the empty suffix, asymmetric sizes, 216 positive size triples and countdowns from 0 through 257. On the [grid](../checks/ListedATS.lean), menu operations cost 164 against a reservation of 196, including the late failure case. Duplicating a proposal raises the charge to 184 against 228. The grid totals change from 6,114 to 5,918 in direct mode and from 6,294 to 6,098 in buffered mode. These numbers compare accounting rules, not elapsed times.
+
+### State comparison checks
+
+Run `lake env lean checks/ListedStateDigits.lean` and `lake env lean checks/ListedATS.lean`. The [digit tests](../checks/ListedStateDigits.lean) cover each ordered pair of identifiers for bounds 0 through 65 and all 14,641 pairs of lists of length at most four over three states. They also check early and late mismatches, singleton domains, duplicates and empty proposals. The [grid](../checks/ListedATS.lean) uses 1,232 comparison units against a reservation of 18,048. Repeating a menu entry increases these to 1,848 and 27,360. A late failure still consumes 1,254 units against 18,240. The reservations agree across schedules.
