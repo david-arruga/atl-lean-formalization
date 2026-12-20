@@ -1,4 +1,4 @@
-import ATL.Encoding.ListedRadixFold
+import ATL.Encoding.ListedRequestWidths
 
 namespace ATL.Encoding.Listed.Wire.Pull.Radix
 open Schedule Block

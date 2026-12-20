@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedPickCharge
 import ATL.Encoding.ListedProfileBuild
 
 namespace ATL.Encoding.Listed.Wire.Pull.Path
@@ -74,7 +75,7 @@ def walk (m : Walk) (read : Read k p q) :
   | a :: xs, s =>
     let v := take m a s
     let cell := read a
-    let x := pick cell.1.2.val v.1
+    let x := (Selection.lookup cell.1.2.val v.1).1
     let rest := walk m read xs v.2.1
     (((x.1 :: rest.1.1.1,x.2 + rest.1.1.2 + 1),cell.2 ++ rest.1.2),v.2.2 + rest.2)
 
@@ -86,7 +87,7 @@ theorem walk_eq (m : Walk) (read : Read k p q) {d : Menus k} (j : Joint d)
   | nil => rfl
   | cons a xs ih =>
     rw [walk,take_ok]
-    simp only [ih,Schedule.select,visits,List.map_cons,List.sum_cons]
+    simp only [Selection.lookup_eq,ih,Schedule.select,visits,List.map_cons,List.sum_cons]
 
 def per (m : Walk) (k : Nat) := match m with
   | .restart => triangle k

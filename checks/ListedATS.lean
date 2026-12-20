@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedPickWitness
 import ATL.Encoding.ListedStateBudget
 import ATL.Encoding.ListedRadixForward
 import ATL.Encoding.ListedMaskWork
@@ -285,6 +286,15 @@ def equalityStats (x : Source) :=
 /-- info: [(1232, 18048, 18048), (1232, 18048, 18048), (1848, 27360, 27360), (1254, 18240, 18240)] -/
 #guard_msgs in
 #eval [column,row,repeatedMenu,late].map equalityStats
+
+def selectionStats (x : Source) :=
+  let w := encode x
+  (Selection.source x (fun _ _ => []),Selection.allowance .direct w,
+    Selection.allowance .buffered w)
+
+/-- info: [(144, 960, 960), (144, 960, 960), (292, 2112, 2112), (144, 960, 960)] -/
+#guard_msgs in
+#eval [column,row,repeatedMenu,late].map selectionStats
 
 end InputPull
 end ATL.Checks.ListedATS

@@ -195,6 +195,8 @@ import ATL.Encoding.ListedRequestBudget
 import ATL.Encoding.ListedRequestComparison
 import ATL.Encoding.ListedProfileSpine
 import ATL.Encoding.ListedProfileBuild
+import ATL.Encoding.ListedPickRegister
+import ATL.Encoding.ListedPickCharge
 import ATL.Encoding.ListedProfileWalk
 import ATL.Encoding.ListedProfileEmit
 import ATL.Encoding.ListedStateDigits
@@ -215,6 +217,11 @@ import ATL.Encoding.ListedRadixForward
 import ATL.Encoding.ListedStateRows
 import ATL.Encoding.ListedStateMass
 import ATL.Encoding.ListedStateBudget
+import ATL.Encoding.ListedPickWalk
+import ATL.Encoding.ListedPickMirror
+import ATL.Encoding.ListedPickSource
+import ATL.Encoding.ListedPickBudget
+import ATL.Encoding.ListedPickWitness
 import ATL.Encoding.Skip
 import ATL.Encoding.MenuScan
 import ATL.Encoding.RowScan

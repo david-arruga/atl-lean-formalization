@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedRadixFold
 import ATL.Encoding.ListedRadixBorrow
 
 namespace ATL.Encoding.Listed.Wire.Pull.Radix
