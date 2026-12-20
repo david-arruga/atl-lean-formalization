@@ -2,16 +2,16 @@
 
 ## Start here · 20 December 2026
 
-**Status through block 1272.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. The [state comparator](docs/listed-ats.md#state-identifier-comparisons) preserves the resolver, reports and ordered requests. Both schedules now have bounds for digit work on decoded and valid inputs. Machine time remains open in both directions. The 70 core entries remain unchanged.
+**Status through block 1279.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Proposal selection](docs/listed-ats.md#proposal-selection) now includes the cost of constructing, decrementing and testing action registers. The writer preserves both ordered request logs. Machine time remains open in both directions. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after one hundred and seven follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after one hundred and fourteen follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [008819c0](https://github.com/david-arruga/atl-lean-formalization/commit/008819c0f82c4301318bc476d06391befab1f497) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/008819c0f82c4301318bc476d06391befab1f497/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/008819c0f82c4301318bc476d06391befab1f497/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [b0ce84fa](https://github.com/david-arruga/atl-lean-formalization/commit/b0ce84fafdc8734bd19bf9ec3ebcdc42077d5bab) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b0ce84fafdc8734bd19bf9ec3ebcdc42077d5bab/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b0ce84fafdc8734bd19bf9ec3ebcdc42077d5bab/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#ats-state-comparison) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#ats-proposal-selection) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1047,11 +1047,15 @@ Lean 4.33.1 completed 1,411 build jobs with 13 unchanged warnings. Kernel replay
 
 Lean 4.33.1 completed 1,417 build jobs with 13 existing warnings. Kernel replay matched all 1,415 modules. The [state comparison](checks/ListedStateDigits.lean), [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean), [profile](checks/ListedProfiles.lean) and [radix](checks/ListedRadix.lean) regressions compiled and passed replay. Executable sweeps included 93,665 identifier pairs, 14,641 pairs of proposals and 1,048,575 short words. All 5,939 distinct axiom queries ran, including 37 new results. The dependency traversal visited 46,710 declarations from 40,604 roots and found only propext, Classical.choice and Quot.sound.
 
-**Inventory after block 1272.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1273–1279 · REP-004.** [Binary selection](PROGRESS.md#ats-proposal-selection) preserves the selected proposal and the inspection count even on exhausted lists. Mirroring local indices bounds the aggregate over complete profiles. The reservation is exact on the one-state family with one action per player. It measures logical events.
+
+Lean 4.33.1 completed 1,424 build jobs with 13 unchanged warnings. Kernel replay matched all 1,422 modules. The [selection](checks/ListedPick.lean), [state comparison](checks/ListedStateDigits.lean), [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean), [profile](checks/ListedProfiles.lean) and [radix](checks/ListedRadix.lean) regressions compiled and passed replay. Executable sweeps included 8,580 length and index pairs, 24 additional boundary trials and 1,048,575 short words. All 5,975 distinct axiom queries ran, including 36 new results. The dependency traversal visited 46,819 declarations from 40,700 roots and found only propext, Classical.choice and Quot.sound.
+
+**Inventory after block 1279.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1273 · REP-004. Follow the [remaining proof obligations](docs/listed-ats.md#remaining-proof-obligations). Start with proposal selection in [pick](ATL/Encoding/ListedScan.lean) and [walk](ATL/Encoding/ListedProfileWalk.lean). Relate the action supplied by the cursor to a bounded countdown, including its initial representation, predecessor work, termination and empty or exhausted lists. Preserve the selected list, inspections and both request logs. Aggregate over the existing profile bound. Reuse the radix register lemmas. Keep the forward construction and EQ-006 distinct.
+Block 1280 · REP-004. Address the input size obligation for ATS to CGS. Start from [Wire.length](ATL/Encoding/ListedLength.lean) and [length_balance](ATL/Encoding/ListedEndpoint.lean). Separate model bits, labels, player count, formula and start state. Relate membership occurrences to the sum of move cardinalities under explicit nonduplication hypotheses. Show what fails with repeated identifiers or proposals and derive a bound for the model portion in the paper’s size convention. Keep the machine simulation, forward cubic bound and EQ-006 separate.
 
 ### What remains after encoding
 

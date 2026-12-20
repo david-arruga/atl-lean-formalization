@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Select a proposal by the outgoing borrow
+
+20 December 2026 · Blocks 1273–1279 · [Proposal selection](listed-ats.md#proposal-selection)
+
+The action cursor supplies an index. A list implementation still has to reach the selected cell. Reuse the binary predecessor and detect zero through its borrow flag, including the final scan of zero digits. Count initialization even on an exhausted menu. Keep the existing inspection count so selection composes with the state comparison proof. Reverse action indices in the proof to account for the distribution of positions across the complete product without changing the order of emitted successors.
+
 ## Charge state equality by fields and by total payload
 
 20 December 2026 · Blocks 1267–1272 · [Comparison accounting](listed-ats.md#state-identifier-comparisons)

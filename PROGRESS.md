@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,731 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,762 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## ATS proposal selection
+
+20 December 2026 · [Blocks 1273–1279](https://github.com/david-arruga/atl-lean-formalization/tree/b0ce84fafdc8734bd19bf9ec3ebcdc42077d5bab) · [Proposal selection](docs/listed-ats.md#proposal-selection)
+
+| Block | Checked result |
+|---|---|
+| 1273 | [ListedPickRegister](ATL/Encoding/ListedPickRegister.lean) detects zero by the outgoing borrow and counts partial countdowns. |
+| 1274 | [ListedPickCharge](ATL/Encoding/ListedPickCharge.lean) recovers the selected proposal and inspections and charges register construction. |
+| 1275 | [ListedPickWalk](ATL/Encoding/ListedPickWalk.lean) sums the costs of actual cursor actions independently of request tags. |
+| 1276 | [ListedPickMirror](ATL/Encoding/ListedPickMirror.lean) pairs complete profiles by reversing each local index. |
+| 1277 | [ListedPickSource](ATL/Encoding/ListedPickSource.lean) bounds the aggregate using the number of menu entries beyond the first per player. |
+| 1278 | [ListedPickBudget](ATL/Encoding/ListedPickBudget.lean) applies the same reservation to both compiler modes. |
+| 1279 | [ListedPickWitness](ATL/Encoding/ListedPickWitness.lean) proves exactness on the one-state family with one action per player. |
+
+Lean 4.33.1 completed 1,424 build jobs with 13 unchanged warnings. Kernel replay matched all 1,422 modules. The [selection](checks/ListedPick.lean), [state comparison](checks/ListedStateDigits.lean), [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean), [profile](checks/ListedProfiles.lean) and [radix](checks/ListedRadix.lean) regressions compiled and passed replay. Executable sweeps included 8,580 length and index pairs, 24 additional boundary trials and 1,048,575 short words. All 5,975 distinct axiom queries ran, including 36 new results. The dependency traversal visited 46,819 declarations from 40,700 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS state comparison
 

@@ -2,7 +2,7 @@
 
 [Scope](../SCOPE.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [References](../BIBLIOGRAPHY.md)
 
-**Review status.** Lean checks the pointwise results, the five-state test, the covering translation to indexed ATSs and the membership count below. The [listed-input compiler](listed-ats.md) validates and emits canonical binary games. Its [menu cursor](listed-ats.md#shared-menu-cursor) shares the measured sizes between profile generation and header emission. The [state comparison bound](listed-ats.md#state-identifier-comparisons) accounts for membership tests. [Machine-time bounds](listed-ats.md#remaining-proof-obligations) and relation-testing complexity remain open.
+**Review status.** Lean checks the pointwise results, the five-state test, the covering translation to indexed ATSs and the membership count below. The [listed-input compiler](listed-ats.md) validates and emits canonical binary games. Its [menu cursor](listed-ats.md#shared-menu-cursor) shares the measured sizes between profile generation and header emission. The [state comparison bound](listed-ats.md#state-identifier-comparisons) accounts for membership tests. [Selection](listed-ats.md#proposal-selection) accounts for action countdowns separately. [Machine-time bounds](listed-ats.md#remaining-proof-obligations) and relation-testing complexity remain open.
 
 ## From the conference paper to the journal
 

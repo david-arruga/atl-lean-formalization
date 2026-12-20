@@ -1,6 +1,6 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-state-comparison)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-proposal-selection)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
@@ -261,6 +261,24 @@ Here B is the bit length of the input. All membership fields together occupy at 
 
 [StateWork.total](../ATL/Encoding/ListedStateBudget.lean) adds the smaller of the inspection allowance at width indexWidth(B) and the decoded payload bound to Radix.total. It uses the decoded bound even if validation fails after the last profile. Syntax failure incurs no comparison allowance. The direct and buffered modes receive the same increment. This preserves their strict ordering. The source sum describes the intersections used by the writer. It is not a second pass required of the compiler.
 
+## Proposal selection
+
+[Path.walk](../ATL/Encoding/ListedProfileWalk.lean) reads an action index n and uses a [binary countdown](../ATL/Encoding/ListedPickRegister.lean) on the proposal list. The register starts at n. At each nonempty cell, subtract one. An outgoing borrow means the old register was zero, so select that cell. Otherwise continue with the decremented register. Exhaustion returns the empty list and includes the final empty-list inspection. A selected empty proposal still has its ordinary position in the menu.
+
+[Selection.lookup](../ATL/Encoding/ListedPickCharge.lean) preserves both projections of pick for every list and index. Its initialization charge counts n successor cases, one base case and the digit visits of incrementing from zero. The initial register has length L at most the menu index width for a legal action. Predecessor steps keep this length. Successful selection pays the same digit visits again for n decrements, L more visits for the final borrow, and n+1 flag tests. With $V(n)=2n-\operatorname{popcount}(n)$ the exact additional charge is
+
+$$P(n)=2(n+1)+2V(n)+L\le 7n+2.$$
+
+For an exhausted list this is an upper bound. Initialization still happens, and there is no final borrow on an empty list. The previous report already counts the list inspections. [Cursor accounting](../ATL/Encoding/ListedPickWalk.lean) sums the additional charges over the generated profiles independently of the tags attached to the reads.
+
+For a player with d actions the indices n and d−1−n cost at most $7d-3$ together. [Reversing every local index](../ATL/Encoding/ListedPickMirror.lean) permutes all complete profiles, including those with repeated proposals. The compiler does not construct this permutation. If a row has E profiles, k players and D menu entries, its extra work W satisfies
+
+$$2W+3Ek\le 7ED.$$
+
+[Summing over rows](../ATL/Encoding/ListedPickSource.lean), let A count all projected actions, H count state-player pairs and T count all menu entries. For N bounding the number of profiles in any one row the extra work is at most $(7N(T-H)+4A)/2$. The [reservation](../ATL/Encoding/ListedPickBudget.lean) takes the smaller of this bound with $N=\min(A,2^{\lfloor B/2\rfloor})$ and $7\lfloor B/2\rfloor 2^{\lfloor B/2\rfloor}/2$ for B input bits. Both divisions round down. Valid sources also admit the latter bound with $\lfloor B/4\rfloor$ in both places. The reservation is zero on syntax failure and identical in both schedules.
+
+For [one state and one action per player](../ATL/Encoding/ListedPickWitness.lean) the work and reservation both equal $2k$. Each action has index zero. Register initialization and the outgoing borrow test each cost one control event, even though no register digits are visited.
+
 ## Remaining proof obligations
 
 The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18). Keep the following acceptance questions separate.
@@ -268,7 +286,7 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 | Obligation | Evidence needed to close it |
 |---|---|
 | Input and model sizes | Relate the paper’s size conventions to the chosen representation in each direction. Treat labels, player count, formula payload, duplicates and input validity explicitly. A bound on binary length alone cannot establish the cubic claim. |
-| ATS to CGS selection | Account for obtaining and decrementing each action index in [pick](../ATL/Encoding/ListedScan.lean), then aggregate over profiles. Use the existing cursor and intersection equalities. |
+| ATS to CGS selection | [The counter charge](#proposal-selection) is proved. Include it in the chosen machine simulation along with the list and cursor inspections. |
 | ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
 | CGS to ATS execution | Implement the [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state) with start copies, initial data and output included. Prove cubic time under the stated convention. A generic polynomial simulation need not preserve degree three. |
 | Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |
@@ -366,3 +384,7 @@ Run `lake env lean checks/ListedRadix.lean`. The [regression](../checks/ListedRa
 ### State comparison checks
 
 Run `lake env lean checks/ListedStateDigits.lean` and `lake env lean checks/ListedATS.lean`. The [digit tests](../checks/ListedStateDigits.lean) cover each ordered pair of identifiers for bounds 0 through 65 and all 14,641 pairs of lists of length at most four over three states. They also check early and late mismatches, singleton domains, duplicates and empty proposals. The [grid](../checks/ListedATS.lean) uses 1,232 comparison units against a reservation of 18,048. Repeating a menu entry increases these to 1,848 and 27,360. A late failure still consumes 1,254 units against 18,240. The reservations agree across schedules.
+
+### Selection checks
+
+Run `lake env lean checks/ListedPick.lean` and `lake env lean checks/ListedATS.lean`. The [selection tests](../checks/ListedPick.lean) compare the result with list indexing and the previous scanner on menu lengths 0 through 65 and indices 0 through 129. They include 24 further trials near powers of two up to 1,024. The [grid](../checks/ListedATS.lean) uses 144 units against 960 reserved, including the late failure case. The repeated-menu variant uses 292 against 2,112 in both modes.
