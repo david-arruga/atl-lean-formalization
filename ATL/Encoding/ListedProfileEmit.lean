@@ -1,4 +1,5 @@
 import ATL.Encoding.ListedProfileWalk
+import ATL.Encoding.ListedStateScan
 
 namespace ATL.Encoding.Listed.Wire.Pull.Path
 open Schedule
@@ -7,13 +8,13 @@ variable {k p q : Nat}
 
 def evaluate (m : Walk) (read : Read k p q) (s : Spine) :=
   let t := walk m read (List.finRange k) s
-  let hit := resolve t.1.1.1
+  let hit := (StateDigits.intersection t.1.1.1).1
   (((hit.1,t.1.1.2 + hit.2),t.1.2),t.2)
 
 theorem evaluate_eq (m : Walk) (read : Read k p q) {d : Menus k} (j : Joint d) :
     evaluate m read (encodeJoint j) =
       (Schedule.evaluate read (fun a => (j a).val),per m k) := by
-  simp only [evaluate,select_eq,Schedule.evaluate]
+  simp only [evaluate,StateDigits.intersection_eq,select_eq,Schedule.evaluate]
 
 def emit (m : Walk) (read : Read k p q) : List Spine → (Row.Report × Log) × Nat
   | [] => ((⟨true,[],0⟩,[]),0)

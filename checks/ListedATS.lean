@@ -1,3 +1,4 @@
+import ATL.Encoding.ListedStateBudget
 import ATL.Encoding.ListedRadixForward
 import ATL.Encoding.ListedMaskWork
 import ATL.Encoding.ListedGrowth
@@ -275,6 +276,15 @@ def radixStats (x : Source) :=
 /-- info: (5918, 6098) -/
 #guard_msgs in
 #eval (Radix.total .direct (Wire.encode column),Radix.total .buffered (Wire.encode column))
+
+def equalityStats (x : Source) :=
+  let w := encode x
+  (StateWork.source x (fun _ _ => []),StateWork.allowance .direct w,
+    StateWork.allowance .buffered w)
+
+/-- info: [(1232, 18048, 18048), (1232, 18048, 18048), (1848, 27360, 27360), (1254, 18240, 18240)] -/
+#guard_msgs in
+#eval [column,row,repeatedMenu,late].map equalityStats
 
 end InputPull
 end ATL.Checks.ListedATS
