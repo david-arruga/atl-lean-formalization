@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Separate move sets from their indexed presentations
+
+20 December 2026 · Blocks 1280–1286 · [Extensional ATS size](listed-ats.md#extensional-ats-size)
+
+LMO08 Definition 2.3 counts distinct states inside each move and distinct moves inside each state-player menu. The wire compiler preserves indexed choices, including repeated ones. Keep that contract. Provide a separate normalization and prove alternating bisimulation on equal states. Normalization can reduce the number of emitted profiles even when all labels and successors agree. State the bounds for reduced presentations, charge labels and the query separately, and retain the original length for any preprocessing of unrestricted input.
+
 ## Select a proposal by the outgoing borrow
 
 20 December 2026 · Blocks 1273–1279 · [Proposal selection](listed-ats.md#proposal-selection)

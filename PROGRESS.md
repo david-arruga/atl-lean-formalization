@@ -19,7 +19,23 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,762 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,800 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Extensional ATS size
+
+20 December 2026 · [Blocks 1280–1286](https://github.com/david-arruga/atl-lean-formalization/tree/2cb5319ff1f19c78350c0e5328952985b1fe5a27) · [Set size and encoding](docs/listed-ats.md#extensional-ats-size)
+
+| Block | Checked result |
+|---|---|
+| 1280 | [ListedSetMenu](ATL/Encoding/ListedSetMenu.lean) counts distinct states and distinct moves independently of list order. |
+| 1281 | [ListedSetRows](ATL/Encoding/ListedSetRows.lean) normalizes menus and preserves the singleton-intersection condition in both directions. |
+| 1282 | [ListedSetBisimulation](ATL/Encoding/ListedSetBisimulation.lean) matches coalitions and complementary responses and transfers every classical ATL formula. |
+| 1283 | [ListedSetSize](ATL/Encoding/ListedSetSize.lean) separates structural bits, labels and query and bounds structural length. |
+| 1284 | [ListedSetOutput](ATL/Encoding/ListedSetOutput.lean) relates input length, table size and output length to the extensional measure. |
+| 1285 | [ListedSetRepetition](ATL/Encoding/ListedSetRepetition.lean) exhibits valid families of size two with unbounded raw length or transition counts. |
+| 1286 | [ListedSetEndpoint](ATL/Encoding/ListedSetEndpoint.lean) connects normalized input to the binary compiler, original query and separate event bounds. |
+
+Lean 4.33.1 completed 1,431 build jobs with 13 unchanged warnings. Kernel replay matched all 1,429 modules. The [set](checks/ListedSets.lean), [selection](checks/ListedPick.lean), [state comparison](checks/ListedStateDigits.lean), [grid](checks/ListedATS.lean), [short input](checks/ListedShort.lean), [request](checks/ListedRequests.lean), [profile](checks/ListedProfiles.lean) and [radix](checks/ListedRadix.lean) regressions compiled and passed replay. Executable sweeps included 2,401 ordered quadruples of proposals, 289 repetition cases and 1,048,575 short words. All 6,022 distinct axiom queries ran, including 47 new results. The dependency traversal visited 46,916 declarations from 40,796 roots and found only propext, Classical.choice and Quot.sound.
 
 ## ATS proposal selection
 

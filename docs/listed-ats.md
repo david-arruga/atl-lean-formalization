@@ -1,8 +1,36 @@
 # From listed proposals to a binary CGS
 
-[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#ats-proposal-selection)
+[REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#extensional-ats-size)
 
 [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
+
+## Extensional ATS size
+
+[LMO08 Definition 2.3, p. 4](https://arxiv.org/pdf/0804.2435#page=4) assigns each state and player a set of subsets of locations. Let q count states, k players and p atoms. Let C be the sum of move cardinalities over the distinct moves at each state and player. Write $S=q+C$. The same subset offered to two players contributes separately for each player. As elsewhere here the indexed input requires a nonempty menu at every state and player.
+
+[Sets.support](../ATL/Encoding/ListedSetMenu.lean) lists the members of a proposal once in state order. Two supports are equal precisely when their membership predicates agree. Sets.moves drops earlier copies of the same support. Each retained proposal has distinct members and each family has distinct supports. A reduced input requires both properties, even if the original lists use different orders. In general C is at most the number M of listed memberships. On reduced inputs $C=M$.
+
+[Normalization](../ATL/Encoding/ListedSetRows.lean) is an optional transformation of typed inputs. It keeps states, labels, player and atom signatures, start and formula. For each action in either presentation there exists an action in the other with the same membership predicate. This preserves the singleton law in both directions. For a valid source, [alternating bisimulation](../ATL/Encoding/ListedSetBisimulation.lean) matches each coalition before matching the complementary response. Every original ATL formula has the same truth value at every state. Action indices and table lengths can change.
+
+### Which bits count
+
+Let D count menu positions, $w=\operatorname{indexWidth}(q)$ and F count the bits of the formula tree including its atom and coalition fields. The [exact split](../ATL/Encoding/ListedSetSize.lean) is
+
+| Component | Bits |
+|---|---|
+| Structure, including player and state headers | $B_s=q+k+2+qk+2D+M(1+w)$ |
+| Alphabet header and labels | $p+1+qp$ |
+| Start and formula | $w+F$ |
+
+Each menu has at least one entry. On valid inputs every proposal occurs in a complete choice and contains a state, so $qk\le D\le M$. For a reduced valid source, or after normalizing a valid source, Lean proves
+
+$$S\le B_s\le S(5+w)\le S(5+S).$$
+
+The [normalized output](../ATL/Encoding/ListedSetOutput.lean) has at most $q2^C$ transition entries. Its encoded length is bounded by the structural upper bound $S(5+w)$, the label and query components, and $q2^Cw$ additional bits. The [endpoint](../ATL/Encoding/ListedSetEndpoint.lean) recovers the answer on the original model and separately bounds wire events, selection and state comparisons. Normalization is outside these costs. For reduced input the structural estimate applies directly. Reading arbitrary redundant words requires a bound in their actual length.
+
+### Why both restrictions matter
+
+[Repetition.exampleGame](../ATL/Encoding/ListedSetRepetition.lean) has one player, one state, m extra copies of its only move and n extra copies of the state per move. Every instance is valid and has $S=2$. Its structural length is $5+2(m+1)+2(m+1)(n+1)$. With m fixed at zero, increasing n leaves one transition. With n fixed at zero, the profile-preserving compiler emits m+1 transitions. Thus no function of S alone bounds the structural length of unrestricted listings or the number of entries emitted from them. This says nothing against the bound on reduced presentations.
 
 ## Input and validation
 
@@ -285,7 +313,7 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 
 | Obligation | Evidence needed to close it |
 |---|---|
-| Input and model sizes | Relate the paper’s size conventions to the chosen representation in each direction. Treat labels, player count, formula payload, duplicates and input validity explicitly. A bound on binary length alone cannot establish the cubic claim. |
+| Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. Check the treatment of players and labels in the forward CGS construction before asserting cubic time. |
 | ATS to CGS selection | [The counter charge](#proposal-selection) is proved. Include it in the chosen machine simulation along with the list and cursor inspections. |
 | ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
 | CGS to ATS execution | Implement the [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state) with start copies, initial data and output included. Prove cubic time under the stated convention. A generic polynomial simulation need not preserve degree three. |
@@ -388,3 +416,7 @@ Run `lake env lean checks/ListedStateDigits.lean` and `lake env lean checks/List
 ### Selection checks
 
 Run `lake env lean checks/ListedPick.lean` and `lake env lean checks/ListedATS.lean`. The [selection tests](../checks/ListedPick.lean) compare the result with list indexing and the previous scanner on menu lengths 0 through 65 and indices 0 through 129. They include 24 further trials near powers of two up to 1,024. The [grid](../checks/ListedATS.lean) uses 144 units against 960 reserved, including the late failure case. The repeated-menu variant uses 292 against 2,112 in both modes.
+
+### Extensional size checks
+
+Run `lake env lean checks/ListedSets.lean`. The [regression](../checks/ListedSets.lean) uses an independent two-state cardinality calculation on all 2,401 ordered quadruples of proposals drawn from the seven lists of length at most two. It checks size, normalized memberships, a second normalization, the length split and agreement on a strategic next query including rejection. A second sweep covers 289 combinations of repeated moves and identifiers.
