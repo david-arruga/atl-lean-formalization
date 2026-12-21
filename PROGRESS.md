@@ -19,7 +19,30 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,929 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,939 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Reading and writing the prefix
+
+21 December 2026 · [Blocks 1436–1447](https://github.com/david-arruga/atl-lean-formalization/tree/5a822d71fce2fcdd497ef10149d3c1df1491eda0) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1436 | [ArrivalPilotControl](ATL/Encoding/ArrivalPilotControl.lean) reads headers, retaining the two fields shared by both formats. |
+| 1437 | [ArrivalPilotFields](ATL/Encoding/ArrivalPilotFields.lean) loads signature counts and computes the source width. |
+| 1438 | [ArrivalPilotPoint](ATL/Encoding/ArrivalPilotPoint.lean) saves the original point and duplicates the width. |
+| 1439 | [ArrivalPilotHalt](ATL/Encoding/ArrivalPilotHalt.lean) reaches the exact suffix on every valid encoding. |
+| 1440 | [ArrivalPreambleControl](ATL/Encoding/ArrivalPreambleControl.lean) defines prefix emission on fifteen stacks. |
+| 1441 | [ArrivalPreambleFields](ATL/Encoding/ArrivalPreambleFields.lean) writes the two sizes and reverses the saved point. |
+| 1442 | [ArrivalPreamblePoint](ATL/Encoding/ArrivalPreamblePoint.lean) proves exact zero extension to the target width. |
+| 1443 | [ArrivalPreambleCounter](ATL/Encoding/ArrivalPreambleCounter.lean) charges each identity write including carries. |
+| 1444 | [ArrivalPreambleIdentity](ATL/Encoding/ArrivalPreambleIdentity.lean) emits all source states in increasing order. |
+| 1445 | [ArrivalPreambleHalt](ATL/Encoding/ArrivalPreambleHalt.lean) erases the exclusive final counter and proves the first halt. |
+| 1446 | [ArrivalPreambleBound](ATL/Encoding/ArrivalPreambleBound.lean) bounds all prefix operations including scratch transfers. |
+| 1447 | [ArrivalPreambleJoin](ATL/Encoding/ArrivalPreambleJoin.lean) splits the complete shared word at the two remaining transfers. |
+
+[Reading and writing the prefix](docs/arrival-wire.md#reading-and-writing-the-prefix) reads all signature fields and the point from the raw validated bits. A second control widens the point and emits every identity reference. Both first halts have quadratic upper bounds. Their concatenation with the directory and final transfers is the next obligation.
+
+Lean 4.33.1 completed 1,592 jobs with 13 pre-existing warnings. Kernel replay matched all 1,590 modules. Audit.lean ran 6,602 distinct queries. The independent dependency walk reached 51,414 declarations from 45,281 roots with only propext, Classical.choice and Quot.sound. Prefix, Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Prefix](checks/ArrivalPrefix.lean) checks 153 varying-row games and 20 diagonal or rotating games.
 
 ## Widths and addresses
 

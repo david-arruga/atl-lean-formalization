@@ -58,6 +58,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Prime](docs/arrival-wire.md#widths-and-addresses) connects two width calls, the restoring scan and address construction on fifteen tapes. The resulting stacks initialize the directory pass.
 
+[Pilot and Preamble](docs/arrival-wire.md#reading-and-writing-the-prefix) read the signature, save and widen the pointed index and enumerate the original states at the dictionary width.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

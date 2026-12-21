@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Reading and writing the prefix
+
+21 December 2026 · Blocks 1436–1447 · [Forward translation](arrival-wire.md)
+
+The destination field in the input has the source width. The output point uses the larger carrier, but identity references still address the source dictionary. Preserve the point until the count is available. Extend it on the left and restore the target width. Consume a separate copy of the source width to initialize the identity counter. Test the final state as point so a dropped nonzero bit is visible.
+
 ## Widths and addresses
 
 21 December 2026 · Blocks 1425–1435 · [Forward translation](arrival-wire.md)
