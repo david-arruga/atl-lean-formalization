@@ -1677,3 +1677,5 @@ import ATL.Model.UniformDual
 import ATL.Encoding.RelationHalt
 import ATL.Encoding.RelationLinear
 import ATL.Encoding.RelationPhysical
+import ATL.Encoding.RelationValidationSpec
+import ATL.Encoding.RelationConsumerSpec
