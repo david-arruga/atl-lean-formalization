@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,985 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,993 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Physical intersection
+
+21 December 2026 · Blocks 1511–1521 · [f675f7e9](https://github.com/david-arruga/atl-lean-formalization/commit/f675f7e9288a5a6975d4d27339c39cbced5b9efe) · [Resolution](docs/listed-ats.md#physical-intersection)
+
+[Intersection](ATL/Encoding/ListedProjectIntersection.lean), [comparison](ATL/Encoding/ListedProjectCompare.lean), [membership](ATL/Encoding/ListedProjectMember.lean), [returns](ATL/Encoding/ListedProjectReturn.lean) and [round](ATL/Encoding/ListedProjectRound.lean) implement one candidate. [Codes](ATL/Encoding/ListedProjectCodes.lean), [descent](ATL/Encoding/ListedProjectDescent.lean) and [singleton](ATL/Encoding/ListedProjectSingleton.lean) prove exhaustiveness and uniqueness. [Groups](ATL/Encoding/ListedProjectGroups.lean), [row](ATL/Encoding/ListedProjectRow.lean) and [physical](ATL/Encoding/ListedProjectPhysical.lean) give first halt, validity and conditional output.
+
+The 1,666-job build retained the 13 baseline warnings. The projection modules replayed, 129 focused queries passed, and the independent walk visited 53,293 declarations from 47,140 roots with the three standard axioms only. [ListedProjectResolve](checks/ListedProjectResolve.lean) compiled and replayed over 169 ordered pairs and six mixed rows.
 
 ## Generating all projections
 

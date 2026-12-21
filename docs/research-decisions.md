@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical intersection
+
+21 December 2026 · Blocks 1511–1521 · [Resolver](listed-ats.md#physical-intersection)
+
+Scanning all fixed-width codes lets terminal borrow restore the all-ones starting candidate. Checking membership independently of multiplicity is essential. The successful codes equal the intersection only because some proposal must witness each code. The zero-player test exposes the missing hypothesis. Reject rows with zero or multiple common states before trusting output.
+
 ## Generating all projections
 
 21 December 2026 · Blocks 1500–1510 · [Profile generation](listed-ats.md#generating-all-projections)

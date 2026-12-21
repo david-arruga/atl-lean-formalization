@@ -289,6 +289,12 @@ Here B is the bit length of the input. All membership fields together occupy at 
 
 [StateWork.total](../ATL/Encoding/ListedStateBudget.lean) adds the smaller of the inspection allowance at width indexWidth(B) and the decoded payload bound to Radix.total. It uses the decoded bound even if validation fails after the last profile. Syntax failure incurs no comparison allowance. The direct and buffered modes receive the same increment. This preserves their strict ordering. The source sum describes the intersections used by the writer. It is not a second pass required of the compiler.
 
+## Physical intersection
+
+[Resolve.physical](../ATL/Encoding/ListedProjectPhysical.lean) assumes positive k and the selected fields in reading order. The machine tests each of the 2^d words of width d = indexWidth q exactly once per group. It reads a proposal as a disjunction over its occurrences, then takes a conjunction over players. Repeated identifiers cannot increase the success count. A successful code must occur in the first proposal. This excludes unused codes even when q is not a power of two. With no players the unused code 11 for q=3 passes vacuously.
+
+[Resolve.singleton](../ATL/Encoding/ListedProjectSingleton.lean) identifies a singleton list of successful words with the typed resolver returning that state. The first halt reports validity for the whole row. On success the output is exactly the emitted target fields. On failure it can contain partial data and must be discarded. For E profiles and D directory bits the [budget](../ATL/Encoding/ListedProjectRow.lean) is 2(E(2^d(5D+2d+5)+1)+1) simultaneous ticks. The projected stream has to be reversed before this run. [Tests](../checks/ListedProjectResolve.lean) cover unused codes, duplicates, empty and multiple intersections and failures at a later profile.
+
 ## Generating all projections
 
 [Pipe.physical](../ATL/Encoding/ListedProjectHalt.lean) starts at one directory, just after the labels. The unary player count and unary identifier width are supplied. All other scratch tapes are blank. Preparation copies the unary menu lengths while crossing the native fields and restores the source. [Layer](../ATL/Encoding/ArrivalLayerProduct.lean) generates unary profiles in canonical order. The [wiring proof](../ATL/Encoding/ListedProjectPipe.lean) uses three tracks that Layer cannot observe. This keeps the original directory, width and previous output in place.
