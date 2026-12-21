@@ -2,18 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Recovery note · 21 December 2026.** The status below describes main through block 1383. Before starting block 1384, inspect the [verified continuation through 1413](https://github.com/david-arruga/atl-lean-formalization/commit/fbd65f5a8823d887249a0fdef56379bcebf13f1c) and its [handoff](https://github.com/david-arruga/atl-lean-formalization/blob/fbd65f5a8823d887249a0fdef56379bcebf13f1c/ESTADO.md). Those four commits descend from [9b64a581](https://github.com/david-arruga/atl-lean-formalization/commit/9b64a5818d748dc310eef3778d1f810d9cf8f14f). GitHub accepted their objects but rejected the reference update. They are not integrated in this snapshot. Compare current changes before merging, preserve other work and do not force. The target tree is `db30197f44107c5758c1249a7326c4a32c22e9cf` before any concurrent changes. The recovery patch ATL-REP-004-1384-1413.zip was verified against that tree. It includes the thirty-tape continuous directory pass and all logs. Resume at block 1414 after integration. REP-004 remains partial.
+**Status through block 1413.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Continuous directory execution](docs/arrival-wire.md#continuous-directory-execution) gives a sharp cubic first halt for the validated row segment on thirty tapes. Both complete time comparisons remain open. The 70 core entries remain unchanged.
 
-**Status through block 1383.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Binary tag construction](docs/arrival-wire.md#binary-tag-construction) connects generated profiles to the menu writer. The cubic sum covers separate calls. Both complete time comparisons remain open. The 70 core entries remain unchanged.
-
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 218 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 248 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [5bff5700](https://github.com/david-arruga/atl-lean-formalization/commit/5bff57002ddd847a7ee0f7c8862647927aa4541a) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5bff57002ddd847a7ee0f7c8862647927aa4541a/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5bff57002ddd847a7ee0f7c8862647927aa4541a/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [709853cf](https://github.com/david-arruga/atl-lean-formalization/commit/709853cfe1e9aac92c7bcef44849f1e1a7ffb0a1) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/709853cfe1e9aac92c7bcef44849f1e1a7ffb0a1/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/709853cfe1e9aac92c7bcef44849f1e1a7ffb0a1/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#binary-tag-construction) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#continuous-directory-execution) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1093,11 +1091,27 @@ Lean 4.33.1 completed 1,518 jobs with 13 pre-existing warnings. Isolated kernel 
 
 Lean 4.33.1 completed 1,528 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,526 modules. Audit.lean ran 6,399 distinct queries. The repository dependency walk reached 49,732 declarations from 43,602 roots with only propext, Classical.choice and Quot.sound. All 21 regressions in the [reproduction list](docs/arrival-wire.md) at this checkpoint compiled and replayed. [Ticket](checks/ArrivalTicket.lean) checks 172 endpoint cases including repetitions, 16 games with mutations and a truncated private payload.
 
-**Inventory after block 1383.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1384–1398 · REP-004.** [Integrated row execution](docs/arrival-wire.md#integrated-row-execution) accepts one copy of the labels and menus. The twenty-tape control includes cleanup, preserves the register and width and emits the same shared directory. First halts sum to at most 264N³+78N²+34N physical ticks. Input splitting, initialization and final assembly remain outside these calls.
+
+Lean 4.33.1 completed 1,543 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,541 modules. Audit.lean ran 6,448 distinct queries. The repository dependency walk reached 50,197 declarations from 44,066 roots with only propext, Classical.choice and Quot.sound. [RowMachine](checks/ArrivalRowMachine.lean), Ticket, Layer, Physical, Stack, Menu and Head compiled and replayed. Fourteen games test the exact budget, one too few and seven spare. Nine rows compare physical phases, heads and tape windows.
+
+**Blocks 1399–1413 · REP-004.** [Continuous directory execution](docs/arrival-wire.md#continuous-directory-execution) consumes the original row segment in one run on thirty simultaneous tapes. The first halt costs at most 264N³+100N²+64N+2 ticks and is cubic on the diagonal family. It leaves the query untouched, two output stacks and the exact exclusive address. The functional writer agrees on every word. REP-004 stays partial. Validation, initial capacity and register preparation, output assembly, source-size conventions and the reverse machine remain open. No scope change.
+
+Lean 4.33.1 completed 1,558 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,556 modules. Audit.lean ran 6,497 distinct queries. The repository dependency walk reached 50,632 declarations from 44,501 roots with only propext, Classical.choice and Quot.sound. All 23 checks in the [reproduction list](docs/arrival-wire.md) compiled and replayed. [Feed](checks/ArrivalFeed.lean) covers 256 independent menu products, 16 games and their malformed variants, and six physical runs including the last pending tick.
+
+**Inventory after block 1413.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1384 · REP-004. Compose generation, tagging and emission in one finite row control. Require one copy of the input fields, explicit cleanup, an exact first halt, a cumulative budget and equality with the shared writer. Charge wiring or prove it local.
+Block 1414 · REP-004. Replace the caller’s use of Slices.parse for capacity. Start from the validated original row suffix, count complete destination fields, preserve or restore the suffix and supply q+m and both widths. Require equality with Slices.capacity on every valid game and a charged local bound within the cubic budget. Test unequal widths, powers of two and singleton menus. Keep validation and final serialization separate, then finish the reverse comparison before EQ-006.
+
+### Handoff for the next session
+
+The checked starting point for this session was [920a5052](https://github.com/david-arruga/atl-lean-formalization/commit/920a50526b9fc6e1e3246cc1e864a10cd2487f50), with only documentation after the block 1331 code. The latest source revision is linked above. If this record is on a recovery branch, compare its head with main before continuing. Fast-forward only after checking ancestry and the current tip. Do not duplicate the row machine or the continuous pass.
+
+Use [Feed.start](ATL/Encoding/ArrivalFeedInput.lean) as the exact preparation contract. The input after the initial state is a single stack of original rows followed by the query. A promising first pass counts identifiers in the destination fields using the original width, restores the word and constructs the larger width from the total. Charge counters, copies and reversal. The exclusive address may grow at a power of two. Check that the final tape has the same suffix and positions on a one-state game and on multiple rows with different products. Reject malformed words before any unbounded menu expansion.
+
+The strongest outstanding objection is that the caller already knows the capacity. [Feed.write](ATL/Encoding/ArrivalFeedWriter.lean) still obtains it by slicing the validated game. A complete forward bound also needs validation and assembly of a single output with the identity references, both reversed stacks and the query. Distinguish the simultaneous-tape bound from the cost of the Lean evaluator and from any one-tape implementation. Compare [LMO08](docs/arrival-wire.md#what-is-the-input-size) against the shared and expanded formats separately. The reverse execution and EQ-006 remain pending in that order. Leave final cleanup and the wider audit to the agreed phase.
 
 ### What remains after encoding
 
