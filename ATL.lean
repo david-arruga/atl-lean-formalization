@@ -1728,3 +1728,8 @@ import ATL.Encoding.RelationChoicePins
 import ATL.Encoding.RelationChoiceQuestions
 import ATL.Encoding.RelationChoiceFirst
 import ATL.Encoding.RelationChoiceCut
+import ATL.Complexity.NestedAddress
+import ATL.Complexity.NestedWalk
+import ATL.Encoding.RelationChoiceDynamic
+import ATL.Encoding.RelationChoiceRootTags
+import ATL.Encoding.RelationChoiceSeven
