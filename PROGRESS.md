@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Unary state fields
+
+21 December 2026 · EQ-006 · 1670–1675 · [b6339325](https://github.com/david-arruga/atl-lean-formalization/commit/b6339325e5116a3f192f212b463c72c08c6f2fe0) · [Unary state fields](docs/coalition-refinement.md#unary-state-fields)
+
+Lean 4.33.1 passed 1,820 jobs, six new module replays and 26 focused axiom queries with only propext, Classical.choice and Quot.sound. [RelationNumbers](checks/RelationNumbers.lean) compiled and replayed over 54 stream cases, including empty inputs, reversed order and repeated values across widths. Twenty raw cases check the resulting point and destination tapes, both menus, the program prefix, the mask and rejection.
+
 ## Initial matrix from raw input
 
 21 December 2026 · EQ-006 · 1661–1669 · [3ca3206d](https://github.com/david-arruga/atl-lean-formalization/commit/3ca3206dec5936e7a1a58ddcf74b73778523d3ad) · [Initial matrix from raw input](docs/coalition-refinement.md#initial-matrix-from-raw-input)
@@ -69,7 +75,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,111 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,114 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 

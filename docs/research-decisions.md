@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Unary state fields
+
+21 December 2026 · EQ-006 · 1670–1675 · [b6339325](https://github.com/david-arruga/atl-lean-formalization/commit/b6339325e5116a3f192f212b463c72c08c6f2fe0) · [Unary state fields](coalition-refinement.md#unary-state-fields)
+
+A polynomial bound on the number of transition addresses leaves binary decoding unpaid. Use the big-endian value theorem and a measured unary doubling loop. Leading zeros, consecutive zero destinations and a one-state system test width and termination conventions. Keep the table order until a separate proof establishes exactly which entries must be grouped.
+
 ## Initial matrix from raw input
 
 21 December 2026 · EQ-006 · 1661–1669 · [3ca3206d](https://github.com/david-arruga/atl-lean-formalization/commit/3ca3206dec5936e7a1a58ddcf74b73778523d3ad) · [Initial matrix from raw input](coalition-refinement.md#initial-matrix-from-raw-input)

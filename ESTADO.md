@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1669.** [Initial matrix from raw input](docs/coalition-refinement.md#initial-matrix-from-raw-input) · EQ-006. One physical pipeline rejects invalid words or writes exactly the initial program through its first barrier. Generating the update sweeps and the final lookup remains open. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1675.** [Unary state fields](docs/coalition-refinement.md#unary-state-fields) · EQ-006. The initial program now survives four parallel binary-to-unary conversions. Both points and all destinations are available in canonical order. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 504 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 510 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [3ca3206d](https://github.com/david-arruga/atl-lean-formalization/commit/3ca3206dec5936e7a1a58ddcf74b73778523d3ad) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/3ca3206dec5936e7a1a58ddcf74b73778523d3ad/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/3ca3206dec5936e7a1a58ddcf74b73778523d3ad/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [b6339325](https://github.com/david-arruga/atl-lean-formalization/commit/b6339325e5116a3f192f212b463c72c08c6f2fe0) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b6339325e5116a3f192f212b463c72c08c6f2fe0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b6339325e5116a3f192f212b463c72c08c6f2fe0/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#initial-matrix-from-raw-input) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#unary-state-fields) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1163,15 +1163,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1661–1669.** [3ca3206d](https://github.com/david-arruga/atl-lean-formalization/commit/3ca3206dec5936e7a1a58ddcf74b73778523d3ad). One physical pipeline rejects invalid words or writes exactly the initial program through its first barrier. Generating the update sweeps and the final lookup remains open. [Checks](PROGRESS.md#initial-matrix-from-raw-input).
 
-**Inventory after block 1669.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1670–1675.** [b6339325](https://github.com/david-arruga/atl-lean-formalization/commit/b6339325e5116a3f192f212b463c72c08c6f2fe0). The initial program now survives four parallel binary-to-unary conversions. Both points and all destinations are available in canonical order. [Checks](PROGRESS.md#unary-state-fields).
+
+**Inventory after block 1675.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1670 · EQ-006. Lower binary state identifiers to terminated unary counters. Require exact decoding of the designated point and a whole destination stream, preservation of width and field boundaries, and a polynomial tape clock. Connect both inputs to Initial. Then group the explicit profile stream by mask and emit update tests in compiler order.
+Block 1676 · EQ-006. Relate the canonical full profile stream to the coalition-major proposal stream. Prove exact order and multiplicity for a filter using nonmember zeros and agreement on member coordinates. Check interleaved coalitions, empty and full masks, singleton actions and repeated destinations. Then implement the grouping on tapes.
 
 ### Handoff for the next session
 
-Initial.terminal writes the first barrier on the reversed program tape, restores both dense fields and parks both Side records. Each Side holds forward point, menu and destination words plus the needed unary counts. The functional generator remains the oracle for the missing sweeps. The installed interpreter still needs the full forward program.
+Numbers.first ends in a converted pair or rejection. Numeral.output puts the point and the full successor list on two separate left tapes in terminated unary form. Numbers.saved keeps the menus, player count, reversed mask and seed bank. Reuse Layer.generated for the canonical action vectors and charge both generation and grouping. The sweep compiler and installation remain open.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 
