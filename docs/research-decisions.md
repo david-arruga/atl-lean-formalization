@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical menus from comparison words
+
+21 December 2026 · EQ-006 · 1689–1698 · [84e729cc](https://github.com/david-arruga/atl-lean-formalization/commit/84e729cc164f00ff9eea1a545a0a981c9c5e5d09) · [Physical menus from comparison words](coalition-refinement.md#physical-menus-from-comparison-words)
+
+A proof on isolated rows admits free profile generation, implicit duplication and external row boundaries. Remove all three assumptions by reusing the dense menu generator, scanning the mask as a counter and routing each generated stream through two charged copy passes. Derive a separate output bound from the semantic count of replies, avoiding the cost of the scans in subsequent tape length estimates.
+
 ## Physical grouping of a row
 
 21 December 2026 · EQ-006 · 1680–1688 · [72470a6f](https://github.com/david-arruga/atl-lean-formalization/commit/72470a6ff3eeb301bd3f329097e246251c0e78c6) · [Physical grouping of a row](coalition-refinement.md#physical-grouping-of-a-row)
