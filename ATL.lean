@@ -1686,3 +1686,4 @@ import ATL.Encoding.RelationStreamClock
 import ATL.Encoding.RelationPrepareSpec
 import ATL.Encoding.RelationInitialSpec
 import ATL.Encoding.RelationNumbers
+import ATL.Encoding.RelationGroupWitness
