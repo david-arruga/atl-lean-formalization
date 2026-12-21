@@ -2,6 +2,16 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## State rows and root tags
+
+21 December 2026 · EQ-006 · 1757–1775 · [c4887c1b](https://github.com/david-arruga/atl-lean-formalization/commit/c4887c1b728c77a6024c7e6553db15382995fb56)
+
+The terminal rows ([3ddac877](https://github.com/david-arruga/atl-lean-formalization/commit/3ddac877c5e9e29e28941eecd117f345d0e100ad)) and the claim and challenge rows ([e56bbb34](https://github.com/david-arruga/atl-lean-formalization/commit/e56bbb34d1ad2d376eaab89689a0d46b13bb7564)) reach the first tag. One-hot bands and both pin destinations ([464baf47](https://github.com/david-arruga/atl-lean-formalization/commit/464baf479fbab09e8c46cec5289402b9e2af58f9)) feed the first address group ([934b7149](https://github.com/david-arruga/atl-lean-formalization/commit/934b71491b100d79efc0029a63dfd87e0d0b2e62)). The final five modules save and restore the outer address, run both variable loops and prove RootTags.prefix_space.
+
+Lean 4.33.1 completed 1,919 build jobs. The 13 existing warnings came from unchanged modules. StateCount.load and PairLimit.check retain their original statements. The kernel replay covered all 1,912 ATL modules at [934b7149](https://github.com/david-arruga/atl-lean-formalization/commit/934b71491b100d79efc0029a63dfd87e0d0b2e62) and all five additions separately. All 7,992 extracted axiom queries passed at the final source revision. Four additional checks on Growth.const, add, mul and raise passed. The independent dependency walk reported 55,290 roots and 61,533 visited declarations. Only propext, Classical.choice and Quot.sound appeared. All 15 focused checks passed elaboration and replay. [State schedules](checks/RelationChoiceState.lean) include the empty challenge range. [Pins](checks/RelationChoicePins.lean), [the first address](checks/RelationChoiceCut.lean) and [the full schedule](checks/RelationChoiceSeven.lean) check both boundaries, interior positions and independently assembled fields for rejecting and accepting controls.
+
+Reproduce with `lake build`, `lake env leanchecker -v ATL`, `lake env lean checks/KernelDependencies.lean` and `lake env lean Audit.lean`. The focused files are checks/RelationChoice*.lean plus SerialComparison, ChallengeRows, ClaimWords and RootEmission under checks/. The full audit includes executable examples beyond the axiom queries. Its previously verified run covered the stream revision. The run on the first address revision and a combined replay from the final import list are still in progress at this checkpoint.
+
 ## Root row writer
 
 21 December 2026 · EQ-006 · 1744–1756 · [02153f97](https://github.com/david-arruga/atl-lean-formalization/commit/02153f972518b26fcabab9fc49d25d112cffb359)

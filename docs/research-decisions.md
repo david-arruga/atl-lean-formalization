@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## State rows and root tags
+
+21 December 2026 · EQ-006 · 1757–1775 · [c4887c1b](https://github.com/david-arruga/atl-lean-formalization/commit/c4887c1b728c77a6024c7e6553db15382995fb56)
+
+The selected root address and the address of a possible reply both vary with the input length. Unrolling a loop in finite control works for symbols and controls only. Use address zero to check the first group in six registers. For the general case allocate a seventh marker directly after the state rows. Save the selected address, compare it with each reply address and recover the original digits before advancing the outer loop. This also handles two distinct addresses with identical symbols and controls. The general writer starts at the state boundary and emits the first group exactly once.
+
+For one-hot labels, a forward count emits the groups before the selected one. A descending counter stops when it reaches the live index, excluding that group. The resulting routine restores the original tape. The four tag ranges share this construction. The transition target of a time-zero claim still requires the separate input reader.
+
 ## Root row writer
 
 21 December 2026 · EQ-006 · 1744–1756 · [02153f97](https://github.com/david-arruga/atl-lean-formalization/commit/02153f972518b26fcabab9fc49d25d112cffb359)
