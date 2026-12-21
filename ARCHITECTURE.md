@@ -38,6 +38,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Tagged scans](docs/arrival-wire.md#serialized-row-cache) use the growing counter from the reverse translation. Tape scans the framed profile bits sequentially and proves equality with the tagged selection. The separate Active modules concern expanded size.
 
+[Prepared translation](docs/arrival-wire.md#prepared-translation) reuses a list of unary profiles in the successor cut and dictionary. Generate.write is the all-word interface. Generate.success ties it to global coverage, the pointed Boolean answer, length and the combined event sum. Generate.sharp concerns the schedule only.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

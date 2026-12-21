@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Prepared translation
+
+21 December 2026 · Blocks 1324–1331 · [Forward translation](arrival-wire.md)
+
+A final payload charge misses the intermediate suffix layers. Reuse the profiles that determine the slice boundaries in the dictionary and charge all layers even under full copying. For this scan order every proposal crosses every framed profile, giving a matching cubic family. This makes an extra logarithmic charge per visited bit unsafe for the desired degree. Concentrate the next proof on actual movement and restoration. GJ04 Proposition 16 supplies the semantic precedent for retaining the original locations. Its construction imposes no particular binary layout.
+
 ## Serialized row cache
 
 21 December 2026 · Blocks 1313–1323 · [Forward translation](arrival-wire.md)

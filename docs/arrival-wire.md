@@ -70,3 +70,45 @@ For a row with $D$ profiles and $P$ unary action bits, store each profile as a u
 The [all-word theorem](../ATL/Encoding/ArrivalTapeEndpoint.lean) bounds the sum of attempted validation fields, final action payload bits, unary inspections, tag bits, carry visits, framed bits, traversal and output length by $25(N+1)^3$. Some charges overlap. They reserve work for explicit intermediate copies. The theorem preserves the shared word exactly, including failure.
 
 [Tag checks](../checks/ArrivalTags.lean) cover 2,211 intervals ending at or below 65, 60 larger boundary cases and 32 diagonal games. [Menu checks](../checks/ArrivalActive.lean) cover 32 rotating and 64 diagonal games. On the [729 tables](../checks/ArrivalTape.lean), $w=4$. The three rows write 20, 33 and 9 bits and incur 99, 216 and 30 traversal events. The 39 unary inspections are additional. The test also checks 256 scans with a nonempty trailing word and 32 diagonal games.
+
+## Prepared translation
+
+Use [Generate.write](../ATL/Encoding/ArrivalTranslation.lean) for the refined algorithm. The validator runs first. On accepted words the [second pass](../ATL/Encoding/ArrivalPrepare.lean) constructs every row's unary profiles in canonical order from the last player to the first. [Cut](../ATL/Encoding/ArrivalCut.lean) takes one field of width $w(q)$ for every complete profile. The same list supplies the number of hits and the [framed dictionary](../ATL/Encoding/ArrivalReuse.lean). This removes the menu product from the second pass. Validation is still separate.
+
+**What succeeds.** For any input word, rejection is equivalent to failure of the original CGS decoder. For every successful output, decoding the shared word and expanding the rows gives exactly the listed construction. The ATS is valid. An alternating bisimulation covers both models and relates the two starts. The listed checker on the re-encoded expansion returns the original answer. The output has at most $9N^3$ bits. Running the checker or producing the expansion for a client lies outside the writer charge.
+
+**What is charged.** The [preparation bound](../ATL/Encoding/ArrivalPreparationCost.lean) adds three quantities to the serialized scan budget.
+
+| Additional reservation | Bound | Reason |
+|---|---|---|
+| Bits in all generated layers | $N^3$ | The zero action always exists. Its block contains a prefixed copy of every suffix. Each preceding layer therefore fits in the final payload, and there are at most $k$ nonempty levels per row. |
+| Records across layers | $N^2$ | Each level has at most the final number of profiles. Include the empty suffix once per state. |
+| Cutting successor fields | $3N$ | Allow take, drop and append on the consumed fields. Each validated destination bit occurs in one field. |
+
+[Generate.combined](../ATL/Encoding/ArrivalPreparedEndpoint.lean) bounds the sum by $30(N+1)^3$ even on malformed inputs. The final payload is counted once in generation and again at the interface to tagging. The event expression reports charges, including the validation guard exactly once. Evaluating the expression in Lean is not a clock for the algorithm.
+
+**Why degree three matters here.** Each complete unary profile has at least $k$ bits. At each location there are at least $k$ proposals. Every proposal scans all profiles, giving [at least $k^2m$ traversal events](../ATL/Encoding/ArrivalScanLower.lean). For arbitrarily large accepted inputs the sum is at least $N^3/15^3$ by the diagonal family. This lower bound concerns the implemented scan order. It does not apply to all writers or to the length of the shared word. Even a logarithmic overhead on every visit would exceed this degree on the family.
+
+[Generation checks](../checks/ArrivalGenerate.lean) include 64 one-profile games. The final payload has $k$ bits while fully copying all layers costs $k(k+1)/2$ bits. The 81 four-player menus vary each arity from one to three. The split check uses all 127 words of length through six, widths zero through six and counts zero through eight, including truncated data. In the [three-state sweep](../checks/ArrivalTape.lean) the three new charges are 24 bits, 14 records and 36 bit visits. The final payload alone has 16 bits.
+
+The missing-table test supplies one state, one atom, $k$ binary menus and no destinations or query. At $k=32,64,\ldots,4096$ the validator rejects after 12 through 19 attempted fields and the writer reports zero generated records. The largest header and menu prefix occupies 16,391 bits and purports to describe $2^{4096}$ profiles. This checks early rejection. It gives no running time for reading a field.
+
+**Open execution costs.** The next step is a read head with explicit restoration between proposals. The current reader recurs on list tails and starts the next pass at the original list. Price storage and cursor movement, register representation, validation primitives, menu extraction, temporary allocation and the construction of output fields and concatenations. Decide how to erase the accounting data or charge it. State the allowed representation and its input costs before comparing with [LMO08](../BIBLIOGRAPHY.md#lmo08). A proof about a dictionary cannot silently serve as a proof about materialized memberships. The reverse execution obligation remains separate.
+
+## Reproduction
+
+From the repository root, use the pinned toolchain and the [standard checks](audit-2026-12-13.md#reproduction). For the additional dependency walk and the focused regressions, run the following after building.
+
+```sh
+set -e
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate \
+            ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
+do
+  lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
+  lake env leanchecker -v "checks.$test"
+done
+```
+
+The [verification record](../PROGRESS.md#prepared-translation) distinguishes the full audit run from the final batch of axiom queries. The finite checks exercise concrete encoders, comparisons and failure paths. The bounds and agreement on arbitrary words follow from the Lean proofs.

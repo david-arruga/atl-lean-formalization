@@ -19,7 +19,28 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,831 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,842 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Prepared translation
+
+21 December 2026 · [Blocks 1324–1331](https://github.com/david-arruga/atl-lean-formalization/tree/d7eef2fd89562c30b5c61842002a44cf43649903) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1324 | [ArrivalGenerate](ATL/Encoding/ArrivalGenerate.lean) builds unary profile words and charges intermediate suffix layers. |
+| 1325 | [ArrivalCut](ATL/Encoding/ArrivalCut.lean) takes one destination field per generated word with an exact remainder. |
+| 1326 | [ArrivalPrepare](ATL/Encoding/ArrivalPrepare.lean) recovers the prepared rows and counts target states from the generated words. |
+| 1327 | [ArrivalReuse](ATL/Encoding/ArrivalReuse.lean) feeds the same words to the framed dictionary scans and preserves the output. |
+| 1328 | [ArrivalPreparationCost](ATL/Encoding/ArrivalPreparationCost.lean) reserves cubic layer bits, quadratic record counts and linear successor copying. |
+| 1329 | [ArrivalPreparedEndpoint](ATL/Encoding/ArrivalPreparedEndpoint.lean) combines the preparation and traversal charges on all words. |
+| 1330 | [ArrivalScanLower](ATL/Encoding/ArrivalScanLower.lean) proves a traversal lower bound of k²m and specializes it to the diagonal. |
+| 1331 | [ArrivalTranslation](ATL/Encoding/ArrivalTranslation.lean) joins rejection, global bisimulation, initial state, answer and sharp event bounds. |
+
+[Prepared translation](docs/arrival-wire.md#prepared-translation) reuses the generated profiles to cut the input and write the shared ATS. Acceptance recovers the exact pointed structure, global coverage and query answer. The enlarged event sum is at most 30(N+1)³. The diagonal family attains cubic order for this schedule. Execution costs in both directions and the precise comparison with LMO08 remain open. Scope unchanged.
+
+Lean 4.33.1 completed 1,476 jobs with the same 13 warnings. Replay matched all 1,474 modules. The full Audit.lean run through 1329 included 6,214 axiom queries. All 6,223 final queries, including the nine added in 1330–1331, also ran together from the imports and print commands. The [repository dependency walk](checks/KernelDependencies.lean) visited 48,042 declarations from 41,912 roots. A separate walk of types, bodies and constructors without the explicit recursor rules visited 48,040. Both found only propext, Classical.choice and Quot.sound. All 15 targeted regressions compiled and passed replay. [Generation](checks/ArrivalGenerate.lean) checks 81 four-player menus, 64 one-profile games, 32 rotating or diagonal games, 8,001 word splits and eight missing tables with up to 4,096 players. [Framed scans](checks/ArrivalTape.lean) also verify the new counters on all 729 three-state tables.
+
+The [library revision](https://github.com/david-arruga/atl-lean-formalization/commit/b7f7c4853d15c2761168657b3d4daa9a3e67cb92) and [final early-rejection check](https://github.com/david-arruga/atl-lean-formalization/commit/d7eef2fd89562c30b5c61842002a44cf43649903) differ only in checks/ArrivalGenerate.lean. That regression was compiled and replayed again after the addition.
 
 ## Serialized row cache
 
