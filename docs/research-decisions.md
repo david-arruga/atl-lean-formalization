@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Binary tag construction
+
+21 December 2026 · Blocks 1374–1383 · [Forward translation](arrival-wire.md)
+
+A fixed-width register that wraps at the last record can accidentally pass an output-only test. Require the final value too, allowing growth only once the exclusive endpoint is reached. The driver uses the slice parser to avoid invoking high-level profile enumeration before the machine. Products for locating the destination slices and determining capacity still need an implementation. Keep these costs outside the three calls.
+
 ## Unary profile generation
 
 21 December 2026 · Blocks 1364–1373 · [Forward translation](arrival-wire.md)

@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -152,3 +152,11 @@ The [stack regression](../checks/ArrivalStack.lean) includes all caches up to si
 [Layer.generated](../ATL/Encoding/ArrivalLayerProduct.lean) gives exactly the canonical action order with empty scratch. The [cost proof](../ATL/Encoding/ArrivalLayerCost.lean) uses two positivity facts. A generated suffix layer always contains a record, and a legal menu always has an action. Thus writing the new layer can pay for both the action dispatches and erasure of the previous layer. A bound by fifteen times the new layer length covers one complete extension. Summing over all intermediate layers and rows gives [30N³+15N²+3N](../ATL/Encoding/ArrivalLayerBound.lean) local transitions including menu reversal and termination. [Layer.first](../ATL/Encoding/ArrivalLayerHalt.lean) rules out an earlier halt. [Local.simulation](../ATL/Encoding/ArrivalLocalController.lean) realizes each step in two tape ticks. Here the local program has fourteen phases.
 
 The [regression](../checks/ArrivalLayer.lean) uses three nested loops as a separate oracle. It also compares games of two through eleven players where a single player has as many actions as there are players and all others have one. Assigning the large menu to the last player increases the intermediate work in every tested pair while preserving the number and total length of the final records. This finite comparison motivates the layer sum. It is not a general strict-order theorem.
+
+## Binary tag construction
+
+[Ticket.rule](../ATL/Encoding/ArrivalTicketControl.lean) appends the current identifier to each unary record. The register starts in big-endian order with leading zeros. Each digit is copied to the output and pushed onto a temporary stack. Returning from the low digit performs binary increment. Even when the carry stops early, the high digits have to be transferred back. For L payload bits and width w, [one record](../ATL/Encoding/ArrivalTicketFrame.lean) takes exactly 2L+2w+4 local transitions before the final sweep. Returning the output takes one tick per framed bit plus two endpoint tests. [Ticket.aggregate](../ATL/Encoding/ArrivalTicketBound.lean) bounds the sum by 20N²+2N.
+
+The [invariant](../ATL/Encoding/ArrivalTicketValue.lean) requires the correct value at all times and the prescribed length at each live address. At exclusive capacity u equal to a power of two, the last increment may require one additional bit. There is no field for u. The [checks](../checks/ArrivalTicket.lean) construct expected tags independently using bit tests, compare the final register and examine the step immediately before completion. They include empty streams, empty payloads and private truncation.
+
+[Ticket.writeWord](../ATL/Encoding/ArrivalTicketWriter.lean) calls the generator on the raw menu fields, then the tagger and the binary stack menu writer. It carries the actual register between calls. It uses Slices.parse for validated cuts, so the caller still uses menu products and initializes the width and register. [Ticket.success](../ATL/Encoding/ArrivalTicketTranslation.lean) gives the shared translation with its global alternating bisimulation and Boolean query, and a cubic bound on the sum of first halts. That sum omits the copying and setup between routines.

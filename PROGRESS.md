@@ -19,7 +19,28 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,877 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,887 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Binary tag construction
+
+21 December 2026 · [Blocks 1374–1383](https://github.com/david-arruga/atl-lean-formalization/tree/5bff57002ddd847a7ee0f7c8862647927aa4541a) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1374 | [ArrivalTicketValue](ATL/Encoding/ArrivalTicketValue.lean) preserves the big-endian address invariant up to the exclusive endpoint. |
+| 1375 | [ArrivalTicketControl](ATL/Encoding/ArrivalTicketControl.lean) defines finite control for framing and binary increment. |
+| 1376 | [ArrivalTicketPass](ATL/Encoding/ArrivalTicketPass.lean) counts payload and carry loops, including return of the high digits. |
+| 1377 | [ArrivalTicketFrame](ATL/Encoding/ArrivalTicketFrame.lean) establishes one framed record and the return sweep. |
+| 1378 | [ArrivalTicketStream](ATL/Encoding/ArrivalTicketStream.lean) threads a single register across a whole layer. |
+| 1379 | [ArrivalTicketHalt](ATL/Encoding/ArrivalTicketHalt.lean) identifies the first halt with the output ready to scan. |
+| 1380 | [ArrivalTicketBound](ATL/Encoding/ArrivalTicketBound.lean) bounds all tag calls by 20N²+2N. |
+| 1381 | [ArrivalTicketDriver](ATL/Encoding/ArrivalTicketDriver.lean) passes the register across rows and recovers the prepared driver. |
+| 1382 | [ArrivalTicketWriter](ATL/Encoding/ArrivalTicketWriter.lean) proves agreement after validation and slicing on every word. |
+| 1383 | [ArrivalTicketTranslation](ATL/Encoding/ArrivalTicketTranslation.lean) connects the sum of first halts to the shared translation and query. |
+
+[Binary tag construction](docs/arrival-wire.md#binary-tag-construction) carries the next register between rows. Framing costs at most 20N²+2N. The sum of first halts for generation, tagging and menus is at most 132N³+35N²+6N. The writer agrees on every word. Setup between calls and both complete time comparisons remain open.
+
+Lean 4.33.1 completed 1,528 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,526 modules. Audit.lean ran 6,399 distinct queries. The repository dependency walk reached 49,732 declarations from 43,602 roots with only propext, Classical.choice and Quot.sound. All 21 regressions in the [reproduction list](docs/arrival-wire.md) at this checkpoint compiled and replayed. [Ticket](checks/ArrivalTicket.lean) checks 172 endpoint cases including repetitions, 16 games with mutations and a truncated private payload.
 
 ## Unary profile generation
 
