@@ -2,6 +2,14 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Restoring instruction writers
+
+21 December 2026 · EQ-006 · 1646–1648 · [2f362e0d](https://github.com/david-arruga/atl-lean-formalization/commit/2f362e0d86e1105bd64581791f61d54b1955cee1) · [Restoring instruction writers](docs/coalition-refinement.md#restoring-instruction-writers)
+
+This session started from [10021a9a](https://github.com/david-arruga/atl-lean-formalization/commit/10021a9ae0a738238f34ccbd9490b27d9b61fb1c) after block 1600. Through block 1648 it added 48 library modules, five regression files and 239 axiom queries. Lean 4.33.1 passed 1,793 build jobs with 13 prior warnings. Full kernel replay matched all 1,791 library modules by name, including the root. The full Audit.lean run through [010aabc3](https://github.com/david-arruga/atl-lean-formalization/commit/010aabc35b552ea9892f6d83f7262e107eb6264f) passed with 7,411 queries and its embedded regressions. The final change only appends 16 queries to that file. A separate pass ran all 7,427 queries on the final library and matched every name exactly once. The independent [kernel dependency walk](checks/KernelDependencies.lean) visited 57,400 declarations from 51,212 roots. Both checks saw only propext, Classical.choice and Quot.sound.
+
+Twenty regression modules compiled and replayed across the final two source checkpoints. The first nineteen cover coalition rounds and matrices, boards and words, complementary and determined tests, signature boundaries, serial comparison, matrix refinement, arrival, the five listed projection stages, the reader, physical parsing, validation and the VM. [RelationWriters](checks/RelationWriters.lean) adds 121 addresses over sixteen rectangular shapes and all 85 label pairs at widths zero through three. The tests compare the whole stack result and inspect the physical halt before and after the last tick.
+
 ## Synchronous matrix execution
 
 21 December 2026 · EQ-006 · 1634–1645 · [010aabc3](https://github.com/david-arruga/atl-lean-formalization/commit/010aabc35b552ea9892f6d83f7262e107eb6264f) · [Synchronous matrix execution](docs/coalition-refinement.md#synchronous-matrix-execution)
@@ -12,7 +20,7 @@ Lean 4.33.1 passed 1,790 jobs with 13 prior warnings. Kernel replay matched all 
 
 21 December 2026 · EQ-006 · 1623–1633 · [7acf540f](https://github.com/david-arruga/atl-lean-formalization/commit/7acf540f99114a402368aac32e8d0d2877dd6279) · [Validation of both systems](docs/coalition-refinement.md#validation-of-both-systems)
 
-Lean 4.33.1 passed 1,778 jobs. The 1,774 modules at the validation stage replayed, followed by both consumer modules. The 7,348 axiom queries ran separately from the embedded tests in Audit.lean. The independent walk traversed 56,820 declarations from 50,656 roots with only propext, Classical.choice and Quot.sound. [Validation](checks/RelationValidation.lean) compiled and replayed after the two reader tests. It checks all sixteen combinations of singleton, repeated, empty and two-distinct last-row proposals, both modes, unequal body sizes, three players, truncations and a negative comparison. Whole-file audit rerun in progress at this checkpoint.
+Lean 4.33.1 passed 1,778 jobs. The 1,774 modules at the validation stage replayed, followed by both consumer modules. The 7,348 axiom queries ran separately from the embedded tests in Audit.lean. The independent walk traversed 56,820 declarations from 50,656 roots with only propext, Classical.choice and Quot.sound. [Validation](checks/RelationValidation.lean) compiled and replayed after the two reader tests. It checks all sixteen combinations of singleton, repeated, empty and two-distinct last-row proposals, both modes, unequal body sizes, three players, truncations and a negative comparison. The subsequent [whole-file audit](#restoring-instruction-writers) covers this checkpoint.
 
 ## Physical comparison reader
 
@@ -43,7 +51,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,100 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,103 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 

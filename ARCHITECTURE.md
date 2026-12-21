@@ -10,6 +10,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationCircuit](ATL/Encoding/RelationCircuit.lean) compiles synchronous refinement to a postfix machine. [RelationVMDecision](ATL/Encoding/RelationVMDecision.lean) connects validation, functional code generation and execution. [RelationVMLinear](ATL/Encoding/RelationVMLinear.lean) charges the installed program.
 
+[RelationLabelWriter](ATL/Encoding/RelationLabelWriter.lean) and [RelationAddressWriter](ATL/Encoding/RelationAddressWriter.lean) emit initialization cells and unary reads, restoring all supplied fields. [RelationAddress](ATL/Encoding/RelationAddress.lean) fixes the stride of rectangular matrices.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.

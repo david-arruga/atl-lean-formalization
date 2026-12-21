@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Restoring instruction writers
+
+21 December 2026 · EQ-006 · 1646–1648 · [2f362e0d](https://github.com/david-arruga/atl-lean-formalization/commit/2f362e0d86e1105bd64581791f61d54b1955cee1) · [Restoring instruction writers](coalition-refinement.md#restoring-instruction-writers)
+
+A compiler that receives an already computed address or a list of aligned labels could hide the cost of indexing. Derive the address from the actual pair enumeration, implement multiplication by repeated scans and require equality of the complete restored tape configuration. Treat field selection as a separate cost. Rectangular matrices expose a wrong stride and distinct trailing bits expose a writer that reads beyond the stated label width.
+
 ## Synchronous matrix execution
 
 21 December 2026 · EQ-006 · 1634–1645 · [010aabc3](https://github.com/david-arruga/atl-lean-formalization/commit/010aabc35b552ea9892f6d83f7262e107eb6264f) · [Synchronous matrix execution](coalition-refinement.md#synchronous-matrix-execution)
