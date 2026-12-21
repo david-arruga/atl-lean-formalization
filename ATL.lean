@@ -1717,3 +1717,7 @@ import ATL.Encoding.RelationChoiceBoot
 import ATL.Encoding.RelationChoiceTerminal
 import ATL.Encoding.RelationChoiceAddress
 import ATL.Encoding.RelationChoiceTerminalRun
+import ATL.Encoding.RelationChoiceState
+import ATL.Encoding.RelationChoicePlans
+import ATL.Encoding.RelationChoiceLoops
+import ATL.Encoding.RelationChoiceOrder
