@@ -1684,3 +1684,4 @@ import ATL.Encoding.RelationLabelWriter
 import ATL.Encoding.RelationAddressWriter
 import ATL.Encoding.RelationStreamClock
 import ATL.Encoding.RelationPrepareSpec
+import ATL.Encoding.RelationInitialSpec
