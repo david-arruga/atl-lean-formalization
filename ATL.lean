@@ -1360,3 +1360,16 @@ import ATL.Complexity.ExactPrepare
 import ATL.Complexity.ExactClock
 import ATL.Complexity.TightDecision
 import ATL.Complexity.TightComplete
+import ATL.Encoding.ArrivalCorrect
+import ATL.Encoding.ArrivalMass
+import ATL.Encoding.ArrivalRows
+import ATL.Encoding.ArrivalSeparation
+import ATL.Encoding.ArrivalShared
+import ATL.Encoding.ArrivalSharedSize
+import ATL.Encoding.ArrivalWire
+import ATL.Model.ArrivalBudget
+import ATL.Model.ArrivalNumber
+import ATL.Encoding.ArrivalOffset
+import ATL.Encoding.ArrivalScan
+import ATL.Encoding.ArrivalWriter
+import ATL.Encoding.ArrivalEvents
