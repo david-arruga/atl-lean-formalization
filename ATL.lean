@@ -1564,3 +1564,12 @@ import ATL.Encoding.ArrivalGateModelHalt
 import ATL.Encoding.ArrivalGateSeek
 import ATL.Encoding.ArrivalGateSuccess
 import ATL.Encoding.ArrivalGateWord
+import ATL.Encoding.ListedProjectBorrow
+import ATL.Encoding.ListedProjectControl
+import ATL.Encoding.ListedProjectCost
+import ATL.Encoding.ListedProjectCursor
+import ATL.Encoding.ListedProjectFields
+import ATL.Encoding.ListedProjectMenu
+import ATL.Encoding.ListedProjectProposal
+import ATL.Encoding.ListedProjectScan
+import ATL.Encoding.ListedProjectTape
