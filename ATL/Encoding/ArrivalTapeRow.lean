@@ -24,8 +24,7 @@ structure Result where
   written : Nat
   visits : Nat
 
-def render (u : Nat) (c : Counter) (r : Part k p) : Result :=
-  let cache := ActionBits.store r.menus
+def usingCache (u : Nat) (c : Counter) (r : Part k p) (cache : List Word) : Result :=
   let m := mark u c cache
   let t := stream m.1
   let scans := (List.finRange k).map fun a =>
@@ -38,6 +37,9 @@ def render (u : Nat) (c : Counter) (r : Part k p) : Result :=
   ⟨⟨⟨bits,ActionBits.size cache,reads⟩,m.2,((m.1.map Prod.snd).map List.length).sum⟩,
     t.length,cost⟩
 
+def render (u : Nat) (c : Counter) (r : Part k p) : Result :=
+  usingCache u c r (ActionBits.store r.menus)
+
 theorem render_eq (u b : Nat) (r : Part k p) (h : b+entries r.menus ≤ u) :
     let xs := (mark u (build b) (ActionBits.store r.menus)).1
     render u (build b) r = ⟨Tags.render u (build b) r,(stream xs).length,
@@ -49,7 +51,7 @@ theorem render_eq (u b : Nat) (r : Part k p) (h : b+entries r.menus ≤ u) :
     induction as with
     | nil => simp
     | cons a as ih => simp only [List.map_cons,List.sum_cons,ih,Nat.add_mul]
-  simp only [render,Tags.render,Tags.proposals,choices,probe_eq _ _ _ fit,List.map_map,
+  simp only [render,usingCache,Tags.render,Tags.proposals,choices,probe_eq _ _ _ fit,List.map_map,
     Function.comp_def,List.map_const',List.length_finRange,List.sum_replicate_nat,sum]
   rfl
 

@@ -15,7 +15,7 @@ def directory (u : Nat) : Counter → List (Part k p) → Result
 
 theorem next (u b : Nat) (r : Part k p) :
     (render u (build b) r).block.next = build (b+entries r.menus) := by
-  simp only [render,final_counter,Tags.count]
+  simp only [render,usingCache,final_counter,Tags.count]
 
 theorem same (u b : Nat) (rs : List (Part k p)) (h : b+volume rs ≤ u) :
     (directory u (build b) rs).block = Tags.rows u (build b) rs := by

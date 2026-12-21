@@ -1,4 +1,4 @@
-import ATL.Encoding.ArrivalTapeEndpoint
+import ATL.Encoding.ArrivalTranslation
 import ATL.Encoding.ArrivalSeparation
 
 namespace ATL.Checks.ArrivalTape
@@ -31,8 +31,9 @@ def trial (n : Nat) : Bool := Id.run do
   let f := fun i : Fin 6 => (⟨(n / 3^i.val)%3,by omega⟩ : Fin 3)
   let w := encodeGame (game f)
   let t := Tape.report w
+  let ready := Generate.report w
   let rejected : (Option Word × Tags.Work) × Nat × Nat := ((none,⟨0,0,0,0⟩),0,0)
-  return t.1 == Tags.report w && t.1.1 == Shared.write w && t.1.1.isSome &&
+  return ready.1 == t && ready.2 == ⟨24,14,36⟩ && t.1 == Tags.report w && t.1.1 == Shared.write w && t.1.1.isSome &&
     t.1.2.generatedBits == 16 && t.1.2.inspectedBits == 39 && t.1.2.tagBits == 24 &&
     t.2 == (62,345) && Tape.report w.dropLast == rejected &&
     Tape.report (w ++ [true]) == rejected && Tape.events w ≤ 25*(w.length+1)^3
@@ -46,7 +47,8 @@ def trial (n : Nat) : Bool := Id.run do
 #eval (List.range 32).all fun n =>
   let w := encodeGame (Diagonal.game n)
   let t := Tape.report w
-  t.1 == Tags.report w && t.1.1.isSome && t.2.1 ≤ 4*w.length^2 && t.2.2 ≤ 6*w.length^3
+  let ready := Generate.report w
+  ready.1 == t && w.length^3 ≤ 15^3*t.2.2 && t.1 == Tags.report w && t.1.1.isSome && t.2.1 ≤ 4*w.length^2 && t.2.2 ≤ 6*w.length^3
 
 /-- info: true -/
 #guard_msgs in

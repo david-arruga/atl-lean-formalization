@@ -1397,3 +1397,11 @@ import ATL.Encoding.ArrivalTape
 import ATL.Encoding.ArrivalTapeDirectory
 import ATL.Encoding.ArrivalTapeEndpoint
 import ATL.Encoding.ArrivalTapeRow
+import ATL.Encoding.ArrivalCut
+import ATL.Encoding.ArrivalGenerate
+import ATL.Encoding.ArrivalPreparationCost
+import ATL.Encoding.ArrivalPrepare
+import ATL.Encoding.ArrivalPreparedEndpoint
+import ATL.Encoding.ArrivalReuse
+import ATL.Encoding.ArrivalScanLower
+import ATL.Encoding.ArrivalTranslation
