@@ -19,7 +19,31 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,858 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,867 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Binary stacks and tapes
+
+21 December 2026 · [Blocks 1351–1363](https://github.com/david-arruga/atl-lean-formalization/tree/26c971a971b72a2ea50a8eaf0e908b5f3fd6e1bd) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1351 | [ArrivalStackModel](ATL/Encoding/ArrivalStackModel.lean) restricts observations and stack operations. |
+| 1352 | [ArrivalStackRule](ATL/Encoding/ArrivalStackRule.lean) gives the fixed top-symbol transition table. |
+| 1353 | [ArrivalStackEncoding](ATL/Encoding/ArrivalStackEncoding.lean) represents every live unary counter and scratch word explicitly. |
+| 1354 | [ArrivalStackScan](ATL/Encoding/ArrivalStackScan.lean) simulates one internal scanner tick. |
+| 1355 | [ArrivalStackSimulation](ATL/Encoding/ArrivalStackSimulation.lean) preserves the full controller and completion observations. |
+| 1356 | [ArrivalStackRow](ATL/Encoding/ArrivalStackRow.lean) proves exact time and complete scratch restoration for a generated row. |
+| 1357 | [ArrivalStackDriver](ATL/Encoding/ArrivalStackDriver.lean) compares the bounded drivers even on malformed private caches. |
+| 1358 | [ArrivalStackWriter](ATL/Encoding/ArrivalStackWriter.lean) uses the stack rule to emit the same shared word. |
+| 1359 | [ArrivalStackTape](ATL/Encoding/ArrivalStackTape.lean) implements one binary stack operation by two local head motions. |
+| 1360 | [ArrivalStackParallel](ATL/Encoding/ArrivalStackParallel.lean) executes the fifteen operations in synchronous phases. |
+| 1361 | [ArrivalStackTicks](ATL/Encoding/ArrivalStackTicks.lean) proves exact doubling of the first halt. |
+| 1362 | [ArrivalStackBatch](ATL/Encoding/ArrivalStackBatch.lean) constructs a sequence of first-halting calls with threaded output. |
+| 1363 | [ArrivalStackUnique](ATL/Encoding/ArrivalStackUnique.lean) proves uniqueness and the physical menu-time bound. |
+
+[Binary stacks and tapes](docs/arrival-wire.md#binary-stacks-and-tapes) realize the menu controller by top-symbol tests and one push, pop or hold per stack. A fixed fifteen-tape implementation takes two ticks per stack transition. First-halting times for the menu calls total at most 204N³+2N. This excludes the caller and does not settle either full translation time. Scope unchanged.
+
+Lean 4.33.1 completed 1,508 jobs with 13 pre-existing warnings. After excluding an obsolete build artifact from a renamed module, isolated kernel replay matched all 1,506 modules. Audit.lean ran 6,329 distinct queries. The repository dependency walk reached 49,301 declarations from 43,171 roots with only propext, Classical.choice and Quot.sound. [Stack](checks/ArrivalStack.lean), [tape](checks/ArrivalPhysical.lean), menu, head, framed scan and generation checks compiled and replayed. The new sweeps include 508 cache and width pairs and 1,020 primitive stack operations.
 
 ## Menu execution
 

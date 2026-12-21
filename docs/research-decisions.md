@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Binary stacks and tapes
+
+21 December 2026 · Blocks 1351–1363 · [Forward translation](arrival-wire.md)
+
+A transition on natural numbers can accidentally hide unbounded arithmetic. Restrict its implementation to the visible top of each of fifteen binary stacks. A first tape tick either pops or moves to a fresh position and the second commits a pending push. Require blank scratch and equality of the whole represented tape. The batch theorem keeps the input setup and output handoff outside each invocation explicit. This is a separate multitape implementation of one component. No degree-preserving simulation on the one-tape decision model is assumed.
+
 ## Menu execution
 
 21 December 2026 · Blocks 1339–1350 · [Forward translation](arrival-wire.md)
