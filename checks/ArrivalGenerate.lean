@@ -52,4 +52,19 @@ def sweep : Nat → Word → Bool
 #guard_msgs in
 #eval sweep 6 []
 
+/-- A single state with two actions per player but no destination
+bits or query. The validator must reject before profile generation. -/
+def missingTable (k : Nat) : Word :=
+  putHeader k [] ++ putHeader 1 [] ++ putHeader 1 [] ++ [false,true] ++
+    (List.replicate k (putHeader 2 [])).flatten
+
+/-- info: true -/
+#guard_msgs in
+#eval (List.range 8).all fun n =>
+  let k := 2^(n+5)
+  let w := missingTable k
+  let r := Generate.report w
+  w.length == 4*k+7 && (GameCost.scan w).2 == n+12 &&
+    r.1.1.1.isNone && r.2 == ⟨0,0,0⟩
+
 end ATL.Checks.ArrivalGenerate
