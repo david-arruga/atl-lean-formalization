@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Deletion rounds
+
+21 December 2026 · EQ-006 · 1559–1561 · [e38b1184](https://github.com/david-arruga/atl-lean-formalization/commit/e38b1184f75c610c165b50744fa84d4cb4433107) · [Deletion rounds](coalition-refinement.md#deletion-rounds)
+
+Use separate forward and backward families in a single decreasing iteration. The all-coalition result in BisimulationDepth cannot determine what a singleton family retains. The fixed-coalition example distinguishes the two at the roots. AHKV98 page 4 explicitly fixes the agent set for complexity. This matters when deriving polynomial bounds from joint profiles.
+
 ## Relation testing after the two model translations
 
 21 December 2026 · [Source check for EQ-006](model-representations.md#from-preservation-to-relation-testing)

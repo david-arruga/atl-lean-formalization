@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,015 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,024 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Deletion rounds
+
+21 December 2026 · EQ-006 · 1559–1561 · [e38b1184](https://github.com/david-arruga/atl-lean-formalization/commit/e38b1184f75c610c165b50744fa84d4cb4433107) · [Deletion rounds](docs/coalition-refinement.md#deletion-rounds)
+
+Lean 4.33.1 passed 1,706 build jobs with 13 prior warnings, replay of the three additions and 21 focused axiom queries. The independent walk visited 54,452 declarations from 48,299 roots and reported only propext, Classical.choice and Quot.sound. [CoalitionRounds](checks/CoalitionRounds.lean) and [CoalitionMatrices](checks/CoalitionMatrices.lean) compiled and replayed. The five-state test retains the roots for A at every round but eliminates them for the complement even with only forward matching. A repeated state also tests redundant coverage.
 
 ## Literal model translation
 
