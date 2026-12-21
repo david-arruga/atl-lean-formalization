@@ -1682,3 +1682,4 @@ import ATL.Encoding.RelationConsumerSpec
 import ATL.Encoding.RelationVMDecision
 import ATL.Encoding.RelationLabelWriter
 import ATL.Encoding.RelationAddressWriter
+import ATL.Encoding.RelationStreamClock
