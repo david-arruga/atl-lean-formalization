@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1679.** [Stable coalition grouping](docs/coalition-refinement.md#stable-coalition-grouping) · EQ-006. Two stable filters recover the proposal list exactly. A three-player game refutes contiguous splitting even at the level of one strategic step. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1688.** [Physical grouping of a row](docs/coalition-refinement.md#physical-grouping-of-a-row) · EQ-006. A finite controller writes the ordered groups, restores the mask and consumes exactly one row of unary destinations, with a quadratic bound in the framed input. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 514 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 523 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [0467a6a5](https://github.com/david-arruga/atl-lean-formalization/commit/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [72470a6f](https://github.com/david-arruga/atl-lean-formalization/commit/72470a6ff3eeb301bd3f329097e246251c0e78c6) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/72470a6ff3eeb301bd3f329097e246251c0e78c6/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/72470a6ff3eeb301bd3f329097e246251c0e78c6/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#stable-coalition-grouping) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-grouping-of-a-row) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1167,15 +1167,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1676–1679.** [0467a6a5](https://github.com/david-arruga/atl-lean-formalization/commit/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef). Two stable filters recover the proposal list exactly. A three-player game refutes contiguous splitting even at the level of one strategic step. [Checks](PROGRESS.md#stable-coalition-grouping).
 
-**Inventory after block 1679.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1680–1688.** [72470a6f](https://github.com/david-arruga/atl-lean-formalization/commit/72470a6ff3eeb301bd3f329097e246251c0e78c6). A finite controller writes the ordered groups, restores the mask and consumes exactly one row of unary destinations, with a quadratic bound in the framed input. [Checks](PROGRESS.md#physical-grouping-of-a-row).
+
+**Inventory after block 1688.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1680 · EQ-006. Implement the two filters on tapes over a single canonical row. Require exact agreement on unary actions, mask and candidate restoration, one destination consumed per profile and a clock bound including rewinds. Keep the untouched destination suffix for later rows.
+Block 1689 · EQ-006. Connect the local profile generator, explicit duplication and grouping on every row of a game. Require a single menu stream and one destination stream, exact mask restoration, ordered groups and a bound in the game encoding.
 
 ### Handoff for the next session
 
-Group.generated and Group.paired identify both row inputs. Group.result gives the exact output specification. Do not assume contiguous groups. Use the existing Layer generator and preserve the mask through repeated scans. The full tape writer for the matrix update is open.
+Gather.physical requires two copies and a forward mask. Use the existing Layer.product on a reversed menu, pay for both copies and thread the destination suffix through the rows. Numbers.first still supplies a reversed mask at the pair boundary.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 

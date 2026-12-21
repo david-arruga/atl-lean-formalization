@@ -22,6 +22,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationFilter](ATL/Encoding/RelationFilter.lean) through [RelationGroupList](ATL/Encoding/RelationGroupList.lean) relate the canonical action and destination streams to the nested menus. [RelationGroupWitness](ATL/Encoding/RelationGroupWitness.lean) tests interleaving.
 
+[RelationGather](ATL/Encoding/RelationGather.lean) through [RelationGatherTime](ATL/Encoding/RelationGatherTime.lean) implement exact stable grouping and row consumption on a fixed bank.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.

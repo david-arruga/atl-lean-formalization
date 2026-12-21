@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical grouping of a row
+
+21 December 2026 · EQ-006 · 1680–1688 · [72470a6f](https://github.com/david-arruga/atl-lean-formalization/commit/72470a6ff3eeb301bd3f329097e246251c0e78c6) · [Physical grouping of a row](coalition-refinement.md#physical-grouping-of-a-row)
+
+A suffix of later destinations can begin with a legal unary field. Never search it for an end marker. Count the fields from the framed profiles and drop just that many. Charge the extra pass even on the last row. Distinguish the two input copies from a single tape referenced twice.
+
 ## Stable coalition grouping
 
 21 December 2026 · EQ-006 · 1676–1679 · [0467a6a5](https://github.com/david-arruga/atl-lean-formalization/commit/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef) · [Stable coalition grouping](coalition-refinement.md#stable-coalition-grouping)

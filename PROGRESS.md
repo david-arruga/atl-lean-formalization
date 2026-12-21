@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Physical grouping of a row
+
+21 December 2026 · EQ-006 · 1680–1688 · [72470a6f](https://github.com/david-arruga/atl-lean-formalization/commit/72470a6ff3eeb301bd3f329097e246251c0e78c6) · [Physical grouping of a row](docs/coalition-refinement.md#physical-grouping-of-a-row)
+
+Lean 4.33.1 passed 1,833 build jobs, replay of the nine new modules and 41 focused dependency queries with only propext, Classical.choice and Quot.sound. [RelationGather](checks/RelationGather.lean) compiled and replayed the physical and stack executions on interleaved masks, unequal coordinates, repeated destinations, empty inputs and nonempty suffixes, including the last live pulse. The earlier whole-file audit at block 1675 also returned all 7,544 expected names.
+
 ## Stable coalition grouping
 
 21 December 2026 · EQ-006 · 1676–1679 · [0467a6a5](https://github.com/david-arruga/atl-lean-formalization/commit/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef) · [Stable coalition grouping](docs/coalition-refinement.md#stable-coalition-grouping)
@@ -81,7 +87,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,117 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,121 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 
