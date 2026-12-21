@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Root row writer
+
+21 December 2026 · EQ-006 · 1744–1756 · [02153f97](https://github.com/david-arruga/atl-lean-formalization/commit/02153f972518b26fcabab9fc49d25d112cffb359)
+
+The [headers](https://github.com/david-arruga/atl-lean-formalization/commit/cafe1fb222d814281c52d0e332ff115f07ad194f) restored bank five. The [stream](https://github.com/david-arruga/atl-lean-formalization/commit/80121e532fdd6e9559c09841777e3da07a3ab739) passed a 1,895-job build, replay of all 1,893 ATL modules, six focused regressions and an independent dependency walk (54,308 roots, 60,541 visited). The five subsequent root modules passed focused replay, the 1,900-job build and [manual row comparison](checks/RelationChoiceRoot.lean) for H = 0,1. All 7,872 extracted queries passed. Only propext, Classical.choice and Quot.sound appeared. Whole-file audit pending.
+
 ## Numbered comparison words
 
 21 December 2026 · EQ-006 · 1739–1743 · [35924af2](https://github.com/david-arruga/atl-lean-formalization/commit/35924af2964f4bdd8733342c741119198b4b8d0b)

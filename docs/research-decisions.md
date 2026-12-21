@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Root row writer
+
+21 December 2026 · EQ-006 · 1744–1756 · [02153f97](https://github.com/david-arruga/atl-lean-formalization/commit/02153f972518b26fcabab9fc49d25d112cffb359)
+
+The unary fields share the form (aH+b)(H+1)+c. Generalize the existing state-count code while preserving its old theorem. Use direct zero and successor patterns for the one-hot coordinates to avoid iteration hidden in Fin.cases. Reuse the sixth register and group the choices by address, leaving the two fixed inner loops in control.
+
 ## Numbered comparison words
 
 21 December 2026 · EQ-006 · 1739–1743 · [35924af2](https://github.com/david-arruga/atl-lean-formalization/commit/35924af2964f4bdd8733342c741119198b4b8d0b)

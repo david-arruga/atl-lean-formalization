@@ -194,3 +194,11 @@ A [presentation](../ATL/Encoding/RelationChoiceSerial.lean) checks the initial p
 The [color](../ATL/Encoding/RelationChoiceLabels.lean) tests loss at zero and the tag numbered j at j+1. The [row construction](../ATL/Encoding/RelationChoiceRows.lean) visits choices in numerical order, placing the extra question first. Both graphs use the same rows and start at 0 and 1. For a machine deciding L within (m+2)^k, `reduction_iff` identifies membership in L with acceptance of this concrete word by either comparison at any positive player cap.
 
 For each state of arity d, its two bases and unindexed question contribute 3d successors plus one at existential states. The d tags each add two pin successors and d answers. [Summing](../ATL/Encoding/RelationChoiceDegree.lean) includes both terminals. Write E for this sum, q for 3S+3D, p for D+1 and w for indexWidth q. The [exact length](../ATL/Encoding/RelationChoiceSize.lean) is p+4+2(q+1+w+q(p+1)+E(3+w)). For fixed machine dimensions p, q and E are O((H+1)²). The word length is O((H+1)⁴), hence O((m+2)^(4(k+1))) at the chosen deadline. This charges all label bits.
+
+## Root row writer
+
+[Sequential output](../ATL/Encoding/RelationChoiceStream.lean) visits both tables in increasing order and emits a singleton per edge. A pin at time zero may inspect one input bit. All other rows are independent of input contents at a fixed horizon. The arbitrary consumer and intermediate arithmetic have no space restriction.
+
+[Headers](../ATL/Encoding/RelationChoiceHeaders.lean) uses five registers. The [marker](../ATL/Encoding/RelationChoiceMarker.lean) reserves the leading bit above every destination. Each root choice j sends the question numbered 3S+3j+2 or the left pin numbered 3S+3j. The extra question has number two. The [address loop](../ATL/Encoding/RelationChoiceGroup.lean) streams the corresponding fields in symbol and control order within each address.
+
+[Root.complete](../ATL/Encoding/RelationChoiceBoot.lean) reaches its first halt at input zero and work marker five with a cleared address register. The six-slot peak is bounded by (4+6(3c+2)) floor(log₂(m+2)). The same machine works on every word at the fixed dimensions and exponent. Root.Printed.append supports restoring calls at that marker. Root.prefix_space identifies the exact prefix of reductionWord.
