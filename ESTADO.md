@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1490.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [The model translation](docs/arrival-wire.md#model-and-word-interfaces) has a physical cubic bound for shared output with explicit signature costs. The guarded word implementation has a separate sextic guarantee. Reverse execution remains open. The 70 core entries remain unchanged.
+**Status through block 1499.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. The [reverse selector](docs/listed-ats.md#physical-projection) now runs on local tapes. The shared forward result and its signature assumptions stand. No scope or catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 325 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 334 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [9e032754](https://github.com/david-arruga/atl-lean-formalization/commit/9e032754df9fdc6d56703bc88fff8649bfb65baa) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9e032754df9fdc6d56703bc88fff8649bfb65baa/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9e032754df9fdc6d56703bc88fff8649bfb65baa/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [f847e9cf](https://github.com/david-arruga/atl-lean-formalization/commit/f847e9cf84cfecaae86005d355bf6f6add11733a) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f847e9cf84cfecaae86005d355bf6f6add11733a/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f847e9cf84cfecaae86005d355bf6f6add11733a/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#model-and-word-interfaces) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-projection) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1123,17 +1123,17 @@ Lean 4.33.1 completed 1,616 jobs with 13 pre-existing warnings. Kernel replay ma
 
 Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay matched all 1,633 modules. Audit.lean ran 6,721 distinct queries. The independent dependency walk reached 52,178 declarations from 46,040 roots with only propext, Classical.choice and Quot.sound. The [implementation](https://github.com/david-arruga/atl-lean-formalization/commit/bd1915c00a35ae32a9f889600dd08e3b59b7900f) and final test snapshot differ only in checks/ArrivalGate.lean. That regression was recompiled and replayed after its last additions. All 29 regressions in [the reproduction list](docs/arrival-wire.md) compiled and replayed. [Gate](checks/ArrivalGate.lean) checks 75 suffix cases, four model traces, malformed encodings, a valid false query and every one-bit mutation of two games, including a three-state game with simultaneous choices and nested temporal operators.
 
-**Inventory after block 1490.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1491–1499 · REP-004.** [f847e9cf](https://github.com/david-arruga/atl-lean-formalization/commit/f847e9cf84cfecaae86005d355bf6f6add11733a). The [selector](docs/listed-ats.md#physical-projection) distinguishes a selected empty field from exhaustion and restores the entire input. A complete valid cursor takes at most 24D+4 tape ticks for D directory bits, given width and encoded actions. See the [verification record](PROGRESS.md#physical-projection).
+
+**Inventory after block 1499.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1491 · REP-004. Implement the reverse ATS-to-CGS proposal selector on local tapes. For a framed menu and a binary countdown, prove equality to Selection.seek and pick, explicitly charge field traversal, digit visits and return movements, and distinguish an empty selected proposal from exhaustion in the trace. Require first halt, preservation of the following field and tests at zero, last, exhausted and power-of-two indices. Integrate with one traversal before claiming an exponential bound.
+Block 1500 · REP-004. Connect the unary Layer.stream to the directory. Require paid binary increments, exact order for all profiles, restoration between profiles and a first physical halt.
 
 ### Handoff for the next session
 
-Session 3 resumed from [927da88a](https://github.com/david-arruga/atl-lean-formalization/commit/927da88af701780610a672ccc9749f744e0d6906). All eleven commits after the previous Lean snapshot changed documentation only. The local tree matched main. The first session advanced from [c2d16750](https://github.com/david-arruga/atl-lean-formalization/commit/c2d16750b56ae0d420f4d8c954af232c62de0331) through [920a5052](https://github.com/david-arruga/atl-lean-formalization/commit/920a50526b9fc6e1e3246cc1e864a10cd2487f50), blocks 1287–1331, separating signature, sharing and event counts. The second advanced through 927da88a, blocks 1332–1413, reaching a first physical halt on prepared rows. The third, blocks 1414–1490, now includes the entire model and the separate validation route. The baseline above identifies the checked sources. Inspect later documentation commits and compare trees before editing.
-
-Resume with [proposal selection](docs/listed-ats.md#proposal-selection) and [Selection.lookup](ATL/Encoding/ListedPickCharge.lean). Reuse the binary borrow proof and explicit local movements. Protect the rest of the menu for the next projection. Do not equate empty selection with exhaustion, or counted events with tape time. The stronger q²m claim fails for the current forward schedule. The shared output, positive signature, profile-count convention and optional word validator remain qualifications. Keep REP-004 partial until the reverse machine and final comparison are settled. Then return to EQ-006.
+Resumed at a9857d8a. Its parent 9e032754 was the previous checked source. The intervening commit changed only documentation. The local baseline matched the GitHub tree. The first selector checkpoint has a full build, replay and dependency walk plus focused tests. The full audit and remaining regressions were running. Recheck main for subsequent work. Keep REP-004 partial through the intersection, writer and final comparison before EQ-006.
 
 ### What remains after encoding
 

@@ -289,6 +289,18 @@ Here B is the bit length of the input. All membership fields together occupy at 
 
 [StateWork.total](../ATL/Encoding/ListedStateBudget.lean) adds the smaller of the inspection allowance at width indexWidth(B) and the decoded payload bound to Radix.total. It uses the decoded bound even if validation fails after the last profile. Syntax failure incurs no comparison allowance. The direct and buffered modes receive the same increment. This preserves their strict ordering. The source sum describes the intersections used by the writer. It is not a second pass required of the compiler.
 
+## Physical projection
+
+[LMO08 Theorem 4.2(4)](https://arxiv.org/pdf/0804.2435#page=19) requires an explicit CGS covering the ATS up to alternating bisimulation. A full profile selects one proposal per player. Projection supplies the operands for the intersection. This implementation and its constants are repository refinements.
+
+[Project.selector](../ATL/Encoding/ListedProjectTape.lean) runs a fixed control on ten binary tapes. The inputs are a native menu with an arbitrary suffix, a low-first binary index u, a unary identifier width and any existing output stack. The [scan](../ATL/Encoding/ListedProjectScan.lean) archives every bit. Each borrow visits the low digits and returns them in reverse traversal order. After the first borrow out, it copies the selected field and still crosses the rest of the menu. Identifier width is restored after every identifier. At the first halt the source, suffix and width are intact. Scratch and index are empty. Each parallel stack transition takes two local tape ticks, including a pending write.
+
+[Project.output_eq and inspections](../ATL/Encoding/ListedProjectMenu.lean) connect the machine specification to pick and seek. On selection the proposal field is pushed in reverse order. An empty proposal pushes its single zero terminator and succeeds. Exhaustion leaves output alone and fails, with one more list inspection than borrow tests. Both can yield [] from pick. This distinction also applies to the zero-bit representation of index zero. For any register and menu, even an empty list outside the positive-menu contract, the first halt takes at most 14M + 6|u| ticks for M menu bits.
+
+[Project.cursor](../ATL/Encoding/ListedProjectCursor.lean) traverses any player sequence with valid indices. Action bits arrive high first with a one before each bit and a final zero. The [exact charge](../ATL/Encoding/ListedProjectCost.lean) per player before collective restoration is the menu length in proposals plus traverse + 4 + P(n) + 4L stack transitions. Here P is the earlier counter charge below and L is the canonical digit length. The equality follows from the actual borrow visits. It does not time the functional lookup. For D directory bits the first halt costs at most 24D+4 physical ticks. The output agrees with Path.walk after dropping diagnostic tags. This run assumes a prepared action stream and width.
+
+Run `lake env lean checks/ListedProject.lean` for direct tape checks of each earlier tick, every final stack and both adjacent blanks. The tests include padding, duplicate identifiers, empty proposals, exhaustion, the last index and powers of two through 128.
+
 ## Proposal selection
 
 [Path.walk](../ATL/Encoding/ListedProfileWalk.lean) reads an action index n and uses a [binary countdown](../ATL/Encoding/ListedPickRegister.lean) on the proposal list. The register starts at n. At each nonempty cell, subtract one. An outgoing borrow means the old register was zero, so select that cell. Otherwise continue with the decremented register. Exhaustion returns the empty list and includes the final empty-list inspection. A selected empty proposal still has its ordinary position in the menu.
@@ -314,7 +326,7 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 | Obligation | Evidence needed to close it |
 |---|---|
 | Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. The [forward size comparison](arrival-wire.md) isolates the signature assumption and counts label bits in both layouts. |
-| ATS to CGS selection | [The counter charge](#proposal-selection) is proved. Include it in the chosen machine simulation along with the list and cursor inspections. |
+| ATS to CGS selection | [Physical projection](#physical-projection) includes counter and cursor traversal from prepared actions. Supply the actual profile stream and width in the full execution. |
 | ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
 | CGS to ATS execution | [Bare.comparison](arrival-wire.md#model-and-word-interfaces) proves cubic physical time with signature costs for a self-contained shared model on valid inputs. The optional checked word interface has a sextic bound. Keep the distinction from expanded lists in the final source comparison. |
 | Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |

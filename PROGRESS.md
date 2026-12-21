@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,969 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,977 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Physical projection
+
+21 December 2026 · Blocks 1491–1499 · [f847e9cf](https://github.com/david-arruga/atl-lean-formalization/commit/f847e9cf84cfecaae86005d355bf6f6add11733a) · [Selection on tapes](docs/listed-ats.md#physical-projection)
+
+[Control](ATL/Encoding/ListedProjectControl.lean), [borrow](ATL/Encoding/ListedProjectBorrow.lean) and [fields](ATL/Encoding/ListedProjectFields.lean) implement local operations. [Proposal](ATL/Encoding/ListedProjectProposal.lean), [scan](ATL/Encoding/ListedProjectScan.lean) and [menu](ATL/Encoding/ListedProjectMenu.lean) account for every bit and distinguish exhaustion. [Tape](ATL/Encoding/ListedProjectTape.lean), [cursor](ATL/Encoding/ListedProjectCursor.lean) and [cost](ATL/Encoding/ListedProjectCost.lean) establish first halt and linear time from prepared actions.
+
+Lean 4.33.1 built 1,644 jobs with 13 prior warnings. Kernel replay covered 1,642 modules. The 42 new axiom queries passed. The independent walk visited 52,532 declarations from 46,394 roots with only propext, Classical.choice and Quot.sound. [ListedProject](checks/ListedProject.lean) compiled and replayed, including 360 small traces, 24 power boundary traces and 48 profile traversals. Full Audit and the wider regression suite were still running at this checkpoint.
 
 ## Model and word interfaces
 

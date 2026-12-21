@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical projection
+
+21 December 2026 · Blocks 1491–1499 · [Tape selector](listed-ats.md#physical-projection)
+
+A result list alone cannot certify that the requested menu position exists. Preserve a success bit and copy the native length field, including for an empty proposal. Restore the directory in one sweep per profile to avoid an implicit restart operation. Compare diagnostic walks by erasure. Their source counts do not pay for physical movement. The profile generator should supply the indices without a typed oracle.
+
 ## Model and word interfaces
 
 21 December 2026 · Blocks 1472–1490 · [Forward translation](arrival-wire.md)
