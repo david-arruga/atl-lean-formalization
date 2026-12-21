@@ -1656,3 +1656,9 @@ import ATL.Encoding.RelationPreparation
 import ATL.Encoding.RelationSetup
 import ATL.Encoding.RelationTheory
 import ATL.Encoding.RelationWire
+import ATL.Encoding.RelationGrowth
+import ATL.Encoding.RelationSeparation
+import ATL.Encoding.SerialComparison
+import ATL.Encoding.SerialGraph
+import ATL.Encoding.SerialSize
+import ATL.Model.OrdinaryMatching
