@@ -2,7 +2,7 @@
 
 [REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Representation comparison](model-representations.md) · [Checks](../PROGRESS.md#extensional-ats-size)
 
-[LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus transition entries and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
+[LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4) measure an explicit CGS by locations plus the size of the transition table and an ATS by locations plus the sum of move cardinalities. [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) concerns cubic time from explicit CGS to ATS and exponential time from ATS to explicit CGS. The following results address the latter direction. The former has a separate [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state).
 
 ## Extensional ATS size
 
@@ -313,10 +313,10 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 
 | Obligation | Evidence needed to close it |
 |---|---|
-| Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. Check the treatment of players and labels in the forward CGS construction before asserting cubic time. |
+| Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. The [forward size comparison](arrival-wire.md) isolates the signature assumption and counts label bits in both layouts. |
 | ATS to CGS selection | [The counter charge](#proposal-selection) is proved. Include it in the chosen machine simulation along with the list and cursor inspections. |
 | ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
-| CGS to ATS execution | Implement the [covering construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state) with start copies, initial data and output included. Prove cubic time under the stated convention. A generic polynomial simulation need not preserve degree three. |
+| CGS to ATS execution | The [direct writer](arrival-wire.md#what-the-writer-returns) includes start copies, initial data and output. Price the complete execution and justify the representation convention before claiming cubic time. A generic polynomial simulation need not preserve degree three. |
 | Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |
 
 A costed implementation of one suitable algorithm per direction suffices. Alternative schedules, native benchmarks, the downstream model checker and the cost of deciding bisimulation are outside this acceptance test.

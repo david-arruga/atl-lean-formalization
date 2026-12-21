@@ -1,6 +1,6 @@
 # Literature review and proof coverage
 
-20 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
 ## Consolidated inventory
 
@@ -19,7 +19,33 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,800 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,814 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Forward ATS translation
+
+21 December 2026 · [Blocks 1287–1299](https://github.com/david-arruga/atl-lean-formalization/tree/e9b6ca159e2ff12dcb4d216903300f80d594a6c2) · [Size conventions and proof boundaries](docs/arrival-wire.md)
+
+Main at [c2d16750](https://github.com/david-arruga/atl-lean-formalization/commit/c2d16750b56ae0d420f4d8c954af232c62de0331) changed eight documentation files after the previous Lean snapshot. The scratch checkout had no prior local changes.
+
+| Block | Checked result |
+|---|---|
+| 1287 | [ArrivalBudget](ATL/Model/ArrivalBudget.lean) separates fixed and variable signatures, dictionary and expanded counts and the hit-only estimate. |
+| 1288 | [ArrivalNumber](ATL/Model/ArrivalNumber.lean) proves uniqueness and both inverses of copy numbering. |
+| 1289 | [ArrivalRows](ATL/Encoding/ArrivalRows.lean) materializes reduced menus with the exact singleton law. |
+| 1290 | [ArrivalCorrect](ATL/Encoding/ArrivalCorrect.lean) proves global alternating bisimulation, initial agreement and truth for the listed system. |
+| 1291 | [ArrivalMass](ATL/Encoding/ArrivalMass.lean) identifies extensional size and proves the signature floor for any valid listed target. |
+| 1292 | [ArrivalWire](ATL/Encoding/ArrivalWire.lean) handles rejection, answer preservation and the fixed-player bit bound. |
+| 1293 | [ArrivalSeparation](ATL/Encoding/ArrivalSeparation.lean) disproves uniform cubic expanded length for arbitrary thresholds. |
+| 1294 | [ArrivalShared](ATL/Encoding/ArrivalShared.lean) parses a self-contained dictionary and expands to the same listed source. |
+| 1295 | [ArrivalSharedSize](ATL/Encoding/ArrivalSharedSize.lean) bounds the complete shared word by 9N³. |
+| 1296 | [ArrivalOffset](ATL/Encoding/ArrivalOffset.lean) identifies starts and hit positions via prefix sums and mixed-radix ranks. |
+| 1297 | [ArrivalScan](ATL/Encoding/ArrivalScan.lean) implements a proposal by consecutive identifiers and counts all candidates. |
+| 1298 | [ArrivalWriter](ATL/Encoding/ArrivalWriter.lean) replaces identifier searches and preserves shared bytes. |
+| 1299 | [ArrivalEvents](ATL/Encoding/ArrivalEvents.lean) bounds tests by Nm and repeated profile construction by 2N³ cells. |
+
+Lean 4.33.1 built 1,444 jobs with 13 pre-existing warnings. Kernel replay matched all 1,442 modules. [Arrival](checks/Arrival.lean), [forward words](checks/ArrivalWire.lean), ListedSets, ListedProfiles, ListedATS, ListedShort, ListedPick, ListedRequests, ListedRadix and ListedStateDigits passed compilation and replay. The full Audit.lean run included the first 51 new queries. All 6,095 distinct axiom queries, including the final 22 additions, also ran together from the imports and print commands. A separate traversal of checked types, bodies and constructors reached 47,172 declarations from 41,051 roots. Only propext, Classical.choice and Quot.sound appeared.
+
+The independent next-step oracle covers 256 two-state tables times four coalition masks. Each trial also checks size, reconstruction, truncation and surplus rejection. Further sweeps cover nine small diagonal games, nine one-profile inputs, 256 direct writes and five larger diagonal scans. Repeated evaluation of the reference definitions became costly as arity grew. The committed regression limits that comparison to nine players. This is a test-design decision, with no restriction on the proofs. No machine-time claim or catalogue status changed.
 
 ## Extensional ATS size
 

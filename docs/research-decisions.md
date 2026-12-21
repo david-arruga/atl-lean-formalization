@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Share the forward rows and test the cost of expansion
+
+21 December 2026 · Blocks 1287–1299 · [Forward ATS translation](arrival-wire.md)
+
+LMO08 §2.1 leaves the unit of table size underspecified for variable arity. Test the one-entry interpretation with singleton menus. Next fix one player and vary the number of moves to separate the displayed construction on p. 20 from its more specific cost estimate. Finally vary both parameters together to test the binary writer. The width factor alone defeats a uniform cubic bound for the expanded word.
+
+Retain that word as the semantic reference and as input to the existing checker. A separate dictionary reuses whole rows, including labels. Require exact recovery of the original listed value and charge every reference. The mixed-radix position proof permits a consecutive counter instead of a search per identifier. Keep machine execution open and specify the representation in every comparison.
+
 ## Separate move sets from their indexed presentations
 
 20 December 2026 · Blocks 1280–1286 · [Extensional ATS size](listed-ats.md#extensional-ats-size)
