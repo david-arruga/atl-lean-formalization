@@ -1584,3 +1584,14 @@ import ATL.Encoding.ListedProjectRecords
 import ATL.Encoding.ListedProjectRestore
 import ATL.Encoding.ListedProjectSizes
 import ATL.Encoding.ListedProjectUnary
+import ATL.Encoding.ListedProjectCodes
+import ATL.Encoding.ListedProjectCompare
+import ATL.Encoding.ListedProjectDescent
+import ATL.Encoding.ListedProjectGroups
+import ATL.Encoding.ListedProjectIntersection
+import ATL.Encoding.ListedProjectMember
+import ATL.Encoding.ListedProjectPhysical
+import ATL.Encoding.ListedProjectReturn
+import ATL.Encoding.ListedProjectRound
+import ATL.Encoding.ListedProjectRow
+import ATL.Encoding.ListedProjectSingleton
