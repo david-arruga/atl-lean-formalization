@@ -19,7 +19,29 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,949 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,959 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Model size and time
+
+21 December 2026 · [Blocks 1461–1471](https://github.com/david-arruga/atl-lean-formalization/tree/0dd9bf967fad46d7e6e3494c6dc3d44ca4c21be0) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1461 | [ArrivalMeasureUnits](ATL/Encoding/ArrivalMeasureUnits.lean) bounds local menu sums by the product plus the number of players. |
+| 1462 | [ArrivalMeasureRows](ATL/Encoding/ArrivalMeasureRows.lean) bounds all row bits in structural units. |
+| 1463 | [ArrivalMeasureScans](ATL/Encoding/ArrivalMeasureScans.lean) charges both scans to the actual row segment. |
+| 1464 | [ArrivalMeasureSetup](ATL/Encoding/ArrivalMeasureSetup.lean) prices all initialization without the formula. |
+| 1465 | [ArrivalMeasureLayers](ATL/Encoding/ArrivalMeasureLayers.lean) bounds generation of all intermediate suffixes. |
+| 1466 | [ArrivalMeasureDirectory](ATL/Encoding/ArrivalMeasureDirectory.lean) bounds the directory and row calls in model units. |
+| 1467 | [ArrivalMeasureTransfer](ATL/Encoding/ArrivalMeasureTransfer.lean) cancels the query in the final transfers. |
+| 1468 | [ArrivalMeasureTime](ATL/Encoding/ArrivalMeasureTime.lean) proves the structural bound and fixed-signature corollary. |
+| 1469 | [ArrivalMeasureTriangle](ATL/Encoding/ArrivalMeasureTriangle.lean) computes the exact unary payload on a single varying menu. |
+| 1470 | [ArrivalMeasureLower](ATL/Encoding/ArrivalMeasureLower.lean) lifts cubic inspection cost to the actual first halt. |
+| 1471 | [ArrivalMeasureSeparation](ATL/Encoding/ArrivalMeasureSeparation.lean) separates the smaller estimate and the two signature components. |
+
+[Model size and time](docs/arrival-wire.md#model-size-and-time) bounds the same first physical halt by 802(k+p+q+m)³. The query cancels exactly. Bounded signatures yield cubic time in q+m. Even one player on one state forces cubic time for this scan when m grows. With q+m fixed, either signature component can force arbitrarily long runs.
+
+Lean 4.33.1 completed 1,616 jobs with 13 pre-existing warnings. Kernel replay matched all 1,614 modules. Audit.lean ran 6,676 distinct queries. The independent dependency walk reached 51,881 declarations from 45,747 roots with only propext, Classical.choice and Quot.sound. Measure, Engine, Prefix, Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Measure](checks/ArrivalMeasure.lean) checks 50 query substitutions and 32 triangular payloads.
 
 ## The complete validated run
 

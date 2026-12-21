@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Model size and time
+
+21 December 2026 · Blocks 1461–1471 · [Forward translation](arrival-wire.md)
+
+Cubing the binary input bound would charge identifier widths three times and include the formula. Instead bound menu sums by k plus the product, count the raw rows once and cancel the suffix in the output. A one-state game with one player exposes the unary schedule even for a fixed signature. Its m profiles have payload m(m+1)/2, scanned m times. This separates the q²m estimate for this code. It gives no lower bound for all possible translations.
+
 ## The complete validated run
 
 21 December 2026 · Blocks 1448–1460 · [Forward translation](arrival-wire.md)

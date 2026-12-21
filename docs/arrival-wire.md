@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime ArrivalPrefix ArrivalEngine \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime ArrivalPrefix ArrivalEngine ArrivalMeasure \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -223,3 +223,11 @@ The first two rows keep states plus profiles equal to two. The next comparison f
 [The directory](../ATL/Encoding/ArrivalEngineDirectory.lean) pushes hit references above that prefix. [Two reverse transfers](../ATL/Encoding/ArrivalEngineTransfer.lean) put the directory and then the references and prefix above the original query. The [first physical halt](../ATL/Encoding/ArrivalEngineTicks.lean) includes all preparation, return transitions and output transfers. It leaves the complete shared word on the input tape. Other tapes may retain counters. On a valid N-bit instance this takes at most 282N³+142N²+150N+76 simultaneous ticks. [The diagonal lower bound](../ATL/Encoding/ArrivalEngineHalt.lean) applies to the actual schedule.
 
 [Engine.write](../ATL/Encoding/ArrivalEngineWriter.lean) first runs the external GameCost guard. It agrees with Shared.write on all words. [Engine.success](../ATL/Encoding/ArrivalEngineTranslation.lean) relates the actual tape to the expansion, global alternating bisimulation, initial match and Boolean answer. The timed interval excludes validation, expanding the dictionary and evaluating the query. [Regressions](../checks/ArrivalEngine.lean) check the physical head, every output bit, both adjacent blanks and the pending last commit.
+
+## Model size and time
+
+Let B=k+p+q+m, counting players, atoms, locations and all profiles with multiplicity. For positive local menus, [the sum of arities plus one](../ATL/Encoding/ArrivalMeasureUnits.lean) is at most the number of players plus the product. This pays for all menu delimiters and labels within the [4B² row bound](../ATL/Encoding/ArrivalMeasureRows.lean). Use the actual products again for generation and directory costs. The [last transfers](../ATL/Encoding/ArrivalMeasureTransfer.lean) cost the output length plus one minus the untouched query. The [physical first halt](../ATL/Encoding/ArrivalMeasureTime.lean) is at most 802B³. For k ≤ K and p ≤ P it is at most 802(K+P+1)³(q+m)³.
+
+[One player and one state](../ATL/Encoding/ArrivalMeasureTriangle.lean) suffice for a matching order of growth. The m unary records have total payload m(m+1)/2. Each of m proposals traverses them all, forcing at least m³ local transitions for this schedule. [Measure.stress](../ATL/Encoding/ArrivalMeasureSeparation.lean) rules out any constant times q²m beyond any fixed threshold in m. Independently, with q=m=1, letting either k or p grow makes even the header time unbounded. [Tests](../checks/ArrivalMeasure.lean) also replace formulas with longer queries.
+
+[LMO08 Theorem 4.2(3)](https://arxiv.org/pdf/0804.2435#page=18) asks for a cubic translation. The proof on page 20 uses a more specific estimate. The two are different claims. The profile-count interpretation of table size, uniformity in the signature, sharing and the choice of scan all matter. The lower bound concerns this algorithm. It does not exclude other alternating-bisimilar targets or faster implementations.
