@@ -69,7 +69,7 @@ The carrier also matches [GJ04 Proposition 16](https://home.ipipan.waw.pl/w.jamr
 
 ## Which coalitions must be matched?
 
-[AHKV98 pp. 13–16](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=13) uses a positive-normal-form fragment and a fixed coalition A in the simulation clauses. Thm. 6 concerns one direction of preservation. The two move clauses on p. 16 exchange the systems while keeping A fixed. The wording of Thm. 9 also allows modalities for its complement. Before transferring that wording, test whether the same relation matches moves of the complementary coalition.
+[AHKV98 pp. 13–16](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=13) uses a positive-normal-form fragment and a fixed coalition A in the simulation clauses. The [complementary dual test](coalition-refinement.md#positive-next-and-dual-operators) examines the literal reading of Theorem 6 in the next fragment. The two move clauses on p. 16 exchange the systems while keeping A fixed. The wording of Thm. 9 also allows modalities for its complement. Before transferring that wording, test whether the same relation matches moves of the complementary coalition.
 
 **A test for the literal fixed-A clauses.** Use two agents a and b. Each ATS consists of a root and four absorbing states indexed by a row and a column. Agent a chooses the set of states in a row and b chooses a column. The intersections are singletons. At an absorbing state both have just its singleton. The roots have identical labels. The following entries are the truth values of p at the four distinct successors of each root.
 

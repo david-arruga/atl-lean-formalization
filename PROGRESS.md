@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,064 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,076 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Positive next and dual operators
+
+21 December 2026 · EQ-006 · 1589–1594 · [5d34d8c9](https://github.com/david-arruga/atl-lean-formalization/commit/5d34d8c98437ca3a0816969a90f412fb38c78fc2) · [Positive next and dual operators](docs/coalition-refinement.md#positive-next-and-dual-operators)
+
+Lean 4.33.1 passed 1,739 jobs with 13 prior warnings, 167 focused queries and replay of all 38 changed library modules since b4abad58. The independent walk visited 55,076 declarations from 48,913 roots with only propext, Classical.choice and Quot.sound. Both coalition tests, RelationWords, RelationBoard, SerialComparison, SignatureBoundary and [ComplementTest](checks/ComplementTest.lean) compiled and replayed. The new test compares 256 ordered pairs with direct row-forward and column-backward quantifiers. On the reversed witness the two original modes accept and the new mode returns false.
 
 ## Ordinary matching and growth
 
