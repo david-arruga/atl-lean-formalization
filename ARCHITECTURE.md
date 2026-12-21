@@ -64,6 +64,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Measure](docs/arrival-wire.md#model-size-and-time) reprices the identical forward tape execution in model units, separates signature costs and exhibits a cubic lower bound at fixed signature.
 
+[Bare.comparison](docs/arrival-wire.md#model-and-word-interfaces) takes a standalone valid model on a conventional input tape. [Gate.complete](ATL/Encoding/ArrivalGateWord.lean) handles all complete-instance words on the same work tapes with the extra restoring validator. Both leave the first output bit under the head.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

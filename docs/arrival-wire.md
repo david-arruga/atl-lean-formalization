@@ -2,6 +2,8 @@
 
 [REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Semantic construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state) · [Converse](listed-ats.md) · [Checks](../checks/ArrivalWire.lean)
 
+For the current endpoints, see [model and word interfaces](#model-and-word-interfaces) and [model size and time](#model-size-and-time). Earlier sections describe the separate intermediate writers and the costs included at each stage.
+
 ## What is the input size?
 
 [LMO08 Definitions 2.1–2.3](https://arxiv.org/pdf/0804.2435#page=3) allow singleton menus and define the explicit size using the size of the transition table. They do not specify a bit layout there. [Theorem 4.2(3)](https://arxiv.org/pdf/0804.2435#page=18) states a cubic translation. The proof on [page 20](https://arxiv.org/pdf/0804.2435#page=20) gives the more specific estimate $O(q^2 |Edg|)$ and keeps the players and atoms. The following distinctions are repository results.
@@ -103,7 +105,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime ArrivalPrefix ArrivalEngine ArrivalMeasure \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime ArrivalPrefix ArrivalEngine ArrivalMeasure ArrivalGate \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -111,7 +113,7 @@ do
 done
 ```
 
-See the [verification record](../PROGRESS.md#continuous-directory-execution) for the corresponding whole-project checks. The finite checks exercise concrete encoders, comparisons and failure paths. The bounds and agreement on arbitrary words follow from the Lean proofs.
+See the [verification record](../PROGRESS.md#model-and-word-interfaces) for the corresponding whole-project checks. The finite checks exercise concrete encoders, comparisons and failure paths. The bounds and agreement on arbitrary words follow from the Lean proofs.
 
 ## Restoring scan
 
@@ -231,3 +233,34 @@ Let B=k+p+q+m, counting players, atoms, locations and all profiles with multipli
 [One player and one state](../ATL/Encoding/ArrivalMeasureTriangle.lean) suffice for a matching order of growth. The m unary records have total payload m(m+1)/2. Each of m proposals traverses them all, forcing at least m³ local transitions for this schedule. [Measure.stress](../ATL/Encoding/ArrivalMeasureSeparation.lean) rules out any constant times q²m beyond any fixed threshold in m. Independently, with q=m=1, letting either k or p grow makes even the header time unbounded. [Tests](../checks/ArrivalMeasure.lean) also replace formulas with longer queries.
 
 [LMO08 Theorem 4.2(3)](https://arxiv.org/pdf/0804.2435#page=18) asks for a cubic translation. The proof on page 20 uses a more specific estimate. The two are different claims. The profile-count interpretation of table size, uniformity in the signature, sharing and the choice of scan all matter. The lower bound concerns this algorithm. It does not exclude other alternating-bisimilar targets or faster implementations.
+
+## Model and word interfaces
+
+[Bare.comparison](../ATL/Encoding/ArrivalBareComparison.lean) is the model theorem. Its source is a finite pointed explicit game with positive player, atom and state counts, positive local menu sizes, a label vector per state and a total deterministic transition table. Every profile has an entry, including repeats. The input is [Bare.bits](../ATL/Encoding/ArrivalBareGame.lean). Neither that word nor [Bare.encode](../ATL/Encoding/ArrivalBareTable.lean) carries a query. An atom used to instantiate the existing semantic structures is internal to the proof. [Independence](../ATL/Encoding/ArrivalBareInterface.lean) holds for every choice of formula.
+
+The [ordinary input](../ATL/Encoding/ArrivalGateModel.lean) starts at cell zero with increasing positions. Thirty work tapes start blank. A rightward sweep finds the end. Moving back puts the first input bit at the top of a stack, at a total cost of three simultaneous ticks per bit plus two. On the [first halt](../ATL/Encoding/ArrivalGateModelHalt.lean), read the output tape from its head to the left until blank. Each transition can read, write and move each head by at most one position. The model computation uses at most 831B³ ticks for B=k+p+q+m, including loading. At k ≤ K and p ≤ P the bound becomes 831(K+P+1)³(q+m)³. The output decoder recovers the whole table with empty remainder. Expansion gives a valid ATS with a global alternating bisimulation covering both carriers and matching the pointed states. Decoding and materializing the expansion are outside the bound. The [stack version](../ATL/Encoding/ArrivalBareTranslation.lean) also preserves any following suffix at the same first halt.
+
+[Gate.complete](../ATL/Encoding/ArrivalGateWord.lean) addresses a different input contract. All words are allowed, and a valid one includes a query. The [restoring validator](../ATL/Complexity/WordValidator.lean) runs first on its own tape with its own finite work alphabet. Rejection costs one further tick and never enters the product pass. Success restores the input and head. Dispatch, [loading](../ATL/Encoding/ArrivalGateCopy.lean) and translation then take 1 + (3N+2) + 2·Engine.time ticks. The overall bound is 767(N+5)⁶, including validation. The flag means well-formedness. The actual tape agrees with Shared.write, including for a false query. [Regressions](../checks/ArrivalGate.lean) cover independent suffixes, both codecs, the final pending tick, physical output, rejection and a false query.
+
+The model comparison supplies a conditional forward result for [LMO08 Theorem 4.2(3)](https://arxiv.org/pdf/0804.2435#page=18). Sharing a row across all its references changes storage relative to the extensional membership count in Definition 2.3. The source does not specify these tape layouts. Retain the output qualification and signature hypotheses in any final comparison. The [reverse translation](listed-ats.md#remaining-proof-obligations) still needs an exponential machine proof.
+
+### Reproducing model tick counts
+
+These are evaluations of the certified first-halt expression, including the input copy. They measure simultaneous tape ticks. They do not measure elapsed time on the host. For one player and one state, increasing the number of actions increases the number of complete profiles m. The final two columns instead keep q=m=1 and vary one signature component.
+
+| n | Source bits, m=n | Shared model bits, m=n | Ticks, m=n | Ticks, k=n | Ticks, p=n |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 11 | 18 | 481 | 481 | 481 |
+| 4 | 17 | 46 | 1,991 | 1,246 | 547 |
+| 16 | 41 | 176 | 36,435 | 7,366 | 811 |
+| 64 | 137 | 786 | 1,505,851 | 80,806 | 1,867 |
+
+```lean
+import ATL.Encoding.ArrivalBareComparison
+open ATL.Encoding ATL.Encoding.Listed ATL.Encoding.Listed.Forward
+
+#eval [0,3,15,63].map fun j =>
+  let x := Measure.one j
+  (j+1, (Bare.source x).length, (Bare.result x).length, Gate.time x,
+    Gate.time (Measure.single j 0), Gate.time (Measure.single 0 j))
+```

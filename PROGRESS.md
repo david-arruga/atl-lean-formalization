@@ -19,7 +19,37 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,959 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,969 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Model and word interfaces
+
+21 December 2026 · [Blocks 1472–1490](https://github.com/david-arruga/atl-lean-formalization/tree/9e032754df9fdc6d56703bc88fff8649bfb65baa) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1472 | [ArrivalBareSource](ATL/Encoding/ArrivalBareSource.lean) splits the two models from the query and counts over arbitrary suffixes. |
+| 1473 | [ArrivalBarePrime](ATL/Encoding/ArrivalBarePrime.lean) preserves the suffix across the restoring pass and address construction. |
+| 1474 | [ArrivalBarePilot](ATL/Encoding/ArrivalBarePilot.lean) reaches the directory without reading a query token. |
+| 1475 | [ArrivalBareFeed](ATL/Encoding/ArrivalBareFeed.lean) proves the same directory endpoint above any continuation. |
+| 1476 | [ArrivalBareHalt](ATL/Encoding/ArrivalBareHalt.lean) proves identical first halts including the empty suffix. |
+| 1477 | [ArrivalBareTranslation](ATL/Encoding/ArrivalBareTranslation.lean) recovers the model bits on a physical tape. |
+| 1478 | [ArrivalBareInterface](ATL/Encoding/ArrivalBareInterface.lean) exposes a promised writer and proves independence of the formula. |
+| 1479 | [ArrivalGateControl](ATL/Encoding/ArrivalGateControl.lean) adds a standard machine tape to the thirty work tapes. |
+| 1480 | [ArrivalGateCheck](ATL/Encoding/ArrivalGateCheck.lean) dispatches the first validator answer with a restoration contract. |
+| 1481 | [ArrivalGateSeek](ATL/Encoding/ArrivalGateSeek.lean) finds the right blank and implements a two-tick push. |
+| 1482 | [ArrivalGateCopy](ATL/Encoding/ArrivalGateCopy.lean) charges 3N+2 ticks to the input transfer. |
+| 1483 | [ArrivalGateHalt](ATL/Encoding/ArrivalGateHalt.lean) proves persistent answers and first rejection. |
+| 1484 | [ArrivalGateSuccess](ATL/Encoding/ArrivalGateSuccess.lean) composes the accepted trace through the first physical halt. |
+| 1485 | [ArrivalGateWord](ATL/Encoding/ArrivalGateWord.lean) instantiates the restoring validator and proves total word behavior. |
+| 1486 | [ArrivalGateModel](ATL/Encoding/ArrivalGateModel.lean) counts all loading steps for a model-only input. |
+| 1487 | [ArrivalGateModelHalt](ATL/Encoding/ArrivalGateModelHalt.lean) identifies its first halt and entire output tape. |
+| 1488 | [ArrivalBareTable](ATL/Encoding/ArrivalBareTable.lean) reads the shared model without a query and returns the precise residual bits. |
+| 1489 | [ArrivalBareGame](ATL/Encoding/ArrivalBareGame.lean) proves the corresponding source codec. |
+| 1490 | [ArrivalBareComparison](ATL/Encoding/ArrivalBareComparison.lean) joins machine, table, validity, global bisimulation, initial match and time. |
+
+[Model and word interfaces](docs/arrival-wire.md#model-and-word-interfaces) proves the forward result for a pointed explicit CGS without a query on an ordinary input tape plus 30 binary work tapes. The shared table decodes exactly, matches both carriers by alternating bisimulation and is produced within 831(k+p+q+m)³ simultaneous ticks. A separate checked machine validates complete query-bearing words within 767(N+5)⁶ ticks including translation. REP-004 remains partial because of the representation comparison and the reverse machine.
+
+Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay matched all 1,633 modules. Audit.lean ran 6,721 distinct queries. The independent dependency walk reached 52,178 declarations from 46,040 roots with only propext, Classical.choice and Quot.sound. The [implementation](https://github.com/david-arruga/atl-lean-formalization/commit/bd1915c00a35ae32a9f889600dd08e3b59b7900f) and final test snapshot differ only in checks/ArrivalGate.lean. That regression was recompiled and replayed after its last additions. All 29 regressions in [the reproduction list](docs/arrival-wire.md) compiled and replayed. [Gate](checks/ArrivalGate.lean) checks 75 suffix cases, four model traces, malformed encodings, a valid false query and every one-bit mutation of two games, including a three-state game with simultaneous choices and nested temporal operators.
 
 ## Model size and time
 

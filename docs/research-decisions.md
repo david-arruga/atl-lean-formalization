@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Model and word interfaces
+
+21 December 2026 · Blocks 1472–1490 · [Forward translation](arrival-wire.md)
+
+LMO08 compares models. A formula length hidden in a bit bound is avoidable. Run the same control above arbitrary untouched bits, prove both model codecs and use an ordinary input head plus 30 blank work tapes. The default atom used to instantiate existing semantic types never appears on either model tape. For arbitrary complete words reuse WordValidator and explicitly charge copying its restored input. The sixth-degree validator bound cannot be promoted to cubic by the model theorem. Shared output still requires a dictionary-aware reader. Move next to the reverse execution while preserving this convention in the final comparison.
+
 ## Model size and time
 
 21 December 2026 · Blocks 1461–1471 · [Forward translation](arrival-wire.md)
