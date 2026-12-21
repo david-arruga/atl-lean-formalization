@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Comparison words
+
+21 December 2026 · EQ-006 · 1575–1582 · [1fcf0294](https://github.com/david-arruga/atl-lean-formalization/commit/1fcf0294c35892efdad73529f6a47397560bd37a) · [Comparison words](coalition-refinement.md#comparison-words)
+
+Keep invalid words distinct from negative comparisons. Parse one common signature and test the cap before profile construction. A conditional bound on words already known to respect the cap would leave oversized decoded inputs untreated. Use the existing independent ATS proposal semantics for both verdicts. Normalization preserves each system’s classical theory and therefore the comparison, without preserving enumeration costs.
+
 ## Uniform signature obstructions
 
 21 December 2026 · REP-004 · 1570–1574 · [10911735](https://github.com/david-arruga/atl-lean-formalization/commit/10911735c53763d9771f9c0e245007c2cad0fc79) · [Uniform signature obstructions](arrival-wire.md#uniform-signature-obstructions)

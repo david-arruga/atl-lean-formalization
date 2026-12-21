@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,042 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,054 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Comparison words
+
+21 December 2026 · EQ-006 · 1575–1582 · [1fcf0294](https://github.com/david-arruga/atl-lean-formalization/commit/1fcf0294c35892efdad73529f6a47397560bd37a) · [Comparison words](docs/coalition-refinement.md#comparison-words)
+
+Lean 4.33.1 passed 1,727 jobs with the prior 13 warnings, 113 focused queries and replay of all 25 changed library modules since b4abad58. The independent walk visited 54,911 declarations from 48,752 roots with only propext, Classical.choice and Quot.sound. [RelationWords](checks/RelationWords.lean), RelationBoard, SignatureBoundary and both coalition regressions compiled and replayed. The word test covers 256 combinations of label pairs, masks, modes and presentations, including invalidity on either side. It also checks every proper truncation of two samples, appended bits and concatenation, every single-bit flip in one valid word, over-cap rejection and a probe increase from 2 to 34 on equivalent inputs.
 
 ## Uniform signature obstructions
 
