@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1363.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Physical menu calls](docs/arrival-wire.md#binary-stacks-and-tapes) preserve first completion up to a factor of two on fifteen tapes. Both complete time comparisons remain open. The 70 core entries remain unchanged.
+**Status through block 1373.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Unary profile generation](docs/arrival-wire.md#unary-profile-generation) now has a cubic bound on the same stacks. Both complete time comparisons remain open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 198 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 208 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [26c971a9](https://github.com/david-arruga/atl-lean-formalization/commit/26c971a971b72a2ea50a8eaf0e908b5f3fd6e1bd) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/26c971a971b72a2ea50a8eaf0e908b5f3fd6e1bd/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/26c971a971b72a2ea50a8eaf0e908b5f3fd6e1bd/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [69a30958](https://github.com/david-arruga/atl-lean-formalization/commit/69a3095822e4c5e51daa88b028ebbc6075997aad) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/69a3095822e4c5e51daa88b028ebbc6075997aad/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/69a3095822e4c5e51daa88b028ebbc6075997aad/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#binary-stacks-and-tapes) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#unary-profile-generation) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1083,11 +1083,15 @@ Lean 4.33.1 completed 1,495 jobs with 13 pre-existing warnings. Replay matched a
 
 Lean 4.33.1 completed 1,508 jobs with 13 pre-existing warnings. After excluding an obsolete build artifact from a renamed module, isolated kernel replay matched all 1,506 modules. Audit.lean ran 6,329 distinct queries. The repository dependency walk reached 49,301 declarations from 43,171 roots with only propext, Classical.choice and Quot.sound. [Stack](checks/ArrivalStack.lean), [tape](checks/ArrivalPhysical.lean), menu, head, framed scan and generation checks compiled and replayed. The new sweeps include 508 cache and width pairs and 1,020 primitive stack operations.
 
-**Inventory after block 1363.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1364–1373 · REP-004.** [Unary profile generation](docs/arrival-wire.md#unary-profile-generation) runs from dense menu bits on the same local stack model. The sum of first halts over all rows is at most 30N³+15N²+3N. This includes all intermediate layers, erasures and returns. Framing with binary tags and both full time bounds remain open at this checkpoint.
+
+Lean 4.33.1 completed 1,518 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,516 modules. Audit.lean ran 6,369 distinct queries. The repository dependency walk reached 49,581 declarations from 43,451 roots with only propext, Classical.choice and Quot.sound. [Layer](checks/ArrivalLayer.lean), physical, stack, menu and head regressions compiled and replayed. Layer checks include 64 independently generated triples, ten order comparisons and the empty suffix.
+
+**Inventory after block 1373.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1364 · REP-004. Generate the untagged unary cache from dense menu bits by a finite control. Require canonical order, explicit returns and scratch cleanup, and a cubic bound summed across layers and rows. Price tag construction separately.
+Block 1374 · REP-004. Implement the binary tag pass over generated layers. Preserve the address between rows, permit a final carry at a power of two, price the return sweep and recover the shared writer on every word.
 
 ### What remains after encoding
 

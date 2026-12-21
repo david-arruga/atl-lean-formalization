@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -144,3 +144,11 @@ The [tape implementation](../ATL/Encoding/ArrivalStackTape.lean) places each sta
 [Physical.execution](../ATL/Encoding/ArrivalStackBatch.lean) gives a batch of such calls that threads the directory output. [Physical.measured](../ATL/Encoding/ArrivalStackUnique.lean) shows that the batch fixes the output and the sum of the first halts. With N input bits this sum is at most 204N³+2N. Each call starts after the caller has supplied the menu and framed cache, initialized the width and appended the labels. The batch relation charges only the fifteen-tape calls. Setup between calls, validation, final serialization and the reverse direction remain separate. The model uses the [decision machine](../ATL/Complexity/Machine.lean) motion offsets on independent tapes. No simulation at the same degree on one tape is inferred.
 
 The [stack regression](../checks/ArrivalStack.lean) includes all caches up to six bits at four widths, 36 generated rows and 16 complete games. The [physical regression](../checks/ArrivalPhysical.lean) checks four operations on all 255 words up to seven bits, then compares the last live phase and the complete final control and tape windows on twelve rows. The universal proofs concern the whole tape, including the blank exterior.
+
+## Unary profile generation
+
+[Layer.rule](../ATL/Encoding/ArrivalLayerControl.lean) reads only the unary menu stack. Reversal puts the last player's delimiter on top. The initial suffix is one record with empty payload, so its stack contains a single zero. Each action in ascending order prefixes its unary code to every suffix. For a suffix of length L and action i, the new header has L+i+1 ones and a delimiter. The machine writes the extra i+1 ones before copying the old header, then the code for i and the old payload. The counter transfers needed to preserve i are included. Each action rewinds the old layer. The control explicitly erases the old layer and turns the new one around before processing the previous player.
+
+[Layer.generated](../ATL/Encoding/ArrivalLayerProduct.lean) gives exactly the canonical action order with empty scratch. The [cost proof](../ATL/Encoding/ArrivalLayerCost.lean) uses two positivity facts. A generated suffix layer always contains a record, and a legal menu always has an action. Thus writing the new layer can pay for both the action dispatches and erasure of the previous layer. A bound by fifteen times the new layer length covers one complete extension. Summing over all intermediate layers and rows gives [30N³+15N²+3N](../ATL/Encoding/ArrivalLayerBound.lean) local transitions including menu reversal and termination. [Layer.first](../ATL/Encoding/ArrivalLayerHalt.lean) rules out an earlier halt. [Local.simulation](../ATL/Encoding/ArrivalLocalController.lean) realizes each step in two tape ticks. Here the local program has fourteen phases.
+
+The [regression](../checks/ArrivalLayer.lean) uses three nested loops as a separate oracle. It also compares games of two through eleven players where a single player has as many actions as there are players and all others have one. Assigning the large menu to the last player increases the intermediate work in every tested pair while preserving the number and total length of the final records. This finite comparison motivates the layer sum. It is not a general strict-order theorem.

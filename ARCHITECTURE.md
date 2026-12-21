@@ -46,6 +46,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Stack and Physical](docs/arrival-wire.md#binary-stacks-and-tapes) factor the menu transducer through a finite top-symbol rule. The physical realization uses the existing Motion offsets on fifteen separate tapes. Physical.Batch records setup and the sum of first halts. It does not change the decision machine.
 
+[Layer](docs/arrival-wire.md#unary-profile-generation) operates on dense menu stacks. Local.Program factors out the tape simulation and each instance supplies finite phases. Intermediate layers have unary lengths on the right stack. The generator needs no external profile count.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

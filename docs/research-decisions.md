@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Unary profile generation
+
+21 December 2026 · Blocks 1364–1373 · [Forward translation](arrival-wire.md)
+
+Equal final cache lengths can hide unequal costs. For a single active player, placing that player last multiplies all later suffix copies. Exercise both orders and charge each intermediate layer. Every positive menu admits at least one action, so the new layer covers the erasure of the previous one. Keep the singleton empty profile at the base, even though external game signatures are positive.
+
 ## Binary stacks and tapes
 
 21 December 2026 · Blocks 1351–1363 · [Forward translation](arrival-wire.md)

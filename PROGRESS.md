@@ -19,7 +19,28 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,867 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,877 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Unary profile generation
+
+21 December 2026 · [Blocks 1364–1373](https://github.com/david-arruga/atl-lean-formalization/tree/69a3095822e4c5e51daa88b028ebbc6075997aad) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1364 | [ArrivalLocalController](ATL/Encoding/ArrivalLocalController.lean) parametrizes the fifteen-tape simulation by a local transition rule. |
+| 1365 | [ArrivalLayerControl](ATL/Encoding/ArrivalLayerControl.lean) gives the top-symbol profile generation rule. |
+| 1366 | [ArrivalLayerFields](ATL/Encoding/ArrivalLayerFields.lean) counts header and payload transfers. |
+| 1367 | [ArrivalLayerRecord](ATL/Encoding/ArrivalLayerRecord.lean) extends a suffix and accounts for its new unary length. |
+| 1368 | [ArrivalLayerAction](ATL/Encoding/ArrivalLayerAction.lean) proves the ascending action loop with explicit rewinds. |
+| 1369 | [ArrivalLayerStep](ATL/Encoding/ArrivalLayerStep.lean) erases the old suffixes and installs the new layer. |
+| 1370 | [ArrivalLayerProduct](ATL/Encoding/ArrivalLayerProduct.lean) recovers canonical profile order from the reversed menu. |
+| 1371 | [ArrivalLayerCost](ATL/Encoding/ArrivalLayerCost.lean) charges the complete layer to its nonempty output. |
+| 1372 | [ArrivalLayerBound](ATL/Encoding/ArrivalLayerBound.lean) bounds all rows and proves bounded execution sufficient. |
+| 1373 | [ArrivalLayerHalt](ATL/Encoding/ArrivalLayerHalt.lean) identifies the first halt and the complete final tape configuration. |
+
+[Unary profile generation](docs/arrival-wire.md#unary-profile-generation) runs from dense menu bits on the same local stack model. The sum of first halts over all rows is at most 30N³+15N²+3N. This includes all intermediate layers, erasures and returns. Framing with binary tags and both full time bounds remain open at this checkpoint.
+
+Lean 4.33.1 completed 1,518 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,516 modules. Audit.lean ran 6,369 distinct queries. The repository dependency walk reached 49,581 declarations from 43,451 roots with only propext, Classical.choice and Quot.sound. [Layer](checks/ArrivalLayer.lean), physical, stack, menu and head regressions compiled and replayed. Layer checks include 64 independently generated triples, ten order comparisons and the empty suffix.
 
 ## Binary stacks and tapes
 
