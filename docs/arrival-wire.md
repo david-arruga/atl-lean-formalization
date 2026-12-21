@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -112,3 +112,13 @@ done
 ```
 
 The [verification record](../PROGRESS.md#prepared-translation) distinguishes the full audit run from the final batch of axiom queries. The finite checks exercise concrete encoders, comparisons and failure paths. The bounds and agreement on arbitrary words follow from the Lean proofs.
+
+## Restoring scan
+
+[Head.step](../ATL/Encoding/ArrivalHeadMachine.lean) reads an internally generated cache with two stacks. The right stack starts with the first bit on top. A forward move transfers a bit to the left stack. An empty right stack at a record boundary starts the rewind, which returns every bit to the right stack. Labels and the menu sizes are outside the cache. An arbitrary output stack may already be present.
+
+Each natural number in this control is a unary stack of marks. Branching uses a top bit or an emptiness test. One transition may operate on several distinct stacks, with at most one push or pop per stack. For each payload bit, the scanner consumes one length mark. To find the selected coordinate it transfers a player mark on each terminator until the player counter is empty. It then compares unary action digits, transferring at most one action mark per digit. The first decision remains unchanged over the rest of the payload. This matters when an early mismatch is followed by fields that would match if the comparison restarted. Only transferred marks have to be restored. An arbitrarily large index on a short record does not entail clearing its entire unary representation.
+
+For a record with payload length L, tag width w and d transferred query marks, [one cycle](../ATL/Encoding/ArrivalHeadFrame.lean) takes exactly 2L + 2w + d + 4 ticks, with d ≤ L. Rewinding costs one further tick per framed bit. Two endpoint ticks cover the turn and completion, even on an empty cache. [Head.first](../ATL/Encoding/ArrivalHeadFinish.lean) proves no earlier completion. [Head.actual](../ATL/Encoding/ArrivalHeadProbe.lean) proves that a generated nonempty row needs at most seven times its previous traversal charge. The tag stack in reverse order and the hit count encode the earlier selection. A tag of width zero in the [edge checks](../checks/ArrivalHead.lean) illustrates why the count matters.
+
+This is a fixed local stack control for a prepared cache. Initialization, menu dispatch, physical construction of the cache and conversion to other machine conventions require separate proofs. The internal reader may assume well-framed input. The external writer must reject malformed games before generating profiles.

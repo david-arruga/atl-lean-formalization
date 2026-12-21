@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Restoring scan
+
+21 December 2026 · Blocks 1332–1338 · [Forward translation](arrival-wire.md)
+
+Tape.scan specifies a sequential read but a fresh call starts at the old list head for free. Replace this restart by a return over every visited bit. Use a split word for the cache and unary stacks for the indices. The spent marks give a reset budget even when the requested index is arbitrarily large. A first-completion theorem allows a calling control to detect the end without access to a precomputed run length.
+
 ## Prepared translation
 
 21 December 2026 · Blocks 1324–1331 · [Forward translation](arrival-wire.md)

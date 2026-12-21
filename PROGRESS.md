@@ -19,7 +19,25 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,842 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,848 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Restoring scan
+
+21 December 2026 · [Blocks 1332–1338](https://github.com/david-arruga/atl-lean-formalization/tree/43415192945cf90e31295bff0633c7974da06fe0) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1332 | [ArrivalHeadQuery](ATL/Encoding/ArrivalHeadQuery.lean) compares a proposal during a left-to-right pass and bounds mark transfers. |
+| 1333 | [ArrivalHeadMachine](ATL/Encoding/ArrivalHeadMachine.lean) defines the local transitions and proves the return motion. |
+| 1334 | [ArrivalHeadPhases](ATL/Encoding/ArrivalHeadPhases.lean) times each phase, including width and query restoration. |
+| 1335 | [ArrivalHeadFrame](ATL/Encoding/ArrivalHeadFrame.lean) charges a complete record with arbitrary preceding and following data. |
+| 1336 | [ArrivalHeadPass](ATL/Encoding/ArrivalHeadPass.lean) proves ordered output and restores the entire row. |
+| 1337 | [ArrivalHeadFinish](ATL/Encoding/ArrivalHeadFinish.lean) identifies the first completion tick. |
+| 1338 | [ArrivalHeadProbe](ATL/Encoding/ArrivalHeadProbe.lean) connects the run to the earlier probe on actual generated caches. |
+
+The [restoring scan](docs/arrival-wire.md#restoring-scan) returns the cache and all unary query registers at first completion. The previous tag selection is preserved in order, even after a mismatch. Each nonempty cache needs at most seven times the previous traversal charge in local stack transitions. Full execution in both directions remains open. Scope unchanged.
+
+Lean 4.33.1 completed 1,483 jobs with 13 pre-existing warnings. Replay matched all 1,481 ATL modules. Audit.lean ran 6,247 distinct queries. The repository dependency walk reached 48,360 declarations from 42,230 roots with only propext, Classical.choice and Quot.sound. [Head checks](checks/ArrivalHead.lean) passed compilation and replay on 1,920 independent comparisons, three edge cases and 30 power-of-two boundary scans. The seven earlier arrival regressions also compiled and replayed.
 
 ## Prepared translation
 

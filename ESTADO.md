@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1331.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Prepared translation](docs/arrival-wire.md#prepared-translation) has a sharp cubic bound on selected events. The machine-time comparison is open in both directions. The 70 core entries remain unchanged.
+**Status through block 1338.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. A [restoring scan](docs/arrival-wire.md#restoring-scan) now realizes one proposal with explicit head movement. The full machine-time comparison is open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 166 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 173 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [d7eef2fd](https://github.com/david-arruga/atl-lean-formalization/commit/d7eef2fd89562c30b5c61842002a44cf43649903) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/d7eef2fd89562c30b5c61842002a44cf43649903/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/d7eef2fd89562c30b5c61842002a44cf43649903/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [43415192](https://github.com/david-arruga/atl-lean-formalization/commit/43415192945cf90e31295bff0633c7974da06fe0) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/43415192945cf90e31295bff0633c7974da06fe0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/43415192945cf90e31295bff0633c7974da06fe0/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#prepared-translation) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#restoring-scan) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1071,11 +1071,15 @@ Lean 4.33.1 completed 1,468 jobs with the same 13 warnings. Replay matched all 1
 
 Lean 4.33.1 completed 1,476 jobs with the same 13 warnings. Replay matched all 1,474 modules. The full Audit.lean run through 1329 included 6,214 axiom queries. All 6,223 final queries, including the nine added in 1330–1331, also ran together from the imports and print commands. The [repository dependency walk](checks/KernelDependencies.lean) visited 48,042 declarations from 41,912 roots. A separate walk of types, bodies and constructors without the explicit recursor rules visited 48,040. Both found only propext, Classical.choice and Quot.sound. All 15 targeted regressions compiled and passed replay. [Generation](checks/ArrivalGenerate.lean) checks 81 four-player menus, 64 one-profile games, 32 rotating or diagonal games, 8,001 word splits and eight missing tables with up to 4,096 players. [Framed scans](checks/ArrivalTape.lean) also verify the new counters on all 729 three-state tables.
 
-**Inventory after block 1331.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1332–1338 · REP-004.** The [restoring scan](docs/arrival-wire.md#restoring-scan) returns the cache and all unary query registers at first completion. The previous tag selection is preserved in order, even after a mismatch. Each nonempty cache needs at most seven times the previous traversal charge in local stack transitions. Full execution in both directions remains open. Scope unchanged.
+
+Lean 4.33.1 completed 1,483 jobs with 13 pre-existing warnings. Replay matched all 1,481 ATL modules. Audit.lean ran 6,247 distinct queries. The repository dependency walk reached 48,360 declarations from 42,230 roots with only propext, Classical.choice and Quot.sound. [Head checks](checks/ArrivalHead.lean) passed compilation and replay on 1,920 independent comparisons, three edge cases and 30 power-of-two boundary scans. The seven earlier arrival regressions also compiled and replayed.
+
+**Inventory after block 1338.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1332 · REP-004. Implement the framed row scan with an explicit read head and rewind between proposals. Prove a single pass selects the same tags and restores the cache for the next proposal. Include the skipped fields and return trips in a constant multiple of the existing traversal bound, including misses and a final hit at a power-of-two limit. Keep the validation and reverse execution gaps separate.
+Block 1339 · REP-004. Use the completion test to control a whole menu. Restore tag order, emit the count header and tags, dispatch every action from the original unary sizes and prove equality and a constant-factor bound through the last player.
 
 ### What remains after encoding
 
