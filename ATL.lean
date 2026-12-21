@@ -1629,3 +1629,6 @@ import ATL.Encoding.ListedProjectExpandSplit
 import ATL.Encoding.ListedProjectExpandTable
 import ATL.Encoding.ListedProjectExpandComparison
 import ATL.Encoding.ListedProjectExpandCompose
+import ATL.Encoding.ListedProjectExpandActive
+import ATL.Encoding.ListedProjectExpandSeparation
+import ATL.Encoding.ListedProjectExpandUniform

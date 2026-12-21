@@ -9326,3 +9326,14 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.back
 #print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.launch
 #print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.first
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.dense
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.width_product
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.active
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.growth
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.output_le
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.inputSize
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.outputSize
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.no_uniform_cube
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.fixedSharp
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.priced
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.uniform
