@@ -3,6 +3,7 @@ import ATL.Complexity.ClaimSpace
 import ATL.Complexity.ConfigurationBound
 import ATL.Complexity.Copy
 import ATL.Complexity.ClaimSize
+import ATL.Complexity.NumberingWeight
 import ATL.Complexity.ClaimTruth
 import ATL.Complexity.Clock
 import ATL.Complexity.CellClaim
@@ -1697,3 +1698,7 @@ import ATL.Encoding.RelationPipelineVerdict
 import ATL.Encoding.RelationPipelineLower
 import ATL.Encoding.RelationChoiceWitness
 import ATL.Encoding.RelationChoiceIndex
+import ATL.Encoding.RelationChoiceLabels
+import ATL.Encoding.RelationChoiceRows
+import ATL.Encoding.RelationChoiceDegree
+import ATL.Encoding.RelationChoiceSize
