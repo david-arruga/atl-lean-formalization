@@ -1690,3 +1690,4 @@ import ATL.Encoding.RelationGroupWitness
 import ATL.Encoding.RelationGatherTime
 import ATL.Encoding.RelationGroupSpace
 import ATL.Encoding.RelationIndexed
+import ATL.Encoding.RelationFramedRead
