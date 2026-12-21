@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1338.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. A [restoring scan](docs/arrival-wire.md#restoring-scan) now realizes one proposal with explicit head movement. The full machine-time comparison is open. The 70 core entries remain unchanged.
+**Status through block 1350.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Menu execution](docs/arrival-wire.md#menu-execution) has a sharp cubic bound on local transitions. Both complete time comparisons remain open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 173 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 185 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [43415192](https://github.com/david-arruga/atl-lean-formalization/commit/43415192945cf90e31295bff0633c7974da06fe0) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/43415192945cf90e31295bff0633c7974da06fe0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/43415192945cf90e31295bff0633c7974da06fe0/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [b9ed7228](https://github.com/david-arruga/atl-lean-formalization/commit/b9ed72288e73ff48590c1420926c6d1d10619b27) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b9ed72288e73ff48590c1420926c6d1d10619b27/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b9ed72288e73ff48590c1420926c6d1d10619b27/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#restoring-scan) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#menu-execution) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1075,11 +1075,15 @@ Lean 4.33.1 completed 1,476 jobs with the same 13 warnings. Replay matched all 1
 
 Lean 4.33.1 completed 1,483 jobs with 13 pre-existing warnings. Replay matched all 1,481 ATL modules. Audit.lean ran 6,247 distinct queries. The repository dependency walk reached 48,360 declarations from 42,230 roots with only propext, Classical.choice and Quot.sound. [Head checks](checks/ArrivalHead.lean) passed compilation and replay on 1,920 independent comparisons, three edge cases and 30 power-of-two boundary scans. The seven earlier arrival regressions also compiled and replayed.
 
-**Inventory after block 1338.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1339–1350 · REP-004.** [Menu execution](docs/arrival-wire.md#menu-execution) derives proposal loops from dense unary menus and returns the shared word exactly. Over all rows, first-completion times sum to at most 102N³+N local transitions. The diagonal reaches cubic order. Functional preparation and the other costs outside the menu control remain pending. Scope unchanged.
+
+Lean 4.33.1 completed 1,495 jobs with 13 pre-existing warnings. Replay matched all 1,493 modules. Audit.lean ran 6,289 distinct queries. The repository dependency walk reached 48,729 declarations from 42,599 roots with only propext, Classical.choice and Quot.sound. All 17 focused regressions compiled and replayed. [Menu checks](checks/ArrivalMenu.lean) cover 135 menu and offset pairs, 32 rotating or diagonal cases, malformed variants and a hand-computed output with two hits followed by a miss.
+
+**Inventory after block 1350.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1339 · REP-004. Use the completion test to control a whole menu. Restore tag order, emit the count header and tags, dispatch every action from the original unary sizes and prove equality and a constant-factor bound through the last player.
+Block 1351 · REP-004. Eliminate any hidden unit-cost natural arithmetic in the menu transition. Compile it to a fixed bank of bit stacks with top-only observations. Require synchronous simulation, exact halt and output, cache restoration and empty scratch stacks.
 
 ### What remains after encoding
 

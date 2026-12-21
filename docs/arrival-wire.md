@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -122,3 +122,13 @@ Each natural number in this control is a unary stack of marks. Branching uses a 
 For a record with payload length L, tag width w and d transferred query marks, [one cycle](../ATL/Encoding/ArrivalHeadFrame.lean) takes exactly 2L + 2w + d + 4 ticks, with d ≤ L. Rewinding costs one further tick per framed bit. Two endpoint ticks cover the turn and completion, even on an empty cache. [Head.first](../ATL/Encoding/ArrivalHeadFinish.lean) proves no earlier completion. [Head.actual](../ATL/Encoding/ArrivalHeadProbe.lean) proves that a generated nonempty row needs at most seven times its previous traversal charge. The tag stack in reverse order and the hit count encode the earlier selection. A tag of width zero in the [edge checks](../checks/ArrivalHead.lean) illustrates why the count matters.
 
 This is a fixed local stack control for a prepared cache. Initialization, menu dispatch, physical construction of the cache and conversion to other machine conventions require separate proofs. The internal reader may assume well-framed input. The external writer must reject malformed games before generating profiles.
+
+## Menu execution
+
+[MenuControl.step](../ATL/Encoding/ArrivalMenuControl.lean) reads the original unary menu fields after the row labels. On each one it writes one and saves a pending action mark. On the zero it writes the terminator and starts dispatching the pending actions. The query contains the current player and a zero-based action. The inner control restores them on every return. A pair of stacks turns the reversed hit bits back into emission order. The hit counter supplies the header before the tags. At the end of each group the control removes all action marks and advances the player. A prefix already on the output stack is preserved. The last emitted bit is on top.
+
+For each nonempty framed cache let P denote Tape.passed on that cache and C its bit length. Let d be the sum of the menu sizes in the row. The [first completion](../ATL/Encoding/ArrivalMenuTime.lean) takes at least dP and at most 17dP+1 local transitions. The upper bound includes all returns, reversals, output bits, menu headers, dispatches and counter resets. The lower bound already follows from the per-proposal traversals. The row does not need the final number of hits in advance.
+
+The [simulation budget](../ATL/Encoding/ArrivalMenuClock.lean) of 34dC+1 can be computed without selecting any tags. The two inputs suffice since d is the number of ones in the original menu fields and C ≤ P ≤ 2C. Simulation stops at the done test. [MenuControl.report](../ATL/Encoding/ArrivalMenuWriter.lean) returns the shared word and the sum of these budgets, at most 204N³+N. [MenuControl.ticks](../ATL/Encoding/ArrivalMenuAggregate.lean) sums the first-completion times instead. They total at most 102N³+N and reach at least N³/3375 on the diagonal. Both sums vanish on malformed external input because validation precedes all row calls.
+
+The [writer theorem](../ATL/Encoding/ArrivalMenuTranslation.lean) connects this implementation to the same global bisimulation and Boolean query. The caller still prepares each frame, the width and the output prefix including labels. The sums exclude caller computation, fuel arithmetic, the final reversal of the directory, validation and the rest of the output. The [menu regression](../checks/ArrivalMenu.lean) checks both the exact halt and its preceding step and compares the output to the earlier writer. Its artificial two-hit case also exercises a zero-hit proposal, which a complete profile enumeration for a legal local action would never produce.

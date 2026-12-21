@@ -19,7 +19,30 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,848 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,858 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Menu execution
+
+21 December 2026 · [Blocks 1339–1350](https://github.com/david-arruga/atl-lean-formalization/tree/b9ed72288e73ff48590c1420926c6d1d10619b27) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1339 | [ArrivalMenuControl](ATL/Encoding/ArrivalMenuControl.lean) invokes the restoring scan without a precomputed stopping time. |
+| 1340 | [ArrivalMenuFlush](ATL/Encoding/ArrivalMenuFlush.lean) restores tag order and emits the count and selected fields. |
+| 1341 | [ArrivalMenuProposal](ATL/Encoding/ArrivalMenuProposal.lean) charges one action through the next dispatch. |
+| 1342 | [ArrivalMenuGroup](ATL/Encoding/ArrivalMenuGroup.lean) executes all actions of one player and resets the index. |
+| 1343 | [ArrivalMenuRow](ATL/Encoding/ArrivalMenuRow.lean) consumes the original unary menu fields and produces the listed groups. |
+| 1344 | [ArrivalMenuEndpoint](ATL/Encoding/ArrivalMenuEndpoint.lean) links a complete run after the labels to the framed row. |
+| 1345 | [ArrivalMenuClock](ATL/Encoding/ArrivalMenuClock.lean) bounds an executable stopping test from the two input words. |
+| 1346 | [ArrivalMenuDirectory](ATL/Encoding/ArrivalMenuDirectory.lean) threads output through every prepared row. |
+| 1347 | [ArrivalMenuWriter](ATL/Encoding/ArrivalMenuWriter.lean) proves byte agreement and the global simulation budget. |
+| 1348 | [ArrivalMenuTime](ATL/Encoding/ArrivalMenuTime.lean) identifies the first halt and proves a matching traversal lower bound. |
+| 1349 | [ArrivalMenuAggregate](ATL/Encoding/ArrivalMenuAggregate.lean) sums first-completion times and proves sharpness on the diagonal. |
+| 1350 | [ArrivalMenuTranslation](ATL/Encoding/ArrivalMenuTranslation.lean) returns the pointed semantic guarantee together with the menu bound. |
+
+[Menu execution](docs/arrival-wire.md#menu-execution) derives proposal loops from dense unary menus and returns the shared word exactly. Over all rows, first-completion times sum to at most 102N³+N local transitions. The diagonal reaches cubic order. Functional preparation and the other costs outside the menu control remain pending. Scope unchanged.
+
+Lean 4.33.1 completed 1,495 jobs with 13 pre-existing warnings. Replay matched all 1,493 modules. Audit.lean ran 6,289 distinct queries. The repository dependency walk reached 48,729 declarations from 42,599 roots with only propext, Classical.choice and Quot.sound. All 17 focused regressions compiled and replayed. [Menu checks](checks/ArrivalMenu.lean) cover 135 menu and offset pairs, 32 rotating or diagonal cases, malformed variants and a hand-computed output with two hits followed by a miss.
 
 ## Restoring scan
 

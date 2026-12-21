@@ -42,6 +42,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Head](docs/arrival-wire.md#restoring-scan) is a local stack implementation of the framed proposal scan. The transition function reads the current bit and unary emptiness flags. The result includes a reversed output stack and unary hit count.
 
+[MenuControl](docs/arrival-wire.md#menu-execution) runs Head as an inner control. The caller supplies a prepared cache, unary menu stream, width and output after labels. MenuControl.report replaces the menu writer and returns the sum of simulation limits. MenuControl.ticks is the separate sum of first-completion times.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

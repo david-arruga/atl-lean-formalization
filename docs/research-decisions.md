@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Menu execution
+
+21 December 2026 · Blocks 1339–1350 · [Forward translation](arrival-wire.md)
+
+Completion of one scan does not price the loop that constructs the next proposal or prepends a length to a list of hits. Reuse the unary menu stream, store the reversed tags and their count, and flush both before the next scan. Separate a computable simulation limit from the first completion time. The old traversal charge bounds the new times in both directions. The cubic lower bound survives early stopping.
+
 ## Restoring scan
 
 21 December 2026 · Blocks 1332–1338 · [Forward translation](arrival-wire.md)
