@@ -1662,3 +1662,9 @@ import ATL.Encoding.SerialComparison
 import ATL.Encoding.SerialGraph
 import ATL.Encoding.SerialSize
 import ATL.Model.OrdinaryMatching
+import ATL.Encoding.RelationSigned
+import ATL.Encoding.RelationSignedReads
+import ATL.Model.ComplementTest
+import ATL.Model.PositiveNext
+import ATL.Model.SignedInclusion
+import ATL.Model.SignedMatrix

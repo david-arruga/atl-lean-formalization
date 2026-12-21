@@ -1,4 +1,4 @@
-import ATL.Model.CoalitionFamily
+import ATL.Model.PositiveNext
 import ATL.Model.IndexedATS
 
 /-! The positive simulation test of AHKV98, §5, in the classical state
@@ -20,43 +20,51 @@ theorem SimulationFor.preserves {R : S → T → Prop} (sim : M.SimulationFor N 
     {s t} (h : R s t) : M.PositiveTheory N F s t :=
   fun _ ok => ok.transfer sim.atoms sim.forth (fun _ no => no.elim) h
 
-/-- Recognize the positive theory of s on a finite test set by conjoining
+section
+variable (B : (Agent → Prop) → Prop)
+
+/-- Inclusion on positive normal forms with independent strategic families. -/
+def NextInclusion (s : S) (t : T) : Prop :=
+  ∀ f, Formula.PositiveNext F B f → M.Satisfies f s → N.Satisfies f t
+
+/-- Recognize the supported theory of s on a finite test set by conjoining
 one separating formula per failed inclusion. No negation of a strategic
 formula is introduced. -/
-private theorem positive_class (p : Atom) (s : S) (ys : List T) :
-    ∃ f, Formula.SupportedBy F (fun _ => False) f ∧ M.Satisfies f s ∧
-      ∀ t ∈ ys, N.Satisfies f t → M.PositiveTheory N F s t := by
+private theorem inclusion_class (p : Atom) (s : S) (ys : List T) :
+    ∃ f, Formula.PositiveNext F B f ∧ M.Satisfies f s ∧
+      ∀ t ∈ ys, N.Satisfies f t → M.NextInclusion N F B s t := by
   classical
   induction ys with
   | nil =>
-    exact ⟨.truth p, ⟨trivial, trivial⟩, M.satisfies_truth p s, by simp⟩
+    exact ⟨.truth p, .either (.pos p) (.neg p), M.satisfies_truth p s, by simp⟩
   | cons t ys ih =>
     obtain ⟨f, hf, yes, covers⟩ := ih
-    by_cases included : M.PositiveTheory N F s t
+    by_cases included : M.NextInclusion N F B s t
     · exact ⟨f, hf, yes, fun v mem hv => (List.mem_cons.mp mem).elim
         (fun e => e ▸ included) (fun h => covers v h hv)⟩
-    · unfold PositiveTheory at included
+    · unfold NextInclusion at included
       obtain ⟨g, ng⟩ := Classical.not_forall.mp included
       have hg := Classical.byContradiction fun no => ng (fun ok => (no ok).elim)
       have good := Classical.byContradiction fun no => ng (fun _ hit => (no hit).elim)
-      refine ⟨f.conj g, ⟨hf, hg⟩, (M.satisfies_conj ..).mpr ⟨yes, good⟩, ?_⟩
+      refine ⟨f.conj g, .both hf hg, (M.satisfies_conj ..).mpr ⟨yes, good⟩, ?_⟩
       intro v mem hv
       obtain ⟨left, right⟩ := (N.satisfies_conj ..).mp hv
       rcases List.mem_cons.mp mem with rfl | tail
       · exact (ng (fun _ _ => right)).elim
       · exact covers v tail left
 
-private theorem positive_region (p : Atom) (xs : List S) (ys : List T) :
-    ∃ f, Formula.SupportedBy F (fun _ => False) f ∧ (∀ s ∈ xs, M.Satisfies f s) ∧
-      ∀ t ∈ ys, N.Satisfies f t → ∃ s ∈ xs, M.PositiveTheory N F s t := by
+private theorem inclusion_region (p : Atom) (xs : List S) (ys : List T) :
+    ∃ f, Formula.PositiveNext F B f ∧ (∀ s ∈ xs, M.Satisfies f s) ∧
+      ∀ t ∈ ys, N.Satisfies f t → ∃ s ∈ xs, M.NextInclusion N F B s t := by
   induction xs with
   | nil =>
-    exact ⟨.falsity p, ⟨trivial, trivial⟩, by simp,
-      fun t _ h => (N.not_satisfies_falsity p t h).elim⟩
+    exact ⟨_, .both (.pos p) (.neg p), by simp, fun t _ h => by
+      obtain ⟨a,b⟩ := (N.satisfies_conj ..).mp h
+      exact (b a).elim⟩
   | cons s xs ih =>
-    obtain ⟨f, hf, first, covers⟩ := positive_class M N F p s ys
+    obtain ⟨f, hf, first, covers⟩ := inclusion_class M N F B p s ys
     obtain ⟨g, hg, rest, others⟩ := ih
-    refine ⟨f.disj g, ⟨hf, hg⟩, ?_, ?_⟩
+    refine ⟨f.disj g, .either hf hg, ?_, ?_⟩
     · intro u hu
       rcases List.mem_cons.mp hu with rfl | tail
       · exact Or.inl first
@@ -67,12 +75,12 @@ private theorem positive_region (p : Atom) (xs : List S) (ys : List T) :
       · obtain ⟨u, hu, inc⟩ := others t ht yes
         exact ⟨u, .tail _ hu, inc⟩
 
-theorem positive_simulation (left : M.ImageFinite) (right : N.ImageFinite) :
-    M.SimulationFor N F (M.PositiveTheory N F) where
+theorem inclusion_forward (left : M.ImageFinite) (right : N.ImageFinite) :
+    M.SimulationFor N F (M.NextInclusion N F B) where
   atoms {_ _} h p := by
-    refine ⟨h (.atom p) trivial, ?_⟩
+    refine ⟨h (.atom p) (.pos p), ?_⟩
     intro ht
-    exact Classical.byContradiction fun hs => h (.neg (.atom p)) trivial hs ht
+    exact Classical.byContradiction fun hs => h (.neg (.atom p)) (.neg p) hs ht
   forth C hc := by
     classical
     intro s t h m
@@ -81,10 +89,10 @@ theorem positive_simulation (left : M.ImageFinite) (right : N.ImageFinite) :
       obtain ⟨ys, allY⟩ := right t
       let allowed := xs.filter fun u => decide (M.moveOutcome C s m u)
       obtain ⟨f, hf, accepts, reflects⟩ :=
-        positive_region M N F (Classical.choice inhabited) allowed ys
+        inclusion_region M N F B (Classical.choice inhabited) allowed ys
       have force : M.Satisfies (.next C f) s := (M.satisfies_next_iff_cpre ..).mpr
         ⟨m, fun j hj => accepts _ (List.mem_filter.mpr ⟨allX j, decide_eq_true ⟨j, hj, rfl⟩⟩)⟩
-      obtain ⟨k, wins⟩ := (N.satisfies_next_iff_cpre ..).mp (h (.next C f) ⟨hc, hf⟩ force)
+      obtain ⟨k, wins⟩ := (N.satisfies_next_iff_cpre ..).mp (h (.next C f) (.move hc hf) force)
       refine ⟨k, ?_⟩
       rintro _ ⟨j, hj, rfl⟩
       obtain ⟨u, hu, inc⟩ := reflects _ (allY j) (wins j hj)
@@ -94,6 +102,18 @@ theorem positive_simulation (left : M.ImageFinite) (right : N.ImageFinite) :
       obtain ⟨u, hu⟩ := M.moveOutcome_nonempty C s m
       exact ⟨fun a _ => Classical.choice (N.actionNonempty t a), fun _ _ =>
         ⟨u, hu, fun f => (impossible f).elim⟩⟩
+
+end
+
+theorem positive_simulation (left : M.ImageFinite) (right : N.ImageFinite) :
+    M.SimulationFor N F (M.PositiveTheory N F) := by
+  have sim := inclusion_forward M N F (fun _ => False) left right
+  have e : M.PositiveTheory N F = M.NextInclusion N F (fun _ => False) := by
+    funext s t
+    exact propext ⟨fun h f ok => h f (Formula.supported_next ok).2,
+      fun h => sim.preserves M N F h⟩
+  rw [e]
+  exact sim
 
 theorem positive_iff_simulated (left : M.ImageFinite) (right : N.ImageFinite) (s : S) (t : T) :
     M.PositiveTheory N F s t ↔ ∃ R, M.SimulationFor N F R ∧ R s t := by
