@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical comparison reader
+
+21 December 2026 · EQ-006 · 1616–1622 · [cbb1d7aa](https://github.com/david-arruga/atl-lean-formalization/commit/cbb1d7aa42e3a8bd7911c35a2e0e9876126161bc) · [Physical comparison reader](coalition-refinement.md#physical-comparison-reader)
+
+An abstract register machine could accidentally charge constant time for copying a whole count or clearing the input on rejection. Lower the parser to the existing binary bank, leave dead data untouched and prove the four intermediate tape phases cannot halt early. Keep the initialized machine distinct from a single-tape decision program.
+
 ## Comparison reader
 
 21 December 2026 · EQ-006 · 1601–1615 · [c7965e44](https://github.com/david-arruga/atl-lean-formalization/commit/c7965e44019eee4f4a0c97b434d470856414ecfe) · [Comparison reader](coalition-refinement.md#comparison-reader)

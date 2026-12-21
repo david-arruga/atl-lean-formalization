@@ -4,6 +4,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationReader](ATL/Encoding/RelationReader.lean) through [RelationLinear](ATL/Encoding/RelationLinear.lean) implement exact syntax recovery on three stacks and bound first halt by a decreasing potential.
 
+[RelationBank](ATL/Encoding/RelationBank.lean) through [RelationPhysical](ATL/Encoding/RelationPhysical.lean) lower the syntax pass to fifteen work tapes and a read-only input tape.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.

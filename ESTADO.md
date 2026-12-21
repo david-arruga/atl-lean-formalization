@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1615.** [Comparison reader](docs/coalition-refinement.md#comparison-reader) · EQ-006. On every B-bit input the serial reader first halts within 13B+1 steps and rejects or recovers both bodies and the mask exactly. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1622.** [Physical comparison reader](docs/coalition-refinement.md#physical-comparison-reader) · EQ-006. The syntax pass first halts within 2K+55B+7 simultaneous tape ticks on every B-bit word. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 450 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 457 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [c7965e44](https://github.com/david-arruga/atl-lean-formalization/commit/c7965e448d220999af39c75f7f049c37c261af3d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c7965e448d220999af39c75f7f049c37c261af3d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c7965e448d220999af39c75f7f049c37c261af3d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [cbb1d7aa](https://github.com/david-arruga/atl-lean-formalization/commit/cbb1d7aa8d220999af39c75f7f049c37c261af3d) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/cbb1d7aa8d220999af39c75f7f049c37c261af3d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/cbb1d7aa8d220999af39c75f7f049c37c261af3d/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#comparison-reader) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-comparison-reader) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1149,15 +1149,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1601–1615.** [c7965e44](https://github.com/david-arruga/atl-lean-formalization/commit/c7965e44019eee4f4a0c97b434d470856414ecfe). On every B-bit input the serial reader first halts within 13B+1 steps and rejects or recovers both bodies and the mask exactly. [Checks](PROGRESS.md#comparison-reader).
 
-**Inventory after block 1615.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1616–1622.** [cbb1d7aa](https://github.com/david-arruga/atl-lean-formalization/commit/cbb1d7aa42e3a8bd7911c35a2e0e9876126161bc). The syntax pass first halts within 2K+55B+7 simultaneous tape ticks on every B-bit word. [Checks](PROGRESS.md#physical-comparison-reader).
+
+**Inventory after block 1622.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1616 · EQ-006. Lower the parser to a fixed finite controller on a bank of binary stacks. Require step simulation, explicit handling of the replacement digit in a carry, first halt and equality of all three outputs on arbitrary words, including rejection. Then account for input loading and validation.
+Block 1623 · EQ-006. Prove the existing model translator reaches fault on every well-framed invalid intersection. Derive a polynomial time bound for the fixed cap, including failed rows. Connect both parsed tapes to the checker before tackling the matrix.
 
 ### Handoff for the next session
 
-The afternoon session started at 10021a9a. The two commits after a6dabe22 were documentation only. [9a105436](https://github.com/david-arruga/atl-lean-formalization/commit/9a1054363e8c5532b246f85cd65a4e1877cc319e) established recovery and the polynomial bound. The current source anchor sharpens the bound to linear in abstract reader ticks. This is syntax only. Profile enumeration, intersection checks, matrix execution and the logspace reduction remain separate.
+The physical reader now includes blank initialization and input copying. Its [terminal theorem](ATL/Encoding/RelationPhysical.lean) is the new starting point. The output stacks are reversed, and the right body needs a copy of the common signature. The original Model.stopped recognizes only done. Explicitly handle fault for validation. No relation-testing machine classification or logspace hardness reduction is claimed.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 
