@@ -2,6 +2,8 @@
 
 These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The [roadmap](ROADMAP.md) orders the proofs. Check the catalogue for the status of each construction. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
 
+[RelationReader](ATL/Encoding/RelationReader.lean) through [RelationLinear](ATL/Encoding/RelationLinear.lean) implement exact syntax recovery on three stacks and bound first halt by a decreasing potential.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Comparison reader
+
+21 December 2026 · EQ-006 · 1601–1615 · [c7965e44](https://github.com/david-arruga/atl-lean-formalization/commit/c7965e44019eee4f4a0c97b434d470856414ecfe) · [Comparison reader](coalition-refinement.md#comparison-reader)
+
+A field attempt can hide a range comparison. Implement that comparison, reject a missing bit, and store the three exact byte-free fields separately so validation need not discover their boundaries again. The initial polynomial bound suffices for termination. A second proof charges pending work at every control state to avoid multiplying impossible worst cases. Neither successful parsing nor equality of the three stacks certifies validity of the listed games.
+
 ## Source determinacy
 
 21 December 2026 · EQ-006 · 1595–1600 · [a6dabe22](https://github.com/david-arruga/atl-lean-formalization/commit/a6dabe228d220999af39c75f7f049c37c261af3d) · [Source determinacy](coalition-refinement.md#source-determinacy)

@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1600.** [Source determinacy](docs/coalition-refinement.md#source-determinacy) · EQ-006. One-step source determinacy exactly characterizes uniform complementary dual transfer under identity simulations. The target alone can be turn-based and still fail. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1615.** [Comparison reader](docs/coalition-refinement.md#comparison-reader) · EQ-006. On every B-bit input the serial reader first halts within 13B+1 steps and rejects or recovers both bodies and the mask exactly. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 435 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 450 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [a6dabe22](https://github.com/david-arruga/atl-lean-formalization/commit/a6dabe228d220999af39c75f7f049c37c261af3d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a6dabe228d220999af39c75f7f049c37c261af3d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a6dabe228d220999af39c75f7f049c37c261af3d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [c7965e44](https://github.com/david-arruga/atl-lean-formalization/commit/c7965e448d220999af39c75f7f049c37c261af3d) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/c7965e448d220999af39c75f7f049c37c261af3d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/c7965e448d220999af39c75f7f049c37c261af3d/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#source-determinacy) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#comparison-reader) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1147,17 +1147,19 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1595–1600.** [a6dabe22](https://github.com/david-arruga/atl-lean-formalization/commit/a6dabe228d220999af39c75f7f049c37c261af3d). One-step source determinacy exactly characterizes uniform complementary dual transfer under identity simulations. The target alone can be turn-based and still fail. [Checks](PROGRESS.md#source-determinacy).
 
-**Inventory after block 1600.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1601–1615.** [c7965e44](https://github.com/david-arruga/atl-lean-formalization/commit/c7965e44019eee4f4a0c97b434d470856414ecfe). On every B-bit input the serial reader first halts within 13B+1 steps and rejects or recovers both bodies and the mask exactly. [Checks](PROGRESS.md#comparison-reader).
+
+**Inventory after block 1615.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1601 · EQ-006. Start the fixed-player machine upper bound. Reuse RelationLimited and the validated list fields. First implement a bounded tape or stack reader for the two-body format with the player cap checked before enumeration. Acceptance requires a theorem on every binary word, including malformed headers, oversized arity, truncation and trailing data, recovering the exact parsed bodies and mask or rejecting, with a polynomial first-halt bound in bit length. Keep bad intersections for the next validation pass and keep the serial embedding separate from a logspace hardness reduction.
+Block 1616 · EQ-006. Lower the parser to a fixed finite controller on a bank of binary stacks. Require step simulation, explicit handling of the replacement digit in a carry, first halt and equality of all three outputs on arbitrary words, including rejection. Then account for input loading and validation.
 
 ### Handoff for the next session
 
-The first midday session added blocks 1491–1558. Its last Lean revision was fa4997a8. Only documentation followed through b4abad58. Session two started there after the first run ended. The local tree matched main. Blocks 1559–1600 add 42 library modules and eight regression modules and change two library modules. [The final checks](PROGRESS.md#source-determinacy) cover the 1,745-job build, two complete kernel replays, all 7,188 axiom queries and the independent walk. Only documentation follows a6dabe22 in this handoff. Compare the checked source anchor above with current main and inspect any later changes before resuming.
+The afternoon session started at 10021a9a. The two commits after a6dabe22 were documentation only. [9a105436](https://github.com/david-arruga/atl-lean-formalization/commit/9a1054363e8c5532b246f85cd65a4e1877cc319e) established recovery and the polynomial bound. The current source anchor sharpens the bound to linear in abstract reader ticks. This is syntax only. Profile enumeration, intersection checks, matrix execution and the logspace reduction remain separate.
 
-REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen the remaining cost comparison for a specific representation convention or a new compact translation. Uncharged varying labels cannot support a uniform binary output theorem. Keep EQ-006 active. The [word comparison](docs/coalition-refinement.md#comparison-words) is a total event-metered test with a player cap. AHKV98 fixes the agent set. Its [dual-operator comparison](docs/coalition-refinement.md#positive-next-and-dual-operators) requires attention to polarity. Do not silently substitute the mixed test for fixed-A simulation. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying the two.
+REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 
 ### What remains after encoding
 
