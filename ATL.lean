@@ -1674,3 +1674,4 @@ import ATL.Model.DeterminedSimulation
 import ATL.Model.TargetDeterminacy
 import ATL.Model.DeterminacyConverse
 import ATL.Model.UniformDual
+import ATL.Encoding.RelationHalt
