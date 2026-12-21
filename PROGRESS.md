@@ -19,7 +19,29 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,820 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,831 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Serialized row cache
+
+21 December 2026 · [Blocks 1313–1323](https://github.com/david-arruga/atl-lean-formalization/tree/2f9ac2d2edbff294a85df42f41f09b90592761b6) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1313 | [ArrivalTags](ATL/Encoding/ArrivalTags.lean) uses a growing binary counter even at the last exclusive endpoint. |
+| 1314 | [ArrivalTaggedMenu](ATL/Encoding/ArrivalTaggedMenu.lean) selects the same identifier fields through unary coordinate comparisons. |
+| 1315 | [ArrivalTaggedRows](ATL/Encoding/ArrivalTaggedRows.lean) threads the counter through the complete dictionary. |
+| 1316 | [ArrivalTaggedEndpoint](ATL/Encoding/ArrivalTaggedEndpoint.lean) counts all tag bits and carry visits and recovers the shared word. |
+| 1317 | [ArrivalActive](ATL/Encoding/ArrivalActive.lean) bounds the number of players by the sum of local nontrivial menu counts under distributed participation. |
+| 1318 | [ArrivalActiveSize](ATL/Encoding/ArrivalActiveSize.lean) derives k+q ≤ m and bounds the player count times the target width. |
+| 1319 | [ArrivalActiveCube](ATL/Encoding/ArrivalActiveCube.lean) proves a uniform expanded size bound under this hypothesis and separates it from simultaneous participation. |
+| 1320 | [ArrivalTape](ATL/Encoding/ArrivalTape.lean) frames action words with their lengths and proves the scan preserves any suffix. |
+| 1321 | [ArrivalTapeRow](ATL/Encoding/ArrivalTapeRow.lean) charges every traversal of the row, including misses. |
+| 1322 | [ArrivalTapeDirectory](ATL/Encoding/ArrivalTapeDirectory.lean) sums the framed bits and traversal costs over all states. |
+| 1323 | [ArrivalTapeEndpoint](ATL/Encoding/ArrivalTapeEndpoint.lean) proves agreement, recovery and a combined event bound on all inputs. |
+
+[Serialized row cache](docs/arrival-wire.md#serialized-row-cache) preserves the shared word and bounds selected validation, generation, cache traversal and emission events by 25(N+1)³. With at least two actions per player somewhere, even the expanded word fits 24N³ bits. The extra hypothesis is sufficient and allows different states for different players. Machine time remains open in both directions. Scope unchanged.
+
+Lean 4.33.1 completed 1,468 jobs with the same 13 warnings. Replay matched all 1,466 modules. Audit.lean completed 6,196 distinct axiom queries. An independent kernel dependency traversal visited 47,820 declarations from 41,692 roots and found only propext, Classical.choice and Quot.sound. [Tag intervals](checks/ArrivalTags.lean), [distributed menus](checks/ArrivalActive.lean) and [serialized scans](checks/ArrivalTape.lean) compiled and passed replay. The 729 unequal-menu tables each need 62 framed bits and 345 traversal events.
 
 ## Validated slices
 

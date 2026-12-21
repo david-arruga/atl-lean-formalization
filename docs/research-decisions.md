@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Serialized row cache
+
+21 December 2026 · Blocks 1313–1323 · [Forward translation](arrival-wire.md)
+
+Global inactivity need not be assumed away. Even when the signature varies, a player who has two actions somewhere can be counted against menu growth. This hypothesis is about choices, including redundant ones. Keep it separate from observability and from the unrestricted shared writer. The shared writer now generates the next address once per profile. Its last increment can grow the temporary register beyond the output width. Charge that increment and each traversal past a nonmatching profile.
+
 ## Validated slices
 
 21 December 2026 · Blocks 1300–1312 · [Forward translation](arrival-wire.md)

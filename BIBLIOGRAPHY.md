@@ -22,7 +22,7 @@ R. Alur, T. A. Henzinger, O. Kupferman and M. Y. Vardi. *Alternating Refinement 
 
 ### GJ04
 
-V. Goranko and W. Jamroga. *Comparing Semantics of Logics for Multi-agent Systems*. Synthese 139, 241–280, 2004. **Text.** Defs. 4–8, Thm. 5 as cited there, the fixed-point clauses after Def. 8, Prop. 18 and Thm. 19. Distinguish a local representation by a game from equality of sets of valid formulas. Apply the qualification in GJT13 when outcome sets may be infinite. [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf)
+V. Goranko and W. Jamroga. *Comparing Semantics of Logics for Multi-agent Systems*. Synthese 139, 241–280, 2004. **Text.** Defs. 4–8, Thm. 5 as cited there, the fixed-point clauses after Def. 8, Prop. 16 and Example 10 on the incoming-profile construction, Prop. 18 and Thm. 19. Distinguish a local representation by a game from equality of sets of valid formulas. Apply the qualification in GJT13 when outcome sets may be infinite. [Author PDF](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf)
 
 ### P01
 

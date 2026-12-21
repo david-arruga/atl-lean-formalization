@@ -65,7 +65,7 @@ $$
 
 [ArrivalSize](../ATL/Model/ArrivalSize.lean) checks the list contents, local lengths and upper bound directly by separating starts and hits. In particular k ≤ N and m ≤ N imply a bound of 2N³. This counts memberships only. Under an indexed, explicitly enumerated input of size N charging k, n and m, this part is O(N³). A streaming or array construction must also number records, write menus, copy labels and account for index widths. Under a fixed alphabet and unit-cost indices the displayed memberships can be emitted by visiting each outgoing profile once per copy and appending its record to one list per player. The count leaves construction time open.
 
-The [forward binary writers](arrival-wire.md) now account for identifiers, labels, menus, start and query. The expanded writer has a cubic bit bound at fixed player count and a counterexample to a uniform cubic bound. A self-contained dictionary gives a uniform cubic bit bound for the shared layout. Both preserve the same listed ATS. Neither result proves the running time in Theorem 4.2(3).
+The carrier also matches [GJ04 Proposition 16](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf#page=21), with explicit tags distinguishing the original states from the profile records. The [forward binary writers](arrival-wire.md) now account for identifiers, labels, menus, start and query. The expanded writer has a cubic bit bound at fixed player count and a counterexample to a uniform cubic bound. A self-contained dictionary gives a uniform cubic bit bound for the shared layout. Both preserve the same listed ATS. Neither result proves the running time in Theorem 4.2(3).
 
 ## Which coalitions must be matched?
 

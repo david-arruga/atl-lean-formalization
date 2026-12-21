@@ -26,6 +26,8 @@ The first test separates the player convention from the cost of copying. The sec
 
 ## What the writer returns
 
+[GJ04 Proposition 16 and Example 10](https://home.ipipan.waw.pl/w.jamroga/papers/comparing04KRA.pdf#page=21) give a semantic precedent for retaining the original locations alongside incoming profiles. In their injective game, an incoming record takes the local game and labels of its destination. Here the two sorts are disjoint by construction. The identity references implement the original locations and the copied successor array implements the second clause. This explains why a dictionary indexed by original locations suffices. The citation supports the choice of carrier and local games. The binary format and its event bounds are separate contributions.
+
 [Numbering](../ATL/Model/ArrivalNumber.lean) lists starts first, then hits by source state and canonical profile. The two inverse laws and absence of duplicate profiles justify using list positions as state identifiers. [Rows](../ATL/Encoding/ArrivalRows.lean) filter by a player's action and contain exactly the corresponding hit identifiers. Their intersections are singletons. Distinct actions yield disjoint nonempty sets. [Correctness](../ATL/Encoding/ArrivalCorrect.lean) matches each coalition before the opposing choices in both directions. The projection covers both carriers, preserves every original ATL formula and matches the designated start. The formula is copied unchanged.
 
 - [Expanded](../ATL/Encoding/ArrivalWire.lean) emits the existing listed format. The reverse compiler and query checker recover the original Boolean answer.
@@ -47,3 +49,24 @@ These are separate estimates. For the direct writer they do not price decoding, 
 [ActionBits](../ATL/Encoding/ArrivalActionBits.lean) encodes each action index $j$ as $j$ ones and one zero. Thus a field fits the local menu size, and a complete profile fits the sum of those sizes. To test player $a$ against $i$, skip the first $a$ fields and compare until the first mismatch or terminator. The selected field consumes $1+\min(i,j)$ bits. [ArrivalBitEndpoint](../ATL/Encoding/ArrivalBitEndpoint.lean) bounds the total action payload written by $Nm$ and the number of bits inspected by $N$ times that payload. This avoids applying an extra maximum digit width to a cubic cell count.
 
 The [regression](../checks/ArrivalSlices.lean) uses menus $(2,1),(1,3),(1,1)$, a nonzero start and a nested temporal query. The 729 transition tables vary the six hit references independently. Their common cache has 14 profile cells and 16 unary payload bits. All comparisons together visit 32 action cells or 39 unary bits. The two measurements refer to different implementations. The bit bound alone does not price the physical traversal between records, register management or parsing.
+
+## Variable players with a nontrivial menu somewhere
+
+Suppose each player has at least two available actions at **some** state. The witness may depend on the player. Write $c_s$ for the number of such players at state $s$ and $w=w(q+m)$. Then $2^{c_s}\le D_s$, so $k\le\sum_s c_s\le m-q$ and $k\le qw$. The [width argument](../ATL/Encoding/ArrivalActiveSize.lean) splits at $q=w$. For $w\le q$ the menu fields already pay for $kw\le kq\le N$. Otherwise $kw\le w^3\le 8(q+m)$. In both cases $kw\le 8N$. Substitution gives at most $24N^3$ bits in the [expanded word](../ATL/Encoding/ArrivalActiveCube.lean), uniformly over these games.
+
+The rotating example has $q=k\ge 2$ and $m=2k$. Each state gives just its namesake player two actions. Those two actions have the same effect. This separates distributed participation from simultaneous participation and from semantic influence. The diagonal counterexample with $k>1$ has idle players. The condition above is sufficient. Neither the source definition nor the shared writer requires it.
+
+## Serialized row cache
+
+A [single counter](../ATL/Encoding/ArrivalTags.lean) starts at $q$ and emits one padded, big-endian tag for each complete profile. The last field represents $q+m-1$. The last increment reaches $q+m$ even if that needs an extra digit. The register grows, and that endpoint is never emitted. Including initialization, carry visits plus the population count of the final register equal $2(q+m)$. The [tagged writer](../ATL/Encoding/ArrivalTaggedEndpoint.lean) produces exactly $m w(q+m)$ tag bits.
+
+For a row with $D$ profiles and $P$ unary action bits, store each profile as a unary length header, its payload and the tag of width $w=w(q+m)$. A [pass](../ATL/Encoding/ArrivalTape.lean) consumes the framed records and leaves any trailing word untouched. Charge the header once and each payload and tag twice for take and drop, even when the action mismatches. Charge the comparison prefix separately. The auxiliary scanner is specified on internally generated frames. External rejection is the responsibility of the validation pass.
+
+| Quantity | Exact row charge | Bound across the game |
+|---|---|---|
+| Framed bits | $2P+D(1+w)$ | $4N^2$ |
+| Traversal for all proposals | $(3P+D(1+2w))\sum_a d_s(a)$ | $6N^3$ |
+
+The [all-word theorem](../ATL/Encoding/ArrivalTapeEndpoint.lean) bounds the sum of attempted validation fields, final action payload bits, unary inspections, tag bits, carry visits, framed bits, traversal and output length by $25(N+1)^3$. Some charges overlap. They reserve work for explicit intermediate copies. The theorem preserves the shared word exactly, including failure.
+
+[Tag checks](../checks/ArrivalTags.lean) cover 2,211 intervals ending at or below 65, 60 larger boundary cases and 32 diagonal games. [Menu checks](../checks/ArrivalActive.lean) cover 32 rotating and 64 diagonal games. On the [729 tables](../checks/ArrivalTape.lean), $w=4$. The three rows write 20, 33 and 9 bits and incur 99, 216 and 30 traversal events. The 39 unary inspections are additional. The test also checks 256 scans with a nonempty trailing word and 32 diagonal games.
