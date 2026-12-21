@@ -9504,3 +9504,17 @@ end PrefixRegression
 #print axioms ATL.RelationCheck.Signed.semantics
 #print axioms ATL.RelationCheck.Signed.decides
 #print axioms ATL.Model.inclusion_forward
+#print axioms ATL.Encoding.Listed.Relation.determined_result
+#print axioms ATL.Encoding.Listed.Relation.turn_based
+#print axioms ATL.Game.determined_of_controller
+#print axioms ATL.Game.reverse_complement
+#print axioms ATL.Model.determined_transfer
+#print axioms ATL.Model.determined_iff
+#print axioms ATL.Model.turn_based_source
+#print axioms ATL.FixedCoalitionTest.turns
+#print axioms ATL.FixedCoalitionTest.to_target
+#print axioms ATL.FixedCoalitionTest.target_wins
+#print axioms ATL.FixedCoalitionTest.wrong_side
+#print axioms ATL.Game.restrict_replies
+#print axioms ATL.Game.determined_iff_reverse
+#print axioms ATL.Game.determined_iff_dual

@@ -1668,3 +1668,9 @@ import ATL.Model.ComplementTest
 import ATL.Model.PositiveNext
 import ATL.Model.SignedInclusion
 import ATL.Model.SignedMatrix
+import ATL.Encoding.RelationDetermined
+import ATL.Model.ComplementMatching
+import ATL.Model.DeterminedSimulation
+import ATL.Model.TargetDeterminacy
+import ATL.Model.DeterminacyConverse
+import ATL.Model.UniformDual
