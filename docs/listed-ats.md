@@ -289,6 +289,16 @@ Here B is the bit length of the input. All membership fields together occupy at 
 
 [StateWork.total](../ATL/Encoding/ListedStateBudget.lean) adds the smaller of the inspection allowance at width indexWidth(B) and the decoded payload bound to Radix.total. It uses the decoded bound even if validation fails after the last profile. Syntax failure incurs no comparison allowance. The direct and buffered modes receive the same increment. This preserves their strict ordering. The source sum describes the intersections used by the writer. It is not a second pass required of the compiler.
 
+## Reverse model machine
+
+[Model.comparison](../ATL/Encoding/ListedProjectComparison.lean) starts at the ordinary input head on a pointed listed frame. Player, atom and state counts are positive. Menus are nonempty and every complete profile has exactly one common successor. There is no formula on either tape. A placeholder atom only instantiates the semantic library. The output parses as an explicit CGS with empty suffix. Equality on states witnesses alternating bisimulation, covers both carriers and matches the designated states.
+
+The [reader](../ATL/Encoding/ListedProjectAnswer.lean) first copies N bits in 3N+2 ticks. On twenty work tapes each stack step costs two simultaneous ticks. The program measures identifier width, saves the unread suffix at each row, generates all profiles from the arities, looks up the selected proposals, reverses the stream, resolves intersections, writes target indices and resumes at the next label. No event log is produced. At first halt cell i+1 contains exactly output bit i, with blanks past the end. This is a transducer on valid models. It does not include deciding whether an arbitrary input is a model.
+
+[Bounds](../ATL/Encoding/ListedProjectTotal.lean) include input preparation and output. Let M count every occurrence in every proposal, B = q+M+p for q states and p atoms, and R = (B+1)(B+8). Time is at most 384·2^⌊N/4⌋·N³ and also at most 384·2^M·R³, hence at most 2^(7B+18). A reduced presentation has distinct supports per menu and no repeated member within a proposal. Then q+M is the extensional ATS size of [LMO08 Definitions 2.2–2.3](https://arxiv.org/pdf/0804.2435#page=4). The explicit p term pays for the supplied alphabet. No normalization pass is assumed. Repeating an identifier preserves the intersection and can make the input arbitrarily long at unchanged extensional size.
+
+This proves the exponential direction of [Theorem 4.2(4)](https://arxiv.org/pdf/0804.2435#page=18) for this convention by a direct enumeration. It does not require the intermediate implicit CGS of the paper. See [tests](../checks/ListedProjectModel.lean).
+
 ## Physical intersection
 
 [Resolve.physical](../ATL/Encoding/ListedProjectPhysical.lean) assumes positive k and the selected fields in reading order. The machine tests each of the 2^d words of width d = indexWidth q exactly once per group. It reads a proposal as a disjunction over its occurrences, then takes a conjunction over players. Repeated identifiers cannot increase the success count. A successful code must occur in the first proposal. This excludes unused codes even when q is not a power of two. With no players the unused code 11 for q=3 passes vacuously.
@@ -344,8 +354,7 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 | Obligation | Evidence needed to close it |
 |---|---|
 | Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. The [forward size comparison](arrival-wire.md) isolates the signature assumption and counts label bits in both layouts. |
-| ATS to CGS selection | [Physical projection](#physical-projection) includes counter and cursor traversal from prepared actions. [Generating all projections](#generating-all-projections) removes the supplied profile stream. Connect width preparation and resolution in the full execution. |
-| ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
+| ATS to CGS execution | [Reverse model machine](#reverse-model-machine) proves first halt, output, coverage and an exponential bound on reduced valid presentations with the signature cost stated explicitly. |
 | CGS to ATS execution | [Bare.comparison](arrival-wire.md#model-and-word-interfaces) proves cubic physical time with signature costs for a self-contained shared model on valid inputs. The optional checked word interface has a sextic bound. Keep the distinction from expanded lists in the final source comparison. |
 | Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |
 

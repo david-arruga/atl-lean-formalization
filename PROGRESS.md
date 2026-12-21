@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,993 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,001 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Reverse model machine
+
+21 December 2026 · Blocks 1522–1538 · [8fa550bb](https://github.com/david-arruga/atl-lean-formalization/commit/8fa550bb2b0673b51b8e60f7f087ea486bfdc884) · [Contract](docs/listed-ats.md#reverse-model-machine)
+
+[Control](ATL/Encoding/ListedProjectControlModel.lean), [header](ATL/Encoding/ListedProjectHeader.lean), [cut](ATL/Encoding/ListedProjectCut.lean), [dense arities](ATL/Encoding/ListedProjectDense.lean), [transfer](ATL/Encoding/ListedProjectConnect.lean), [rows](ATL/Encoding/ListedProjectRows.lean) and [frame](ATL/Encoding/ListedProjectFrame.lean) give the stack execution. [Tapes](ATL/Encoding/ListedProjectMachine.lean), [input](ATL/Encoding/ListedProjectReader.lean), [prices](ATL/Encoding/ListedProjectTotal.lean) and [comparison](ATL/Encoding/ListedProjectComparison.lean) complete the model theorem.
+
+Lean 4.33.1 passed lake build (1,683 jobs, 13 existing warnings), kernel replay (1,681 modules), all 6,925 axiom queries and the independent walk (47,690 roots, 53,843 declarations, only propext, Classical.choice and Quot.sound). All four new projection checks compiled and replayed together. [Model tests](checks/ListedProjectModel.lean) include 36 frame and suffix pairs, four invalid variations and three ordinary input executions with cell and halt inspection. The invalid tests do not establish an arbitrary-word time bound.
 
 ## Physical intersection
 

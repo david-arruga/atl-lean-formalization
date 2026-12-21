@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1521.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Projection](docs/listed-ats.md#generating-all-projections) and [resolution](docs/listed-ats.md#physical-intersection) have individual physical contracts. The shared forward result and its signature assumptions stand. No scope or catalogue status changed.
+**Status through block 1538.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. The [reverse model machine](docs/listed-ats.md#reverse-model-machine) has an exponential bound and global alternating bisimulation. Forward cubic time uses shared rows and explicit signature costs. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 356 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 373 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [f675f7e9](https://github.com/david-arruga/atl-lean-formalization/commit/f675f7e9288a5a6975d4d27339c39cbced5b9efe) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f675f7e9288a5a6975d4d27339c39cbced5b9efe/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f675f7e9288a5a6975d4d27339c39cbced5b9efe/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [8fa550bb](https://github.com/david-arruga/atl-lean-formalization/commit/8fa550bb2b0673b51b8e60f7f087ea486bfdc884) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8fa550bb2b0673b51b8e60f7f087ea486bfdc884/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8fa550bb2b0673b51b8e60f7f087ea486bfdc884/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-projection) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#reverse-model-machine) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1129,15 +1129,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **Blocks 1511–1521 · REP-004.** [f675f7e9](https://github.com/david-arruga/atl-lean-formalization/commit/f675f7e9288a5a6975d4d27339c39cbced5b9efe). The [resolver](docs/listed-ats.md#physical-intersection) checks row validity and emits the correct target fields on success for positive player count. See [checks](PROGRESS.md#physical-intersection).
 
-**Inventory after block 1521.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1522–1538 · REP-004.** [8fa550bb](https://github.com/david-arruga/atl-lean-formalization/commit/8fa550bb2b0673b51b8e60f7f087ea486bfdc884). The [reverse model theorem](docs/listed-ats.md#reverse-model-machine) covers valid inputs. Only the extensional price requires reduction. See [verification](PROGRESS.md#reverse-model-machine).
+
+**Inventory after block 1538.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1522 · REP-004. Join the reverse stages from the raw pointed frame. Charge width derivation, saving the suffix, dense arities, profile generation, stack reversal, intersection, output, cleanup and transfer between rows. Require first halt, global bisimulation and an exponential model-size bound.
+Block 1539 · REP-004. Prove a sequential expansion of the forward dictionary. Charge both width computations, the reference split, countdown, row copying and restoration. Aim for literal listed output in cubic time for bounded players and atoms.
 
 ### Handoff for the next session
 
-Started from a9857d8a with only documentation after the earlier checked source 9e032754. The local baseline matched the GitHub tree. Inspect subsequent work before resuming. Keep REP-004 partial until the model translation and final comparison before EQ-006.
+Start from the latest checked source and inspect subsequent changes. Compare both model bounds with LMO08 before EQ-006. Do not silently drop signature costs or assume a shared word is already an expanded word.
 
 ### What remains after encoding
 

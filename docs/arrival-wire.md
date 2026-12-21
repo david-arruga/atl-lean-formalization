@@ -40,7 +40,7 @@ The first test separates the player convention from the cost of copying. The sec
 
 [Shared size](../ATL/Encoding/ArrivalSharedSize.lean) bounds the full word by $3N+2N^2+N^2(3+w(q+m))$. This pays for references, headers, labels and query. [Events](../ATL/Encoding/ArrivalEvents.lean) count $T=\sum_s D_s\sum_a d_s(a)$ action comparisons. Every row's menu counts fit the input, so $T\le Nm\le N^2$. Generating all suffix profiles once for references and once per proposal reserves at most $(k+1)(m+T)\le 2N^3$ profile cells.
 
-These are separate estimates. For the direct writer they do not price decoding, repeated evaluation of dependent functions, action lookup, counter arithmetic, storage access, prefix sums, output construction or any particular machine. Multiplying the cubic reservation by another unbounded factor would lose the degree. Any final comparison must say whether the target allows row references and how the input charges players. The converse still needs its own [machine proof](listed-ats.md#remaining-proof-obligations).
+These are separate estimates. For the direct writer they do not price decoding, repeated evaluation of dependent functions, action lookup, counter arithmetic, storage access, prefix sums, output construction or any particular machine. Multiplying the cubic reservation by another unbounded factor would lose the degree. Any final comparison must say whether the target allows row references and how the input charges players. The [converse](listed-ats.md#reverse-model-machine) has a separate machine proof.
 
 ## Validated slices
 

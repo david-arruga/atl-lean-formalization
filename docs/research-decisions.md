@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Reverse model machine
+
+21 December 2026 · Blocks 1522–1538 · [Proof and hypotheses](listed-ats.md#reverse-model-machine)
+
+Use the direct explicit table as the endpoint of LMO08 Theorem 4.2(4). The earlier instrumented reader need not be simulated. The new machine constructs the same typed game from the frame, so all physical costs belong to the run that witnesses the semantic result. Keep the occurrence bound even for valid inputs since validity does not imply a reduced presentation. For the other direction, check the cost of writing the literal listed model at fixed signature to remove reliance on a shared output convention.
+
 ## Physical intersection
 
 21 December 2026 · Blocks 1511–1521 · [Resolver](listed-ats.md#physical-intersection)
