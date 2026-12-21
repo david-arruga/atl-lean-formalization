@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Initial matrix from raw input
+
+21 December 2026 · EQ-006 · 1661–1669 · [3ca3206d](https://github.com/david-arruga/atl-lean-formalization/commit/3ca3206dec5936e7a1a58ddcf74b73778523d3ad) · [Initial matrix from raw input](coalition-refinement.md#initial-matrix-from-raw-input)
+
+A proof per label pair does not justify a nested traversal. Count the moves between labels and the two different rewind loops. Require the exact program word to expose swapped indices and misplaced barriers, even when both games happen to have identical labels. Test the positive-domain assumption of the output-sensitive estimate separately from the unconditional exact formula.
+
 ## Parallel field preparation
 
 21 December 2026 · EQ-006 · 1654–1660 · [5befa294](https://github.com/david-arruga/atl-lean-formalization/commit/5befa29420c98f74800dffb7fa20160b982a8efc) · [Parallel field preparation](coalition-refinement.md#parallel-field-preparation)

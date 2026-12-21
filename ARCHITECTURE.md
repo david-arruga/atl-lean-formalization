@@ -16,6 +16,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationDriver](ATL/Encoding/RelationDriver.lean) and [RelationParallel](ATL/Encoding/RelationParallel.lean) compose first stops. [RelationPrepareSpec](ATL/Encoding/RelationPrepareSpec.lean) combines validation with two disjoint physical field readers.
 
+[RelationSeed](ATL/Encoding/RelationSeed.lean) traverses the two label matrices with [exact clocks](ATL/Encoding/RelationSeedSize.lean). [RelationInitialSpec](ATL/Encoding/RelationInitialSpec.lean) ties the physical prefix to both comparison programs.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.

@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Initial matrix from raw input
+
+21 December 2026 · EQ-006 · 1661–1669 · [3ca3206d](https://github.com/david-arruga/atl-lean-formalization/commit/3ca3206dec5936e7a1a58ddcf74b73778523d3ad) · [Initial matrix from raw input](docs/coalition-refinement.md#initial-matrix-from-raw-input)
+
+Lean 4.33.1 passed 1,814 jobs. All nine new library modules replayed, and 39 focused queries showed only propext, Classical.choice and Quot.sound. [RelationInitial](checks/RelationInitial.lean) compiled and replayed over 100 dimension triples, including empty fields and asymmetric rectangles with nonempty earlier output. The 28 raw cases cover both comparison prefixes, a 3 by 2 game with two atoms, dynamic menu products, rejection and preserved side tapes.
+
 ## Parallel field preparation
 
 21 December 2026 · EQ-006 · 1654–1660 · [5befa294](https://github.com/david-arruga/atl-lean-formalization/commit/5befa29420c98f74800dffb7fa20160b982a8efc) · [Parallel field preparation](docs/coalition-refinement.md#parallel-field-preparation)
@@ -63,7 +69,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,108 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,111 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 
