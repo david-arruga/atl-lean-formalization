@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Physical comparison stage
+
+21 December 2026 · EQ-006 · 1713–1720 · [8aeca592](https://github.com/david-arruga/atl-lean-formalization/commit/8aeca592dcafe758baf8077bad77b29dc729430e) · [Physical comparison stage](docs/coalition-refinement.md#physical-comparison-stage)
+
+Lean 4.33.1 passed 1,865 jobs, kernel replay of the eight new modules and 33 focused queries with only propext, Classical.choice and Quot.sound. [RelationSweep](checks/RelationSweep.lean) compiled and replayed all four combinations of 2 by 3 and 3 by 2 with simulation and bisimulation. It checks exact code, the previous output, the last live pulse, both restored tables, empty logs, reset indices and unchanged stride.
+
 ## Nested move tests
 
 21 December 2026 · EQ-006 · 1704–1712 · [8e7f9e26](https://github.com/david-arruga/atl-lean-formalization/commit/8e7f9e26c457eab7c70de5e42035cf7d2174de0d) · [Nested move tests](docs/coalition-refinement.md#nested-move-tests)
@@ -105,7 +111,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,130 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,133 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical comparison stage
+
+21 December 2026 · EQ-006 · 1713–1720 · [8aeca592](https://github.com/david-arruga/atl-lean-formalization/commit/8aeca592dcafe758baf8077bad77b29dc729430e) · [Physical comparison stage](coalition-refinement.md#physical-comparison-stage)
+
+Reverse simulation changes the role of each response stream but uses the same relation and width. Swapping the prefixes alone would consume the wrong suffix. Mirror the whole reverse writer, preserve the two live cursors and compare the emitted word with a single stage of the existing interpreter.
+
 ## Nested move tests
 
 21 December 2026 · EQ-006 · 1704–1712 · [8e7f9e26](https://github.com/david-arruga/atl-lean-formalization/commit/8e7f9e26c457eab7c70de5e42035cf7d2174de0d) · [Nested move tests](coalition-refinement.md#nested-move-tests)

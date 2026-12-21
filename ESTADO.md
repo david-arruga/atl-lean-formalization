@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1712.** [Nested move tests](docs/coalition-refinement.md#nested-move-tests) · EQ-006. The four menu loops write exactly the VM test in either orientation, restore both menus and arbitrary tails, and have a uniform polynomial clock. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1720.** [Physical comparison stage](docs/coalition-refinement.md#physical-comparison-stage) · EQ-006. A complete row-major sweep now emits exactly one update followed by a barrier, preserving both menu tables and the matrix stride. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 547 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 555 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [8e7f9e26](https://github.com/david-arruga/atl-lean-formalization/commit/8e7f9e26c457eab7c70de5e42035cf7d2174de0d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8e7f9e26c457eab7c70de5e42035cf7d2174de0d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8e7f9e26c457eab7c70de5e42035cf7d2174de0d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [8aeca592](https://github.com/david-arruga/atl-lean-formalization/commit/8aeca592dcafe758baf8077bad77b29dc729430e) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8aeca592dcafe758baf8077bad77b29dc729430e/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8aeca592dcafe758baf8077bad77b29dc729430e/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#nested-move-tests) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-comparison-stage) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1175,15 +1175,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1704–1712.** [8e7f9e26](https://github.com/david-arruga/atl-lean-formalization/commit/8e7f9e26c457eab7c70de5e42035cf7d2174de0d). The four menu loops write exactly the VM test in either orientation, restore both menus and arbitrary tails, and have a uniform polynomial clock. [Checks](PROGRESS.md#nested-move-tests).
 
-**Inventory after block 1712.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1713–1720.** [8aeca592](https://github.com/david-arruga/atl-lean-formalization/commit/8aeca592dcafe758baf8077bad77b29dc729430e). A complete row-major sweep now emits exactly one update followed by a barrier, preserving both menu tables and the matrix stride. [Checks](PROGRESS.md#physical-comparison-stage).
+
+**Inventory after block 1720.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1713 · EQ-006. Compose the old-cell lookup, forward clause, optional reverse clause and store. Require equality to cellCode.bits followed by emit for either flag, including nonsquare matrices and different suffixes. Then advance and restore whole rows to generate a sweep.
+Block 1721 · EQ-006. Materialize the unary countdown from the restored state counts. Generate q times r stages, append the designated pair lookup and install the generated program. Require a first-halt and semantic verdict theorem on arbitrary raw words, accounting for every phase and rejection.
 
 ### Handoff for the next session
 
-Nest.reverse consumes the right row on the left port. Mirror the whole reverse writer and exchange the suffixes when both calls share the original ports. Keep the matrix width fixed. Indexed.first supplies the menus in reverse. Full sweep generation, repetition and installation remain open.
+Sweep.first starts on forward menus. Indexed.first supplies them reversed. Pay for reversing the streams, for the repeated writer and the last read, then for installing the reversed program and executing it. Hardness remains a separate obligation.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 

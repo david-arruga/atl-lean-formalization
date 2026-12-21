@@ -30,6 +30,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationClose](ATL/Encoding/RelationClose.lean) through [RelationNestCost](ATL/Encoding/RelationNestCost.lean) implement both quantifier orientations as static loops with exact postfix output.
 
+[RelationCell](ATL/Encoding/RelationCell.lean) through [RelationSweepCost](ATL/Encoding/RelationSweepCost.lean) generate an entire update stage with restored cursors.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.
