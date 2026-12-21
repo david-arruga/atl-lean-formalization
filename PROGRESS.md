@@ -19,7 +19,59 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,887 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,909 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Continuous directory execution
+
+21 December 2026 · [Blocks 1399–1413](https://github.com/david-arruga/atl-lean-formalization/tree/709853cfe1e9aac92c7bcef44849f1e1a7ffb0a1) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1399 | [ArrivalFeedControl](ATL/Encoding/ArrivalFeedControl.lean) defines a single finite rule with ten additional binary stacks. |
+| 1400 | [ArrivalFeedFields](ATL/Encoding/ArrivalFeedFields.lean) copies labels, restores their mask and initializes the original state width. |
+| 1401 | [ArrivalFeedMultiply](ATL/Encoding/ArrivalFeedMultiply.lean) executes multiplication via unary copies and erasure. |
+| 1402 | [ArrivalFeedMenus](ATL/Encoding/ArrivalFeedMenus.lean) computes the exact destination length while reversing the menus. |
+| 1403 | [ArrivalFeedInvoke](ATL/Encoding/ArrivalFeedInvoke.lean) enters the verified row control after its already executed prefix. |
+| 1404 | [ArrivalFeedRow](ATL/Encoding/ArrivalFeedRow.lean) locates and copies the original successors before invoking the row. |
+| 1405 | [ArrivalFeedDirectory](ATL/Encoding/ArrivalFeedDirectory.lean) threads the register, references, directory and untouched suffix. |
+| 1406 | [ArrivalFeedHalt](ATL/Encoding/ArrivalFeedHalt.lean) identifies the first halt of the uninterrupted pass. |
+| 1407 | [ArrivalFeedCost](ATL/Encoding/ArrivalFeedCost.lean) charges each partial product to the destination bits of its row. |
+| 1408 | [ArrivalFeedBound](ATL/Encoding/ArrivalFeedBound.lean) bounds the complete pass by 132N³+50N²+32N+1 local transitions. |
+| 1409 | [ArrivalFeedInput](ATL/Encoding/ArrivalFeedInput.lean) connects the original word, exclusive address and final stacks. |
+| 1410 | [ArrivalFeedWriter](ATL/Encoding/ArrivalFeedWriter.lean) recovers the exact shared word after functional validation and setup. |
+| 1411 | [ArrivalFeedPhysical](ATL/Encoding/ArrivalFeedPhysical.lean) realizes the rule with simultaneous local tape operations. |
+| 1412 | [ArrivalFeedTicks](ATL/Encoding/ArrivalFeedTicks.lean) establishes exact first completion and a cubic bound on thirty tapes. |
+| 1413 | [ArrivalFeedTranslation](ATL/Encoding/ArrivalFeedTranslation.lean) connects the global bisimulation, query and physical bound and proves sharpness. |
+
+[Continuous directory execution](docs/arrival-wire.md#continuous-directory-execution) consumes the original row segment in one run on thirty simultaneous tapes. The first halt costs at most 264N³+100N²+64N+2 ticks and is cubic on the diagonal family. It leaves the query untouched, two output stacks and the exact exclusive address. The functional writer agrees on every word. REP-004 stays partial. Validation, initial capacity and register preparation, output assembly, source-size conventions and the reverse machine remain open. No scope change.
+
+Lean 4.33.1 completed 1,558 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,556 modules. Audit.lean ran 6,497 distinct queries. The repository dependency walk reached 50,632 declarations from 44,501 roots with only propext, Classical.choice and Quot.sound. All 23 checks in the [reproduction list](docs/arrival-wire.md) compiled and replayed. [Feed](checks/ArrivalFeed.lean) covers 256 independent menu products, 16 games and their malformed variants, and six physical runs including the last pending tick.
+
+## Integrated row execution
+
+21 December 2026 · [Blocks 1384–1398](https://github.com/david-arruga/atl-lean-formalization/tree/238e8506e604fb82f8e58e09d58ad29d389ed710) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1384 | [ArrivalRowBank](ATL/Encoding/ArrivalRowBank.lean) wires fixed observations and operations without moving words. |
+| 1385 | [ArrivalRowControl](ATL/Encoding/ArrivalRowControl.lean) defines one control for a whole row. |
+| 1386 | [ArrivalRowDispatch](ATL/Encoding/ArrivalRowDispatch.lean) simulates each nested control through its first halt. |
+| 1387 | [ArrivalRowSetup](ATL/Encoding/ArrivalRowSetup.lean) copies the labels and produces two ordered menu inputs. |
+| 1388 | [ArrivalRowCalls](ATL/Encoding/ArrivalRowCalls.lean) proves the three control transfers and their exact costs. |
+| 1389 | [ArrivalRowCleanup](ATL/Encoding/ArrivalRowCleanup.lean) erases the framed cache and the player counter. |
+| 1390 | [ArrivalRowHalt](ATL/Encoding/ArrivalRowHalt.lean) identifies the first halt with clean scratch. |
+| 1391 | [ArrivalRowAccounting](ATL/Encoding/ArrivalRowAccounting.lean) decomposes the exact sum across rows. |
+| 1392 | [ArrivalRowBound](ATL/Encoding/ArrivalRowBound.lean) bounds all first halts and retains the diagonal lower bound. |
+| 1393 | [ArrivalRowFuel](ATL/Encoding/ArrivalRowFuel.lean) threads the unused budget through successive calls. |
+| 1394 | [ArrivalRowBatch](ATL/Encoding/ArrivalRowBatch.lean) proves success exactly at and above the cumulative threshold. |
+| 1395 | [ArrivalRowWriter](ATL/Encoding/ArrivalRowWriter.lean) recovers the shared word and exact remainder for every budget. |
+| 1396 | [ArrivalRowPhysical](ATL/Encoding/ArrivalRowPhysical.lean) realizes the integrated control on twenty tapes. |
+| 1397 | [ArrivalRowTicks](ATL/Encoding/ArrivalRowTicks.lean) proves the first physical halt including cleanup. |
+| 1398 | [ArrivalRowTranslation](ATL/Encoding/ArrivalRowTranslation.lean) connects the tape-time sum to the semantic result. |
+
+[Integrated row execution](docs/arrival-wire.md#integrated-row-execution) accepts one copy of the labels and menus. The twenty-tape control includes cleanup, preserves the register and width and emits the same shared directory. First halts sum to at most 264N³+78N²+34N physical ticks. Input splitting, initialization and final assembly remain outside these calls.
+
+Lean 4.33.1 completed 1,543 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,541 modules. Audit.lean ran 6,448 distinct queries. The repository dependency walk reached 50,197 declarations from 44,066 roots with only propext, Classical.choice and Quot.sound. [RowMachine](checks/ArrivalRowMachine.lean), Ticket, Layer, Physical, Stack, Menu and Head compiled and replayed. Fourteen games test the exact budget, one too few and seven spare. Nine rows compare physical phases, heads and tape windows.
 
 ## Binary tag construction
 
