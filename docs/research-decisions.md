@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Framed matrix reads
+
+21 December 2026 · EQ-006 · 1699–1703 · [2d8e8b93](https://github.com/david-arruga/atl-lean-formalization/commit/2d8e8b931824657b7d10f1ca61cdb2b5e3a9792d) · [Framed matrix reads](coalition-refinement.md#framed-matrix-reads)
+
+AddressWriter.first operates on isolated terminated indices. That did not justify indexing directly inside nested menu lists. Give the loop writer a finite compilation theorem and restore the whole framed input. Test the transposition on nonsquare matrices to expose a changed stride.
+
 ## Physical menus from comparison words
 
 21 December 2026 · EQ-006 · 1689–1698 · [84e729cc](https://github.com/david-arruga/atl-lean-formalization/commit/84e729cc164f00ff9eea1a545a0a981c9c5e5d09) · [Physical menus from comparison words](coalition-refinement.md#physical-menus-from-comparison-words)

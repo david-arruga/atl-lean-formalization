@@ -26,6 +26,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationCut](ATL/Encoding/RelationCut.lean) through [RelationIndexed](ATL/Encoding/RelationIndexed.lean) route paired physical menu generation and prove separate time and output bounds.
 
+[RelationScript](ATL/Encoding/RelationScript.lean) through [RelationFramedRead](ATL/Encoding/RelationFramedRead.lean) compile nested loops on fixed registers and emit matrix lookups inside live streams.
+
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 
 [RelationProbe](ATL/Model/RelationProbe.lean) through [RelationVolume](ATL/Model/RelationVolume.lean) implement the matrix iteration and its counter. [RelationBoard](ATL/Encoding/RelationBoard.lean) checks listed proposals and [RelationPrice](ATL/Encoding/RelationPrice.lean) bounds the reply probes.
