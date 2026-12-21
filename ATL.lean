@@ -1703,5 +1703,9 @@ import ATL.Encoding.RelationChoiceRows
 import ATL.Encoding.RelationChoiceDegree
 import ATL.Encoding.RelationChoiceSize
 import ATL.Complexity.QuadraticOutput
+import ATL.Complexity.QuadraticRepeat
 import ATL.Encoding.RelationChoicePreamble
 import ATL.Encoding.RelationChoiceHeaders
+import ATL.Encoding.RelationChoiceWire
+import ATL.Encoding.RelationChoicePorts
+import ATL.Encoding.RelationChoiceStream
