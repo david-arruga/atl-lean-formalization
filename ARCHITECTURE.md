@@ -50,6 +50,10 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Ticket](docs/arrival-wire.md#binary-tag-construction) preserves the binary register between rows. Ticket.writeWord uses Slices.parse for the validated cuts, then calls the layer, framing and menu controls. Ticket.ticks excludes work by the functional caller.
 
+[RowMachine](docs/arrival-wire.md#integrated-row-execution) realizes a complete dictionary row on twenty tapes. A single functional driver carries unused fuel, width, address and output from call to call. RowMachine.threshold identifies the exact acceptance threshold on valid inputs.
+
+[Feed](docs/arrival-wire.md#continuous-directory-execution) adds ten tapes to RowMachine. Feed.execution and Feed.physical use the actual word suffix following the start identifier. Feed.write keeps validation, preparation of the two widths and initial address, and assembly external. Feed.success records the corresponding semantic result and first physical halt.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)
