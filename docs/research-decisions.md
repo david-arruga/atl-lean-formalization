@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Parallel field preparation
+
+21 December 2026 · EQ-006 · 1654–1660 · [5befa294](https://github.com/david-arruga/atl-lean-formalization/commit/5befa29420c98f74800dffb7fa20160b982a8efc) · [Parallel field preparation](coalition-refinement.md#parallel-field-preparation)
+
+Feeding the earlier explicit reader with a functional tape decoder would silently reverse the validated output. Start from exactly the physical configuration delivered at a pass and move each bit on the tapes. The two games have unrelated sizes. Running them in parallel is sound because the work banks are disjoint, the mask stays idle and the first terminal bank cannot change while the other completes.
+
 ## Separating explicit rows
 
 21 December 2026 · EQ-006 · 1649–1653 · [0ab0af7c](https://github.com/david-arruga/atl-lean-formalization/commit/0ab0af7c39b267336de9289b2631a871dd35f2a4) · [Separating explicit rows](coalition-refinement.md#separating-explicit-rows)

@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1653.** [Separating explicit rows](docs/coalition-refinement.md#separating-explicit-rows) · EQ-006. The row cursor reads a valid explicit game in quadratic tape time and saves three separate reversed streams. No row offsets are supplied. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1660.** [Parallel field preparation](docs/coalition-refinement.md#parallel-field-preparation) · EQ-006. From a raw comparison word, one bounded machine rejects or prepares both explicit games in forward field order with the original mask. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 488 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 495 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [0ab0af7c](https://github.com/david-arruga/atl-lean-formalization/commit/0ab0af7c39b267336de9289b2631a871dd35f2a4) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/0ab0af7c39b267336de9289b2631a871dd35f2a4/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/0ab0af7c39b267336de9289b2631a871dd35f2a4/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [5befa294](https://github.com/david-arruga/atl-lean-formalization/commit/5befa29420c98f74800dffb7fa20160b982a8efc) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5befa29420c98f74800dffb7fa20160b982a8efc/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5befa29420c98f74800dffb7fa20160b982a8efc/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#separating-explicit-rows) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#parallel-field-preparation) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1159,15 +1159,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1649–1653.** [0ab0af7c](https://github.com/david-arruga/atl-lean-formalization/commit/0ab0af7c39b267336de9289b2631a871dd35f2a4). The row cursor reads a valid explicit game in quadratic tape time and saves three separate reversed streams. No row offsets are supplied. [Checks](PROGRESS.md#separating-explicit-rows).
 
-**Inventory after block 1653.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1654–1660.** [5befa294](https://github.com/david-arruga/atl-lean-formalization/commit/5befa29420c98f74800dffb7fa20160b982a8efc). From a raw comparison word, one bounded machine rejects or prepares both explicit games in forward field order with the original mask. [Checks](PROGRESS.md#parallel-field-preparation).
+
+**Inventory after block 1660.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1654 · EQ-006. Read the reversed explicit tapes delivered by Validation.success and prepare forward streams without extracting a list from a tape. Charge all reversals. Bound each explicit length using the actual output-writing time. Then assemble the row-major label program with the two aligned fields.
+Block 1661 · EQ-006. Generate the entire label stage by traversing the two forward fields, with unary counters from preparation. Require exact VM.startBits with an arbitrary prior output stack, restored fields and a first-halt bound. Connect this stage to Prepare without any functional tape extraction.
 
 ### Handoff for the next session
 
-The two restoring emitters and the forward cursor are checked. The cursor starts at Bare.bits and ends with reversed labels, menus and destinations. Validation delivers reversed Bare.bits on each success tape. Pay for the orientation changes and connect the physical interfaces. Keep the functional compiler until the full generator is verified.
+Prepare.terminal now ends on forward streams for both games. Unpack.ready puts labels on action, menus on usedAction, destinations on hits and the point on spent. The bits and usedPlayer tapes hold unary state and label counts. The mask remains in reverse order. LabelWriter needs a terminated width counter. Its creation must be charged.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 
