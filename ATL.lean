@@ -1695,3 +1695,4 @@ import ATL.Encoding.RelationNestCost
 import ATL.Encoding.RelationSweepCost
 import ATL.Encoding.RelationPipelineVerdict
 import ATL.Encoding.RelationPipelineLower
+import ATL.Encoding.RelationChoiceWitness
