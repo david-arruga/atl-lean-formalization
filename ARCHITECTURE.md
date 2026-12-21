@@ -54,6 +54,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Feed](docs/arrival-wire.md#continuous-directory-execution) adds ten tapes to RowMachine. Feed.execution and Feed.physical use the actual word suffix following the start identifier. Feed.write keeps validation, preparation of the two widths and initial address, and assembly external. Feed.success records the corresponding semantic result and first physical halt.
 
+[Census](docs/arrival-wire.md#counting-and-restoring-rows) replaces input slicing with a restoring count on fifteen stacks. Its field loop uses the original width. The total is unary and includes both state sorts. The writer still uses a functional header reader.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

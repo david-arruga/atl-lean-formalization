@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Counting and restoring rows
+
+21 December 2026 · Blocks 1414–1424 · [Forward translation](arrival-wire.md)
+
+The previous writer established the row execution after the caller had sliced the whole input to count the profiles. Reuse the same unary multiplier with initial product one. Count completed fields irrespective of the state they name, and remember every consumed bit to restore the suffix. This avoids charging a product for an invalid input. Validation must precede the pass. It remains a separate time obligation.
+
 ## Continuous directory execution
 
 21 December 2026 · Blocks 1399–1413 · [Forward translation](arrival-wire.md)

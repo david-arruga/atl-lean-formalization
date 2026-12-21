@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1413.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Continuous directory execution](docs/arrival-wire.md#continuous-directory-execution) gives a sharp cubic first halt for the validated row segment on thirty tapes. Both complete time comparisons remain open. The 70 core entries remain unchanged.
+**Status through block 1424.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Counting and restoring rows](docs/arrival-wire.md#counting-and-restoring-rows) removes the capacity oracle. Full execution in both directions remains open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 248 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 259 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [a5fa355a](https://github.com/david-arruga/atl-lean-formalization/commit/a5fa355a26deb6611f0c8f2fd00c48303ccba78b) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/a5fa355a26deb6611f0c8f2fd00c48303ccba78b/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/a5fa355a26deb6611f0c8f2fd00c48303ccba78b/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [654e5336](https://github.com/david-arruga/atl-lean-formalization/commit/654e533678e5dc46a313c4e12e12f72d290118fb) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/654e533678e5dc46a313c4e12e12f72d290118fb/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/654e533678e5dc46a313c4e12e12f72d290118fb/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#continuous-directory-execution) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#counting-and-restoring-rows) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1099,19 +1099,19 @@ Lean 4.33.1 completed 1,543 jobs with 13 pre-existing warnings. Isolated kernel 
 
 Lean 4.33.1 completed 1,558 jobs with 13 pre-existing warnings. Isolated kernel replay matched all 1,556 modules. Audit.lean ran 6,497 distinct queries. The repository dependency walk reached 50,632 declarations from 44,501 roots with only propext, Classical.choice and Quot.sound. All 23 checks in the [reproduction list](docs/arrival-wire.md) compiled and replayed. [Feed](checks/ArrivalFeed.lean) covers 256 independent menu products, 16 games and their malformed variants, and six physical runs including the last pending tick.
 
-**Inventory after block 1413.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1414–1424 · REP-004.** [Counting and restoring rows](docs/arrival-wire.md#counting-and-restoring-rows) replaces Slices.parse in the executable forward writer. From signature counts and the original identifier width, fifteen stacks compute q+m and restore the row suffix in at most 11N²+17N+3 local transitions. The width and initial address computations still belong to the caller at this checkpoint.
+
+Lean 4.33.1 completed 1,569 jobs with 13 pre-existing warnings. Kernel replay matched all 1,567 modules. Audit.lean ran 6,531 distinct queries. The independent dependency walk reached 50,833 declarations from 44,700 roots with only propext, Classical.choice and Quot.sound. Census, Feed, RowMachine, Ticket, Generate and Slices compiled and replayed. [Census](checks/ArrivalCensus.lean) covers 63 varying-row games, 20 diagonal or rotating games, truncations, trailing bits and nine tape checks including a private zero-width case.
+
+**Inventory after block 1424.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1414 · REP-004. Replace the caller’s use of Slices.parse for capacity. Start from the validated original row suffix, count complete destination fields, preserve or restore the suffix and supply q+m and both widths. Require equality with Slices.capacity on every valid game and a charged local bound within the cubic budget. Test unequal widths, powers of two and singleton menus. Keep validation and final serialization separate, then finish the reverse comparison before EQ-006.
+Block 1425 · REP-004. Implement both width calculations and the padded initial address from unary counts. Preserve q, k, p and the input stack. Require exact agreement at singleton and power-of-two boundaries and a quadratic bound on setup.
 
 ### Handoff for the next session
 
-The checked starting point for this session was [920a5052](https://github.com/david-arruga/atl-lean-formalization/commit/920a50526b9fc6e1e3246cc1e864a10cd2487f50), with only documentation after the block 1331 code. The latest source revision is linked above. GitHub rejected the bulk reference update. The file-by-file publication on main reproduced the exact checked tree at [4e060dd2](https://github.com/david-arruga/atl-lean-formalization/commit/4e060dd2e4e90de37e12fb3c905108c4a862bd98). The temporary recovery note is superseded. The source links for blocks 1384–1413 use the combined on-branch Lean snapshot. Do not duplicate the row machine or the continuous pass.
-
-Use [Feed.start](ATL/Encoding/ArrivalFeedInput.lean) as the exact preparation contract. The input after the initial state is a single stack of original rows followed by the query. A promising first pass counts identifiers in the destination fields using the original width, restores the word and constructs the larger width from the total. Charge counters, copies and reversal. The exclusive address may grow at a power of two. Check that the final tape has the same suffix and positions on a one-state game and on multiple rows with different products. Reject malformed words before any unbounded menu expansion.
-
-The strongest outstanding objection is that the caller already knows the capacity. [Feed.write](ATL/Encoding/ArrivalFeedWriter.lean) still obtains it by slicing the validated game. A complete forward bound also needs validation and assembly of a single output with the identity references, both reversed stacks and the query. Distinguish the simultaneous-tape bound from the cost of the Lean evaluator and from any one-tape implementation. Compare [LMO08](docs/arrival-wire.md#what-is-the-input-size) against the shared and expanded formats separately. The reverse execution and EQ-006 remain pending in that order. Leave final cleanup and the wider audit to the agreed phase.
+Session 3 resumed from [927da88a](https://github.com/david-arruga/atl-lean-formalization/commit/927da88af701780610a672ccc9749f744e0d6906). All eleven commits after the previous Lean snapshot changed documentation only. The local tree matched main. Census now restores the row suffix and returns the unary capacity. The charged count assumes prior validation. In particular malformed tables must never trigger unconstrained product expansion. Preserve that order and the distinction between shared and expanded output. REP-004 precedes EQ-006.
 
 ### What remains after encoding
 

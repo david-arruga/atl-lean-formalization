@@ -19,7 +19,29 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,909 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,919 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Counting and restoring rows
+
+21 December 2026 · [Blocks 1414–1424](https://github.com/david-arruga/atl-lean-formalization/tree/654e533678e5dc46a313c4e12e12f72d290118fb) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1414 | [ArrivalCensusControl](ATL/Encoding/ArrivalCensusControl.lean) defines the fifteen-stack counting pass with a history stack. |
+| 1415 | [ArrivalCensusMultiply](ATL/Encoding/ArrivalCensusMultiply.lean) reuses the menu product with a new connection to the history stack. |
+| 1416 | [ArrivalCensusMenus](ATL/Encoding/ArrivalCensusMenus.lean) counts profiles independently of identifier width. |
+| 1417 | [ArrivalCensusFields](ATL/Encoding/ArrivalCensusFields.lean) counts complete destination fields with multiplicity. |
+| 1418 | [ArrivalCensusRow](ATL/Encoding/ArrivalCensusRow.lean) accounts for one start and one hit per profile. |
+| 1419 | [ArrivalCensusRestore](ATL/Encoding/ArrivalCensusRestore.lean) restores all consumed bits and row marks. |
+| 1420 | [ArrivalLocalHalt](ATL/Encoding/ArrivalLocalHalt.lean) lifts first completion to the two-phase tape implementation. |
+| 1421 | [ArrivalCensusHalt](ATL/Encoding/ArrivalCensusHalt.lean) proves the exact result and first halt from the original suffix. |
+| 1422 | [ArrivalCensusBound](ATL/Encoding/ArrivalCensusBound.lean) charges intermediate products to the destination segment. |
+| 1423 | [ArrivalCensusWriter](ATL/Encoding/ArrivalCensusWriter.lean) recovers the shared word without a pre-cut list of rows. |
+| 1424 | [ArrivalCensusTranslation](ATL/Encoding/ArrivalCensusTranslation.lean) connects both call costs to the global bisimulation and query. |
+
+[Counting and restoring rows](docs/arrival-wire.md#counting-and-restoring-rows) replaces Slices.parse in the executable forward writer. From signature counts and the original identifier width, fifteen stacks compute q+m and restore the row suffix in at most 11N²+17N+3 local transitions. The width and initial address computations still belong to the caller at this checkpoint.
+
+Lean 4.33.1 completed 1,569 jobs with 13 pre-existing warnings. Kernel replay matched all 1,567 modules. Audit.lean ran 6,531 distinct queries. The independent dependency walk reached 50,833 declarations from 44,700 roots with only propext, Classical.choice and Quot.sound. Census, Feed, RowMachine, Ticket, Generate and Slices compiled and replayed. [Census](checks/ArrivalCensus.lean) covers 63 varying-row games, 20 diagonal or rotating games, truncations, trailing bits and nine tape checks including a private zero-width case.
 
 ## Continuous directory execution
 

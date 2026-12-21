@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -194,4 +194,12 @@ The [regressions](../checks/ArrivalFeed.lean) compare 64 menu triples at four or
 
 The first two rows keep states plus profiles equal to two. The next comparison fixes the player count at one and varies the number of copies. The last three rows belong to the [diagonal family](#two-stress-tests). All the actions in these examples have the same effect. Their serialization cost cannot establish a semantic lower bound for all possible translations.
 
-[Feed.write](../ATL/Encoding/ArrivalFeedWriter.lean) agrees with Shared.write on every word. [Feed.success](../ATL/Encoding/ArrivalFeedTranslation.lean) gives the global alternating bisimulation, initial match, Boolean answer after expansion, size bound and first physical halt together. The external caller still uses Slices.parse to validate and compute capacity. It installs the initial stacks, builds the identity references for starts, joins the outputs and copies the query. These operations are outside the measured interval. The generic polynomial machine comparisons do not give a cubic bound for them. The next obligation is a charged capacity pass that restores the input for Feed. The reverse translation remains a separate exponential-time obligation.
+[Feed.write](../ATL/Encoding/ArrivalFeedWriter.lean) agrees with Shared.write on every word. [Feed.success](../ATL/Encoding/ArrivalFeedTranslation.lean) gives the global alternating bisimulation, initial match, Boolean answer after expansion, size bound and first physical halt together. The external caller still uses Slices.parse to validate and compute capacity. It installs the initial stacks, builds the identity references for starts, joins the outputs and copies the query. These operations are outside the measured interval. The generic polynomial machine comparisons do not give a cubic bound for them. The following counting pass implements the capacity computation. The reverse translation remains a separate exponential-time obligation.
+
+## Counting and restoring rows
+
+[Census.rule](../ATL/Encoding/ArrivalCensusControl.lean) starts with the original row suffix, unary signature counts and the original state width. It sees neither the target capacity nor any row boundaries. At each row it counts one start and runs the existing menu multiplier with seed one. This produces the number of profiles. For each such profile it transfers exactly one state field to history and adds one hit. Two equal destinations still add two hits. The label and menu bits move to the same history stack as the destinations. The query stays below the consumed segment.
+
+[Restoration](../ATL/Encoding/ArrivalCensusRestore.lean) reverses every transfer and returns the spent row marks. At [first completion](../ATL/Encoding/ArrivalCensusHalt.lean), only the capacity stack has changed on the original input bank. The count equals the number of states plus the number of table entries with multiplicity. For N input bits [the budget](../ATL/Encoding/ArrivalCensusBound.lean) is 11N²+17N+3 local steps. A positive menu product never shrinks and each entry occupies at least one bit. This pays for all intermediate products even with many singleton menus. On fifteen tapes each step takes two ticks.
+
+[Census.write](../ATL/Encoding/ArrivalCensusWriter.lean) keeps the external validator and reads the header. It no longer needs Slices.parse to determine capacity. Its caller still supplies the original width, constructs a padded address and joins the output fields. The [checks](../checks/ArrivalCensus.lean) include the last original state as point, nonuniform row sizes, repeated identifiers and an artificial zero-width internal trace. Zero is outside the input width convention and the length estimate uses positivity.
