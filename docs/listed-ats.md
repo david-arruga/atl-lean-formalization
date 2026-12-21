@@ -289,6 +289,18 @@ Here B is the bit length of the input. All membership fields together occupy at 
 
 [StateWork.total](../ATL/Encoding/ListedStateBudget.lean) adds the smaller of the inspection allowance at width indexWidth(B) and the decoded payload bound to Radix.total. It uses the decoded bound even if validation fails after the last profile. Syntax failure incurs no comparison allowance. The direct and buffered modes receive the same increment. This preserves their strict ordering. The source sum describes the intersections used by the writer. It is not a second pass required of the compiler.
 
+## Generating all projections
+
+[Pipe.physical](../ATL/Encoding/ListedProjectHalt.lean) starts at one directory, just after the labels. The unary player count and unary identifier width are supplied. All other scratch tapes are blank. Preparation copies the unary menu lengths while crossing the native fields and restores the source. [Layer](../ATL/Encoding/ArrivalLayerProduct.lean) generates unary profiles in canonical order. The [wiring proof](../ATL/Encoding/ListedProjectPipe.lean) uses three tracks that Layer cannot observe. This keeps the original directory, width and previous output in place.
+
+[Batch](../ATL/Encoding/ListedProjectRecords.lean) counts down each length-framed record and builds the binary action register by physical increments. The [exact charge](../ATL/Encoding/ListedProjectBudget.lean) for an action is the menu length in proposals plus traverse + 2 + twice P(n) + L. Each selected proposal retains its unary length and all state bits in order. The directory is restored between profiles. The first halt leaves the concatenated proposals on the output stack in reverse order above the old output, and preserves the entire source with its following field.
+
+For k players, D directory bits and E profiles, [the tape budget](../ATL/Encoding/ListedProjectBound.lean) is
+
+$$2(11D+9+15(2kED+(k+1)E)+E(17D+5)).$$
+
+It includes preparation, intermediate layers, record framing, projection and all control transfers. The product E is at most 2 to the power ⌊D/2⌋. Validity improves the exponent to ⌊D/4⌋ since every proposal must then contain a state. Both bounds concern projection. The output still has to be read as groups of k proposals and resolved. See [the regression](../checks/ListedProjectPipe.lean).
+
 ## Physical projection
 
 [LMO08 Theorem 4.2(4)](https://arxiv.org/pdf/0804.2435#page=19) requires an explicit CGS covering the ATS up to alternating bisimulation. A full profile selects one proposal per player. Projection supplies the operands for the intersection. This implementation and its constants are repository refinements.
@@ -326,7 +338,7 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 | Obligation | Evidence needed to close it |
 |---|---|
 | Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. The [forward size comparison](arrival-wire.md) isolates the signature assumption and counts label bits in both layouts. |
-| ATS to CGS selection | [Physical projection](#physical-projection) includes counter and cursor traversal from prepared actions. Supply the actual profile stream and width in the full execution. |
+| ATS to CGS selection | [Physical projection](#physical-projection) includes counter and cursor traversal from prepared actions. [Generating all projections](#generating-all-projections) removes the supplied profile stream. Connect width preparation and resolution in the full execution. |
 | ATS to CGS execution | Exhibit one implementation with costs for input preparation, counters, storage, field construction, enumeration, selection and output. Prove an exponential bound with the required semantic result. Erase diagnostic logs with a proof or account for their construction. Polynomial overhead is acceptable where it preserves the exponential target. |
 | CGS to ATS execution | [Bare.comparison](arrival-wire.md#model-and-word-interfaces) proves cubic physical time with signature costs for a self-contained shared model on valid inputs. The optional checked word interface has a sextic bound. Keep the distinction from expanded lists in the final source comparison. |
 | Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |

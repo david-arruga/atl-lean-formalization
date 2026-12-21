@@ -2,14 +2,14 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1499.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. The [reverse selector](docs/listed-ats.md#physical-projection) now runs on local tapes. The shared forward result and its signature assumptions stand. No scope or catalogue status changed.
+**Status through block 1510.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Projection](docs/listed-ats.md#generating-all-projections) includes profile generation. The shared forward result and its signature assumptions stand. No scope or catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 334 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 345 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [f847e9cf](https://github.com/david-arruga/atl-lean-formalization/commit/f847e9cf84cfecaae86005d355bf6f6add11733a) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/f847e9cf84cfecaae86005d355bf6f6add11733a/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/f847e9cf84cfecaae86005d355bf6f6add11733a/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [3ffcd898](https://github.com/david-arruga/atl-lean-formalization/commit/3ffcd89846cdb971e4ef2a0210e468c50c9b1437) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/3ffcd89846cdb971e4ef2a0210e468c50c9b1437/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/3ffcd89846cdb971e4ef2a0210e468c50c9b1437/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
 | Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-projection) · [Fifth review](docs/coverage-review-5.md) |
 
@@ -1125,15 +1125,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **Blocks 1491–1499 · REP-004.** [f847e9cf](https://github.com/david-arruga/atl-lean-formalization/commit/f847e9cf84cfecaae86005d355bf6f6add11733a). The [selector](docs/listed-ats.md#physical-projection) distinguishes a selected empty field from exhaustion and restores the entire input. A complete valid cursor takes at most 24D+4 tape ticks for D directory bits, given width and encoded actions. See the [verification record](PROGRESS.md#physical-projection).
 
-**Inventory after block 1499.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1500–1510 · REP-004.** [3ffcd898](https://github.com/david-arruga/atl-lean-formalization/commit/3ffcd89846cdb971e4ef2a0210e468c50c9b1437). The [directory machine](docs/listed-ats.md#generating-all-projections) produces the selected fields for every joint profile with the original input restored. Player count and identifier width are supplied. See [checks and limitations](PROGRESS.md#generating-all-projections).
+
+**Inventory after block 1510.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1500 · REP-004. Connect the unary Layer.stream to the directory. Require paid binary increments, exact order for all profiles, restoration between profiles and a first physical halt.
+Block 1511 · REP-004. Read groups of k selected proposals and resolve unique destinations. Require agreement with resolve, distinguish duplicate identifiers from distinct common successors, exclude unused codes, count all tape ticks and preserve canonical order.
 
 ### Handoff for the next session
 
-Resumed at a9857d8a. Its parent 9e032754 was the previous checked source. The intervening commit changed only documentation. The local baseline matched the GitHub tree. The first selector checkpoint has a full build, replay and dependency walk plus focused tests. The full audit and remaining regressions were running. Recheck main for subsequent work. Keep REP-004 partial through the intersection, writer and final comparison before EQ-006.
+Started from a9857d8a, with only documentation after the earlier checked source 9e032754. The local baseline matched the GitHub tree. The first selector checkpoint f847e9cf passed the full audit and replay. Projection from a directory has focused replay and a fresh dependency walk. Check later commits for resolution work. Keep REP-004 partial until the whole model translation and final comparison before EQ-006.
 
 ### What remains after encoding
 

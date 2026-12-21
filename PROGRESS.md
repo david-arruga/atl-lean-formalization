@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,977 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,985 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Generating all projections
+
+21 December 2026 · Blocks 1500–1510 · [3ffcd898](https://github.com/david-arruga/atl-lean-formalization/commit/3ffcd89846cdb971e4ef2a0210e468c50c9b1437) · [Projection from a directory](docs/listed-ats.md#generating-all-projections)
+
+[Driver](ATL/Encoding/ListedProjectDriver.lean), [increment](ATL/Encoding/ListedProjectIncrement.lean), [unary input](ATL/Encoding/ListedProjectUnary.lean), [records](ATL/Encoding/ListedProjectRecords.lean) and [budget](ATL/Encoding/ListedProjectBudget.lean) consume Layer.stream. [Preparation](ATL/Encoding/ListedProjectPrepare.lean), [sizes](ATL/Encoding/ListedProjectSizes.lean) and [restoration](ATL/Encoding/ListedProjectRestore.lean) recover its input. [Wiring](ATL/Encoding/ListedProjectPipe.lean), [first halt](ATL/Encoding/ListedProjectHalt.lean) and [bound](ATL/Encoding/ListedProjectBound.lean) connect the two on one bank of fifteen tapes.
+
+The previous checkpoint completed all 6,763 axiom queries and 29 earlier regressions with replay. The new build completed 1,655 jobs with 13 prior warnings. All 20 projection modules replayed. All 84 projection queries passed. The independent walk covered 52,966 declarations from 46,828 roots with only the three standard axioms. [Pipe](checks/ListedProjectPipe.lean) compiled and replayed including mixed menus, empty proposals, non-power-of-two widths, singleton menus and the last physical commit. A trial with 32 singleton players was slow in the host evaluator and was interrupted. The retained regression caps that sweep at twelve players and separately reaches 33 choices for one player. No native performance inference is intended.
 
 ## Physical projection
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Generating all projections
+
+21 December 2026 · Blocks 1500–1510 · [Profile generation](listed-ats.md#generating-all-projections)
+
+The forward generator already produces the exact joint order. Copy only its dense length fields, then consume its length-prefixed records directly. Each unary unit pays for an actual increment. Reusing the generator avoids a second ordering argument. It does not import the forward polynomial bound since the reverse source omits the product table.
+
 ## Physical projection
 
 21 December 2026 · Blocks 1491–1499 · [Tape selector](listed-ats.md#physical-projection)
