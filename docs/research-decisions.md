@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Numbered comparison words
+
+21 December 2026 · EQ-006 · 1739–1743 · [35924af2](https://github.com/david-arruga/atl-lean-formalization/commit/35924af2964f4bdd8733342c741119198b4b8d0b)
+
+Use a loss bit and one coordinate per transition. The fixed player cap does not bound the number of propositions. Preserve every question and count both pin rows even when unreachable. The product weight identity separates the three copies of each state or tag without a permutation argument.
+
 ## Claim games for both comparisons
 
 21 December 2026 · EQ-006 · 1732–1738 · [94fb2c92](https://github.com/david-arruga/atl-lean-formalization/commit/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef) · [Claim games for both comparisons](coalition-refinement.md#claim-games-for-both-comparisons)

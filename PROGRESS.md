@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Numbered comparison words
+
+21 December 2026 · EQ-006 · 1739–1743 · [35924af2](https://github.com/david-arruga/atl-lean-formalization/commit/35924af2964f4bdd8733342c741119198b4b8d0b)
+
+The source at 94fb2c92 and main at 765429f2 differed only in documentation. Lean 4.33.1 built the five new modules and replayed each with leanchecker. All 22 added audit queries passed with only standard dependencies. [Row tests](checks/RelationChoiceRows.lean) check starts, root choices, terminal pins, loss and branch coordinates, all three universal choices and the centre question at horizons zero and one.
+
 ## Claim games for both comparisons
 
 21 December 2026 · EQ-006 · 1732–1738 · [94fb2c92](https://github.com/david-arruga/atl-lean-formalization/commit/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef) · [Claim games for both comparisons](docs/coalition-refinement.md#claim-games-for-both-comparisons)
