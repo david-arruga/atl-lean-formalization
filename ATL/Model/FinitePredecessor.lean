@@ -27,11 +27,11 @@ theorem mem_profiles {n : Nat} (d : Fin n → Nat) (choices : (a : Fin n) → Li
 
 variable {k q p : Nat} (S : FiniteCGS k q p)
 
-private def sideProfiles (side : Fin k → Bool) (s : Fin q) :=
+def sideProfiles (side : Fin k → Bool) (s : Fin q) :=
   profiles (S.moveCount s) fun a =>
     if side a then List.finRange (S.moveCount s a) else [⟨0, S.moves_pos s a⟩]
 
-private theorem side_covers (side : Fin k → Bool) (s : Fin q)
+theorem side_covers (side : Fin k → Bool) (s : Fin q)
     (j : (a : Fin k) → Fin (S.moveCount s a)) :
     ∃ h ∈ S.sideProfiles side s, ∀ a, side a = true → h a = j a := by
   let h (a : Fin k) : Fin (S.moveCount s a) :=
@@ -108,7 +108,7 @@ theorem length_jointProfiles (s : Fin q) :
     (S.jointProfiles s).length = actionProduct (S.moveCount s) := by
   simp [jointProfiles, profiles_length]
 
-private theorem product_split {n} (d : Fin n → Nat) (C : Fin n → Bool) :
+theorem product_split {n} (d : Fin n → Nat) (C : Fin n → Bool) :
     actionProduct (fun a => if C a then d a else 1) *
       actionProduct (fun a => if !(C a) then d a else 1) = actionProduct d := by
   induction n with
@@ -118,7 +118,7 @@ private theorem product_split {n} (d : Fin n → Nat) (C : Fin n → Bool) :
     simp only [actionProduct]
     cases e : C 0 <;> simp [e, ← tail, Nat.mul_left_comm, Nat.mul_assoc, Nat.mul_comm]
 
-private theorem side_length (C : Fin k → Bool) (s : Fin q) :
+theorem side_length (C : Fin k → Bool) (s : Fin q) :
     (S.sideProfiles C s).length = actionProduct (fun a => if C a then S.moveCount s a else 1) := by
   rw [sideProfiles, profiles_length]
   congr 1

@@ -1635,3 +1635,11 @@ import ATL.Encoding.ListedProjectExpandUniform
 import ATL.Model.CoalitionRefinement
 import ATL.Model.CoalitionRounds
 import ATL.Model.PairRefinement
+import ATL.Encoding.RelationBoard
+import ATL.Encoding.RelationPrice
+import ATL.Model.RelationDecision
+import ATL.Model.RelationFaithful
+import ATL.Model.RelationMatrix
+import ATL.Model.RelationProbe
+import ATL.Model.RelationProfiles
+import ATL.Model.RelationVolume
