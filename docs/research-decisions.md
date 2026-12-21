@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Uniform signature obstructions
+
+21 December 2026 · REP-004 · 1570–1574 · [10911735](https://github.com/david-arruga/atl-lean-formalization/commit/10911735c53763d9771f9c0e245007c2cad0fc79) · [Uniform signature obstructions](arrival-wire.md#uniform-signature-obstructions)
+
+A construction-specific diagonal leaves open better encodings. Separate two universal questions. Label agreement at a single covered point gives a counting argument against every binary output decoder without access to the valuation. A one-state decoder attains the worst-case length on the family. For player arity, every normalized valid listed target must charge each player even after removing all redundant actions. Compression by a shared dictionary prevents transferring this latter argument directly to binary output. Keep REP-004 partial under the source encoding requirement.
+
 ## Materialized relation tests
 
 21 December 2026 · EQ-006 · 1562–1569 · [e0fa142f](https://github.com/david-arruga/atl-lean-formalization/commit/e0fa142fe55930eeeb91d3c841d33bde7a2be632) · [Materialized relation tests](coalition-refinement.md#materialized-relation-tests)

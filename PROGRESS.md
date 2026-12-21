@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,034 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,042 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Uniform signature obstructions
+
+21 December 2026 · REP-004 · 1570–1574 · [10911735](https://github.com/david-arruga/atl-lean-formalization/commit/10911735c53763d9771f9c0e245007c2cad0fc79) · [Uniform signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions)
+
+Lean 4.33.1 passed 1,719 jobs with 13 prior warnings, 78 focused axiom queries and replay of all 17 changed library modules since b4abad58. The independent walk visited 54,728 declarations from 48,575 roots with only propext, Classical.choice and Quot.sound. [SignatureBoundary](checks/SignatureBoundary.lean) compiled and replayed. It tests lengths zero through nine, a three-bit decoder using every shorter word, and 80 combinations of state count and label in the two presentations.
 
 ## Materialized relation tests
 
