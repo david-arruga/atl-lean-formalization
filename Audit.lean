@@ -9962,3 +9962,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.VM.Rows.values_le
 #print axioms ATL.Encoding.Listed.Relation.VM.Rows.record_le
 #print axioms ATL.Encoding.Listed.Relation.VM.Rows.space
+#print axioms ATL.Encoding.Listed.Relation.VM.Indexed.mask
+#print axioms ATL.Encoding.Listed.Relation.VM.Indexed.link
+#print axioms ATL.Encoding.Listed.Relation.VM.Indexed.splitLink
+#print axioms ATL.Encoding.Listed.Relation.VM.Indexed.one
+#print axioms ATL.Encoding.Listed.Relation.VM.Indexed.fork
+#print axioms ATL.Encoding.Listed.Relation.VM.Indexed.first
