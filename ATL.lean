@@ -1498,3 +1498,14 @@ import ATL.Encoding.ArrivalCensusRow
 import ATL.Encoding.ArrivalCensusTranslation
 import ATL.Encoding.ArrivalCensusWriter
 import ATL.Encoding.ArrivalLocalHalt
+import ATL.Encoding.ArrivalGaugeControl
+import ATL.Encoding.ArrivalGaugeHalt
+import ATL.Encoding.ArrivalGaugeIncrement
+import ATL.Encoding.ArrivalGaugeLoop
+import ATL.Encoding.ArrivalGaugeOutput
+import ATL.Encoding.ArrivalLocalSegment
+import ATL.Encoding.ArrivalPrimeBound
+import ATL.Encoding.ArrivalPrimeCalls
+import ATL.Encoding.ArrivalPrimeControl
+import ATL.Encoding.ArrivalPrimePrepare
+import ATL.Encoding.ArrivalPrimeWriter
