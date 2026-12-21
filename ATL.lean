@@ -1648,3 +1648,11 @@ import ATL.Encoding.SignatureCounting
 import ATL.Encoding.SignatureModels
 import ATL.Encoding.SignaturePlayers
 import ATL.Encoding.SignatureSharp
+import ATL.Encoding.RelationEvents
+import ATL.Encoding.RelationLanguage
+import ATL.Encoding.RelationLength
+import ATL.Encoding.RelationLimited
+import ATL.Encoding.RelationPreparation
+import ATL.Encoding.RelationSetup
+import ATL.Encoding.RelationTheory
+import ATL.Encoding.RelationWire
