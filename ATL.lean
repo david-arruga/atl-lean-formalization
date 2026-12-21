@@ -1691,3 +1691,4 @@ import ATL.Encoding.RelationGatherTime
 import ATL.Encoding.RelationGroupSpace
 import ATL.Encoding.RelationIndexed
 import ATL.Encoding.RelationFramedRead
+import ATL.Encoding.RelationNestCost
