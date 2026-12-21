@@ -1632,3 +1632,6 @@ import ATL.Encoding.ListedProjectExpandCompose
 import ATL.Encoding.ListedProjectExpandActive
 import ATL.Encoding.ListedProjectExpandSeparation
 import ATL.Encoding.ListedProjectExpandUniform
+import ATL.Model.CoalitionRefinement
+import ATL.Model.CoalitionRounds
+import ATL.Model.PairRefinement
