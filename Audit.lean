@@ -9579,3 +9579,12 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.Reader.hit
 #print axioms ATL.Encoding.Listed.Relation.Reader.suffix
 #print axioms ATL.Encoding.Listed.Relation.Reader.bindRead
+#print axioms ATL.Encoding.Listed.Relation.Reader.before
+#print axioms ATL.Encoding.Listed.Relation.Reader.linear
+#print axioms ATL.Encoding.Listed.Relation.Reader.deadline
+#print axioms ATL.Encoding.Listed.Relation.Reader.read_iff
+#print axioms ATL.Encoding.Listed.Relation.Reader.read_none
+#print axioms ATL.Encoding.Listed.Relation.Reader.malformed
+#print axioms ATL.Encoding.Listed.Relation.Reader.resume
+#print axioms ATL.Encoding.Listed.Relation.Reader.pays
+#print axioms ATL.Encoding.Listed.Relation.Reader.decrease

@@ -1,4 +1,4 @@
-import ATL.Encoding.RelationHalt
+import ATL.Encoding.RelationLinear
 
 namespace ATL.Checks.RelationReader
 open Encoding Encoding.Listed Relation Reader
@@ -10,9 +10,9 @@ def run : Nat → State → Option (Nat × Option Logs)
     else (run n (tick s)).map fun v => (v.1+1,v.2)
 
 def trial (K : Nat) (w : Word) : Bool :=
-  match run (12*w.length+2) (boot K w) with
+  match run (13*w.length+2) (boot K w) with
   | none => false
-  | some (t,out) => t ≤ price w.length && out == (wanted K w).map (·.2.2)
+  | some (t,out) => t ≤ 13*w.length+1 && t ≤ price w.length && out == Reader.read K w && out == (wanted K w).map (·.2.2)
 
 def one : Block.Positive := ⟨1,by decide⟩
 def three : Block.Positive := ⟨3,by decide⟩
