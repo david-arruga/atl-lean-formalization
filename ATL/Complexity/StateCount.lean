@@ -125,14 +125,34 @@ private theorem zero_slot (h : ∃ ds, ds.length = widthAt c w ∧
   rw [len] at eq
   rwa [show cleared c w = ds from eq.symm]
 
+/-- The same bank also evaluates header sizes for other encodings.
+The parameters are fixed in the finite control. -/
+structure Quadratic where
+  linear : Nat
+  constant : Nat
+  bias : Nat
+
+def Quadratic.eval (P : Quadratic) (H : Nat) :=
+  let v := P.linear * H + P.constant
+  v + P.bias + v * H
+
+def Quadratic.init (P : Quadratic) (k : Nat) :=
+  affine (4-timeSlot k) 1 (4-addressSlot k) 1 P.bias
+
+def Quadratic.code (P : Quadratic) (k : Nat) :=
+  Control.branch (affine (4-ClockRound.target k) (4-timeSlot k)
+    (4-addressSlot k) P.linear P.constant) (fun _ =>
+      Control.branch (P.init k) (fun _ => finish k))
+
 /-- The time slot holds the multiplier, the address slot is temporary,
 and the deadline stays in its original slot throughout. -/
-theorem load (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
-    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w) :
-    ∃ ds, ds.length = widthAt c w ∧ value ds = stateCount n a (deadline k w.length) ∧
-      Run c i (program n a k) t (layout (offset c 3 w) ds t) true := by
+theorem Quadratic.load (P : Quadratic) (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
+    (big : P.eval (deadline k w.length) < 2^widthAt c w) :
+    ∃ ds, ds.length = widthAt c w ∧ value ds = P.eval (deadline k w.length) ∧
+      Run c i (P.code k) t (layout (offset c 3 w) ds t) true := by
+  unfold Quadratic.eval at big ⊢
+  dsimp only at big ⊢
   obtain ⟨p,q,r⟩ := placement k
-  obtain ⟨small,mid,big⟩ := bounds cap
   obtain ⟨hs,len,clock,hval⟩ := s.clock
   have time := zero_slot s.counters.timeData
   have addr := zero_slot s.counters.addressData
@@ -141,15 +161,14 @@ theorem load (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
   have start : Data c (ClockRound.target k) (timeSlot k) (addressSlot k) w t
       hs (cleared c w) :=
     ⟨⟨s.counters.valid,len,zlen,clock,time⟩,zlen,addr⟩
-  obtain ⟨v,ms,f,one,d,mval,F⟩ := affine_run i p start (slope n a) (base n a)
-    (by rw [zero,Nat.zero_add,hval]; exact small)
+  obtain ⟨v,ms,f,one,d,mval,F⟩ := affine_run i p start P.linear P.constant
+    (by rw [zero,Nat.zero_add,hval]; omega)
   rw [zero,Nat.zero_add,hval] at mval
-  change value ms = factor n a (deadline k w.length) at mval
   have next : Data c (timeSlot k) 3 (addressSlot k) w v ms (cleared c w) :=
     ⟨⟨d.valid,d.targetWidth,zlen,d.target,
       F.other q.distinct.symm q.distinct.symm zlen s.counters.scratch⟩,zlen,d.tmp⟩
-  obtain ⟨u,bs,g,two,e,bval,G⟩ := affine_run i q next 1 3
-    (by rw [zero,Nat.zero_add,Nat.one_mul,mval]; exact mid)
+  obtain ⟨u,bs,g,two,e,bval,G⟩ := affine_run i q next 1 P.bias
+    (by rw [zero,Nat.zero_add,Nat.one_mul,mval]; omega)
   rw [zero,Nat.zero_add,Nat.one_mul,mval] at bval
   have last : Multiply.State c 5 (timeSlot k) (ClockRound.target k) 3 (addressSlot k)
       w u ms hs bs :=
@@ -157,7 +176,7 @@ theorem load (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
       zlen,e.tmp⟩,e.sourceWidth,e.source⟩
   obtain ⟨l,ds,three,result,val,L⟩ := Multiply.exact_accumulate i r last
     (by rw [bval,mval,hval]; exact big)
-  rw [bval,mval,hval,← count_eq] at val
+  rw [bval,mval,hval] at val
   have size := result.add.targetWidth
   have eq : l = layout (offset c 3 w) ds t := by
     funext j
@@ -169,10 +188,17 @@ theorem load (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
     · exact PreservingAdd.agree_digits (stores_of_agreement _ _ _ t (fun _ _ _ => rfl))
         result.add.target (by rwa [size])
   rw [eq] at three
-  refine ⟨ds,size,val,Exec.branching (fun _ => Control.branch (seed k)
+  refine ⟨ds,size,val,Exec.branching (fun _ => Control.branch (P.init k)
     (fun _ => finish k)) one (Exec.branching (fun _ => finish k) two ?_)⟩
   exact Silent.widen three (by unfold Multiply.low PreservingAdd.leftEnd Transfer.low offset; omega)
     (Nat.le_refl _)
+
+theorem load (i : Position w) (s : ClaimInit.Ready c k w t 0 0)
+    (cap : ceiling n a (deadline k w.length) < 2^widthAt c w) :
+    ∃ ds, ds.length = widthAt c w ∧ value ds = stateCount n a (deadline k w.length) ∧
+      Run c i (program n a k) t (layout (offset c 3 w) ds t) true := by
+  rw [count_eq]
+  exact Quadratic.load ⟨slope n a,base n a,3⟩ i s (bounds cap).2.2
 
 def machine (n a c k : Nat) :=
   ((FixedOutput.beginFrame c k).chain (program n a k).runOn).chain (UnaryOutput.machine 1)

@@ -1702,3 +1702,6 @@ import ATL.Encoding.RelationChoiceLabels
 import ATL.Encoding.RelationChoiceRows
 import ATL.Encoding.RelationChoiceDegree
 import ATL.Encoding.RelationChoiceSize
+import ATL.Complexity.QuadraticOutput
+import ATL.Encoding.RelationChoicePreamble
+import ATL.Encoding.RelationChoiceHeaders
