@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime ArrivalPrefix \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime ArrivalPrefix ArrivalEngine \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -215,3 +215,11 @@ The first two rows keep states plus profiles equal to two. The next comparison f
 [Pilot](../ATL/Encoding/ArrivalPilotHalt.lean) reads the three headers, computes the source width, saves the point and stops with the row suffix on top. The first two headers already have the final form. The third supplies two unary counters. The first drives the count and directory. The second pays for the dictionary size header and enumeration of the original states. Reading takes at most the source width computation plus 2N+3 local steps.
 
 [Preamble](../ATL/Encoding/ArrivalPreambleHalt.lean) uses the returned capacity and both widths. The point names the same start in a larger carrier, so it receives exactly the missing leading zeros. Each identity field addresses the original dictionary. Incrementing past the last identity can produce a carry at a power of two. The last register is erased in full. [First completion](../ATL/Encoding/ArrivalPreambleBound.lean) takes at most 2N²+10N+10 local steps. [The split](../ATL/Encoding/ArrivalPreambleJoin.lean) leaves the hit references, directory and query in that order. [Tests](../checks/ArrivalPrefix.lean) check this split and compare every identity and the widened point with direct bit extraction, including the last state as point.
+
+## The complete validated run
+
+[Engine.rule](../ATL/Encoding/ArrivalEngineControl.lean) connects all phases by changes of control. On entry the original word occupies one stack. The other 29 stacks are empty. The top is the first bit and a blank marks the bottom. Header reading has already computed the original width, so [counting resumes](../ATL/Encoding/ArrivalEngineSegment.lean) after that step. Once the [prefix](../ATL/Encoding/ArrivalEngineSetup.lean) is on the reference stack, the temporary registers in the core are free for directory generation.
+
+[The directory](../ATL/Encoding/ArrivalEngineDirectory.lean) pushes hit references above that prefix. [Two reverse transfers](../ATL/Encoding/ArrivalEngineTransfer.lean) put the directory and then the references and prefix above the original query. The [first physical halt](../ATL/Encoding/ArrivalEngineTicks.lean) includes all preparation, return transitions and output transfers. It leaves the complete shared word on the input tape. Other tapes may retain counters. On a valid N-bit instance this takes at most 282N³+142N²+150N+76 simultaneous ticks. [The diagonal lower bound](../ATL/Encoding/ArrivalEngineHalt.lean) applies to the actual schedule.
+
+[Engine.write](../ATL/Encoding/ArrivalEngineWriter.lean) first runs the external GameCost guard. It agrees with Shared.write on all words. [Engine.success](../ATL/Encoding/ArrivalEngineTranslation.lean) relates the actual tape to the expansion, global alternating bisimulation, initial match and Boolean answer. The timed interval excludes validation, expanding the dictionary and evaluating the query. [Regressions](../checks/ArrivalEngine.lean) check the physical head, every output bit, both adjacent blanks and the pending last commit.

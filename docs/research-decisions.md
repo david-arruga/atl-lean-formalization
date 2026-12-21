@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## The complete validated run
+
+21 December 2026 · Blocks 1448–1460 · [Forward translation](arrival-wire.md)
+
+A sum of first halts can conceal uncharged setup and storage moves. Assign temporary roles to the directory core during preparation. Write the prefix directly to the reference tape and invoke the directory with a nonempty accumulator. Two reverse transfers onto the untouched query suffice. The guard is outside the physical interval. Malformed input must not run this unchecked product loop.
+
 ## Reading and writing the prefix
 
 21 December 2026 · Blocks 1436–1447 · [Forward translation](arrival-wire.md)

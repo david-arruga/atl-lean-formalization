@@ -19,7 +19,31 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,939 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,949 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## The complete validated run
+
+21 December 2026 · [Blocks 1448–1460](https://github.com/david-arruga/atl-lean-formalization/tree/4ace60366ec2ad958836c58ff611a035f1b687b7) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1448 | [ArrivalEngineWiring](ATL/Encoding/ArrivalEngineWiring.lean) assigns register roles to the same thirty stacks. |
+| 1449 | [ArrivalEngineControl](ATL/Encoding/ArrivalEngineControl.lean) defines finite dispatch and two final transfers. |
+| 1450 | [ArrivalEngineCalls](ATL/Encoding/ArrivalEngineCalls.lean) proves one-step simulation with the saved data. |
+| 1451 | [ArrivalEngineSegment](ATL/Encoding/ArrivalEngineSegment.lean) resumes the counting pass after the first width calculation. |
+| 1452 | [ArrivalEngineSetup](ATL/Encoding/ArrivalEngineSetup.lean) reaches the directory without reloading any tape. |
+| 1453 | [ArrivalEngineDirectory](ATL/Encoding/ArrivalEngineDirectory.lean) appends incoming references to the original identities. |
+| 1454 | [ArrivalEngineTransfer](ATL/Encoding/ArrivalEngineTransfer.lean) reverses two stacks onto the unconsumed query. |
+| 1455 | [ArrivalEngineHalt](ATL/Encoding/ArrivalEngineHalt.lean) proves the exact final stack and first halt. |
+| 1456 | [ArrivalEngineBound](ATL/Encoding/ArrivalEngineBound.lean) charges the two reversals to final word length. |
+| 1457 | [ArrivalEnginePhysical](ATL/Encoding/ArrivalEnginePhysical.lean) implements each simultaneous stack step in two tape ticks. |
+| 1458 | [ArrivalEngineTicks](ATL/Encoding/ArrivalEngineTicks.lean) proves the first physical halt and explicit cubic bound. |
+| 1459 | [ArrivalEngineWriter](ATL/Encoding/ArrivalEngineWriter.lean) proves all-word agreement for the guarded writer. |
+| 1460 | [ArrivalEngineTranslation](ATL/Encoding/ArrivalEngineTranslation.lean) connects the actual output tape to global bisimulation and the query. |
+
+[The complete validated run](docs/arrival-wire.md#the-complete-validated-run) takes the original bits on one of thirty tapes. By the first halt the same tape holds the complete shared word. The physical budget is 282N³+142N²+150N+76 for N input bits. The guard agrees with decoding on arbitrary words but its cost is excluded.
+
+Lean 4.33.1 completed 1,605 jobs with 13 pre-existing warnings. Kernel replay covered every one of the 1,603 tracked modules and also saw the subsequent local ArrivalMeasureUnits. Audit.lean ran 6,641 distinct queries. The independent dependency walk reached 51,779 declarations from 45,646 roots with only propext, Classical.choice and Quot.sound. Engine, Prefix, Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Engine](checks/ArrivalEngine.lean) checks 68 games with mutations and four physical traces including every output cell.
 
 ## Reading and writing the prefix
 

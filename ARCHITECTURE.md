@@ -60,6 +60,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Pilot and Preamble](docs/arrival-wire.md#reading-and-writing-the-prefix) read the signature, save and widen the pointed index and enumerate the original states at the dictionary width.
 
+[Engine](docs/arrival-wire.md#the-complete-validated-run) gives the promised forward computation on thirty binary tapes with blank. It reuses the directory core for setup and returns the shared word at the original input position.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

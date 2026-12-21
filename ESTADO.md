@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1447.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Prefix preparation](docs/arrival-wire.md#reading-and-writing-the-prefix) reads the original header and supplies the identity references. A single physical computation through final assembly remains to be verified. The 70 core entries remain unchanged.
+**Status through block 1460.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [The complete validated run](docs/arrival-wire.md#the-complete-validated-run) has a sharp cubic first halt in source bits on thirty tapes. Input conventions and the reverse machine remain open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 282 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 295 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [5a822d71](https://github.com/david-arruga/atl-lean-formalization/commit/5a822d71fce2fcdd497ef10149d3c1df1491eda0) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/5a822d71fce2fcdd497ef10149d3c1df1491eda0/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/5a822d71fce2fcdd497ef10149d3c1df1491eda0/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [4ace6036](https://github.com/david-arruga/atl-lean-formalization/commit/4ace60366ec2ad958836c58ff611a035f1b687b7) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/4ace60366ec2ad958836c58ff611a035f1b687b7/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/4ace60366ec2ad958836c58ff611a035f1b687b7/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#reading-and-writing-the-prefix) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#the-complete-validated-run) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1111,15 +1111,19 @@ Lean 4.33.1 completed 1,580 jobs with 13 pre-existing warnings. Kernel replay ma
 
 Lean 4.33.1 completed 1,592 jobs with 13 pre-existing warnings. Kernel replay matched all 1,590 modules. Audit.lean ran 6,602 distinct queries. The independent dependency walk reached 51,414 declarations from 45,281 roots with only propext, Classical.choice and Quot.sound. Prefix, Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Prefix](checks/ArrivalPrefix.lean) checks 153 varying-row games and 20 diagonal or rotating games.
 
-**Inventory after block 1447.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1448–1460 · REP-004.** [The complete validated run](docs/arrival-wire.md#the-complete-validated-run) takes the original bits on one of thirty tapes. By the first halt the same tape holds the complete shared word. The physical budget is 282N³+142N²+150N+76 for N input bits. The guard agrees with decoding on arbitrary words but its cost is excluded.
+
+Lean 4.33.1 completed 1,605 jobs with 13 pre-existing warnings. Kernel replay covered every one of the 1,603 tracked modules and also saw the subsequent local ArrivalMeasureUnits. Audit.lean ran 6,641 distinct queries. The independent dependency walk reached 51,779 declarations from 45,646 roots with only propext, Classical.choice and Quot.sound. Engine, Prefix, Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Engine](checks/ArrivalEngine.lean) checks 68 games with mutations and four physical traces including every output cell.
+
+**Inventory after block 1460.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1448 · REP-004. Compose the header, restoring scan, prefix and directory in one finite control. Require a first physical halt on the complete validated input with the full shared word on one tape and a cubic bound including final reversal.
+Block 1461 · REP-004. Replace the full input length by a model measure. Isolate the untouched query, charge the two signature components explicitly and test the stronger q²m claim on a single varying menu.
 
 ### Handoff for the next session
 
-Session 3 resumed from [927da88a](https://github.com/david-arruga/atl-lean-formalization/commit/927da88af701780610a672ccc9749f744e0d6906). All eleven commits after the previous Lean snapshot changed documentation only. The local tree matched main. Census now restores the row suffix and returns the unary capacity. The charged count assumes prior validation. In particular malformed tables must never trigger unconstrained product expansion. Preserve that order and the distinction between shared and expanded output. REP-004 precedes EQ-006.
+Session 3 resumed from [927da88a](https://github.com/david-arruga/atl-lean-formalization/commit/927da88af701780610a672ccc9749f744e0d6906). All eleven commits after the previous Lean snapshot changed documentation only. The local tree matched main. The complete valid-word machine is now checked. Reprice its actual transitions in structural units. Keep the guard separate and preserve the distinction between shared and expanded output. REP-004 precedes EQ-006.
 
 ### What remains after encoding
 
