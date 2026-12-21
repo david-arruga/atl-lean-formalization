@@ -1676,3 +1676,4 @@ import ATL.Model.DeterminacyConverse
 import ATL.Model.UniformDual
 import ATL.Encoding.RelationHalt
 import ATL.Encoding.RelationLinear
+import ATL.Encoding.RelationPhysical
