@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1582.** [Comparison words](docs/coalition-refinement.md#comparison-words) · EQ-006. Query-free comparison words decide both modes. Normalization preserves all three results. Selected events have a polynomial bound for a fixed player cap. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1588.** [Ordinary matching and growth](docs/coalition-refinement.md#ordinary-matching-and-growth) · EQ-006. Ordinary serial matching embeds with linear output length. On reduced inputs with varying players this evaluator exceeds every polynomial event bound. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 417 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 423 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [1fcf0294](https://github.com/david-arruga/atl-lean-formalization/commit/1fcf0294c35892efdad73529f6a47397560bd37a) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/1fcf0294c35892efdad73529f6a47397560bd37a/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/1fcf0294c35892efdad73529f6a47397560bd37a/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [8dec23c1](https://github.com/david-arruga/atl-lean-formalization/commit/8dec23c18b2d84adf76d050bd487092f1078c284) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8dec23c18b2d84adf76d050bd487092f1078c284/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8dec23c18b2d84adf76d050bd487092f1078c284/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#comparison-words) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#ordinary-matching-and-growth) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1141,11 +1141,13 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1575–1582.** [1fcf0294](https://github.com/david-arruga/atl-lean-formalization/commit/1fcf0294c35892efdad73529f6a47397560bd37a). Query-free comparison words decide both modes. Normalization preserves all three results. Selected events have a polynomial bound for a fixed player cap. [Checks](PROGRESS.md#comparison-words).
 
-**Inventory after block 1582.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1583–1588.** [8dec23c1](https://github.com/david-arruga/atl-lean-formalization/commit/8dec23c18b2d84adf76d050bd487092f1078c284). Ordinary serial matching embeds with linear output length. On reduced inputs with varying players this evaluator exceeds every polynomial event bound. [Checks](PROGRESS.md#ordinary-matching-and-growth).
+
+**Inventory after block 1588.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1583 · EQ-006. Test the player cap on a reduced valid family, using exact word lengths and reply counts. Require arbitrary polynomial multipliers and cutoffs for a negative result about this evaluator. Then compare ordinary one-player systems with both fixed-coalition relations.
+Block 1589 · EQ-006. Check the positive fragment on AHKV98 pages 13–14, including the dual modality of the complementary coalition. Match the direction of each quantifier, test it on the existing five-state pair and state exactly which image-finite converse holds in the project grammar.
 
 ### Handoff for the next session
 

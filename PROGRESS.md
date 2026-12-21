@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,054 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,064 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Ordinary matching and growth
+
+21 December 2026 · EQ-006 · 1583–1588 · [8dec23c1](https://github.com/david-arruga/atl-lean-formalization/commit/8dec23c18b2d84adf76d050bd487092f1078c284) · [Ordinary matching and growth](docs/coalition-refinement.md#ordinary-matching-and-growth)
+
+Lean 4.33.1 passed 1,733 jobs with 13 prior warnings, 139 focused axiom queries and replay of all 31 changed library modules since b4abad58. The independent walk visited 55,003 declarations from 48,840 roots with only propext, Classical.choice and Quot.sound. [SerialComparison](checks/SerialComparison.lean) and RelationWords compiled and replayed. The graph test covers 98 comparisons with exact output lengths and 24 variable-player runs checking acceptance, probe counts and rejection with one player over the cap. The earlier full run at 10911735 also passed 7,085 queries and 1,718 module replays. The 41 Arrival, Listed, IndexStress and predecessor regression modules compiled and replayed with the exposed profile lemmas.
 
 ## Comparison words
 

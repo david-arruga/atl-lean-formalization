@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Ordinary matching and growth
+
+21 December 2026 · EQ-006 · 1583–1588 · [8dec23c1](https://github.com/david-arruga/atl-lean-formalization/commit/8dec23c18b2d84adf76d050bd487092f1078c284) · [Ordinary matching and growth](coalition-refinement.md#ordinary-matching-and-growth)
+
+Separate two ways of varying the signature. One player already represents ordinary matching. The semantic embedding also has linear output length on typed inputs. Neither fact proves a resource-bounded mapping of languages. With unboundedly many players, even reduced menus with distinct supports can encode an exponential number of joint profiles. Use a valid self-comparison so that neither malformed data nor rejection explains the growth.
+
 ## Comparison words
 
 21 December 2026 · EQ-006 · 1575–1582 · [1fcf0294](https://github.com/david-arruga/atl-lean-formalization/commit/1fcf0294c35892efdad73529f6a47397560bd37a) · [Comparison words](coalition-refinement.md#comparison-words)
