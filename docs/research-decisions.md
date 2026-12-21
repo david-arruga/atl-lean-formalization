@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Nested move tests
+
+21 December 2026 · EQ-006 · 1704–1712 · [8e7f9e26](https://github.com/david-arruga/atl-lean-formalization/commit/8e7f9e26c457eab7c70de5e42035cf7d2174de0d) · [Nested move tests](coalition-refinement.md#nested-move-tests)
+
+A flat count of probes loses the quantifier nesting. Use exact equality to the established right-associated expression, with an explicit neutral element even when a loop is empty. Reverse the typed lookup arguments only, keeping the storage layout fixed. Preserve the unread suffix at each nesting depth.
+
 ## Framed matrix reads
 
 21 December 2026 · EQ-006 · 1699–1703 · [2d8e8b93](https://github.com/david-arruga/atl-lean-formalization/commit/2d8e8b931824657b7d10f1ca61cdb2b5e3a9792d) · [Framed matrix reads](coalition-refinement.md#framed-matrix-reads)
