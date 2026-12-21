@@ -1534,3 +1534,14 @@ import ATL.Encoding.ArrivalEngineTransfer
 import ATL.Encoding.ArrivalEngineTranslation
 import ATL.Encoding.ArrivalEngineWiring
 import ATL.Encoding.ArrivalEngineWriter
+import ATL.Encoding.ArrivalMeasureDirectory
+import ATL.Encoding.ArrivalMeasureLayers
+import ATL.Encoding.ArrivalMeasureLower
+import ATL.Encoding.ArrivalMeasureRows
+import ATL.Encoding.ArrivalMeasureScans
+import ATL.Encoding.ArrivalMeasureSeparation
+import ATL.Encoding.ArrivalMeasureSetup
+import ATL.Encoding.ArrivalMeasureTime
+import ATL.Encoding.ArrivalMeasureTransfer
+import ATL.Encoding.ArrivalMeasureTriangle
+import ATL.Encoding.ArrivalMeasureUnits
