@@ -10111,3 +10111,6 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.Witness.existential
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.Witness.universal
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.Witness.erased
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.tags
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.vertices
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.numberedVertices
