@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Source determinacy
+
+21 December 2026 · EQ-006 · 1595–1600 · [a6dabe22](https://github.com/david-arruga/atl-lean-formalization/commit/a6dabe228d220999af39c75f7f049c37c261af3d) · [Source determinacy](coalition-refinement.md#source-determinacy)
+
+Ask which side, if any, must have a controller. Matching a fixed target move of the complement requires a single source move covering all replies. Failure of A to force the bad set upgrades to such a move precisely at a determined source. Turning only the target into a sequential choice fails. To distinguish sufficiency for one pair from necessity in general, vary both the valuation and the target. Restricting replies preserves identity matching and supplies the converse with one atom. This sharpens the fragment comparison while retaining the primary source’s concurrent setting.
+
 ## Positive next and dual operators
 
 21 December 2026 · EQ-006 · 1589–1594 · [5d34d8c9](https://github.com/david-arruga/atl-lean-formalization/commit/5d34d8c98437ca3a0816969a90f412fb38c78fc2) · [Positive next and dual operators](coalition-refinement.md#positive-next-and-dual-operators)

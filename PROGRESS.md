@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,076 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,086 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Source determinacy
+
+21 December 2026 · EQ-006 · 1595–1600 · [a6dabe22](https://github.com/david-arruga/atl-lean-formalization/commit/a6dabe228d220999af39c75f7f049c37c261af3d) · [Source determinacy](docs/coalition-refinement.md#source-determinacy)
+
+Lean 4.33.1 passed 1,745 build jobs with 13 prior warnings, 181 focused axiom queries and replay of the 44 changed library modules since b4abad58. The first 42 were replayed before adding the two converse modules, then both additions were replayed. The independent dependency walk visited 55,095 declarations from 48,932 roots with only propext, Classical.choice and Quot.sound. [DeterminedSimulation](checks/DeterminedSimulation.lean) exercised 128 source-turn comparisons and a target-turn mismatch, with seven earlier tests in the same compile and replay batch. A separate clean build of the 1,727-job stage was extended to 1,743 jobs. Its partial whole-project replay was interrupted to prioritize the full 1,745-job revision. Whole-project checks for that revision are tracked separately.
 
 ## Positive next and dual operators
 
