@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Synchronous matrix execution
+
+21 December 2026 · EQ-006 · 1634–1645 · [010aabc3](https://github.com/david-arruga/atl-lean-formalization/commit/010aabc35b552ea9892f6d83f7262e107eb6264f) · [Synchronous matrix execution](coalition-refinement.md#synchronous-matrix-execution)
+
+A matrix operation can inspect arbitrarily many cells if the access model hides addresses or whole rows. Generate unary reads and use two separate buffers. Pay for every seek, restoration and barrier. A second risk is moving all computation into a compiler. Generate the same nested tests directly from the validated menus and labels, without computing the fixed point. Keep the missing physical writer explicit even after proving polynomial output length and a linear interpreter clock.
+
 ## Validation of both systems
 
 21 December 2026 · EQ-006 · 1623–1633 · [7acf540f](https://github.com/david-arruga/atl-lean-formalization/commit/7acf540f99114a402368aac32e8d0d2877dd6279) · [Validation of both systems](coalition-refinement.md#validation-of-both-systems)

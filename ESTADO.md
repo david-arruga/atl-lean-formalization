@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1633.** [Validation of both systems](docs/coalition-refinement.md#validation-of-both-systems) · EQ-006. The fixed-cap tape pipeline rejects exactly the no-answer cases and otherwise supplies explicit CGSs and the unchanged mask. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1645.** [Synchronous matrix execution](docs/coalition-refinement.md#synchronous-matrix-execution) · EQ-006. The compiled matrix program first stops within four simultaneous tape ticks per program bit. Generating it still needs a machine bound. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 468 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 480 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [7acf540f](https://github.com/david-arruga/atl-lean-formalization/commit/7acf540f8d220999af39c75f7f049c37c261af3d) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/7acf540f8d220999af39c75f7f049c37c261af3d/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/7acf540f8d220999af39c75f7f049c37c261af3d/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [010aabc3](https://github.com/david-arruga/atl-lean-formalization/commit/010aabc35b552ea9892f6d83f7262e107eb6264f) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/010aabc35b552ea9892f6d83f7262e107eb6264f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/010aabc35b552ea9892f6d83f7262e107eb6264f/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#validation-of-both-systems) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#synchronous-matrix-execution) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1153,15 +1153,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1623–1633.** [7acf540f](https://github.com/david-arruga/atl-lean-formalization/commit/7acf540f99114a402368aac32e8d0d2877dd6279). The fixed-cap tape pipeline rejects exactly the no-answer cases and otherwise supplies explicit CGSs and the unchanged mask. [Checks](PROGRESS.md#validation-of-both-systems).
 
-**Inventory after block 1633.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1634–1645.** [010aabc3](https://github.com/david-arruga/atl-lean-formalization/commit/010aabc35b552ea9892f6d83f7262e107eb6264f). The compiled matrix program first stops within four simultaneous tape ticks per program bit. Generating it still needs a machine bound. [Checks](PROGRESS.md#synchronous-matrix-execution).
+
+**Inventory after block 1645.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1634 · EQ-006. Lower synchronous refinement to a finite stack controller on a compiled Boolean program. Require exact old-matrix lookup with restoration, retention and both directions, a barrier between rounds, a first-halt time and a size bound. Keep compilation and hardness separate.
+Block 1646 · EQ-006. Implement the first physical writer components. Require aligned label emission with cursor restoration, direct row-major addressing and an exact time bound. Account separately for extracting fields and visiting pairs.
 
 ### Handoff for the next session
 
-The two model calls now reject bad intersections and recover explicit CGSs on valid inputs. The observer in RelationConsumerSpec is functional. Generating and executing its matrix on tapes remains open. Initial revision 10021a9a, source anchor above.
+The interpreter runs from a preloaded program. VM.endpoint separates validation and interpretation by a functional compiler. No end-to-end machine bound or hardness is claimed.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 
