@@ -1680,3 +1680,5 @@ import ATL.Encoding.RelationPhysical
 import ATL.Encoding.RelationValidationSpec
 import ATL.Encoding.RelationConsumerSpec
 import ATL.Encoding.RelationVMDecision
+import ATL.Encoding.RelationLabelWriter
+import ATL.Encoding.RelationAddressWriter
