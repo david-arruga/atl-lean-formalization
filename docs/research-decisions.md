@@ -4,6 +4,18 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Continuous directory execution
+
+21 December 2026 · Blocks 1399–1413 · [Forward translation](arrival-wire.md)
+
+A list of pre-cut rows hides the cost of finding the next row. Use the original state width as a unary seed. Multiply by each positive menu size while reversing the menu. Every intermediate product fits the destination segment. Copy exactly that many bits and enter the existing row control after its label and reversal prefix. The distinct width of target addresses remains fixed while the register advances. The time bound covers one continuous passage over the rows. The caller still computes capacity via Slices.parse, so verification of the full translation time must include a preparation pass and the output join. The diagonal is a lower bound for this implementation only.
+
+## Integrated row execution
+
+21 December 2026 · Blocks 1384–1398 · [Forward translation](arrival-wire.md)
+
+Separate first halts can hide copying between routines. Use fixed wiring for top-symbol observations and single-stack commands only. Keep the menu copy, binary register, unary width, label input and growing output in five dedicated positions. Explicitly duplicate the menu and erase the spent cache. Check failure one step below the common budget, including a failure in the last row.
+
 ## Binary tag construction
 
 21 December 2026 · Blocks 1374–1383 · [Forward translation](arrival-wire.md)
