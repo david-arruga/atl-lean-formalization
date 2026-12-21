@@ -1709,3 +1709,8 @@ import ATL.Encoding.RelationChoiceHeaders
 import ATL.Encoding.RelationChoiceWire
 import ATL.Encoding.RelationChoicePorts
 import ATL.Encoding.RelationChoiceStream
+import ATL.Encoding.RelationChoiceRoot
+import ATL.Encoding.RelationChoiceMarker
+import ATL.Encoding.RelationChoiceGroup
+import ATL.Encoding.RelationChoiceRootRows
+import ATL.Encoding.RelationChoiceBoot
