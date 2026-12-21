@@ -1405,3 +1405,10 @@ import ATL.Encoding.ArrivalPreparedEndpoint
 import ATL.Encoding.ArrivalReuse
 import ATL.Encoding.ArrivalScanLower
 import ATL.Encoding.ArrivalTranslation
+import ATL.Encoding.ArrivalHeadFinish
+import ATL.Encoding.ArrivalHeadFrame
+import ATL.Encoding.ArrivalHeadMachine
+import ATL.Encoding.ArrivalHeadPass
+import ATL.Encoding.ArrivalHeadPhases
+import ATL.Encoding.ArrivalHeadProbe
+import ATL.Encoding.ArrivalHeadQuery
