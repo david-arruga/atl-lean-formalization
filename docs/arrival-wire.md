@@ -93,7 +93,7 @@ Use [Generate.write](../ATL/Encoding/ArrivalTranslation.lean) for the refined al
 
 The missing-table test supplies one state, one atom, $k$ binary menus and no destinations or query. At $k=32,64,\ldots,4096$ the validator rejects after 12 through 19 attempted fields and the writer reports zero generated records. The largest header and menu prefix occupies 16,391 bits and purports to describe $2^{4096}$ profiles. This checks early rejection. It gives no running time for reading a field.
 
-**Open execution costs.** The next step is a read head with explicit restoration between proposals. The current reader recurs on list tails and starts the next pass at the original list. Price storage and cursor movement, register representation, validation primitives, menu extraction, temporary allocation and the construction of output fields and concatenations. Decide how to erase the accounting data or charge it. State the allowed representation and its input costs before comparing with [LMO08](../BIBLIOGRAPHY.md#lmo08). A proof about a dictionary cannot silently serve as a proof about materialized memberships. The reverse execution obligation remains separate.
+**From events to machine steps.** The [restoring scan](#restoring-scan) below implements the returns between proposals. The [continuous directory pass](#continuous-directory-execution) includes profile generation, binary addresses, proposal execution and row boundaries. Validation, initial capacity and register preparation and final serialization remain open. The [LMO08](../BIBLIOGRAPHY.md#lmo08) comparison must distinguish a dictionary from materialized memberships. The reverse execution obligation remains separate.
 
 ## Reproduction
 
@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -111,7 +111,7 @@ do
 done
 ```
 
-The [verification record](../PROGRESS.md#prepared-translation) distinguishes the full audit run from the final batch of axiom queries. The finite checks exercise concrete encoders, comparisons and failure paths. The bounds and agreement on arbitrary words follow from the Lean proofs.
+See the [verification record](../PROGRESS.md#continuous-directory-execution) for the corresponding whole-project checks. The finite checks exercise concrete encoders, comparisons and failure paths. The bounds and agreement on arbitrary words follow from the Lean proofs.
 
 ## Restoring scan
 
@@ -160,3 +160,38 @@ The [regression](../checks/ArrivalLayer.lean) uses three nested loops as a separ
 The [invariant](../ATL/Encoding/ArrivalTicketValue.lean) requires the correct value at all times and the prescribed length at each live address. At exclusive capacity u equal to a power of two, the last increment may require one additional bit. There is no field for u. The [checks](../checks/ArrivalTicket.lean) construct expected tags independently using bit tests, compare the final register and examine the step immediately before completion. They include empty streams, empty payloads and private truncation.
 
 [Ticket.writeWord](../ATL/Encoding/ArrivalTicketWriter.lean) calls the generator on the raw menu fields, then the tagger and the binary stack menu writer. It carries the actual register between calls. It uses Slices.parse for validated cuts, so the caller still uses menu products and initializes the width and register. [Ticket.success](../ATL/Encoding/ArrivalTicketTranslation.lean) gives the shared translation with its global alternating bisimulation and Boolean query, and a cubic bound on the sum of first halts. That sum omits the copying and setup between routines.
+
+## Integrated row execution
+
+[RowMachine.rule](../ATL/Encoding/ArrivalRowControl.lean) starts with one copy each of the labels and menu bits. Five extra stacks hold the labels, growing output, current address, unary width and menu copy. The control writes the labels onto the output, reverses and duplicates the menu, generates profiles, adds addresses, emits the menu groups and erases the entire cache and player count. [Wiring](../ATL/Encoding/ArrivalRowBank.lean) changes which top symbols and commands a subroutine sees. This never relocates a word. In particular the cache remains on the same right stack. A call leaves only the updated address, width and output.
+
+For p labels, k players, s input menu bits and C framed cache bits, the [extra cost](../ATL/Encoding/ArrivalRowAccounting.lean) over the three separate calls is exactly p+2s+k+C+8 local transitions. The sum of first halts is at most 132N³+39N²+17N. [RowMachine.physical](../ATL/Encoding/ArrivalRowTicks.lean) doubles each first halt on twenty simultaneous tapes. The [budget theorem](../ATL/Encoding/ArrivalRowWriter.lean) returns the shared word with exactly the unused fuel on valid inputs and fails below the threshold. Invalid words always fail. The [tests](../checks/ArrivalRowMachine.lean) include a failure with just one transition missing and compare final tape windows with nonempty output prefixes.
+
+This driver still obtains a fresh label and menu input for every row. It does not price the slice parser, the initial register, concatenation of the remaining fields or a conversion to one tape.
+
+## Continuous directory execution
+
+[Feed.rule](../ATL/Encoding/ArrivalFeedControl.lean) adds ten stacks to the twenty of the row machine. Two contain the unconsumed input and the accumulated destination references. The other eight hold unary counts for remaining rows, label width, players, original state width, transferred marks, product, temporary product and accumulated copies. All tests read only top symbols. Only the finite control selects a command for each stack.
+
+The [entry theorem](../ATL/Encoding/ArrivalFeedInput.lean) starts at the actual suffix after the three signature fields and initial state identifier of a valid CGS word. The caller supplies the signature, both widths and the padded address q. There is one copy of the input segment and no list of row boundaries. In particular a player with one action still contributes a unary mark and a delimiter.
+
+The control consumes p labels directly into the directory output. It seeds a unary product with the width of an original state. For every one in a menu it adds a copy of the current product. At the delimiter it erases the old product and installs the accumulated copies. [The resulting count](../ATL/Encoding/ArrivalFeedMenus.lean) is exactly the number of destination bits, including repetitions. The menu bits end up in reverse order. Copy the destinations, then [enter the row control](../ATL/Encoding/ArrivalFeedInvoke.lean) just after the label and menu reversal steps. The width used for new addresses is independent of the width just used to find the destinations.
+
+[Feed.batch](../ATL/Encoding/ArrivalFeedDirectory.lean) proves that the two stacks hold the references for incoming profiles and the dictionary in reverse emission order. The query suffix remains on the original input stack. The final address has value q+m including at powers of two. This execution invokes each row without an external reset. The last row returns to the same boundary state as every other row, followed by one empty test.
+
+For N input bits, the sum of all destination lengths is at most N. At each player the new product covers both the old product and the number of actions, since all arities and the original width are positive. Thus the [unary work](../ATL/Encoding/ArrivalFeedCost.lean) per player fits eleven times the final destination length of that row. The [full passage](../ATL/Encoding/ArrivalFeedBound.lean) takes at most 132N³+50N²+32N+1 local transitions. [Feed.physical](../ATL/Encoding/ArrivalFeedTicks.lean) doubles the exact first halt on thirty simultaneous tapes with blank and two bit symbols. [Feed.sharp](../ATL/Encoding/ArrivalFeedTranslation.lean) retains the lower bound N³/3375 in local transitions on the diagonal, because every proposal still runs a full scan. This concerns the specific implementation.
+
+The [regressions](../checks/ArrivalFeed.lean) compare 64 menu triples at four original widths to an independently computed product. They also compare both outputs, the final address and the untouched query, boundary ticks and physical tape windows. For the following separate Lean evaluations, take one looping state, one true label, the atomic query and m actions for player zero. Every other player has a singleton menu. Every run reached the target from its last live step and produced the same word as Shared.write. Tape ticks are twice Feed.time by the simulation. The output columns include the entire encoded words.
+
+| Players k | Profiles m | Input bits | Shared bits | Expanded bits | Passage ticks |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 15 | 22 | 24 | 208 |
+| 16 | 1 | 60 | 112 | 189 | 6,328 |
+| 1 | 16 | 45 | 180 | 2,241 | 34,980 |
+| 4 | 4 | 30 | 110 | 435 | 3,662 |
+| 8 | 8 | 50 | 399 | 3,260 | 21,346 |
+| 16 | 16 | 90 | 1,680 | 27,501 | 140,250 |
+
+The first two rows keep states plus profiles equal to two. The next comparison fixes the player count at one and varies the number of copies. The last three rows belong to the [diagonal family](#two-stress-tests). All the actions in these examples have the same effect. Their serialization cost cannot establish a semantic lower bound for all possible translations.
+
+[Feed.write](../ATL/Encoding/ArrivalFeedWriter.lean) agrees with Shared.write on every word. [Feed.success](../ATL/Encoding/ArrivalFeedTranslation.lean) gives the global alternating bisimulation, initial match, Boolean answer after expansion, size bound and first physical halt together. The external caller still uses Slices.parse to validate and compute capacity. It installs the initial stacks, builds the identity references for starts, joins the outputs and copies the query. These operations are outside the measured interval. The generic polynomial machine comparisons do not give a cubic bound for them. The next obligation is a charged capacity pass that restores the input for Feed. The reverse translation remains a separate exponential-time obligation.
