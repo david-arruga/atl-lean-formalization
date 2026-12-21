@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1299.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Forward translation](docs/arrival-wire.md) now includes two verified binary layouts. The shared writer avoids the expanded output obstruction for variable player counts. Machine time remains open in both directions. The 70 core entries remain unchanged.
+**Status through block 1312.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Validated slices](docs/arrival-wire.md#validated-slices) and a unary comparison pass preserve the exact shared word. Machine time remains open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after one hundred and thirty-four follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 147 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [e9b6ca15](https://github.com/david-arruga/atl-lean-formalization/commit/e9b6ca159e2ff12dcb4d216903300f80d594a6c2) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e9b6ca159e2ff12dcb4d216903300f80d594a6c2/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e9b6ca159e2ff12dcb4d216903300f80d594a6c2/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [dba03f20](https://github.com/david-arruga/atl-lean-formalization/commit/dba03f204403fecdf5b9e29d8604fa748ac69cdf) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/dba03f204403fecdf5b9e29d8604fa748ac69cdf/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/dba03f204403fecdf5b9e29d8604fa748ac69cdf/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#forward-ats-translation) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#validated-slices) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1059,11 +1059,15 @@ Lean 4.33.1 completed 1,431 build jobs with 13 unchanged warnings. Kernel replay
 
 Lean 4.33.1 built 1,444 jobs with 13 pre-existing warnings. Kernel replay matched all 1,442 modules. [Arrival](checks/Arrival.lean), [forward words](checks/ArrivalWire.lean), ListedSets, ListedProfiles, ListedATS, ListedShort, ListedPick, ListedRequests, ListedRadix and ListedStateDigits passed compilation and replay. The full Audit.lean run included the first 51 new queries. All 6,095 distinct axiom queries, including the final 22 additions, also ran together from the imports and print commands. A separate traversal of checked types, bodies and constructors reached 47,172 declarations from 41,051 roots. Only propext, Classical.choice and Quot.sound appeared.
 
-**Inventory after block 1299.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1300–1312 · REP-004.** [Validated slices](docs/arrival-wire.md#validated-slices) supply transition references without typed lookups or a reconstructed formula. The cached writer uses at most (k+1)m generated profile cells. The unary refinement writes at most N² action bits and inspects at most N³. Machine time remains open in both directions. Scope unchanged.
+
+Lean 4.33.1 completed 1,457 jobs with the same 13 warnings. Replay matched all 1,455 modules. Audit.lean completed 6,155 distinct axiom queries. An independent kernel dependency traversal visited 47,526 declarations from 41,401 roots and found only propext, Classical.choice and Quot.sound. [ArrivalSlices](checks/ArrivalSlices.lean) compiled and passed replay with all 729 six-entry tables on three states, 8,191 short words, 64 singleton profiles, 17 diagonal cases and 5,491 unary comparison triples.
+
+**Inventory after block 1312.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1300 · REP-004. Refine [Direct](ATL/Encoding/ArrivalWriter.lean) with one profile cache per source state. Reuse [ProfileCost](ATL/Encoding/ProfileCost.lean) and [the scanner](ATL/Encoding/ArrivalScan.lean). Require identical shared bytes on all words, at most (k+1)m generated profile cells and an explicit charge for coordinate lookup on every tested profile including misses. Test singleton menus and first versus last player. Keep byte emission, validation and machine simulation separate.
+Block 1313 · REP-004. Replace per-hit conversions by one growing binary counter across the dictionary. Prove the same bytes and charge all visited digits. Test overflow at an exclusive power-of-two endpoint. Keep menu encoding and machine movement separate.
 
 ### What remains after encoding
 

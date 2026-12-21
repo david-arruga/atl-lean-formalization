@@ -34,6 +34,8 @@ The [model comparison](docs/model-representations.md) gives a CGS-to-ATS constru
 
 [Forward ATS writers](docs/arrival-wire.md) share the same listed semantics. The expanded format repeats rows and supports the existing reverse compiler. The shared format stores a dictionary with a reference for each target state. The decoder recovers the expanded value. The direct implementation uses profile positions and a sequential scan to avoid a search for each hit. Keep the two binary lengths separate, especially when the player count varies.
 
+[Slice writer](docs/arrival-wire.md#validated-slices) validates with GameCost before a second pass. Its rows retain the successor words and use a local profile cache. The action-bit writer changes the counters while preserving the output. Cache, Slices and ActionBits are successive implementations of the shared layout.
+
 ## Modal reduction
 
 **Tight ATL satisfiability on finite CGSs is EXPTIME-complete.** [TightComplete.complete](ATL/Complexity/TightComplete.lean) proves SAT-017 for the binary language requiring exactly the named players. A positive carrier is required, so empty support rejects. The 70 core entries now comprise 65 proved claims and five definitions. [Proof](docs/machine-choice.md#tight-satisfiability) · [Coverage and remaining work](ROADMAP.md#core-checkpoint)

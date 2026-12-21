@@ -19,7 +19,31 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,814 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,820 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Validated slices
+
+21 December 2026 · [Blocks 1300–1312](https://github.com/david-arruga/atl-lean-formalization/tree/dba03f204403fecdf5b9e29d8604fa748ac69cdf) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1300 | [ArrivalCursor](ATL/Encoding/ArrivalCursor.lean) reads a coordinate through all earlier positions, including on misses. |
+| 1301 | [ArrivalCache](ATL/Encoding/ArrivalCache.lean) reuses one list of profiles for all proposals at a state. |
+| 1302 | [ArrivalCachedWriter](ATL/Encoding/ArrivalCachedWriter.lean) assembles both directories from the same batches. |
+| 1303 | [ArrivalCachedCost](ATL/Encoding/ArrivalCachedCost.lean) bounds generated cells and reads and preserves the binary answer. |
+| 1304 | [ArrivalSlices](ATL/Encoding/ArrivalSlices.lean) uses the validated menu and consumes exact raw successor blocks and query suffix. |
+| 1305 | [ArrivalReferenceBits](ATL/Encoding/ArrivalReferenceBits.lean) proves equality of the copied fields with the reference directory. |
+| 1306 | [ArrivalDictionary](ATL/Encoding/ArrivalDictionary.lean) carries the first available identifier across rows. |
+| 1307 | [ArrivalAssemble](ATL/Encoding/ArrivalAssemble.lean) recombines the header, references, dictionary and query. |
+| 1308 | [ArrivalEndpoint](ATL/Encoding/ArrivalEndpoint.lean) links all-word costs to rejection, semantics, pointed coverage and the Boolean result. |
+| 1309 | [ArrivalActionBits](ATL/Encoding/ArrivalActionBits.lean) compares unary indices with early mismatch and charges the exact prefix. |
+| 1310 | [ArrivalBitScan](ATL/Encoding/ArrivalBitScan.lean) bounds the materialized payload and the bits read per proposal. |
+| 1311 | [ArrivalBitRows](ATL/Encoding/ArrivalBitRows.lean) preserves every row and adds the individual charges. |
+| 1312 | [ArrivalBitEndpoint](ATL/Encoding/ArrivalBitEndpoint.lean) bounds written and inspected action bits on all inputs. |
+
+[Validated slices](docs/arrival-wire.md#validated-slices) supply transition references without typed lookups or a reconstructed formula. The cached writer uses at most (k+1)m generated profile cells. The unary refinement writes at most N² action bits and inspects at most N³. Machine time remains open in both directions. Scope unchanged.
+
+Lean 4.33.1 completed 1,457 jobs with the same 13 warnings. Replay matched all 1,455 modules. Audit.lean completed 6,155 distinct axiom queries. An independent kernel dependency traversal visited 47,526 declarations from 41,401 roots and found only propext, Classical.choice and Quot.sound. [ArrivalSlices](checks/ArrivalSlices.lean) compiled and passed replay with all 729 six-entry tables on three states, 8,191 short words, 64 singleton profiles, 17 diagonal cases and 5,491 unary comparison triples.
 
 ## Forward ATS translation
 

@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Validated slices
+
+21 December 2026 · Blocks 1300–1312 · [Forward translation](arrival-wire.md)
+
+Treating an action coordinate or a decoded successor as a unit operation would hide the access cost. Reuse the canonical enumeration and its existing list traversal. Each listed action index fits in unary within the corresponding positive menu count. The hit references are exactly the validated transition fields. Preserve their order and the formula suffix directly. Validate before taking any slices.
+
 ## Share the forward rows and test the cost of expansion
 
 21 December 2026 · Blocks 1287–1299 · [Forward ATS translation](arrival-wire.md)
