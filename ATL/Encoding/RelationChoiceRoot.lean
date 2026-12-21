@@ -8,7 +8,7 @@ open ATL.Complexity ClaimGame Vertex Rows
 
 variable {n a H : Nat}
 
-private theorem cast_val {α : Type} {m k : Nat} {e : Numbering α m = Numbering α k}
+theorem cast_val {α : Type} {m k : Nat} {e : Numbering α m = Numbering α k}
     (c : Numbering α k) (v : α) (h : m = k) :
     ((e.mpr c).encode v).val = (c.encode v).val := by subst k; rfl
 

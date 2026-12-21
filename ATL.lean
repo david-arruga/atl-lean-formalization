@@ -1714,3 +1714,6 @@ import ATL.Encoding.RelationChoiceMarker
 import ATL.Encoding.RelationChoiceGroup
 import ATL.Encoding.RelationChoiceRootRows
 import ATL.Encoding.RelationChoiceBoot
+import ATL.Encoding.RelationChoiceTerminal
+import ATL.Encoding.RelationChoiceAddress
+import ATL.Encoding.RelationChoiceTerminalRun
