@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1424.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Counting and restoring rows](docs/arrival-wire.md#counting-and-restoring-rows) removes the capacity oracle. Full execution in both directions remains open. The 70 core entries remain unchanged.
+**Status through block 1435.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Widths and addresses](docs/arrival-wire.md#widths-and-addresses) supplies both widths and the first hit address from unary counts. Full execution in both directions remains open. The 70 core entries remain unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 259 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 270 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [654e5336](https://github.com/david-arruga/atl-lean-formalization/commit/654e533678e5dc46a313c4e12e12f72d290118fb) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/654e533678e5dc46a313c4e12e12f72d290118fb/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/654e533678e5dc46a313c4e12e12f72d290118fb/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [de01fde2](https://github.com/david-arruga/atl-lean-formalization/commit/de01fde247f063451e796ee59758689a8256fc33) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/de01fde247f063451e796ee59758689a8256fc33/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/de01fde247f063451e796ee59758689a8256fc33/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#counting-and-restoring-rows) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#widths-and-addresses) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1103,11 +1103,15 @@ Lean 4.33.1 completed 1,558 jobs with 13 pre-existing warnings. Isolated kernel 
 
 Lean 4.33.1 completed 1,569 jobs with 13 pre-existing warnings. Kernel replay matched all 1,567 modules. Audit.lean ran 6,531 distinct queries. The independent dependency walk reached 50,833 declarations from 44,700 roots with only propext, Classical.choice and Quot.sound. Census, Feed, RowMachine, Ticket, Generate and Slices compiled and replayed. [Census](checks/ArrivalCensus.lean) covers 63 varying-row games, 20 diagonal or rotating games, truncations, trailing bits and nine tape checks including a private zero-width case.
 
-**Inventory after block 1424.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1425–1435 · REP-004.** [Widths and addresses](docs/arrival-wire.md#widths-and-addresses) computes both widths, capacity and the padded address of the first hit on fifteen tapes from unary signature counts and a validated row suffix. First completion takes at most twice 19N²+31N+19 ticks. The writer still reads the header and assembles the answer externally.
+
+Lean 4.33.1 completed 1,580 jobs with 13 pre-existing warnings. Kernel replay matched all 1,578 modules. Audit.lean ran 6,567 distinct queries. The independent dependency walk reached 51,131 declarations from 44,998 roots with only propext, Classical.choice and Quot.sound. Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Prime](checks/ArrivalPrime.lean) checks 155 counter cases and 16 games with mutations.
+
+**Inventory after block 1435.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1425 · REP-004. Implement both width calculations and the padded initial address from unary counts. Preserve q, k, p and the input stack. Require exact agreement at singleton and power-of-two boundaries and a quadratic bound on setup.
+Block 1436 · REP-004. Read the raw header, save the point and construct the identity fields on stacks. Require agreement with the shared prefix for every valid game and a quadratic bound. Then compose the phases and join the output.
 
 ### Handoff for the next session
 

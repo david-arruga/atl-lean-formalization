@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Widths and addresses
+
+21 December 2026 · Blocks 1425–1435 · [Forward translation](arrival-wire.md)
+
+A power of two separates the width of n from the field width for n states. Skip one unary mark before the first increment and retain the singleton minimum of one bit. Preserve the count and emit a zero buffer of the same width. For the first hit, increment that padded buffer q times. This counter represents q within q+m because each original state has a profile.
+
 ## Counting and restoring rows
 
 21 December 2026 · Blocks 1414–1424 · [Forward translation](arrival-wire.md)

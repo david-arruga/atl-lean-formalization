@@ -19,7 +19,29 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 4,919 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 4,929 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Widths and addresses
+
+21 December 2026 · [Blocks 1425–1435](https://github.com/david-arruga/atl-lean-formalization/tree/de01fde247f063451e796ee59758689a8256fc33) · [Forward translation](docs/arrival-wire.md)
+
+| Block | Checked result |
+|---|---|
+| 1425 | [ArrivalGaugeControl](ATL/Encoding/ArrivalGaugeControl.lean) defines width and address modes on the same bank. |
+| 1426 | [ArrivalGaugeIncrement](ATL/Encoding/ArrivalGaugeIncrement.lean) charges carry and return to one binary increment. |
+| 1427 | [ArrivalGaugeLoop](ATL/Encoding/ArrivalGaugeLoop.lean) recovers minimal and padded digits after repeated increments. |
+| 1428 | [ArrivalGaugeOutput](ATL/Encoding/ArrivalGaugeOutput.lean) restores unary marks and emits width and padding. |
+| 1429 | [ArrivalGaugeHalt](ATL/Encoding/ArrivalGaugeHalt.lean) proves the first halt for both tasks. |
+| 1430 | [ArrivalLocalSegment](ATL/Encoding/ArrivalLocalSegment.lean) composes finite runs through the first halt of a subroutine. |
+| 1431 | [ArrivalPrimeControl](ATL/Encoding/ArrivalPrimeControl.lean) wires the two width calls, count and initial address. |
+| 1432 | [ArrivalPrimeCalls](ATL/Encoding/ArrivalPrimeCalls.lean) proves each dispatch reads only the selected tops. |
+| 1433 | [ArrivalPrimePrepare](ATL/Encoding/ArrivalPrimePrepare.lean) connects the four intermediate stack configurations. |
+| 1434 | [ArrivalPrimeBound](ATL/Encoding/ArrivalPrimeBound.lean) proves a quadratic first halt for the setup. |
+| 1435 | [ArrivalPrimeWriter](ATL/Encoding/ArrivalPrimeWriter.lean) connects the two timed calls and proves all-word agreement. |
+
+[Widths and addresses](docs/arrival-wire.md#widths-and-addresses) computes both widths, capacity and the padded address of the first hit on fifteen tapes from unary signature counts and a validated row suffix. First completion takes at most twice 19N²+31N+19 ticks. The writer still reads the header and assembles the answer externally.
+
+Lean 4.33.1 completed 1,580 jobs with 13 pre-existing warnings. Kernel replay matched all 1,578 modules. Audit.lean ran 6,567 distinct queries. The independent dependency walk reached 51,131 declarations from 44,998 roots with only propext, Classical.choice and Quot.sound. Prime, Census, Feed, RowMachine and Ticket compiled and replayed. [Prime](checks/ArrivalPrime.lean) checks 155 counter cases and 16 games with mutations.
 
 ## Counting and restoring rows
 

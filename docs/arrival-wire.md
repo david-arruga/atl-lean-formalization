@@ -103,7 +103,7 @@ From the repository root, use the pinned toolchain and the [standard checks](aud
 set -e
 lake env lean checks/KernelDependencies.lean
 mkdir -p .lake/build/lib/lean/checks
-for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus \
+for test in Arrival ArrivalWire ArrivalSlices ArrivalTags ArrivalActive ArrivalTape ArrivalGenerate ArrivalHead ArrivalMenu ArrivalStack ArrivalPhysical ArrivalLayer ArrivalTicket ArrivalRowMachine ArrivalFeed ArrivalCensus ArrivalPrime \
             ListedSets ListedProfiles ListedATS ListedShort ListedPick ListedRequests ListedRadix ListedStateDigits
 do
   lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean"
@@ -203,3 +203,9 @@ The first two rows keep states plus profiles equal to two. The next comparison f
 [Restoration](../ATL/Encoding/ArrivalCensusRestore.lean) reverses every transfer and returns the spent row marks. At [first completion](../ATL/Encoding/ArrivalCensusHalt.lean), only the capacity stack has changed on the original input bank. The count equals the number of states plus the number of table entries with multiplicity. For N input bits [the budget](../ATL/Encoding/ArrivalCensusBound.lean) is 11N²+17N+3 local steps. A positive menu product never shrinks and each entry occupies at least one bit. This pays for all intermediate products even with many singleton menus. On fifteen tapes each step takes two ticks.
 
 [Census.write](../ATL/Encoding/ArrivalCensusWriter.lean) keeps the external validator and reads the header. It no longer needs Slices.parse to determine capacity. Its caller still supplies the original width, constructs a padded address and joins the output fields. The [checks](../checks/ArrivalCensus.lean) include the last original state as point, nonuniform row sizes, repeated identifiers and an artificial zero-width internal trace. Zero is outside the input width convention and the length estimate uses positivity.
+
+## Widths and addresses
+
+[Gauge](../ATL/Encoding/ArrivalGaugeControl.lean) processes a positive unary count n. It sets aside one mark and increments a minimal binary representation n−1 times. This gives the width required to encode identifiers below n, with the specified one-bit minimum. In particular eight states require three bits, while the natural number eight requires four. [The other mode](../ATL/Encoding/ArrivalGaugeHalt.lean) starts at a padded zero of width for u=q+m and counts up to q. Positivity of the profile count m ensures the result fits.
+
+[Prime](../ATL/Encoding/ArrivalPrimePrepare.lean) computes the source width, counts profiles with restoration, computes the target width and prepares the address of the first hit. The final stack configuration directly initializes the directory control. The [first halt](../ATL/Encoding/ArrivalPrimeBound.lean) takes at most 19N²+31N+19 local steps, including the transfers between subroutines. Every step costs two physical ticks. The [two timed calls](../ATL/Encoding/ArrivalPrimeWriter.lean) together use at most 264N³+138N²+126N+40 ticks for N source bits. This sum excludes validation, header parsing and final assembly. The guarded writer agrees with Shared.write on all words. [Tests](../checks/ArrivalPrime.lean) compare the actual address bits with independent bit extraction at and around powers of two.
