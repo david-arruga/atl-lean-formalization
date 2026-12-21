@@ -23,7 +23,7 @@ The catalogue links to 4,909 distinct Lean declarations, including eight results
 
 ## Continuous directory execution
 
-21 December 2026 · [Blocks 1399–1413](https://github.com/david-arruga/atl-lean-formalization/tree/709853cfe1e9aac92c7bcef44849f1e1a7ffb0a1) · [Forward translation](docs/arrival-wire.md)
+21 December 2026 · [Blocks 1399–1413](https://github.com/david-arruga/atl-lean-formalization/tree/a5fa355a26deb6611f0c8f2fd00c48303ccba78b) · [Forward translation](docs/arrival-wire.md)
 
 | Block | Checked result |
 |---|---|
@@ -49,7 +49,7 @@ Lean 4.33.1 completed 1,558 jobs with 13 pre-existing warnings. Isolated kernel 
 
 ## Integrated row execution
 
-21 December 2026 · [Blocks 1384–1398](https://github.com/david-arruga/atl-lean-formalization/tree/238e8506e604fb82f8e58e09d58ad29d389ed710) · [Forward translation](docs/arrival-wire.md)
+21 December 2026 · [Blocks 1384–1398](https://github.com/david-arruga/atl-lean-formalization/tree/a5fa355a26deb6611f0c8f2fd00c48303ccba78b) · [Forward translation](docs/arrival-wire.md)
 
 | Block | Checked result |
 |---|---|
