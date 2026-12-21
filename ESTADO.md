@@ -2,6 +2,8 @@
 
 ## Start here · 21 December 2026
 
+**Recovery note · 21 December 2026.** The status below describes main through block 1383. Before starting block 1384, inspect the [verified continuation through 1413](https://github.com/david-arruga/atl-lean-formalization/commit/fbd65f5a8823d887249a0fdef56379bcebf13f1c) and its [handoff](https://github.com/david-arruga/atl-lean-formalization/blob/fbd65f5a8823d887249a0fdef56379bcebf13f1c/ESTADO.md). Those four commits descend from [9b64a581](https://github.com/david-arruga/atl-lean-formalization/commit/9b64a5818d748dc310eef3778d1f810d9cf8f14f). GitHub accepted their objects but rejected the reference update. They are not integrated in this snapshot. Compare current changes before merging, preserve other work and do not force. The target tree is `db30197f44107c5758c1249a7326c4a32c22e9cf` before any concurrent changes. The recovery patch ATL-REP-004-1384-1413.zip was verified against that tree. It includes the thirty-tape continuous directory pass and all logs. Resume at block 1414 after integration. REP-004 remains partial.
+
 **Status through block 1383.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. [Binary tag construction](docs/arrival-wire.md#binary-tag-construction) connects generated profiles to the menu writer. The cubic sum covers separate calls. Both complete time comparisons remain open. The 70 core entries remain unchanged.
 
 **Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 218 follow-up blocks.
