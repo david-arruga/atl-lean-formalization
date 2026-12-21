@@ -1412,3 +1412,15 @@ import ATL.Encoding.ArrivalHeadPass
 import ATL.Encoding.ArrivalHeadPhases
 import ATL.Encoding.ArrivalHeadProbe
 import ATL.Encoding.ArrivalHeadQuery
+import ATL.Encoding.ArrivalMenuAggregate
+import ATL.Encoding.ArrivalMenuClock
+import ATL.Encoding.ArrivalMenuControl
+import ATL.Encoding.ArrivalMenuDirectory
+import ATL.Encoding.ArrivalMenuEndpoint
+import ATL.Encoding.ArrivalMenuFlush
+import ATL.Encoding.ArrivalMenuGroup
+import ATL.Encoding.ArrivalMenuProposal
+import ATL.Encoding.ArrivalMenuRow
+import ATL.Encoding.ArrivalMenuTime
+import ATL.Encoding.ArrivalMenuTranslation
+import ATL.Encoding.ArrivalMenuWriter
