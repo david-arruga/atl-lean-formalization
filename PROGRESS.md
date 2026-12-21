@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Validation of both systems
+
+21 December 2026 · EQ-006 · 1623–1633 · [7acf540f](https://github.com/david-arruga/atl-lean-formalization/commit/7acf540f99114a402368aac32e8d0d2877dd6279) · [Validation of both systems](docs/coalition-refinement.md#validation-of-both-systems)
+
+Lean 4.33.1 passed 1,778 jobs. The 1,774 modules at the validation stage replayed, followed by both consumer modules. The 7,348 axiom queries ran separately from the embedded tests in Audit.lean. The independent walk traversed 56,820 declarations from 50,656 roots with only propext, Classical.choice and Quot.sound. [Validation](checks/RelationValidation.lean) compiled and replayed after the two reader tests. It checks all sixteen combinations of singleton, repeated, empty and two-distinct last-row proposals, both modes, unequal body sizes, three players, truncations and a negative comparison. Whole-file audit rerun in progress at this checkpoint.
+
 ## Physical comparison reader
 
 21 December 2026 · EQ-006 · 1616–1622 · [cbb1d7aa](https://github.com/david-arruga/atl-lean-formalization/commit/cbb1d7aa42e3a8bd7911c35a2e0e9876126161bc) · [Physical comparison reader](docs/coalition-refinement.md#physical-comparison-reader)
@@ -31,7 +37,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,093 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,096 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 

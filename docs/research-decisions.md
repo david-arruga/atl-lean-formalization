@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Validation of both systems
+
+21 December 2026 · EQ-006 · 1623–1633 · [7acf540f](https://github.com/david-arruga/atl-lean-formalization/commit/7acf540f99114a402368aac32e8d0d2877dd6279) · [Validation of both systems](coalition-refinement.md#validation-of-both-systems)
+
+Use the physical translator already proved for REP-004. An invalid profile may occur only in the final row of the right-hand input. Prove an absorbing failure and a bound on all rows, even those skipped after a failure. The size estimate uses menu occurrences rather than the smaller weight available only after valid singleton checks. Decode just the three output tapes in the reference consumer so that an omitted signature, a changed start or a swapped mask cannot be rescued by access to the original instance.
+
 ## Physical comparison reader
 
 21 December 2026 · EQ-006 · 1616–1622 · [cbb1d7aa](https://github.com/david-arruga/atl-lean-formalization/commit/cbb1d7aa42e3a8bd7911c35a2e0e9876126161bc) · [Physical comparison reader](coalition-refinement.md#physical-comparison-reader)
