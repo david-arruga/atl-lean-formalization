@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Stable coalition grouping
+
+21 December 2026 · EQ-006 · 1676–1679 · [0467a6a5](https://github.com/david-arruga/atl-lean-formalization/commit/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef) · [Stable coalition grouping](coalition-refinement.md#stable-coalition-grouping)
+
+A count of profiles or a permutation of the flattened table cannot establish which replies belong to a move. Prove a stable coordinate filter identity on dependent products. Then use an explicit interleaving to show how a wrong split changes one-step power. Keep the two filters independent of the physical implementation so they can serve as a reference during lowering.
+
 ## Unary state fields
 
 21 December 2026 · EQ-006 · 1670–1675 · [b6339325](https://github.com/david-arruga/atl-lean-formalization/commit/b6339325e5116a3f192f212b463c72c08c6f2fe0) · [Unary state fields](coalition-refinement.md#unary-state-fields)

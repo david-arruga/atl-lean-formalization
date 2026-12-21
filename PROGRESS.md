@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Stable coalition grouping
+
+21 December 2026 · EQ-006 · 1676–1679 · [0467a6a5](https://github.com/david-arruga/atl-lean-formalization/commit/0467a6a5aa0add4b97aa1b43c202c3fde1d940ef) · [Stable coalition grouping](docs/coalition-refinement.md#stable-coalition-grouping)
+
+Recovered from f1fc88bc with Lean sources at b6339325. Two local drafts were rechecked and completed. Lean 4.33.1 passed 1,824 jobs, replay of the four new modules and 17 focused queries with only propext, Classical.choice and Quot.sound. [RelationGrouping](checks/RelationGrouping.lean) compiled and replayed over every mask of the interleaved example and all four masks on twelve two-player games with variable menus. It checks serialization, multiplicity, empty and full coalitions and constant destinations.
+
 ## Unary state fields
 
 21 December 2026 · EQ-006 · 1670–1675 · [b6339325](https://github.com/david-arruga/atl-lean-formalization/commit/b6339325e5116a3f192f212b463c72c08c6f2fe0) · [Unary state fields](docs/coalition-refinement.md#unary-state-fields)
@@ -75,7 +81,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,114 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,117 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 
