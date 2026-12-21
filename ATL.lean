@@ -1643,3 +1643,8 @@ import ATL.Model.RelationMatrix
 import ATL.Model.RelationProbe
 import ATL.Model.RelationProfiles
 import ATL.Model.RelationVolume
+import ATL.Encoding.SignatureBoundary
+import ATL.Encoding.SignatureCounting
+import ATL.Encoding.SignatureModels
+import ATL.Encoding.SignaturePlayers
+import ATL.Encoding.SignatureSharp
