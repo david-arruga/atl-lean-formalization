@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1561.** [Deletion rounds](docs/coalition-refinement.md#deletion-rounds) · EQ-006. At most q·r rounds suffice for greatest simulation and bisimulation on a chosen family. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1569.** [Materialized relation tests](docs/coalition-refinement.md#materialized-relation-tests) · EQ-006. Typed listed inputs now yield checked simulation and bisimulation answers, with an exact number of reply probes. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 396 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 404 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [e38b1184](https://github.com/david-arruga/atl-lean-formalization/commit/e38b1184f75c610c165b50744fa84d4cb4433107) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e38b1184f75c610c165b50744fa84d4cb4433107/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e38b1184f75c610c165b50744fa84d4cb4433107/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [e0fa142f](https://github.com/david-arruga/atl-lean-formalization/commit/e0fa142fe55930eeeb91d3c841d33bde7a2be632) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/e0fa142fe55930eeeb91d3c841d33bde7a2be632/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/e0fa142fe55930eeeb91d3c841d33bde7a2be632/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#deletion-rounds) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#materialized-relation-tests) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1135,11 +1135,13 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1559–1561.** [e38b1184](https://github.com/david-arruga/atl-lean-formalization/commit/e38b1184f75c610c165b50744fa84d4cb4433107). At most q·r rounds suffice for greatest simulation and bisimulation on a chosen family. [Checks](PROGRESS.md#deletion-rounds).
 
-**Inventory after block 1561.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1562–1569.** [e0fa142f](https://github.com/david-arruga/atl-lean-formalization/commit/e0fa142fe55930eeeb91d3c841d33bde7a2be632). Typed listed inputs now yield checked simulation and bisimulation answers, with an exact number of reply probes. [Checks](PROGRESS.md#materialized-relation-tests).
+
+**Inventory after block 1569.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1562 · EQ-006. Implement a Boolean test on stored reply lists and a materialized relation matrix. Prove agreement at every round and at the designated states in both modes. Keep list construction, pair tests and machine costs separate.
+Block 1570 · EQ-006. Revisit the remaining REP-004 signature qualification. Separate the cost of the published construction from lower bounds applying to any faithful output. Then give the two-board EQ-006 test an exact word interface and bound the counters by its length.
 
 ### Handoff for the next session
 

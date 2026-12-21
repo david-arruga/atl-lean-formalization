@@ -19,7 +19,13 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,024 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,034 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Materialized relation tests
+
+21 December 2026 · EQ-006 · 1562–1569 · [e0fa142f](https://github.com/david-arruga/atl-lean-formalization/commit/e0fa142fe55930eeeb91d3c841d33bde7a2be632) · [Materialized relation tests](docs/coalition-refinement.md#materialized-relation-tests)
+
+Lean 4.33.1 passed 1,714 jobs with 13 prior warnings, 56 focused axiom queries and replay of all 12 changed library modules since b4abad58. The independent walk visited 54,644 declarations from 48,491 roots with only propext, Classical.choice and Quot.sound. [RelationMatrix](checks/RelationMatrix.lean) compiled and replayed separately. An independent direct quantifier test compared 256 pairs of two-by-two Boolean outcome patterns in four masks and both modes, including exact probe counts. Duplicate replies preserve truth and change the count. Both coalition regressions and [RelationBoard](checks/RelationBoard.lean) compiled and replayed. The latter tests reversed inputs, invalid intersections, duplicate memberships, 20 delayed mismatches and mutual simulation without bisimulation.
 
 ## Deletion rounds
 

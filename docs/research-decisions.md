@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Materialized relation tests
+
+21 December 2026 · EQ-006 · 1562–1569 · [e0fa142f](https://github.com/david-arruga/atl-lean-formalization/commit/e0fa142fe55930eeeb91d3c841d33bde7a2be632) · [Materialized relation tests](coalition-refinement.md#materialized-relation-tests)
+
+Use one old matrix for both directions. Two separate simulations would accept the branching regression. One root can also choose a strictly weaker successor that can be simulated by the other root's only successor. That successor cannot match it in both directions. Count every reply pair in the instrumented evaluator to obtain a reproducible exact formula independent of short-circuiting in an optimized implementation.
+
 ## Deletion rounds
 
 21 December 2026 · EQ-006 · 1559–1561 · [e38b1184](https://github.com/david-arruga/atl-lean-formalization/commit/e38b1184f75c610c165b50744fa84d4cb4433107) · [Deletion rounds](coalition-refinement.md#deletion-rounds)
