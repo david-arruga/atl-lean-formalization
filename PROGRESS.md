@@ -25,7 +25,26 @@ The catalogue links to 5,086 distinct Lean declarations, including eight results
 
 21 December 2026 · EQ-006 · 1595–1600 · [a6dabe22](https://github.com/david-arruga/atl-lean-formalization/commit/a6dabe228d220999af39c75f7f049c37c261af3d) · [Source determinacy](docs/coalition-refinement.md#source-determinacy)
 
-Lean 4.33.1 passed 1,745 build jobs with 13 prior warnings, 181 focused axiom queries and replay of the 44 changed library modules since b4abad58. The first 42 were replayed before adding the two converse modules, then both additions were replayed. The independent dependency walk visited 55,095 declarations from 48,932 roots with only propext, Classical.choice and Quot.sound. [DeterminedSimulation](checks/DeterminedSimulation.lean) exercised 128 source-turn comparisons and a target-turn mismatch, with seven earlier tests in the same compile and replay batch. A separate clean build of the 1,727-job stage was extended to 1,743 jobs. Its partial whole-project replay was interrupted to prioritize the full 1,745-job revision. Whole-project checks for that revision are tracked separately.
+Lean 4.33.1 passed 1,745 build jobs with 13 prior warnings, 181 focused axiom queries and replay of the 44 changed library modules since b4abad58. The first 42 were replayed before adding the two converse modules, then both additions were replayed. The independent dependency walk visited 55,095 declarations from 48,932 roots with only propext, Classical.choice and Quot.sound. [DeterminedSimulation](checks/DeterminedSimulation.lean) exercised 128 source-turn comparisons and a target-turn mismatch, with seven earlier tests in the same compile and replay batch. A separate clean build of the 1,727-job stage was extended to 1,743 jobs. Its partial whole-project replay was interrupted to prioritize the full 1,745-job revision. Both trees then built the final revision. The independent copy reproduced the focused queries and the dependency walk.
+
+**Whole-project checks at a6dabe22.** Both runs of `lake env leanchecker -v ATL` replayed exactly the same 1,743 distinct modules. Each set equals the source inventory including the root. The full `lake env lean Audit.lean` run returned exactly 7,188 distinct requested names, with no extra or missing results. Only the same three standard axioms appeared. The 181 new public theorem queries were also checked as a separate group. No catalogue status was promoted.
+
+All 15 regression modules below compiled and replayed on the final revision. The independent tree also ran the same batch before the last two converse modules were added. Both runs reported the same modules.
+
+```sh
+lake build
+lake env lean Audit.lean
+lake env leanchecker -v ATL
+lake env lean checks/KernelDependencies.lean
+mkdir -p .lake/build/lib/lean/checks
+for test in CoalitionRounds CoalitionMatrices RelationBoard RelationWords ComplementTest \
+  DeterminedSimulation SignatureBoundary SerialComparison RelationMatrix Arrival \
+  ListedProject ListedProjectPipe ListedProjectResolve ListedProjectModel ListedProjectExpand
+do
+  lake env lean -o ".lake/build/lib/lean/checks/$test.olean" "checks/$test.lean" || exit 1
+  lake env leanchecker -v "checks.$test" || exit 1
+done
+```
 
 ## Positive next and dual operators
 
