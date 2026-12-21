@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1731.** [Physical decision and cap separation](docs/coalition-refinement.md#physical-decision-and-cap-separation) · EQ-006. The full comparison driver decides both modes on raw words with a polynomial first-halt bound for each fixed player cap. The actual clock has no polynomial bound uniform in that cap. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1738.** [Claim games for both comparisons](docs/coalition-refinement.md#claim-games-for-both-comparisons) · EQ-006. One labelled graph encodes the finite claim game for both simulation and bisimulation. Branch tags and graph vertices now have explicit bijective numberings. Hardness at each positive player cap remains conditional on a log-space writer. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 566 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 573 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [500b1a11](https://github.com/david-arruga/atl-lean-formalization/commit/500b1a11f4902a05386b526159d1dd0ffafe92ee) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/500b1a11f4902a05386b526159d1dd0ffafe92ee/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/500b1a11f4902a05386b526159d1dd0ffafe92ee/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [94fb2c92](https://github.com/david-arruga/atl-lean-formalization/commit/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#physical-decision-and-cap-separation) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#claim-games-for-both-comparisons) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1179,15 +1179,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1721–1731.** [500b1a11](https://github.com/david-arruga/atl-lean-formalization/commit/500b1a11f4902a05386b526159d1dd0ffafe92ee). The full comparison driver decides both modes on raw words with a polynomial first-halt bound for each fixed player cap. The actual clock has no polynomial bound uniform in that cap. [Checks](PROGRESS.md#physical-decision-and-cap-separation).
 
-**Inventory after block 1731.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1732–1738.** [94fb2c92](https://github.com/david-arruga/atl-lean-formalization/commit/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef). One labelled graph encodes the finite claim game for both simulation and bisimulation. Branch tags and graph vertices now have explicit bijective numberings. Hardness at each positive player cap remains conditional on a log-space writer. [Checks](PROGRESS.md#claim-games-for-both-comparisons).
+
+**Inventory after block 1738.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1732 · EQ-006. Bridge the ordinary simulation and bisimulation hardness routes using the existing finite claim game. Prove an explicit serial graph construction that handles both modes and separates existential and universal choices. Keep semantic reflection and a log-space word writer separate.
+Block 1739 · EQ-006. Use numberedVertices and tags to construct finite serial graphs and a ChoiceGraph.Presentation for every board, proving both starts, exact cross-label equality and successor coverage. Bound the resulting label width, vertex count and total degree polynomially in H for a fixed source machine before implementing the writer.
 
 ### Handoff for the next session
 
-Pipeline.uniform and Pipeline.separation establish the physical clock boundary. The machine-class bridge and hardness remain. Serial.one_player and Serial.linear already handle typed labelled graphs. Avoid assuming that a semantic encoding or a linear output length gives LogSpaceMap. Reuse ClaimGame instead of postulating external hardness.
+The tag and vertex bijections are complete. A loss bit plus a one-hot tag vector of width entryCount is a candidate encoding. Prove label equality in both directions. Use the claim indices and block encoders to emit the numbered pair in log space. Check that the construction handles H = 0, terminal loops, universal choices and the extra existential question. Keep the cost of the growing tag alphabet visible. ChoiceGraph.hard_of_writers still assumes Writers. Pipeline.uniform and Pipeline.separation settle the fixed-cap physical clock and its limitation. The bridge to Complexity.InP is also pending.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 

@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Claim games for both comparisons
+
+21 December 2026 · EQ-006 · 1732–1738 · [94fb2c92](https://github.com/david-arruga/atl-lean-formalization/commit/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef) · [Claim games for both comparisons](docs/coalition-refinement.md#claim-games-for-both-comparisons)
+
+The recovery point was [block 1675](https://github.com/david-arruga/atl-lean-formalization/commit/f1fc88bcad5a147daeef318f4401f7a6dd2e67d4), checked against its Lean anchor b6339325. Work resumed with the first unresolved grouping obligation. The last Lean revision above builds with Lean 4.33.1 in 1,883 jobs with 13 existing warnings outside the changed files. Full kernel replay covered all 1,881 tracked ATL modules exactly once. The 33 selected regressions through block 1737 and the added numbering regression all compiled and replayed. These include [RelationChoice](checks/RelationChoice.lean) and [RelationPipeline](checks/RelationPipeline.lean). [RelationChoiceIndex](checks/RelationChoiceIndex.lean) exhaustively checked the round trip for 15,675 and 83,319 vertices at horizons zero and one and tested the empty root menu separately. The whole Audit.lean file passed at [500b1a11](https://github.com/david-arruga/atl-lean-formalization/commit/500b1a11f4902a05386b526159d1dd0ffafe92ee) with 7,760 queries. The seven added modules passed focused replay. All 7,784 extracted queries passed together against the final library. An independent kernel dependency walk from 54,074 roots visited 60,274 declarations. Both checks reported only propext, Classical.choice and Quot.sound. The whole-file run predates the last 24 queries.
+
 ## Physical decision and cap separation
 
 21 December 2026 · EQ-006 · 1721–1731 · [500b1a11](https://github.com/david-arruga/atl-lean-formalization/commit/500b1a11f4902a05386b526159d1dd0ffafe92ee) · [Physical decision and cap separation](docs/coalition-refinement.md#physical-decision-and-cap-separation)
@@ -117,7 +123,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,138 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,145 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 

@@ -95,7 +95,7 @@ The [printed clauses on p. 16](https://www.cs.huji.ac.il/~ornak/publications/con
 
 [AHKV98 pp. 8–9](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=8) defines the pointed simulation problem for a supplied coalition. For q and r states, the proof of Theorem 3 starts with equal labels, deletes pairs that fail the move condition and allows at most qr strict rounds. [Theorem 8](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=16) states the bisimilarity classification. The pair bound alone says nothing about the time to enumerate joint choices. In particular it would be circular to first expand a compact ATS into an exponential-size table and then quote polynomial time on that table.
 
-[Coalition rounds](coalition-refinement.md#deletion-rounds) now cover one-way and two-way refinement for a chosen family, including a singleton for the printed clauses. [Comparison words](coalition-refinement.md#comparison-words) decide the pointed questions. Keep the event metric separate from the machine bounds still needed for the complexity comparison.
+[Coalition rounds](coalition-refinement.md#deletion-rounds) now cover one-way and two-way refinement for a chosen family, including a singleton for the printed clauses. [Comparison words](coalition-refinement.md#comparison-words) decide the pointed questions. The [physical clock](coalition-refinement.md#physical-decision-and-cap-separation) is polynomial at each fixed player cap. The separate [hardness argument](coalition-refinement.md#claim-games-for-both-comparisons) still needs a log-space writer.
 
 ## Reproducible checks
 

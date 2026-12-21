@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Claim games for both comparisons
+
+21 December 2026 · EQ-006 · 1732–1738 · [94fb2c92](https://github.com/david-arruga/atl-lean-formalization/commit/94fb2c92b1fcfb91818f9653bc2a0a57dedbc0ef) · [Claim games for both comparisons](coalition-refinement.md#claim-games-for-both-comparisons)
+
+Use the existing bounded computation game for both reductions. Duplicate questions on the two sides to meet the reverse condition without strengthening an existential choice to a universal one. A decreasing rank justifies the safety interpretation. Require the future writer to produce a presentation using local data, without any assumption about the acceptance bit. Neither a semantic equivalence nor polynomial output size establishes log-space constructibility. Reuse the dependent transition count for tags to avoid padding every state to the largest menu. Keep indexed questions even when unreachable so that the numbering needs no reachability test.
+
 ## Physical decision and cap separation
 
 21 December 2026 · EQ-006 · 1721–1731 · [500b1a11](https://github.com/david-arruga/atl-lean-formalization/commit/500b1a11f4902a05386b526159d1dd0ffafe92ee) · [Physical decision and cap separation](coalition-refinement.md#physical-decision-and-cap-separation)
