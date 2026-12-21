@@ -1721,3 +1721,7 @@ import ATL.Encoding.RelationChoiceState
 import ATL.Encoding.RelationChoicePlans
 import ATL.Encoding.RelationChoiceLoops
 import ATL.Encoding.RelationChoiceOrder
+import ATL.Complexity.IndexedRepeat
+import ATL.Encoding.RelationChoiceHot
+import ATL.Encoding.RelationChoiceBands
+import ATL.Encoding.RelationChoicePins

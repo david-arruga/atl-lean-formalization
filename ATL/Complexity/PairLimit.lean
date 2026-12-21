@@ -45,15 +45,11 @@ theorem load (bank : Bank c k w t j)
   exact ⟨ds,sz,val,farther (bank.valid.neighbours 4 (by decide))
     ((bank.valid.replace ⟨3,by decide⟩ ds sz).neighbours 4 (by decide)) (quiet run)⟩
 
-/-- Compare the live counter to a computed limit, then clear the limit.
-The loading routine can be reused with different loop endpoints. -/
-theorem checkLoaded {R : Routine} {limit : Nat} (bank : Bank c k w t j)
-    (loaded : ∃ ds, ds.length = widthAt c w ∧ value ds = limit ∧
-      Call (0 : Position w) (offset c 5 w) R t (layout (offset c 3 w) ds t) true []) :
-    Call (0 : Position w) (offset c 5 w)
-      (Control.branch R (fun _ => Control.branch (compareAt k) reset)) t t
-      (decide (j = limit)) [] := by
-  obtain ⟨ds,len,val,one⟩ := loaded
+theorem compareStored {ds : Word} (bank : Bank c k w t j)
+    (len : ds.length = widthAt c w) :
+    Call (0 : Position w) (offset c 5 w) (compareAt k)
+      (layout (offset c 3 w) ds t) (layout (offset c 3 w) ds t)
+      (decide (j = value ds)) [] := by
   obtain ⟨xs,sz,addr,eq⟩ := bank.address
   have p := (positions k).1
   have place : PreservingAdd.Positions 6 3 (timeSlot k) 4 5 :=
@@ -68,18 +64,36 @@ theorem checkLoaded {R : Routine} {limit : Nat} (bank : Bank c k w t j)
         (RootTarget.zero_slot bank.ready.counters.timeData)⟩,
       sz,F.other (by decide) (by decide) sz addr⟩
   have compare := TimeBoundary.equal_run 0 place data
-  rw [val,eq] at compare
+  rw [eq] at compare
+  exact quiet compare
+
+theorem clearStored {ds : Word} (bank : Bank c k w t j)
+    (len : ds.length = widthAt c w) (flag : Bool) :
+    Call (0 : Position w) (offset c 5 w) (reset flag)
+      (layout (offset c 3 w) ds t) t flag [] := by
+  have valid := bank.valid.replace ⟨3,by decide⟩ ds len
+  have stored : Stores (layout (offset c 3 w) ds t) (offset c 3 w) ds :=
+    stores_of_agreement _ _ _ t (fun _ _ _ => rfl)
   have clear := (ClaimInit.countdown 0 (by decide : 3 < 5) (by decide)
-    data.valid len data.source).execution
+    valid len stored).execution
   rw [RegisterLoop.cleared,RegisterLoop.overwrite _ _ _ _ (len.trans List.length_replicate.symm),
     show layout (offset c 3 w) (List.replicate (widthAt c w) false) t = t
       from bank.ready.counters.scratch] at clear
-  let flag := decide (j = limit)
-  have restore : Call (0 : Position w) (offset c 5 w) (reset flag)
-      (layout (offset c 3 w) ds t) t flag [] :=
-    quiet (Exec.branching (fun _ => pureFlag flag) clear (pure_exec flag (by unfold offset; omega)))
+  exact quiet (Exec.branching (fun _ => pureFlag flag) clear (pure_exec flag (by unfold offset; omega)))
+
+/-- Compare the live counter to a computed limit, then clear the limit.
+The loading routine can be reused with different loop endpoints. -/
+theorem checkLoaded {R : Routine} {limit : Nat} (bank : Bank c k w t j)
+    (loaded : ∃ ds, ds.length = widthAt c w ∧ value ds = limit ∧
+      Call (0 : Position w) (offset c 5 w) R t (layout (offset c 3 w) ds t) true []) :
+    Call (0 : Position w) (offset c 5 w)
+      (Control.branch R (fun _ => Control.branch (compareAt k) reset)) t t
+      (decide (j = limit)) [] := by
+  obtain ⟨ds,len,val,one⟩ := loaded
+  have compare := compareStored bank len
+  rw [val] at compare
   exact branch (fun _ => Control.branch (compareAt k) reset) one
-    (branch reset (quiet compare) restore)
+    (branch reset compare (clearStored bank len _))
 
 theorem check (bank : Bank c k w t j)
     (cap : ceiling n a (deadline k w.length) < 2^widthAt c w) :
