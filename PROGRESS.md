@@ -2,6 +2,12 @@
 
 21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Separating explicit rows
+
+21 December 2026 · EQ-006 · 1649–1653 · [0ab0af7c](https://github.com/david-arruga/atl-lean-formalization/commit/0ab0af7c39b267336de9289b2631a871dd35f2a4) · [Separating explicit rows](docs/coalition-refinement.md#separating-explicit-rows)
+
+The baseline was cd35a2cb with source 2f362e0d. Lean 4.33.1 passed 1,798 build jobs, kernel replay of the five new modules and 22 focused queries with only propext, Classical.choice and Quot.sound. [RelationStreams](checks/RelationStreams.lean) compiled and replayed. It tests twelve games at three suffixes, with changing menu products, nonzero starting state, two-bit labels and two-bit destinations. Changing the menus leaves labels fixed while changing both other streams. The physical checks inspect the last live and first halted configurations.
+
 ## Restoring instruction writers
 
 21 December 2026 · EQ-006 · 1646–1648 · [2f362e0d](https://github.com/david-arruga/atl-lean-formalization/commit/2f362e0d86e1105bd64581791f61d54b1955cee1) · [Restoring instruction writers](docs/coalition-refinement.md#restoring-instruction-writers)
@@ -51,7 +57,7 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,103 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,105 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
 
 ## Source determinacy
 

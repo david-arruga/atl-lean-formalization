@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Separating explicit rows
+
+21 December 2026 · EQ-006 · 1649–1653 · [0ab0af7c](https://github.com/david-arruga/atl-lean-formalization/commit/0ab0af7c39b267336de9289b2631a871dd35f2a4) · [Separating explicit rows](coalition-refinement.md#separating-explicit-rows)
+
+A scan that assumes each row has the same number of destinations would locate the second label incorrectly on nonuniform games. Compute the boundary from the encoded menu fields using the existing multiplication proof. Accumulating each kind of field on its own tape lets later stages use a fixed stride for labels without assuming a fixed stride for full rows.
+
 ## Restoring instruction writers
 
 21 December 2026 · EQ-006 · 1646–1648 · [2f362e0d](https://github.com/david-arruga/atl-lean-formalization/commit/2f362e0d86e1105bd64581791f61d54b1955cee1) · [Restoring instruction writers](coalition-refinement.md#restoring-instruction-writers)
