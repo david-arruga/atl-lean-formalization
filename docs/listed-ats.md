@@ -355,8 +355,8 @@ The target is [LMO08 Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18
 |---|---|
 | Input and model sizes | [Reduced ATS inputs](#extensional-ats-size) have structural and table bounds. Account for optional preprocessing if used. The [forward size comparison](arrival-wire.md) isolates the signature assumption and counts label bits in both layouts. |
 | ATS to CGS execution | [Reverse model machine](#reverse-model-machine) proves first halt, output, coverage and an exponential bound on reduced valid presentations with the signature cost stated explicitly. |
-| CGS to ATS execution | [Bare.comparison](arrival-wire.md#model-and-word-interfaces) proves cubic physical time with signature costs for a self-contained shared model on valid inputs. The optional checked word interface has a sextic bound. Keep the distinction from expanded lists in the final source comparison. |
-| Final comparison | Connect both bounds and their hypotheses to the two global alternating bisimulations. Keep any unmatched source assumption visible. |
+| CGS to ATS execution | [Full.comparison](arrival-wire.md#materializing-every-row) includes literal expansion on valid inputs. The optional checked word interface has a separate sextic bound for shared output. |
+| Final comparison | See [both directions](arrival-wire.md#comparison-with-lmo08). Retain the signature and representation qualifications unless the source size alone accounts for them. |
 
 A costed implementation of one suitable algorithm per direction suffices. Alternative schedules, native benchmarks, the downstream model checker and the cost of deciding bisimulation are outside this acceptance test.
 

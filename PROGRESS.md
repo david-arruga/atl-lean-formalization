@@ -19,7 +19,15 @@ The [bibliography](BIBLIOGRAPHY.md) has 29 entries. Selected passages were consu
 | [Satisfiability, validity and reductions](THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) | 0 | 19 | 3 | 9 | 31 |
 | **Total** | 5 | 91 | 6 | 16 | 118 |
 
-The catalogue links to 5,001 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+The catalogue links to 5,015 distinct Lean declarations, including eight results in separate diagnostics. MC-006 through MC-008 establish P-completeness for the explicit language. MC-005 establishes [O(mℓ) indexed time](docs/ahk52.md) under the stated input and operation conventions. Counts include alternatives and tests and do not estimate project completion.
+
+## Literal model translation
+
+21 December 2026 · Blocks 1539–1555 · [c02fde36](https://github.com/david-arruga/atl-lean-formalization/commit/c02fde36a780a705dee191f174b59cdcfa03ce9c) · Blocks 1556–1558 · [fa4997a8](https://github.com/david-arruga/atl-lean-formalization/commit/fa4997a88f60e1e48ef6938e29ba4dd42658502f) · [Comparison](docs/arrival-wire.md#comparison-with-lmo08)
+
+[Two widths](ATL/Encoding/ListedProjectExpandPoint.lean), [reference split](ATL/Encoding/ListedProjectExpandSplit.lean), [prefix search](ATL/Encoding/ListedProjectExpandSeek.lean), [restoration](ATL/Encoding/ListedProjectExpandLookup.lean) and [full table](ATL/Encoding/ListedProjectExpandTable.lean) give the literal frame. [Physical execution](ATL/Encoding/ListedProjectExpandPhysical.lean), [composition](ATL/Encoding/ListedProjectExpandCompose.lean) and [first halt](ATL/Encoding/ListedProjectExpandComparison.lean) connect the two tape banks. [Coordinate costs](ATL/Encoding/ListedProjectExpandUniform.lean), [activity](ATL/Encoding/ListedProjectExpandActive.lean) and [separation](ATL/Encoding/ListedProjectExpandSeparation.lean) distinguish three hypotheses on the same program.
+
+[ListedProjectExpand](checks/ListedProjectExpand.lean) compiled and replayed. Seven sizes each exercise two transition patterns and the diagonal. Three physical runs check output positions, blanks and the final tick. The first checkpoint passed 1,700 build jobs, projection replay, 275 queries and the independent walk over 54,365 declarations. At the second, Lean 4.33.1 passed 1,703 jobs with the 13 baseline warnings, the additional modules replayed, all 286 projection queries passed and 48,251 roots reached 54,404 declarations with only propext, Classical.choice and Quot.sound. The final focused run repeated CoalitionMatrices, Arrival and ListedProjectExpand with kernel replay. The 46 new catalogue links resolve to the named declarations, bringing the unique link count to 5,015. See the [earlier complete run](#reverse-model-machine) and the [audit instructions](docs/audit-2026-12-13.md#reproduction).
 
 ## Reverse model machine
 

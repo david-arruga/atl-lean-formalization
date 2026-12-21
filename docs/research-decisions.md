@@ -4,6 +4,18 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Relation testing after the two model translations
+
+21 December 2026 · [Source check for EQ-006](model-representations.md#from-preservation-to-relation-testing)
+
+AHKV98 Theorem 3 uses deletion of state pairs for a specified coalition. The existing all-coalition stopping theorem supplies a proof pattern, while the two-by-two example rules out silently adding the complement to the move test. Reuse the finite-layer argument on an enumeration of pairs. Separate the bound on rounds, the check within one round and both hardness reductions. This is a plan for the next block.
+
+## Literal model translation
+
+21 December 2026 · Blocks 1539–1558 · [Source comparison](arrival-wire.md#comparison-with-lmo08)
+
+Remove the sharing assumption by materializing each row under a charged scan and rewind. Keep three degrees of input detail explicit. At fixed signature the table count suffices. For a supplied signature a coordinate charge suffices. For the compact input a syntactic activity hypothesis suffices. The diagonal without activity forces supercubic output for this construction, even when the query is removed. Inferring an unconditional result by absorbing a varying player or alphabet count into a constant would be unsound. Keep the source qualification visible and move to independent relation tests. Reopen the size question if stronger source evidence or a different translation resolves it.
+
 ## Reverse model machine
 
 21 December 2026 · Blocks 1522–1538 · [Proof and hypotheses](listed-ats.md#reverse-model-machine)

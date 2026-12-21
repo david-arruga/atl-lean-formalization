@@ -2,16 +2,16 @@
 
 ## Start here · 21 December 2026
 
-**Status through block 1538.** [REP-004](docs/listed-ats.md#remaining-proof-obligations) remains partial. The [reverse model machine](docs/listed-ats.md#reverse-model-machine) has an exponential bound and global alternating bisimulation. Forward cubic time uses shared rows and explicit signature costs. No catalogue status changed.
+**Status through block 1558.** [REP-004](docs/arrival-wire.md#comparison-with-lmo08) now has both physical translations including literal output. Fixed signatures give the stated degrees. The unqualified source-size comparison remains partial. Resume [EQ-006](docs/model-representations.md#checked-preservation-statements). No catalogue status changed.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 373 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 393 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [8fa550bb](https://github.com/david-arruga/atl-lean-formalization/commit/8fa550bb2b0673b51b8e60f7f087ea486bfdc884) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/8fa550bb2b0673b51b8e60f7f087ea486bfdc884/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/8fa550bb2b0673b51b8e60f7f087ea486bfdc884/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [fa4997a8](https://github.com/david-arruga/atl-lean-formalization/commit/fa4997a88f60e1e48ef6938e29ba4dd42658502f) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/fa4997a88f60e1e48ef6938e29ba4dd42658502f/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/fa4997a88f60e1e48ef6938e29ba4dd42658502f/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#reverse-model-machine) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#literal-model-translation) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1131,15 +1131,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **Blocks 1522–1538 · REP-004.** [8fa550bb](https://github.com/david-arruga/atl-lean-formalization/commit/8fa550bb2b0673b51b8e60f7f087ea486bfdc884). The [reverse model theorem](docs/listed-ats.md#reverse-model-machine) covers valid inputs. Only the extensional price requires reduction. See [verification](PROGRESS.md#reverse-model-machine).
 
-**Inventory after block 1538.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**Blocks 1539–1558 · REP-004.** [c02fde36](https://github.com/david-arruga/atl-lean-formalization/commit/c02fde36a780a705dee191f174b59cdcfa03ce9c) and [fa4997a8](https://github.com/david-arruga/atl-lean-formalization/commit/fa4997a88f60e1e48ef6938e29ba4dd42658502f). The [literal machine](docs/arrival-wire.md#materializing-every-row) includes both stages. The diagonal separates compact input size from the coordinate price. See [verification](PROGRESS.md#literal-model-translation).
+
+**Inventory after block 1558.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1539 · REP-004. Prove a sequential expansion of the forward dictionary. Charge both width computations, the reference split, countdown, row copying and restoration. Aim for literal listed output in cubic time for bounded players and atoms.
+Block 1559 · EQ-006. Prove [finite decreasing relation refinement](docs/model-representations.md#from-preservation-to-relation-testing), starting with pairs agreeing on atoms. Require stability after at most q·r rounds for q and r states, a greatest simulation for one-way matching and greatest bisimulation for both directions on the same family. Specialize to a singleton family. Keep matching cost separate from round count.
 
 ### Handoff for the next session
 
-Start from the latest checked source and inspect subsequent changes. Compare both model bounds with LMO08 before EQ-006. Do not silently drop signature costs or assume a shared word is already an expanded word.
+Session one started from a9857d8a, with only documentation after 9e032754. The checked physical results now cover both directions with the stated hypotheses. Inspect new commits before restarting. Avoid repeating REP-004 unless new evidence changes the size convention. For EQ-006 compare AHKV98 pp. 8–9 and 16 and reuse BisimulationDepth and PositiveSimulation. Do not infer the two PTIME-completeness claims or the complementary-coalition clause from the existing transfer results.
 
 ### What remains after encoding
 

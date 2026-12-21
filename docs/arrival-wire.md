@@ -2,7 +2,30 @@
 
 [REP-004](../THEOREM_CATALOGUE.md#models-and-alternative-presentations) · [Semantic construction](model-representations.md#cgs-to-ats-with-coverage-of-every-state) · [Converse](listed-ats.md) · [Checks](../checks/ArrivalWire.lean)
 
-For the current endpoints, see [model and word interfaces](#model-and-word-interfaces) and [model size and time](#model-size-and-time). Earlier sections describe the separate intermediate writers and the costs included at each stage.
+For the literal model and the source comparison, see [materializing every row](#materializing-every-row) and [comparison with LMO08](#comparison-with-lmo08). For the shared endpoints, see [model and word interfaces](#model-and-word-interfaces) and [model size and time](#model-size-and-time). Earlier sections describe the separate intermediate writers and the costs included at each stage.
+
+## Materializing every row
+
+[Full.comparison](../ATL/Encoding/ListedProjectExpandComparison.lean) takes the same ordinary input as [Bare.comparison](#model-and-word-interfaces). The first thirty work tapes build the dictionary. One control tick switches the roles of the output tape and a blank source tape in a second thirty-tape bank. This is a fixed permutation of tape names. No head moves across the word at that switch. The second bank uses two simultaneous ticks per stack step. The first stage stays idle during expansion.
+
+The expander computes widths separately for the q dictionary keys and the u = q+m target states, where m counts complete profiles with multiplicity. It keeps the designated state and splits off exactly u references. For each reference it decrements a binary register once per row. Borrow from zero identifies the row to emit. A scan preserves the label vector and listed menus, discards the auxiliary arities and archives the visited bits. Rewinding restores the dictionary even on a hit in the last row. The [cost proof](../ATL/Encoding/ListedProjectExpandPrices.lean) allows 21D+24u² stack steps per reference for a D-bit dictionary. Under k ≤ K and p ≤ P the [dictionary bound](../ATL/Encoding/ListedProjectExpandCubic.lean) gives D ≤ 5(K+P)u².
+
+At first halt the entire listed frame is present, in increasing cell positions starting at one. Parsing consumes it exactly. The output is reduced, satisfies the singleton law and has a covering alternating bisimulation matching the start. Only model data occur on the tapes. The dictionary may be discarded. The theorem concerns well-formed models and does not price checking arbitrary words.
+
+## Comparison with LMO08
+
+[Definitions 2.1–2.3](https://arxiv.org/pdf/0804.2435#page=3) and [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) use transition table size for explicit games and set memberships for ATSs. They do not fix a binary layout for action coordinates or a separate alphabet charge. The following are physical time bounds for positive finite signatures and nonempty menus. The two endpoints match every state on each side under alternating bisimulation.
+
+| Direction and convention | Upper bound in simultaneous ticks |
+|---|---|
+| Explicit to literal listed, k ≤ K players and p ≤ P atoms | [831(K+P+1)³+400(K+P)+1](../ATL/Encoding/ListedProjectExpandComparison.lean) times (q+m)³ |
+| Same machine, supplied signature and each table entry charged for k coordinates plus one target | [1232](../ATL/Encoding/ListedProjectExpandUniform.lean) times (k+p+q+m+km)³ |
+| Same machine, N ordinary input bits, every player has at least two actions somewhere | [1232](../ATL/Encoding/ListedProjectExpandActive.lean) times (2N)³ |
+| Reduced listed to explicit, S states plus extensional memberships and p atoms | [2^(7(S+p)+18)](listed-ats.md#reverse-model-machine) |
+
+The coordinate charge changes the size measure only. The reader does not receive a second coordinate array. Activity need not occur at the same state and actions need not have different effects. It ensures k times the target width fits within 8N. With an unbounded signature and no such premise, [Full.no_uniform_cube](../ATL/Encoding/ListedProjectExpandSeparation.lean) exceeds every cubic multiplier beyond every input threshold, in both literal output bits and elapsed ticks. This proof removes the query from both words. [Full.fixedSharp](../ATL/Encoding/ListedProjectExpandSeparation.lean) separately shows cubic growth for this schedule even with one player and one atom.
+
+Thus both degrees are obtained for fixed signatures with ordinary explicit tables and reduced set presentations. The direct bound also admits a variable player interpretation charging all coordinates. We leave REP-004 partial for the unqualified size comparison. Counting just q+m leaves even the signature unbounded. The sharper q²m estimate on page 20 does not hold for this schedule. No impossibility theorem about all equivalent translations follows. The [start copies](model-representations.md#cgs-to-ats-with-coverage-of-every-state) are needed to handle original states without incoming edges. The inverse proof uses direct enumeration of complete profiles.
 
 ## What is the input size?
 
@@ -242,7 +265,7 @@ The [ordinary input](../ATL/Encoding/ArrivalGateModel.lean) starts at cell zero 
 
 [Gate.complete](../ATL/Encoding/ArrivalGateWord.lean) addresses a different input contract. All words are allowed, and a valid one includes a query. The [restoring validator](../ATL/Complexity/WordValidator.lean) runs first on its own tape with its own finite work alphabet. Rejection costs one further tick and never enters the product pass. Success restores the input and head. Dispatch, [loading](../ATL/Encoding/ArrivalGateCopy.lean) and translation then take 1 + (3N+2) + 2·Engine.time ticks. The overall bound is 767(N+5)⁶, including validation. The flag means well-formedness. The actual tape agrees with Shared.write, including for a false query. [Regressions](../checks/ArrivalGate.lean) cover independent suffixes, both codecs, the final pending tick, physical output, rejection and a false query.
 
-The model comparison supplies a conditional forward result for [LMO08 Theorem 4.2(3)](https://arxiv.org/pdf/0804.2435#page=18). Sharing a row across all its references changes storage relative to the extensional membership count in Definition 2.3. The source does not specify these tape layouts. Retain the output qualification and signature hypotheses in any final comparison. The [reverse translation](listed-ats.md#remaining-proof-obligations) still needs an exponential machine proof.
+The model comparison supplies a conditional forward result for [LMO08 Theorem 4.2(3)](https://arxiv.org/pdf/0804.2435#page=18). Sharing a row across all its references changes storage relative to the extensional membership count in Definition 2.3. The source does not specify these tape layouts. Retain the output qualification and signature hypotheses in any final comparison. The [reverse translation](listed-ats.md#reverse-model-machine) has an exponential machine proof.
 
 ### Reproducing model tick counts
 
