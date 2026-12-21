@@ -1131,7 +1131,7 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **Blocks 1522–1538 · REP-004.** [8fa550bb](https://github.com/david-arruga/atl-lean-formalization/commit/8fa550bb2b0673b51b8e60f7f087ea486bfdc884). The [reverse model theorem](docs/listed-ats.md#reverse-model-machine) covers valid inputs. Only the extensional price requires reduction. See [verification](PROGRESS.md#reverse-model-machine).
 
-**Blocks 1539–1558 · REP-004.** [c02fde36](https://github.com/david-arruga/atl-lean-formalization/commit/c02fde36a780a705dee191f174b59cdcfa03ce9c) and [fa4997a8](https://github.com/david-arruga/atl-lean-formalization/commit/fa4997a88f60e1e48ef6938e29ba4dd42658502f). The [literal machine](docs/arrival-wire.md#materializing-every-row) includes both stages. The diagonal separates compact input size from the coordinate price. See [verification](PROGRESS.md#literal-model-translation).
+**Blocks 1539–1558 · REP-004.** [c02fde36](https://github.com/david-arruga/atl-lean-formalization/commit/c02fde36a780a705dee191f174b59cdcfa03ce9c) and [fa4997a8](https://github.com/david-arruga/atl-lean-formalization/commit/fa4997a88f60e1e48ef6938e29ba4dd42658502f). The [literal machine](docs/arrival-wire.md#materializing-every-row) includes both stages. The diagonal separates compact input size from the coordinate price. The [final checks](PROGRESS.md#literal-model-translation) include 1,701 kernel replays, 286 focused axiom queries and the independent dependency walk over 54,404 declarations. The last source revision is fa4997a8. Later documentation commits preserve the Lean tree.
 
 **Inventory after block 1558.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
