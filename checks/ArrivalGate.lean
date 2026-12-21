@@ -74,4 +74,32 @@ def modelTrial (x : GameInput) :=
 #guard_msgs in
 #eval [negative,Measure.single 2 0,Measure.one 2,Active.rotating 0].all modelTrial
 
+/-- Three distinct input identifiers. Two simultaneous nontrivial menus
+at the middle state and genuinely profile-dependent successors. -/
+def mixed : GameInput where
+  players := ⟨2,by decide⟩
+  states := ⟨3,by decide⟩
+  atoms := ⟨2,by decide⟩
+  start := 2
+  rows s := {
+    labels := #v[s.val == 0,s.val == 2]
+    menus := fun i => if s.val == 1 || i.val == s.val then ⟨2,by decide⟩ else ⟨1,by decide⟩
+    next := fun j => ⟨(s.val + (j 0).val + 2*(j 1).val)%3,Nat.mod_lt _ (by decide)⟩ }
+  formula := .until #v[true,false] (.neg (.atom 0)) (.next #v[false,true] (.atom 1))
+
+/-- info: true -/
+#guard_msgs in
+#eval modelTrial mixed &&
+  test WordValidator.machine (encodeGame mixed) (Shared.write (encodeGame mixed))
+
+def mutations (x : GameInput) :=
+  let w := encodeGame x
+  (List.range w.length).all fun i =>
+    let v := w.modify i (!·)
+    test WordValidator.machine v (Shared.write v)
+
+/-- info: true -/
+#guard_msgs in
+#eval mutations (Measure.one 0) && mutations mixed
+
 end ATL.Checks.ArrivalGate
