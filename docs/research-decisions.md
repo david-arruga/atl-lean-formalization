@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical decision and cap separation
+
+21 December 2026 · EQ-006 · 1721–1731 · [500b1a11](https://github.com/david-arruga/atl-lean-formalization/commit/500b1a11f4902a05386b526159d1dd0ffafe92ee) · [Physical decision and cap separation](coalition-refinement.md#physical-decision-and-cap-separation)
+
+Use the structural expression for the whole clock to quantify the polynomial exponent after fixing the agent cap. For the converse test, charge an actual physical pass on reduced menus, independent of the earlier probe count. Keep the existing one-tape class interface and the two log-space hardness obligations explicit. No claim that varying players make every algorithm slow follows.
+
 ## Physical comparison stage
 
 21 December 2026 · EQ-006 · 1713–1720 · [8aeca592](https://github.com/david-arruga/atl-lean-formalization/commit/8aeca592dcafe758baf8077bad77b29dc729430e) · [Physical comparison stage](coalition-refinement.md#physical-comparison-stage)
