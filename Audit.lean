@@ -10080,3 +10080,13 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.completed
 #print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.terminal
 #print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.decides
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.dominates
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.indexed
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.remainingPoly
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.polynomial
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.uniform
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.values_ge
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.record_ge
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.volume_ge
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.lower
+#print axioms ATL.Encoding.Listed.Relation.VM.Pipeline.separation

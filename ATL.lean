@@ -1694,3 +1694,4 @@ import ATL.Encoding.RelationFramedRead
 import ATL.Encoding.RelationNestCost
 import ATL.Encoding.RelationSweepCost
 import ATL.Encoding.RelationPipelineVerdict
+import ATL.Encoding.RelationPipelineLower
