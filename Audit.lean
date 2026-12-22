@@ -10322,3 +10322,14 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.RootTags.complete
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.RootTags.space_bound
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.RootTags.prefix_space
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.decoded
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.right
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.interval
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.schedule
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.question
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.ask_run
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.three_run
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.split
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.claim_pin
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.complete
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.prefix_space

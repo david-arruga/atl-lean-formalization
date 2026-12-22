@@ -1733,3 +1733,4 @@ import ATL.Complexity.NestedWalk
 import ATL.Encoding.RelationChoiceDynamic
 import ATL.Encoding.RelationChoiceRootTags
 import ATL.Encoding.RelationChoiceSeven
+import ATL.Encoding.RelationChoiceTerminalTags
