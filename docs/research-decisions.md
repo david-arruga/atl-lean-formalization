@@ -4,6 +4,18 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Time-zero claim tags
+
+22 December 2026 · EQ-006 · 1777 · [842e8b8e](https://github.com/david-arruga/atl-lean-formalization/commit/842e8b8ed56d78d2cae9089fbc8c3135acc0edfe)
+
+At time zero the seed comparison depends on the address and proposed cell alone. Perform one input inspection outside both finite loops. Share the result across cells, then reuse the same terminal destination for every predecessor triple of a given cell. Keep the question indexed by the triple because its matching reply alone goes to a right pin. The board in the physical theorem is the source machine's actual initial layout.
+
+## Terminal tags
+
+22 December 2026 · EQ-006 · 1776 · [b5472bbb](https://github.com/david-arruga/atl-lean-formalization/commit/b5472bbbac764963dc2feb65559f284aa6e6c27d)
+
+The two terminals have self-loops in the claim game. Each question in the comparison graph still needs an edge to the right pin. Reuse the left address from Terminal.address and add one after proving the singleton reply identity. Lift each entire three-row routine to marker six once. The tape returns unchanged, so both calls use the same saved addresses. This argument works for every board. At time zero a claim depends on the board seed, so the next writer must connect that dependence to the input.
+
 ## State rows and root tags
 
 21 December 2026 · EQ-006 · 1757–1775 · [c4887c1b](https://github.com/david-arruga/atl-lean-formalization/commit/c4887c1b728c77a6024c7e6553db15382995fb56)

@@ -213,4 +213,14 @@ The [six-register prefix](../ATL/Encoding/RelationChoiceCut.lean) stops after th
 
 [RootTags.split](../ATL/Encoding/RelationChoiceRootTags.lean) cuts the left table at 3S+3R where R is rootCount. [RootTags.complete and prefix_space](../ATL/Encoding/RelationChoiceSeven.lean) give first halt on the exact prefix, input cursor zero, work marker six, both addresses zero and a space bound of (4+7(3c+2)) floor(log₂(m+2)). The coefficient c is fixed before the input word. The machine is independent of the board at this cut.
 
-Resume at the left Win pin. Its question has one right reply, as does the Lose question. Use Terminal.tag_val and Pins.source_val to verify the six consecutive vertex indices. The following claim pins must handle the initial board and positive times separately. Challenge pins must handle both circular boundaries. The separator, right start and second table also remain. The full unrestricted stream already agrees with reductionWord. The proof of a physical writer for the full word remains open.
+## Terminal tags
+
+[TerminalTags.schedule](../ATL/Encoding/RelationChoiceTerminalTags.lean) places Win and Lose at 3S+3R and 3S+3R+3. If a triple starts at z, its pins lead to the left and right bases of the same terminal. The indexed question at z+2 leads to z+1. The proof uses the singleton menu to identify the reply. The tag label on the two pins is identical, and the question carries only zero bits in its label.
+
+TerminalTags.complete chains both triples from the preceding first halt. TerminalTags.split identifies the resulting prefix of the full output. TerminalTags.prefix_space preserves the seven-register bound. TerminalTags.claim_pin gives the next block's pin indices relative to 3S+3R+6.
+
+## Time-zero claim tags
+
+[SeedTags.run](../ATL/Encoding/RelationChoiceSeedTags.lean) starts at marker five with a live pair counter q of time zero. The pair index equals its circular address. LiveProbe.inspect supplies the zero test and optional input bit. SeedRows.seed_eq recovers the initial cell, including the initial control at position zero and a blank symbol beyond the word. For each proposed cell x and triple u, the two pins lead to bases 3 and 4 on equality or 6 and 7 otherwise. The question still distinguishes u from every other reply in the menu.
+
+The routine restores the tape and visits all cells and triples at that address. The next step is to prove the consecutive interval and scan every initial address from the terminal boundary. At positive times the local rule determines the destination. Challenge pins must handle both circular boundaries. The separator, right start and second table also remain. The full unrestricted stream already agrees with reductionWord. The proof of a physical writer for the full word remains open.

@@ -1,6 +1,20 @@
 # Literature review and proof coverage
 
-21 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+22 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+
+## Time-zero claim tags
+
+22 December 2026 · EQ-006 · 1777 · [842e8b8e](https://github.com/david-arruga/atl-lean-formalization/commit/842e8b8ed56d78d2cae9089fbc8c3135acc0edfe)
+
+At any time-zero pair, SeedTags.run emits all claim tags at that address from a single input inspection. The complete prefix still ends after the terminal tags. The [seed checks](checks/RelationChoiceSeedTags.lean) cover initial and final addresses, empty and nonempty inputs, both pin sides and the first and last choices for all six proposed cells of the sample machine.
+
+Lean 4.33.1 completed 1,921 build jobs with 13 unchanged warnings. The 1,918 modules replayed at [b5472bbb](https://github.com/david-arruga/atl-lean-formalization/commit/b5472bbbac764963dc2feb65559f284aa6e6c27d) and the separately replayed seed module match all 1,919 tracked ATL module names. The root gained only an import. All 8,009 extracted axiom queries passed. The independent kernel dependency walk covered 55,363 roots and 61,606 declarations. Both checks found only propext, Classical.choice and Quot.sound. All 13 RelationChoice check files passed elaboration and replay across the two revisions. The full log-space writer and the bridge to Complexity.InP remain open.
+
+## Terminal tags
+
+22 December 2026 · EQ-006 · 1776 · [b5472bbb](https://github.com/david-arruga/atl-lean-formalization/commit/b5472bbbac764963dc2feb65559f284aa6e6c27d)
+
+The seven-register transducer emits the two terminal tag triples in the left table and stops at the first claim tag. Each indexed question selects its own right pin. [Independent bit checks](checks/RelationChoiceTerminalTags.lean) cover both triples at horizons zero and one. The build completed 1,920 jobs. The 8,003 extracted queries passed. The independent walk visited 61,575 declarations from 55,332 roots with only the three standard dependencies.
 
 ## State rows and root tags
 
