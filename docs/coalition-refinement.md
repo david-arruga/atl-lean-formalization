@@ -223,4 +223,12 @@ TerminalTags.complete chains both triples from the preceding first halt. Termina
 
 [SeedTags.run](../ATL/Encoding/RelationChoiceSeedTags.lean) starts at marker five with a live pair counter q of time zero. The pair index equals its circular address. LiveProbe.inspect supplies the zero test and optional input bit. SeedRows.seed_eq recovers the initial cell, including the initial control at position zero and a blank symbol beyond the word. For each proposed cell x and triple u, the two pins lead to bases 3 and 4 on equality or 6 and 7 otherwise. The question still distinguishes u from every other reply in the menu.
 
-The routine restores the tape and visits all cells and triples at that address. The next step is to prove the consecutive interval and scan every initial address from the terminal boundary. At positive times the local rule determines the destination. Challenge pins must handle both circular boundaries. The separator, right start and second table also remain. The full unrestricted stream already agrees with reductionWord. The proof of a physical writer for the full word remains open.
+The routine restores the tape and visits all cells and triples at that address.
+
+## Initial sweep and positive claims
+
+Let W be the circular width, C the cell count and T the triple count. Each pair contributes 3CT rows. [SeedScan.pair_interval](../ATL/Encoding/RelationChoiceSeedScan.lean) gives the consecutive interval for every pair. The initial sweep covers W such intervals and restores the tape at marker six. SeedScan.prefix_space extends the blank-tape logarithmic-space prefix through that entire sweep. At horizon zero the cut coincides with the end of the left table.
+
+[PositiveTags](../ATL/Encoding/RelationChoicePositiveTags.lean) numbers the remaining claim pairs by j from zero to HW exclusive. Their actual pair index W+j advances time by one and preserves the address. A correct proposal leads to the challenge for j and the proposed triple. Every other proposal leads to Lose. Both preserve the pin side. After these claims exactly nine rows per challenge remain in the left table.
+
+The positive-time writer still needs label and reply offsets for W+j while the destination uses j. Challenge pins must handle both circular boundaries. The separator, right start and second table also remain. The full unrestricted stream already agrees with reductionWord. The proof of a physical writer for the full word remains open.

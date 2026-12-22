@@ -2,6 +2,14 @@
 
 22 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Initial sweep and positive claims
+
+22 December 2026 · EQ-006 · 1778–1779 · [982f3f28](https://github.com/david-arruga/atl-lean-formalization/commit/982f3f28995ad5c17ce8160e1580002dd0e65db3)
+
+The seven-register prefix covers all initial claim tags. Positive-time claims have a checked schedule and pin addresses. Their physical writer remains open. The [sweep checks](checks/RelationChoiceSeedScan.lean) compare the complete intervals at horizons zero and one and the first positive pair. The [positive checks](checks/RelationChoicePositiveTags.lean) cover the empty range, a full positive interval, both pin sides and a stationary machine with successful and failed proposals at horizons one and two. Both new check files passed elaboration and kernel replay.
+
+Lean 4.33.1 completed 1,923 jobs with the same 13 warnings. The baseline replay of 1,919 modules at aa86b7d3 and the two separate new module replays cover exactly the 1,921 tracked ATL module names. The root gained only imports. All 8,030 extracted axiom queries passed. The independent kernel walk covered 55,422 roots and 61,665 declarations. Both checks found only propext, Classical.choice and Quot.sound. EQ-006 remains partial.
+
 ## Time-zero claim tags
 
 22 December 2026 · EQ-006 · 1777 · [842e8b8e](https://github.com/david-arruga/atl-lean-formalization/commit/842e8b8ed56d78d2cae9089fbc8c3135acc0edfe)

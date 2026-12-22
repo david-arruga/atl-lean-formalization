@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Initial sweep and positive claims
+
+22 December 2026 · EQ-006 · 1778–1779 · [982f3f28](https://github.com/david-arruga/atl-lean-formalization/commit/982f3f28995ad5c17ce8160e1580002dd0e65db3)
+
+Reusing the circular scan preserves the seven-register first-halt invariant. The single-address routine reads the actual input, so prefix correctness uses the initial board of that input. The interval proof works for arbitrary boards.
+
+At positive times the predecessor counter gives the challenge number directly. Using the current pair would require subtracting one width. The predecessor index instead shifts the claim label and question forward by one width. The challenge base also includes every initial claim state. Retain the constant contribution from the width at horizon zero when computing its address.
+
 ## Time-zero claim tags
 
 22 December 2026 · EQ-006 · 1777 · [842e8b8e](https://github.com/david-arruga/atl-lean-formalization/commit/842e8b8ed56d78d2cae9089fbc8c3135acc0edfe)
