@@ -10333,3 +10333,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.claim_pin
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.complete
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.TerminalTags.prefix_space
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SeedTags.target
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SeedTags.address
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SeedTags.three_run
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SeedTags.group_run
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SeedTags.cells_run
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SeedTags.run

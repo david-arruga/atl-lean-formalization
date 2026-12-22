@@ -1734,3 +1734,4 @@ import ATL.Encoding.RelationChoiceDynamic
 import ATL.Encoding.RelationChoiceRootTags
 import ATL.Encoding.RelationChoiceSeven
 import ATL.Encoding.RelationChoiceTerminalTags
+import ATL.Encoding.RelationChoiceSeedTags
