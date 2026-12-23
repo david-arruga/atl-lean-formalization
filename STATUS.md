@@ -16,3 +16,4 @@
 - 2026-12-23T11:02:25Z | VERIFIED | 1815 | Suffix composition and inP_of_feed passed replay. All 207 simulation and 281 bisimulation controls and the 23 lanes round-trip. Saved 488b198d.
 - 2026-12-23T11:03:14Z | CHECKING | 1815 | Finite-control round trips passed for all 207 and 281 states and all 23 lanes. Running indexed-to-answer samples with nonzero right query. Clean baseline at 1679 jobs.
 - 2026-12-23T11:04:01Z | VERIFIED | 1815 | Four complete comparisons passed against limited, with the expected first answer. Build 1962 jobs, 8234 reports, independent walk 56493 roots and 62745 declarations.
+- 2026-12-23T11:04:46Z | VERIFIED | 1815 | Published 1a654abe through 1815 by fast forward. Outstanding round tests recovered. Next compile local grouping stages with explicit saved lanes.
