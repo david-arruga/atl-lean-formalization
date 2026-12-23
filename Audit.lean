@@ -10400,3 +10400,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.complete
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.computes
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.logSpace
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.writers
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.simultaneous
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.hard
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.zero_empty
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.hard_iff
