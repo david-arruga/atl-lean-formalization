@@ -28,6 +28,30 @@ For N ordinary query-free input bits, [the budget](../ATL/Encoding/ArrivalCommon
 
 [The diagonal comparison](../ATL/Encoding/ArrivalCommonComparison.lean) gives a different stress test. With r ≥ 2 players and r choices for just one player, the compact dictionary stores 2r memberships and r−1 references. The ordinary dictionary stores r² memberships. The literal listed model stores (r+1)r². Its actual writer retains the previous conditional cubic bound and its obstruction without activity. These compact estimates concern the specific encoded output. A physical time bound for constructing it still requires a machine proof. [Executable checks](../checks/ArrivalCommon.lean) compare restored bytes and counts.
 
+### Comparing the stored words
+
+On the one-state diagonal let r be the number of players. Player zero has r actions, all with the same underlying successor. Every other player has one action. Each number below is a length in bits, including the headers and excluding the query. These are concrete outputs of the encoders.
+
+| r | Input | Local references and dictionary | Dictionary only | Literal listed frame |
+|---:|---:|---:|---:|---:|
+| 2 | 16 | 36 | 37 | 74 |
+| 4 | 26 | 69 | 106 | 431 |
+| 8 | 46 | 142 | 395 | 3,256 |
+
+For r = 8 the local dictionary stores 16 memberships, 7 local references and 9 state keys. The ordinary dictionary stores 64 memberships, and literal expansion stores 576. Compare this with [the mixed family](../ATL/Encoding/ArrivalCommonSharp.lean), where there is only one one-action player and local sharing saves just one bit per dictionary row.
+
+```lean
+import ATL.Encoding.ArrivalCommonSharp
+open ATL.Encoding ATL.Encoding.Listed ATL.Encoding.Listed.Forward
+open ATL.Encoding.Listed.Wire.Pull.Project.Expand
+
+#eval [1,3,7].map fun n =>
+  let g := Full.exampleGame n
+  let d := Common.compact g
+  (Common.N g, (Common.encode d).length, (Bare.encode (Bare.table g)).length,
+    (result (Bare.table g)).length)
+```
+
 ## Materializing every row
 
 [Full.comparison](../ATL/Encoding/ListedProjectExpandComparison.lean) takes the same ordinary input as [Bare.comparison](#model-and-word-interfaces). The first thirty work tapes build the dictionary. One control tick switches the roles of the output tape and a blank source tape in a second thirty-tape bank. This is a fixed permutation of tape names. No head moves across the word at that switch. The second bank uses two simultaneous ticks per stack step. The first stage stays idle during expansion.
