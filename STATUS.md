@@ -44,3 +44,4 @@
 - 2026-12-23T10:19:32Z | CHECKING | 1799 | 1798 handoff checkpoint 48b63773. Kernel replay through 1797 has exited. Full dependency query run still active. Inspecting loader.
 - 2026-12-23T10:20:48Z | CHECKING | 1799 | Loader proof accepted. Exact 2*d = Pipeline.loadTime+3, arbitrary inputs within 100*(m+2)^2. Checking compiled examples and replay.
 - 2026-12-23T10:21:30Z | VERIFIED | 1799 | The reversed loader and evaluator halt within 100(m+2)^2 ticks. Generated code agrees with Related in both modes. Saved f6ec4723.
+- 2026-12-23T10:22:17Z | RUNNING | 1800 | Lean accepts transfer growth and early rejection. The time bound now includes loading even when several lanes duplicate the same source.
