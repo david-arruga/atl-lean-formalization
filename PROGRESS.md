@@ -25,6 +25,8 @@ The independent clean build started from [beff8f7f](https://github.com/david-arr
 
 A [size comparison](docs/arrival-wire.md#comparing-the-stored-words) gives three reproducible examples. In an additional temporary test, every strict prefix of each of the first five diagonal and five mixed-family outputs failed to parse. Five suffixes per word were returned unchanged.
 
+**Limit of the extra measurements.** Two optional evaluator batches requesting full binary outputs through 64 players were interrupted before they returned. The published word lengths above use the separately completed small run. Applying [Common.diagonal](ATL/Encoding/ArrivalCommonComparison.lean#L25) at 62 in Lean confirms a 326-bit input with 64 players, 63 local references, 128 compact memberships, 4,096 ordinary dictionary memberships and 266,240 literal memberships. This specialization does not time the writer. [Common.family_counts](ATL/Encoding/ArrivalCommonSharp.lean#L53) at 12 also confirms 53,248 stored memberships with one local reference and 4,097 arrival states.
+
 **Inventory reconciliation.** The [fixed-cap classification](docs/coalition-refinement.md#scope-of-the-fixed-cap-result), legal reduction and separating examples settle the classical ATL comparison specified in EQ-006. The fixed coalition and complement are kept distinct. The catalogue now has 118 IDs, with 5 definitions, 92 proved, 5 partial and 16 open. REP-004 remains partial. The premise example supplies a scope boundary for DED-016.
 
 ## Concrete comparison machines
