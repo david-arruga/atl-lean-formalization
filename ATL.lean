@@ -1868,3 +1868,17 @@ import ATL.Encoding.ArrivalCommonMarkerPipeline
 import ATL.Encoding.ArrivalCommonMarkerTable
 import ATL.Encoding.ArrivalCommonCausal
 import ATL.Encoding.ArrivalCommonOnline
+import ATL.Encoding.ArrivalCommonSavings
+import ATL.Encoding.ArrivalCommonRatio
+import ATL.Encoding.ArrivalCommonStageRatio
+import ATL.Encoding.ArrivalCommonInline
+import ATL.Encoding.ArrivalCommonPlainMinimum
+import ATL.Encoding.ArrivalCommonStackFloor
+import ATL.Encoding.ArrivalCommonGateFloor
+import ATL.Encoding.ArrivalCommonMaterialization
+import ATL.Encoding.ArrivalCommonVisit
+import ATL.Encoding.ArrivalCommonLedger
+import ATL.Encoding.ArrivalCommonFirstSlot
+import ATL.Encoding.ArrivalCommonPermute
+import ATL.Encoding.ArrivalCommonOrderTime
+import ATL.Encoding.ArrivalCommonOrderHalt

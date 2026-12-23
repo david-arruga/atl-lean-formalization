@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T21:21:32+00:00 | open | 29.0 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
+| 2026-12-23T21:25:12+00:00 | open | 32.6 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
@@ -34,3 +34,8 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T21:17:25+00:00 | 24.9 | audit passed (455.831 s) |
 | 2026-12-23T21:21:07+00:00 | 28.6 | replay failed (222.405 s) |
 | 2026-12-23T21:21:32+00:00 | 29.0 | Marker audit passed. Replay exited 137 after 1565 modules at 222.405 s. A concurrent exploratory build used a module name already in the import graph in the scratch area. Separate that experiment and rerun all checks without overlapping resource-heavy commands. |
+| 2026-12-23T21:22:14+00:00 | 29.7 | Exact scanner charges and physical time under menu permutations passed |
+| 2026-12-23T21:24:09+00:00 | 31.6 | Order.difference / compare first halts, same wire lengths and exact prefix charge passed |
+| 2026-12-23T21:24:14+00:00 | 31.7 | Build before axiom queries |
+| 2026-12-23T21:24:17+00:00 | 31.7 | Plain floor, exact ledger, first-slot priority and permuted halts passed (queries only) |
+| 2026-12-23T21:25:12+00:00 | 32.6 | 1852-55 / Plain minimum, materialization gap, exact writer ledger and first-slot charge. Six diagnostics and six kernel replays passed. The larger marker trial passed in 601.771 s. All 8734 queries matched. Rerun the four stages on this revision. |

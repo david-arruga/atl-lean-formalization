@@ -396,6 +396,102 @@
       "note": "Marker audit passed. Replay exited 137 after 1565 modules at 222.405 s. A concurrent exploratory build used a module name already in the import graph in the scratch area. Separate that experiment and rerun all checks without overlapping resource-heavy commands.",
       "source_tree": "ef4f9c3a1ce9fc2f62f855ca1d63815ab07f4b3d",
       "inputs": "dbdb07a80eecca2b23044278f553d94564eaaff6cc80bcba4c69c2c511468b63"
+    },
+    {
+      "at": "2026-12-23T21:22:14+00:00",
+      "elapsed_s": 1781,
+      "gap_s": 42,
+      "note": "Exact scanner charges and physical time under menu permutations passed",
+      "source_tree": "9ee37daa74505e70d9db84b55a07a83d601f7494",
+      "inputs": "db79ceec45ccdf875a2ace3f1cd580a1c1f1e26312fb67bc7992d6d093982b4f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonOrderTime"
+        ],
+        "seconds": 8.559,
+        "exit": 0,
+        "log_sha256": "46ed3934b86c94dc41b59ec29e232e2306b9e01a4cdf7d91253302a47771c401",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:24:09+00:00",
+      "elapsed_s": 1896,
+      "gap_s": 115,
+      "note": "Order.difference | compare first halts, same wire lengths and exact prefix charge passed",
+      "source_tree": "4366ad37f0cc266f1f7d5b851e25d94fe79e844a",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonOrderHalt"
+        ],
+        "seconds": 0.417,
+        "exit": 0,
+        "log_sha256": "6138e1fb8b486aceb885039ef94c1ab3e43c51025fc25b2506681d3c6540b32d",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:24:14+00:00",
+      "elapsed_s": 1901,
+      "gap_s": 5,
+      "note": "Build before axiom queries",
+      "source_tree": "4366ad37f0cc266f1f7d5b851e25d94fe79e844a",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 5.147,
+        "exit": 0,
+        "log_sha256": "70329a262ac02c1e49f06933dd1aa364656e0a4b7a712ba612e5a91b1c8b5c12",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:24:17+00:00",
+      "elapsed_s": 1904,
+      "gap_s": 3,
+      "note": "Plain floor, exact ledger, first-slot priority and permuted halts passed (queries only)",
+      "source_tree": "4366ad37f0cc266f1f7d5b851e25d94fe79e844a",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T205233-4caedbd1-23/Queries.lean"
+        ],
+        "seconds": 3.045,
+        "exit": 0,
+        "log_sha256": "bafc73a80e2e4016c9c2da768a012b5f4f37dfb7aea0363fc0c070718d383057",
+        "ok": true,
+        "reports": 8734,
+        "requested": 8734,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:25:12+00:00",
+      "elapsed_s": 1959,
+      "gap_s": 55,
+      "note": "1852-55 | Plain minimum, materialization gap, exact writer ledger and first-slot charge. Six diagnostics and six kernel replays passed. The larger marker trial passed in 601.771 s. All 8734 queries matched. Rerun the four stages on this revision.",
+      "source_tree": "4366ad37f0cc266f1f7d5b851e25d94fe79e844a",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e"
     }
   ],
   "max_gap_s": 464
