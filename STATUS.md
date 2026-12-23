@@ -29,3 +29,4 @@
 - 2026-12-23T10:04:03Z | VERIFIED | 1793 | StackSweep.step_eq handles all lanes at once. All 3600 paired operation checks passed. Saved 04f77dcb.
 - 2026-12-23T10:04:58Z | CHECKING | 1794 | Explicit codes for lane and state types compiled and replayed. Input alignment proved for empty lanes and all-bit lanes; testing holes.
 - 2026-12-23T10:05:54Z | VERIFIED | 1794 | StackSweep.halt and membership replayed. A two-bit test and a hole counterexample verify interface boundaries. Saved f5400d87.
+- 2026-12-23T10:06:51Z | CHECKING | 1795 | Published tree: all 1,935 modules replayed together. Bank mapping and exact menu input elaborated after fixing finite-index cases.
