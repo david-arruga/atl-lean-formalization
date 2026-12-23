@@ -23,7 +23,9 @@ only `propext`, `Classical.choice` and `Quot.sound`; no project axiom was added.
 The complete updated `Audit.lean` run finished with all 8,422 requested reports
 over 8,420 distinct names and the same three standard axioms. A subsequent
 verbose `leanchecker` replay of the complete public `ATL` import also finished
-successfully, including the new row-pass module.
+successfully, including the new row-pass module. The final independent
+dependency walk visited 63,621 declarations from 57,366 roots and again found
+only `Quot.sound`, `Classical.choice` and `propext`.
 
 ## Stable quotients and scheduled witness size
 
