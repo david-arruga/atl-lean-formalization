@@ -2,6 +2,12 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Routed stacks and postfix evaluation
+
+23 December 2026 · EQ-006 · 1793–1797 · [85a14605](https://github.com/david-arruga/atl-lean-formalization/commit/85a14605810d13c2f5a2729aef35258611b6d9a4)
+
+The one-tape postfix evaluator halts within 64(m+2)² ticks on every m-bit program. Its bit agrees with Related on generated code for legal comparisons. Generation from raw pair input remains open. The build completed 1,944 jobs with 13 prior warnings. All seven new modules and four focused check files passed kernel replay. The 8,132 extracted queries and the independent walk of 56,006 roots and 62,256 declarations found only propext, Classical.choice and Quot.sound. The previous checkpoint also passed full Audit.lean with 8,097 queries and a combined replay of 1,935 modules. Tests include 3,600 paired stack operations and a counterexample to unaligned input.
+
 ## Comparison hardness and finite sweeps
 
 23 December 2026 · EQ-006 · 1787–1792 · [9b74b7a7](https://github.com/david-arruga/atl-lean-formalization/commit/9b74b7a7708c79d2da9a1662f67c6901d1201075)

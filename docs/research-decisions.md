@@ -916,3 +916,7 @@ Keep the predecessor pair live to avoid subtracting a width from a variable addr
 ## From the comparison writer to single-tape time · 23 December 2026
 
 A common reduction for all positive caps is possible because caps constrain the one-player output only. Exact negative answers prevent malformed encodings from witnessing hardness. For the upper bound, a generic Driver can inspect arbitrary data in one transition. Use a finite pair of local passes instead. Forward control carries pushed bits and reverse control can carry popped successors. [First halt](../ATL/Complexity/DoubleSweepTime.lean) counts each return to the left edge, including the last one.
+
+## Routed stacks and postfix evaluation
+
+The installed physical controller splits a stack operation across two ticks. Counting a half-written push as a final state would be unsound. Use Local.observation to recover an even first halt, then charge one further sweep to read the bit. For arbitrary postfix words, a rank argument covers truncated instructions independently of all assumptions about code generation.

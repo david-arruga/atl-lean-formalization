@@ -2,16 +2,16 @@
 
 ## Start here · 23 December 2026
 
-**Status through block 1792 · EQ-006.** The full comparison writer is logarithmic in space. Both modes are P-hard exactly at positive player caps. A finite two-pass program now compiles to a one-tape machine with an exact time bound. Instantiating that compiler for the comparison pipeline remains open. [Verification](PROGRESS.md#comparison-hardness-and-finite-sweeps). The classical scope and inventory are unchanged.
+**Status through block 1797 · EQ-006.** The one-tape postfix evaluator halts within 64(m+2)² ticks on every m-bit program. Its bit agrees with Related on generated code for legal comparisons. Generation from raw pair input remains open. [Verification](PROGRESS.md#routed-stacks-and-postfix-evaluation). The classical scope and inventory are unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 627 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 632 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [9b74b7a7](https://github.com/david-arruga/atl-lean-formalization/commit/9b74b7a7708c79d2da9a1662f67c6901d1201075) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/9b74b7a7708c79d2da9a1662f67c6901d1201075/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/9b74b7a7708c79d2da9a1662f67c6901d1201075/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [85a14605](https://github.com/david-arruga/atl-lean-formalization/commit/85a14605810d13c2f5a2729aef35258611b6d9a4) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/85a14605810d13c2f5a2729aef35258611b6d9a4/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/85a14605810d13c2f5a2729aef35258611b6d9a4/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#comparison-hardness-and-finite-sweeps) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#routed-stacks-and-postfix-evaluation) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1197,15 +1197,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1787–1792.** [9b74b7a7](https://github.com/david-arruga/atl-lean-formalization/commit/9b74b7a7708c79d2da9a1662f67c6901d1201075). The full comparison writer is logarithmic in space. Both modes are P-hard exactly at positive player caps. A finite two-pass program now compiles to a one-tape machine with an exact time bound. Instantiating that compiler for the comparison pipeline remains open. [Checks](PROGRESS.md#comparison-hardness-and-finite-sweeps).
 
-**Inventory after block 1792.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1793–1797.** [85a14605](https://github.com/david-arruga/atl-lean-formalization/commit/85a14605810d13c2f5a2729aef35258611b6d9a4). The one-tape postfix evaluator halts within 64(m+2)² ticks on every m-bit program. Its bit agrees with Related on generated code for legal comparisons. Generation from raw pair input remains open. [Checks](PROGRESS.md#routed-stacks-and-postfix-evaluation).
+
+**Inventory after block 1797.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1793 · EQ-006. Encode parallel binary stacks in columns, with the top in column zero and missing cells padded with none. Pass pushes outward and pop values inward. Check empty stacks, simultaneous operations and exact growth by one column.
+Block 1798 · EQ-006. Compose the reversal of the pending program with the evaluator by a charged change of control and lane routing. Test empty and malformed programs. Continue towards the raw input by extending the simulation to the earlier phases.
 
 ### Handoff for the next session
 
-Use [DoubleSweep.membership](ATL/Complexity/DoubleSweepTime.lean) with fixed finite codes. A polynomial Driver bound alone cannot provide locality or finite control. Account for all phase switches and reject malformed input. Keep the player cap fixed for the upper bound. The lower bound now follows from ChoiceGraph.hard_iff.
+See [Routed stacks and postfix evaluation](docs/coalition-refinement.md#routed-stacks-and-postfix-evaluation). Retain the checked cost model and avoid using the abstract Driver type as evidence of finite control. ChoiceGraph.hard_iff covers both modes at all positive player caps. The upper bound must account for validation and all compiler phases on raw comparison words.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 
