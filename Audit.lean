@@ -10564,3 +10564,7 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.suffix_polynomial
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.fed_run
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.inP_of_feed
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.routed_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.routed_local
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.bank_injective
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.routed_physical
