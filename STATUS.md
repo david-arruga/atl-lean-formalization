@@ -49,3 +49,4 @@
 - 2026-12-23T11:33:49Z | VERIFIED | 1830 | Reader correctness on all words, all 210 controls and both masks passed. Tested every strict truncation of both examples, trailing bits and cap zero. Saved ebba7d8d.
 - 2026-12-23T11:35:00Z | VERIFIED | 1831 | Full validation feeds the exact successful bank or rejects, including malformed input, cap zero and either invalid board. All 13 prefix checks passed. Saved 1e099d3c.
 - 2026-12-23T11:35:48Z | VERIFIED | 1832 | Lean proved InP for every fixed K and P-completeness iff K > 0 for both simulation and bisimulation. Sixteen end-to-end controller runs matched limited. Saved 4aea4300.
+- 2026-12-23T11:37:01Z | CHECKING | 1832 | Minute 45 review. Second build passed (1986 jobs). Reviewing fixed-cap quantifiers, complement counterexamples, classification and inventory. Full audit and module replays running.
