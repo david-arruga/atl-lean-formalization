@@ -25,7 +25,20 @@ def trial (mask table : Nat) : Bool :=
     some (suffix, (Common.RowPass.outputField d.players.val d.atoms.val d.states.val
       d.atoms.property).bits (Common.pack r) ++ output)
 
+def dictionaryTrial (mask table : Nat) : Bool :=
+  let d := Bare.table (game mask table)
+  let rows := (List.finRange d.keys.val).map d.dict
+  let suffix := [true, false]
+  let output := [false]
+  Common.RowPass.runList d.players.val d.atoms.val d.states.val d.atoms.property rows
+      ((Shared.dictionary d.players d.atoms d.states d.keys).bits d.dict ++ suffix) output ==
+    some (suffix, (rows.reverse.flatMap fun r =>
+      (Common.RowPass.outputField d.players.val d.atoms.val d.states.val
+        d.atoms.property).bits (Common.pack r)) ++ output)
+
 #guard (List.range 16).all fun mask => (List.range 256).all (trial mask)
+
+#guard (List.range 16).all fun mask => (List.range 256).all (dictionaryTrial mask)
 
 #guard
   let d := Bare.table (game 3 173)
@@ -41,6 +54,9 @@ def trial (mask table : Nat) : Bool :=
     (Common.pack r).targets == (r.moves a).head!
 
 #print axioms Common.RowPass.exact
+#print axioms Common.RowPass.exact_list
+#print axioms Common.RowPass.table_input
+#print axioms Common.RowPass.exact_dictionary
 #print axioms Common.RowPass.selected_singleton
 #print axioms Common.RowPass.selected_targets
 #print axioms Common.RowPass.selected_slots

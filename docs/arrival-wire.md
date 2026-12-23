@@ -19,6 +19,12 @@ row-pass specification, not yet a physical tape clock; rewinds and copies
 still have to be implemented and charged before composing it with
 `Bare.comparison`.
 
+`RowPass.exact_list` composes that boundary over the actual concatenated
+ordinary row words. It preserves the final suffix and records that repeated
+prepending leaves the compact rows in reverse order above the old output.
+Consequently a physical dictionary pass must also restore forward order and
+charge that reversal; the theorem does not hide it in a functional append.
+
 The [ordinary dictionary](../ATL/Encoding/ArrivalBareComparison.lean) shares a source row among its arrivals. [Common.compress](../ATL/Encoding/ArrivalCommon.lean) also shares one list **inside** that row. The encoder takes the dictionary alone. It picks the first one-action player, if present, and saves that proposal as the common list. With no such player the common list is empty. A zero outer list length in a player's slot refers to the common list. Every other slot contains its original menu. In particular, a menu containing an empty proposal has outer length one.
 
 For one action, every joint profile passes the action filter. Its destination is the numbered hit for that exact profile. Two profiles still have different identifiers when they lead to the same underlying state. This proves equality in enumeration order, which permits replacing the entire dictionary function. [Exact reconstruction and coverage](../ATL/Encoding/ArrivalCommon.lean#L113) apply to tables produced from games. They preserve labels, all player positions, both directions of state coverage, the initial pair, validity and reduction. Arbitrary listed rows with unrelated one-action proposals need not round-trip.

@@ -10743,6 +10743,9 @@ end PrefixRegression
 #print axioms ATL.TypeElimination.ScheduledModel.stateCount_bound
 #print axioms ATL.TypeElimination.ScheduledModel.satisfying_witness_bound
 #print axioms ATL.Encoding.Listed.Forward.Common.RowPass.exact
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.exact_list
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.table_input
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.exact_dictionary
 #print axioms ATL.Encoding.Listed.Forward.Common.RowPass.selected_singleton
 #print axioms ATL.Encoding.Listed.Forward.Common.RowPass.selected_targets
 #print axioms ATL.Encoding.Listed.Forward.Common.RowPass.selected_slots

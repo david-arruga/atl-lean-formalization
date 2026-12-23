@@ -8,7 +8,9 @@
 
 [RowPass](ATL/Encoding/ArrivalCommonPass.lean) consumes exactly one ordinary
 dictionary row, returns an arbitrary suffix and prepends the exact compact
-row to an arbitrary output prefix. The no-singleton theorem emits an empty
+row to an arbitrary output prefix. Its list composition reads the actual
+concatenation and exposes the reversed stack order instead of silently
+appending. The no-singleton theorem emits an empty
 common list and copies every slot unchanged. The executable regression
 checks all 4,096 two-player menu masks and transition tables used by the
 common-row family, plus explicit selected-singleton and no-singleton branches. This checkpoint deliberately
@@ -16,8 +18,12 @@ makes no physical-time claim: the finite tape control and the charge for every
 rewind and copy remain the next REP-004 step.
 
 Lean 4.33.1 completed the 2,001-job build. The new source module and focused
-diagnostic replayed with `leanchecker`. The seven new proof declarations report
+diagnostic replayed with `leanchecker`. The ten new proof declarations report
 only `propext`, `Classical.choice` and `Quot.sound`; no project axiom was added.
+The complete updated `Audit.lean` run finished with all 8,422 requested reports
+over 8,420 distinct names and the same three standard axioms. A subsequent
+verbose `leanchecker` replay of the complete public `ATL` import also finished
+successfully, including the new row-pass module.
 
 ## Stable quotients and scheduled witness size
 
