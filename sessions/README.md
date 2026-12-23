@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T23:15:50+00:00 | open | 14.4 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
+| 2026-12-23T23:17:08+00:00 | open | 15.7 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
@@ -39,3 +39,5 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T23:15:42+00:00 | 14.2 | Build before axiom queries |
 | 2026-12-23T23:15:45+00:00 | 14.3 | Prepared physical row including command decoding and reclamation passed (queries only) |
 | 2026-12-23T23:15:50+00:00 | 14.4 | 1856 / ad704247 on recovery/rep004-p3-1856-row-c058119d. Prepared Stream.row_halt covers decoding, dispatch, copies, cleanup and reversal. 14 mixed rows and two control cases passed in 39.112 s, seven replays 4.511 s. The previous five-player 81-game restricted trial passed in 67.284 s. 8815 queries matched. Next derive output-linear stream time, excluding plan construction. |
+| 2026-12-23T23:16:36+00:00 | 15.2 | Bound the prepared row by 46 physical ticks per output bit plus four passed |
+| 2026-12-23T23:17:08+00:00 | 15.7 | 1856 / Stream.row_bound passed focus. At most 46 ticks per framed bit plus four for decoding, cell execution, collection and reversal on a prepared stream. Next check all 27 ternary menu patterns including both sides of the physical halt and address plan preparation. |

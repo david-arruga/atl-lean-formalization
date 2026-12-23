@@ -491,6 +491,35 @@
       "note": "1856 | ad704247 on recovery/rep004-p3-1856-row-c058119d. Prepared Stream.row_halt covers decoding, dispatch, copies, cleanup and reversal. 14 mixed rows and two control cases passed in 39.112 s, seven replays 4.511 s. The previous five-player 81-game restricted trial passed in 67.284 s. 8815 queries matched. Next derive output-linear stream time, excluding plan construction.",
       "source_tree": "973b7a77e422590c1d15b1f1cf2b22eab2d9c314",
       "inputs": "7cf2b542599173b9e765ca2156ec544f3dd097515d7d18b192eab2f339db808a"
+    },
+    {
+      "at": "2026-12-23T23:16:36+00:00",
+      "elapsed_s": 909,
+      "gap_s": 46,
+      "note": "Bound the prepared row by 46 physical ticks per output bit plus four passed",
+      "source_tree": "175aa8f72fb83027e6d91cb324dc77543ce745bb",
+      "inputs": "646bfe1d75cb7a46ffdfa4a8778a147c5a8b43d913ba8c8f5044d15d821b7205",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideBound"
+        ],
+        "seconds": 0.919,
+        "exit": 0,
+        "log_sha256": "021d461ddb76f33518f070e5709f094de1753eb6a6a443c7970b9fbecc85b6f5",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:17:08+00:00",
+      "elapsed_s": 941,
+      "gap_s": 32,
+      "note": "1856 | Stream.row_bound passed focus. At most 46 ticks per framed bit plus four for decoding, cell execution, collection and reversal on a prepared stream. Next check all 27 ternary menu patterns including both sides of the physical halt and address plan preparation.",
+      "source_tree": "175aa8f72fb83027e6d91cb324dc77543ce745bb",
+      "inputs": "646bfe1d75cb7a46ffdfa4a8778a147c5a8b43d913ba8c8f5044d15d821b7205"
     }
   ],
   "max_gap_s": 125
