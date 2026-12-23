@@ -10711,3 +10711,12 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.active_comparison
 #print axioms ATL.Encoding.Listed.Forward.Common.separation
 #print axioms ATL.Encoding.Listed.Forward.Common.diagonal
+#print axioms ATL.Noncompactness.along
+#print axioms ATL.Noncompactness.no_model
+#print axioms ATL.Noncompactness.clock
+#print axioms ATL.Noncompactness.eventual
+#print axioms ATL.Noncompactness.delay_iff
+#print axioms ATL.Noncompactness.bounded
+#print axioms ATL.Noncompactness.finite_fragment
+#print axioms ATL.Noncompactness.noncompact
+#print axioms ATL.Noncompactness.finite_consistent
