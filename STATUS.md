@@ -12,3 +12,4 @@
 - 2026-12-23T09:50:01Z | CHECKING | 1790 | 1,933 jobs passed. Checking legal one-player outputs and true negative answers separately from parse failures.
 - 2026-12-23T09:50:52Z | CHECKING | 1790 | Baseline clean build complete. 8,075 queries and 55,586 roots checked. Corrected negation rewrite. Legal output and both polarities elaborate.
 - 2026-12-23T09:51:06Z | VERIFIED | 1790 | Legal output, uncapped hardness and explicit negative hardness replayed. Saved 3d15c1bf.
+- 2026-12-23T09:52:06Z | RUNNING | 1791 | Clean build passed. Kernel replay and full Audit.lean running. Starting a finite two-pass compiler for the InP bridge; unrestricted Driver is insufficient.
