@@ -2,6 +2,14 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Concrete comparison machines
+
+23 December 2026 · EQ-006 · 1833–1835 · [ad3e7a45](https://github.com/david-arruga/atl-lean-formalization/commit/ad3e7a453415a2c6a5df6b174bfa34032c2d0662)
+
+[The machine](ATL/Encoding/RelationStackTape.lean) reads all binary inputs. For n bits and d sweeps its exact first halt costs d(2n+d+1) transitions. Both modes share a polynomial deadline at fixed cap. [The lower bound](ATL/Encoding/RelationStackTapeLower.lean) concerns only these machines. [The common reduction](ATL/Encoding/RelationStackReduction.lean) maps negative as well as positive inputs to legal pairs. The 16 boundary trials used every mask on two players and both modes at caps one and two.
+
+Both builds reached 1,990 jobs. Replaying 1,984 modules and the four additions covered the full module set. Audit.lean through 1832 and its 19 appended queries matched the 8,341 reports checked together. The independent walks agreed on 57,046 roots and 63,298 declarations with only standard axioms. An extra fresh replay was interrupted by disconnection.
+
 ## Fixed cap comparison on arbitrary words
 
 23 December 2026 · EQ-006 · 1824–1832 · [4aea4300](https://github.com/david-arruga/atl-lean-formalization/commit/4aea4300c38d59b1b3517a51973c097dfe078162)
