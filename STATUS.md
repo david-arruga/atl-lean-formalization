@@ -19,3 +19,4 @@
 - 2026-12-23T09:55:18Z | VERIFIED | 1792 | DoubleSweep.first_halt costs d*(2*m+d+1). The membership transfer and 15 direct machine checks passed. Saved 9b74b7a7.
 - 2026-12-23T09:55:56Z | CHECKING | 1792 | 3,069 direct machine runs passed for every binary word of lengths 0 to 9, three start states. Extending to length 12.
 - 2026-12-23T09:57:10Z | CHECKING | 1792 | Compiled machine checks (length: passed): 10 true . Baseline replay: 1928 modules reported. Audit: 1821 output lines.
+- 2026-12-23T09:57:20Z | CHECKING | 1792 | Clean baseline replay passed. Manifest plus new modules matches 1,935 distinct names. Lengths 10 and 11 passed. Rechecking all dependencies.
