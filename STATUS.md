@@ -39,3 +39,4 @@
 - 2026-12-23T10:14:15Z | CHECKING | 1797 | Postfix exhaustive tests through 7 bits. Clean kernel replay: 204 modules reported. Full audit: 1732 lines.
 - 2026-12-23T10:15:02Z | CHECKING | 1797 | Reviewing postconditions: fault exposes a defaulted stack bit, not validation. Tests through 8 bits passed. Preparing the second recovery point.
 - 2026-12-23T10:15:35Z | VERIFIED | 1797 | Published second checkpoint 2743f739. Review: the raw comparison language still requires validation and code generation. Preparing charged stack handoffs.
+- 2026-12-23T10:16:45Z | RUNNING | 1798 | Review complete. Copies.send reverses pending bits into left and right. Only the left copy becomes menu; all other lanes must be cleared. Charging the handoff.
