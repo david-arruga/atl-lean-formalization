@@ -10387,3 +10387,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.ChallengeTags.block_run
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.ChallengeTags.complete
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.ChallengeTags.prefix_space
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.start
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.same
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.written
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.table
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.output_eq

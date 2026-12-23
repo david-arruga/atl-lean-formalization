@@ -1742,3 +1742,4 @@ import ATL.Encoding.RelationChoicePositiveScan
 import ATL.Encoding.RelationChoiceChallengeTags
 import ATL.Encoding.RelationChoiceChallengePins
 import ATL.Encoding.RelationChoiceChallengeScan
+import ATL.Encoding.RelationChoiceSecondTable
