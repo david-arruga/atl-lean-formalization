@@ -1852,3 +1852,7 @@ import ATL.Encoding.ArrivalCommonMinimum
 import ATL.Encoding.ArrivalCommonKeys
 import ATL.Encoding.ArrivalCommonOptimal
 import ATL.Encoding.ArrivalCommonOutputBound
+import ATL.Encoding.ArrivalCommonSupport
+import ATL.Encoding.ArrivalCommonSupportMass
+import ATL.Encoding.ArrivalCommonSupportBound
+import ATL.Encoding.ArrivalCommonExtensional
