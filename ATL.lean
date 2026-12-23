@@ -1753,3 +1753,5 @@ import ATL.Complexity.DoubleSweepPath
 import ATL.Complexity.DoubleSweepTime
 import ATL.Encoding.RelationStackColumns
 import ATL.Encoding.RelationStackSweep
+import ATL.Encoding.RelationStackCodes
+import ATL.Encoding.RelationStackTime
