@@ -10614,3 +10614,7 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.to_seed
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.read_game
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.unpack_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.unpack_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.unpack_poly
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.validated_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.validation_success
