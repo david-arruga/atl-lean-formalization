@@ -1812,3 +1812,5 @@ import ATL.Encoding.ArrivalCommonComparison
 import ATL.Deduction.Noncompactness
 import ATL.Deduction.NoncompactnessSize
 import ATL.Encoding.ArrivalCommonSharp
+import ATL.Model.Quotient
+import ATL.Satisfiability.ScheduledSize

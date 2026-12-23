@@ -2,6 +2,16 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Stable quotients and scheduled witness size
+
+23 December 2026 · 1838–1839
+
+[Stable quotients](docs/quotient-models.md) inherit the selected representative's state-dependent action types and project successors to blocks. The projection is an alternating bisimulation for every coalition. Truth is independent of both the original state inside a block and the representative. The result is more general than the finite candidate because no finiteness hypothesis is used. It assumes the partition is stable and makes no minimisation claim.
+
+[The scheduled count](docs/scheduled-size.md) exposes the survivor sublist bound, handles the inert clock when the agenda is empty and proves the `4L · 2^(8L)` carrier bound for the actual satisfying state of every accepted input. It does not price actions, transitions, an encoded table or construction time.
+
+Lean 4.33.1 completed the full 2,000-job build. The two focused diagnostics compiled. The quotient diagnostic puts `Bool` actions at one state and `Unit` actions at another state in the same stable block. The scheduled diagnostic checks an accepted atomic formula with an empty agenda. `leanchecker` replayed both new modules. The focused checkpoint queried all twelve new public proof declarations and found only `propext`, `Classical.choice` and `Quot.sound`; the projection theorem itself is axiom-free. The warnings came from unchanged imported files. The complete historical Audit run was interrupted after several minutes, so no complete 8,412-report count is claimed for this checkpoint.
+
 ## Local references and finite premises
 
 23 December 2026 · 1836–1837 · [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46)

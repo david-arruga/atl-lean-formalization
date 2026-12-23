@@ -46,9 +46,13 @@ Start with the 12 classical theory entries. For mixed statements, separate seman
 
 For a label-homogeneous stable partition, select a representative per block, inherit its legal moves and project successors to blocks. Prove that the projection graph matches moves in both directions for every coalition. Derive truth preservation and independence of representative at the level of formulas. Test equal labels with different strategic powers and equivalent states with different action names. Stop before a fastest refinement algorithm or a claim about the smallest model satisfying one formula.
 
+**Checked at block 1838.** [StablePartition.projection](../ATL/Model/Quotient.lean) constructs the quotient and proves alternating bisimulation with the original model. Formula truth is independent of the original state and representative. State-dependent action types may differ inside a block; the [check](../checks/Quotient.lean) exercises that case. The existing fixed-coalition counterexample prevents replacing stability by label equality. No minimisation algorithm or smallest-model claim is made.
+
 ### Size of the scheduled witness
 
 In [ScheduledModel](../ATL/Satisfiability/ScheduledModel.lean), let R count surviving labels and E count agenda entries. The carrier has R × max(1,E) × max(1,R) states. For an accepted input with R positive, the target is max(1,E) × R². If the chosen length L satisfies L ≥ 1, R ≤ 2^(4L) and E ≤ 4L, derive the bound 4L × 2^(8L). Prove those premises for the same input convention and transport the bound to a satisfying model. Check the empty agenda. This is a proposed consequence of the construction. It neither bounds the full encoding by the state count nor gives an optimality claim.
+
+**Checked at block 1839.** [ScheduledModel.stateCount_bound](../ATL/Satisfiability/ScheduledSize.lean) derives `4L · 2^(8L)` for the decoded node count, and [satisfying_witness_bound](../ATL/Satisfiability/ScheduledSize.lean) supplies the satisfying state in that carrier. The proof reuses the closure and type bounds and exposes elimination's sublist bound. The [atom check](../checks/ScheduledSize.lean) covers an accepted empty agenda. This is a carrier count only.
 
 ### Limits of completeness for sets of premises
 

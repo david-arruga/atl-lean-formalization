@@ -146,6 +146,12 @@ private theorem iterate_spec (root : InputFormula n p) (fuel : Nat) (rows)
       obtain ⟨small, stable⟩ := ih (prune root rows) (by omega)
       simpa only [iterate, if_neg fixed] using And.intro (small.trans sub) stable
 
+/-- Elimination only removes candidate rows. This public length consequence is
+used when transporting syntactic bounds to the scheduled finite model. -/
+theorem survivors_length_le_types (root : InputFormula n p) :
+    (survivors root).length ≤ (types root).length :=
+  (iterate_spec root _ _ (Nat.le_refl _)).1.length_le
+
 theorem survivors_fixed (root : InputFormula n p) : prune root (survivors root) = survivors root :=
   (iterate_spec root _ _ (Nat.le_refl _)).2
 
