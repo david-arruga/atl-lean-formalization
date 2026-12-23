@@ -10720,3 +10720,8 @@ end PrefixRegression
 #print axioms ATL.Noncompactness.finite_fragment
 #print axioms ATL.Noncompactness.noncompact
 #print axioms ATL.Noncompactness.finite_consistent
+#print axioms ATL.Noncompactness.segment_finite
+#print axioms ATL.Noncompactness.before_goal
+#print axioms ATL.Noncompactness.early_hit
+#print axioms ATL.Noncompactness.segment_lower
+#print axioms ATL.Noncompactness.sharp
