@@ -4,3 +4,4 @@
 - 2026-12-23T10:52:39Z | CHECKING | 1812 | Confirmed main 5607941f, read AGENTS, ESTADO, MISSION and SCOPE. Clean rebuild started in a separate worktree. Isolating the previous round-test timeout.
 - 2026-12-23T10:53:43Z | CHECKING | 1812 | All six previous round cases now pass in 4.1 s with concrete vector snapshots. The original function-valued snapshot was too slow. Checking snapshot equality and replay.
 - 2026-12-23T10:54:07Z | VERIFIED | 1812 | Round examples and snapshot identity passed Lean and kernel replay. Recovery commit 68060a1c. Planning simultaneous pop/push with a charged terminal route.
+- 2026-12-23T10:55:13Z | VERIFIED | 1812 | 50/50 additional round trials passed on two-state tables in both modes. Baseline clean build 527/1958. Next verify simultaneous menu reversal with unequal lengths.
