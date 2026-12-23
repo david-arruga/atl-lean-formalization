@@ -492,6 +492,90 @@
       "note": "1852-55 | Plain minimum, materialization gap, exact writer ledger and first-slot charge. Six diagnostics and six kernel replays passed. The larger marker trial passed in 601.771 s. All 8734 queries matched. Rerun the four stages on this revision.",
       "source_tree": "4366ad37f0cc266f1f7d5b851e25d94fe79e844a",
       "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e"
+    },
+    {
+      "at": "2026-12-23T21:25:25+00:00",
+      "elapsed_s": 1972,
+      "gap_s": 13,
+      "note": "Checking REP-004 1847-1855. Both minima, online marker, physical materialization, exact first halt by input order",
+      "source_tree": "77c1745abaf0faa1b5c0fe7ccc070ef9944d87e2",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:25:26+00:00",
+      "elapsed_s": 1973,
+      "gap_s": 1,
+      "note": "build passed (0.919 s)",
+      "source_tree": "77c1745abaf0faa1b5c0fe7ccc070ef9944d87e2",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 0.919,
+        "exit": 0,
+        "log_sha256": "ffe4fab88b314e2c066284dadb5abaa09ed2d62d82a69e611d51572d93d03bc0",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:26:23+00:00",
+      "elapsed_s": 2030,
+      "gap_s": 57,
+      "note": "dependencies passed (56.423 s)",
+      "source_tree": "77c1745abaf0faa1b5c0fe7ccc070ef9944d87e2",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 56.423,
+        "exit": 0,
+        "log_sha256": "64724e00e72f55e9535f2cd41746655bf96ec416b09ea1ef2a23a77c25451dc5",
+        "ok": true,
+        "roots": 59404,
+        "visited": 65679,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:33:04+00:00",
+      "elapsed_s": 2431,
+      "gap_s": 401,
+      "note": "audit passed (401.729 s)",
+      "source_tree": "77c1745abaf0faa1b5c0fe7ccc070ef9944d87e2",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 401.729,
+        "exit": 0,
+        "log_sha256": "6c5de659fecbcabd7ea12315b94f06100b0583a2fd92914af326d8d62cc532e4",
+        "ok": true,
+        "reports": 8734,
+        "requested": 8734,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 464
