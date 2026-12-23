@@ -10442,3 +10442,14 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.simulate
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.halt
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.membership
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.unpack_pack
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.pack_unpack
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.tops
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.actions_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.aligned
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.start_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.local_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.duration
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.physical_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.first_halt
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.inP
