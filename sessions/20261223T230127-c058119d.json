@@ -1001,7 +1001,33 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T23:39:31+00:00",
+      "elapsed_s": 2284,
+      "gap_s": 456,
+      "note": "audit passed (455.98 s)",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 455.98,
+        "exit": 0,
+        "log_sha256": "edeb3c166cfe11f6c33c0aba923e7c75ddb447bdf0069c5b9597a60dbfad3a7b",
+        "ok": true,
+        "reports": 8890,
+        "requested": 8890,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 126
+  "max_gap_s": 456
 }

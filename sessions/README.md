@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T23:31:55+00:00 | open | 30.5 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
+| 2026-12-23T23:39:31+00:00 | open | 38.1 | 7.6 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
@@ -65,3 +65,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T23:30:46+00:00 | 29.3 | Checking REP-004 1856 restricted writer, contiguous intervals, radix setup, exact physical row halts and time difference |
 | 2026-12-23T23:30:47+00:00 | 29.3 | build passed (0.567 s) |
 | 2026-12-23T23:31:55+00:00 | 30.5 | dependencies passed (68.01 s) |
+| 2026-12-23T23:39:31+00:00 | 38.1 | audit passed (455.98 s) |
