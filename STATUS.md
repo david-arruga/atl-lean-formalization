@@ -52,3 +52,4 @@
 - 2026-12-23T11:37:01Z | CHECKING | 1832 | Minute 45 review. Second build passed (1986 jobs). Reviewing fixed-cap quantifiers, complement counterexamples, classification and inventory. Full audit and module replays running.
 - 2026-12-23T11:38:38Z | VERIFIED | 1832 | Review passed through 1832: all 109 new declarations matched the audit, 8322 queries, 57018 roots and 63270 dependencies; cumulative kernel replay matched all 1984 modules. Rechecking independently. Next: expose the concrete machine and common deadline.
 - 2026-12-23T11:39:17Z | VERIFIED | 1832 | Published through 1832 on main with the raw-input P-completeness theorem and 20 replayed checks. Independent full rerun continues.
+- 2026-12-23T11:39:57Z | VERIFIED | 1833 | Named one-tape decider with exact first-halt cost, a common polynomial for both modes and acceptance iff a legal pointed relation exists. Saved 4154fdcf.
