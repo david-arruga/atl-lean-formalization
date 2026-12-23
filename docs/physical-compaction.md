@@ -4,6 +4,8 @@
 
 [Comparison with LMO08](arrival-wire.md#comparison-with-lmo08) · [Wire format](arrival-wire.md#sharing-singleton-proposals) · [Theorem](../ATL/Encoding/ArrivalCommonTranslation.lean#L21) · [Ordinary output](../ATL/Encoding/ArrivalCommonEndToEnd.lean#L45)
 
+See [the follow-up](minimum-and-readout.md) for the faster ordinary readout, the precise search charges and the two representation minima. The clocks below describe the original machines.
+
 ## Result and cost convention
 
 Start with a valid pointed explicit game on the ordinary binary input tape. Write k, p and q for its positive numbers of players, atoms and locations. Let m count the complete profiles over all locations with multiplicity, B = k + p + q + m and N be the bit length of the query-free `Bare.bits`. The [source encoding](../ATL/Encoding/ArrivalBareGame.lean) and [input budget](../ATL/Encoding/ArrivalCommonBudget.lean#L47) give B ≤ N. A tick reads the cells under the heads, changes finite control and may write one symbol and move by one cell on each tape.

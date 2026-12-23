@@ -4,6 +4,16 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## The cost of the intermediate representation
+
+23 December 2026 · REP-004 · Blocks 1847–1855
+
+The previous output lower bound concerned the chosen word. A competing writer could change key names, reorder the players or duplicate a proposal. Compare [normalized start menus](../ATL/Encoding/ArrivalCommonNormalized.lean) under injections and charge the actual support size. This gives independent minima in both formats and separates the price of materializing an ordinary dictionary from the price of reading out a compact one.
+
+The last destination can be written on the first step of the return. A one-bit delay and a blank second cell exploit this fact without length advice. The [online comparison](../ATL/Encoding/ArrivalCommonCausal.lean) covers arbitrary binary extensions. The [exact row comparison](../ATL/Encoding/ArrivalCommonOrderHalt.lean) concerns two prepared orders and gives no free permutation step. Both results preserve the original ATL scope.
+
+The [diagonal family](minimum-and-readout.md#what-the-intermediate-stack-costs) motivates constructing common entries before generating ordinary rows. Any proposed direct implementation still needs an exact order proof, a count of the actual visits and a separate local-machine simulation. Keep the distinction between writing a reference and charging all memberships under the source convention.
+
 ## Physical construction of local references
 
 23 December 2026 · REP-004 · Blocks 1841–1846

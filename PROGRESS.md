@@ -2,6 +2,28 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Minimum words and first halts
+
+23 December 2026 · REP-004 · [Technical note](docs/minimum-and-readout.md) · [Session evidence](sessions/20261223T205233-4caedbd1.json)
+
+| Block | Checked claim |
+|---|---|
+| 1847 | [Twelve-file recovery](https://github.com/david-arruga/atl-lean-formalization/commit/0cdb955bc039187f5e69c05fdb0f04061bc38166). Exact rekeying, support lower bound and matching certificate. All 8,613 audit requests and 2,040 modules passed. |
+| 1848 | [Normalized start menus](ATL/Encoding/ArrivalCommonNormalized.lean) yield both matching directions after renaming. The minimum prefix and transducer obstruction keep the atom inequality explicit. |
+| 1849 | [Ordinary destination](ATL/Encoding/ArrivalCommonRoundTrip.lean). The least possible head travel with prior knowledge is attained. |
+| 1850 | [Delayed marker readout](ATL/Encoding/ArrivalCommonMarkerPipeline.lean). The finite machine saves exactly three ticks and preserves the global bisimulation. |
+| 1851 | [Online readers](ATL/Encoding/ArrivalCommonOnline.lean). Improving a word forces a penalty on every strict extension under prefix causality. |
+| 1852 | [Bit balance](ATL/Encoding/ArrivalCommonSavings.lean) and [time ratio](ATL/Encoding/ArrivalCommonStageRatio.lean). A factor linear in the number of players is both sufficient and necessary in the worst case after Gate. |
+| 1853 | [Plain materialization](ATL/Encoding/ArrivalCommonMaterialization.lean). Renaming cannot bypass the intermediate minimum. Gate realizes a local trace and must pay the stack travel cost. |
+| 1854 | [Exact scanner and writer charges](ATL/Encoding/ArrivalCommonLedger.lean) include the unsuccessful search, menu restoration, row transfer and final reversal. |
+| 1855 | [Physical order penalty](ATL/Encoding/ArrivalCommonOrderHalt.lean). Both early and late singleton rows project to RowPass, with equal lengths and an exact first-halt difference. |
+
+The intermediate audit matched 8,676 requests but its replay exited 137 after 1,565 modules. A concurrent exploratory build in a separate directory used an existing module name and was killed. The experiment now uses ArrivalCommonPermute. The tracked ArrivalCommonOrder module is unchanged. The cause of the kill is unconfirmed. Full verification was repeated without competing compilations.
+
+[Final Lean revision](https://github.com/david-arruga/atl-lean-formalization/commit/a31e7899884a0923c23c0d2bfd977409d5c363cb) · Lean 4.33.1 · 2,068 build jobs, 59,404 roots, 65,679 declarations visited, 8,734 matching reports and 2,066 modules replayed. Only propext, Classical.choice and Quot.sound appeared. Build, dependency walk, audit and replay took 0.919, 56.423, 401.729 and 229.234 seconds. The session monitor records the output digests.
+
+Each diagnostic was also compiled and replayed separately. Times in seconds follow the order Minimum, Support, Normalized, Marker, Savings, Order. Lean took 0.811, 3.405, 0.646, 12.916, 9.535 and 2.165. Kernel replay took 0.955, 0.903, 0.732, 0.777, 0.759 and 0.752. Larger Marker and Order ranges passed in 601.771 and 143.813 seconds respectively. The [reproduction instructions](docs/minimum-and-readout.md#reproduction) distinguish the extended trials from the checked-in defaults.
+
 ## Physical common-row translation
 
 23 December 2026 · REP-004 · Blocks 1841–1846 · [Technical note](docs/physical-compaction.md) · [Session evidence](sessions/20261223T195043-25675dd0.json)
