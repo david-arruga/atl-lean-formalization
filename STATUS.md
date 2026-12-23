@@ -61,3 +61,4 @@
 - 2026-12-23T10:35:11Z | VERIFIED | 1808 | The row loop writes the entire row-major payload, resets each column cursor and retains the row log. Exact overhead proved. Saved aeee3475.
 - 2026-12-23T10:36:16Z | CHECKING | 1809 | Round proof compiled and replayed. Checking all 20 lanes on empty, rectangular and square tables. Next iterate a unary number of complete rounds.
 - 2026-12-23T10:37:26Z | CHECKING | 1809 | Full kernel replay matched all 1950 modules through 1805. Repetition proof typechecks. Awaiting larger round regression runs and full Audit.lean.
+- 2026-12-23T10:37:49Z | VERIFIED | 1809 | The complete stage writes cycleBits exactly. The new clock is bounded by the previous budget plus an explicit quadratic term after doubling. Large regression cases are still running. Saved 0d17b524.
