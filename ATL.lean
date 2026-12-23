@@ -1739,3 +1739,4 @@ import ATL.Encoding.RelationChoiceSeedScan
 import ATL.Encoding.RelationChoicePositiveTags
 import ATL.Encoding.RelationChoicePositiveWriter
 import ATL.Encoding.RelationChoicePositiveScan
+import ATL.Encoding.RelationChoiceChallengeTags
