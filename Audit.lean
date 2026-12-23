@@ -10666,3 +10666,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_lower
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_separation
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.no_uniform_clock
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.legal_verdict
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.common_reduction
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.reader_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.over_cap
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.cap_boundary
