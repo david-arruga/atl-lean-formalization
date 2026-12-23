@@ -40,3 +40,4 @@
 - 2026-12-23T10:15:02Z | CHECKING | 1797 | Reviewing postconditions: fault exposes a defaulted stack bit, not validation. Tests through 8 bits passed. Preparing the second recovery point.
 - 2026-12-23T10:15:35Z | VERIFIED | 1797 | Published second checkpoint 2743f739. Review: the raw comparison language still requires validation and code generation. Preparing charged stack handoffs.
 - 2026-12-23T10:16:45Z | RUNNING | 1798 | Review complete. Copies.send reverses pending bits into left and right. Only the left copy becomes menu; all other lanes must be cleared. Charging the handoff.
+- 2026-12-23T10:17:56Z | VERIFIED | 1798 | Transfer and before_run compose local programs without restarting. All 1023 postfix words through 9 bits passed direct time and bit checks. Saved 48b63773.
