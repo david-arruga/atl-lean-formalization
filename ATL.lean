@@ -1811,3 +1811,4 @@ import ATL.Encoding.ArrivalCommonBudget
 import ATL.Encoding.ArrivalCommonComparison
 import ATL.Deduction.Noncompactness
 import ATL.Deduction.NoncompactnessSize
+import ATL.Encoding.ArrivalCommonSharp

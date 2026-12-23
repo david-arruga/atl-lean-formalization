@@ -1,4 +1,4 @@
-import ATL.Encoding.ArrivalCommonComparison
+import ATL.Encoding.ArrivalCommonSharp
 
 /-! All two-state, two-player menus of sizes one and two. The two
 bits per state set the menu sizes independently. -/
@@ -39,5 +39,13 @@ def trial (mask table : Nat) : Bool := Id.run do
   let d := Common.compact g
   Common.localRefs d == n+1 && Common.memberships d == 2*(n+2) &&
     (Bare.expand (Common.restore d)).memberships == (n+3)*(n+2)^2
+
+/-- info: true -/
+#guard_msgs in
+#eval (List.range 7).all fun n =>
+  let g := Common.family n
+  let d := Common.compact g
+  Common.N g == 4*n+10+2^n && Common.localRefs d == 1 &&
+    Common.memberships d == (n+1)*2^n && d.states.val == 1+2^n
 
 end ATL.Checks.ArrivalCommon

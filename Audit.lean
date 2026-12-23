@@ -10725,3 +10725,8 @@ end PrefixRegression
 #print axioms ATL.Noncompactness.early_hit
 #print axioms ATL.Noncompactness.segment_lower
 #print axioms ATL.Noncompactness.sharp
+#print axioms ATL.Encoding.Listed.Forward.Common.upper_bits
+#print axioms ATL.Encoding.Listed.Forward.Common.family_input
+#print axioms ATL.Encoding.Listed.Forward.Common.family_counts
+#print axioms ATL.Encoding.Listed.Forward.Common.lower_bits
+#print axioms ATL.Encoding.Listed.Forward.Common.tight
