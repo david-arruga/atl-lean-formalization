@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T20:46:37+00:00 | open | 55.9 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
+| 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
 
@@ -36,3 +36,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T20:32:59+00:00 | 42.3 | dependencies passed (68.364 s) |
 | 2026-12-23T20:42:14+00:00 | 51.5 | audit passed (555.522 s) |
 | 2026-12-23T20:46:37+00:00 | 55.9 | replay passed (262.767 s) |
+| 2026-12-23T20:50:41+00:00 | 60.0 | REP-004 1841-46 checked at 22e54e02. 162 new theorem queries matched, six diagnostic replays passed. Next review Minimum.rekey then Match.bound on recovery/rep004-1847-25675dd0 at 82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396. The 12-file delta from 22e54e02 applies cleanly. Focus ATL.Encoding.ArrivalCommonExtensional and run both checks. Full audit and global replay still pending for this separate candidate. |

@@ -1,7 +1,7 @@
 {
   "id": "20261223T195043-25675dd0",
   "start": "2026-12-23T19:50:43+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "945c81726a6704abf75c3e4adc37bd1f5746c8c2",
   "base_tree": "e24de8a80da1dae133775fa4e69ca54d2f6458eb",
   "goal": "REP-004 | implement the finite singleton search and prove exact head restoration and ticks on ordinary rows",
@@ -476,6 +476,14 @@
         "modules": 2032
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-23T20:50:41+00:00",
+      "elapsed_s": 3598,
+      "gap_s": 244,
+      "note": "REP-004 1841-46 checked at 22e54e02. 162 new theorem queries matched, six diagnostic replays passed. Next review Minimum.rekey then Match.bound on recovery/rep004-1847-25675dd0 at 82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396. The 12-file delta from 22e54e02 applies cleanly. Focus ATL.Encoding.ArrivalCommonExtensional and run both checks. Full audit and global replay still pending for this separate candidate.",
+      "source_tree": "779bf612c5b6fd06f078d11454e076d386c6357f",
+      "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd"
     }
   ],
   "max_gap_s": 555
