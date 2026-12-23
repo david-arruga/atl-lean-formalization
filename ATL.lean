@@ -1782,3 +1782,4 @@ import ATL.Encoding.RelationStackBatch
 import ATL.Encoding.RelationStackRowCodes
 import ATL.Encoding.RelationStackBoth
 import ATL.Encoding.RelationStackNumbers
+import ATL.Encoding.RelationStackField

@@ -10592,3 +10592,6 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.grouping_bound
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.grouping_poly
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.numbers_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.open_field
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.close_field
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.field_run
