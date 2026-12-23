@@ -943,6 +943,64 @@
       "note": "1856 | Before sole full verification at f6921222, input cd74aa4f. All 156 new public theorems queried. 2097 source/object names match. Both row machines and clock identity passed 51 more five-player rows in 30.722 s. No concurrent Lean jobs. About 7.7 GiB available, no visible cgroup counters. LEAN_NUM_THREADS=3. Next inspect all four results and exact replay set.",
       "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
       "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
+    },
+    {
+      "at": "2026-12-23T23:30:46+00:00",
+      "elapsed_s": 1759,
+      "gap_s": 10,
+      "note": "Checking REP-004 1856 restricted writer, contiguous intervals, radix setup, exact physical row halts and time difference",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:30:47+00:00",
+      "elapsed_s": 1760,
+      "gap_s": 1,
+      "note": "build passed (0.567 s)",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 0.567,
+        "exit": 0,
+        "log_sha256": "8b74a30d9325eec8bef6d0844bc395bdea8d3bb39c95449c474cecd92ba7b6a7",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:31:55+00:00",
+      "elapsed_s": 1828,
+      "gap_s": 68,
+      "note": "dependencies passed (68.01 s)",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 68.01,
+        "exit": 0,
+        "log_sha256": "91e43d553488cd5a1f774923def48e475f14969ddd32f2dab6cbe8e75a3d5756",
+        "ok": true,
+        "roots": 60520,
+        "visited": 66800,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 126
