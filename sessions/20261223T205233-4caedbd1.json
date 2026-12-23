@@ -14,7 +14,82 @@
       "note": "Started",
       "source_tree": "abf92600d081d784aeb897443c6319ce29f98cb9",
       "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd"
+    },
+    {
+      "at": "2026-12-23T20:53:10+00:00",
+      "elapsed_s": 37,
+      "gap_s": 37,
+      "note": "Exact twelve-file recovery delta | rekey uses distinct start keys, Match.count needs forth, sees needs both directions. Next run diagnostics passed",
+      "source_tree": "2b6904e03425e6e969513da6e741ac92b9c63345",
+      "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonExtensional"
+        ],
+        "seconds": 5.597,
+        "exit": 0,
+        "log_sha256": "14b6300ac41fb53bf5cecee631022a7d087978c3022c0ce5493441ebf14705da",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:53:15+00:00",
+      "elapsed_s": 42,
+      "gap_s": 5,
+      "note": "Build before axiom queries",
+      "source_tree": "2b6904e03425e6e969513da6e741ac92b9c63345",
+      "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.322,
+        "exit": 0,
+        "log_sha256": "81212355a4d4140b3247b393b0d49fb80be5d8ce272f9334d04d09fdab9addf7",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:53:18+00:00",
+      "elapsed_s": 45,
+      "gap_s": 3,
+      "note": "Recovered modules passed (queries only)",
+      "source_tree": "2b6904e03425e6e969513da6e741ac92b9c63345",
+      "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T205233-4caedbd1-2/Queries.lean"
+        ],
+        "seconds": 3.032,
+        "exit": 0,
+        "log_sha256": "7debff23e9df342cf2feb9729fe1a24cb4f92731a10784ee948a4757fd0b92cd",
+        "ok": true,
+        "reports": 8613,
+        "requested": 8613,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:53:23+00:00",
+      "elapsed_s": 50,
+      "gap_s": 5,
+      "note": "1847 | Minimum and Support diagnostics passed in 0.657 and 2.504 s. Start full verification before promotion. Next derive Match from normalized menus.",
+      "source_tree": "2b6904e03425e6e969513da6e741ac92b9c63345",
+      "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 37
 }
