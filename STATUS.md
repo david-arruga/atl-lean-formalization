@@ -35,3 +35,4 @@
 - 2026-12-23T11:19:20Z | VERIFIED | 1822 | The finite comparison suffix now starts at the binary field boundary. Unequal widths, empty streams and four first-halt comparisons passed. Saved 3a3e078c.
 - 2026-12-23T11:20:12Z | RUNNING | 1823 | Binary-entry tests and module replay passed. Label and seed controls numbered by finite sums and products. Connecting Seed.first to the binary-entry suffix.
 - 2026-12-23T11:21:11Z | CHECKING | 1823 | Seed writer and exact physical projection accepted. Running all 237 control round-trips and four label-to-decision paths. Earlier build 1971 jobs and 8274 queries passed.
+- 2026-12-23T11:22:49Z | VERIFIED | 1823 | Seed projection and both verdict modes passed, with 237 finite control round trips. Saved b6853d58.
