@@ -6,3 +6,4 @@
 - 2026-12-23T09:46:55Z | CHECKING | 1787 | ✔ [1731/1930] Built ATL.Complexity.SATDirectionChoice (497ms)
 - 2026-12-23T09:47:23Z | RUNNING | 1787 | Lean accepted states_run, body_run and right_run. Checking the exact row sequence and kernel replay.
 - 2026-12-23T09:47:43Z | VERIFIED | 1787 | Block 1787 replay passed. Saved 30298531. Next: combine the two tables and prove the space bound.
+- 2026-12-23T09:48:16Z | VERIFIED | 1788 | Full word transducer verified: first halt, exact output and (4+7*(3*c+2))*log2(m+2) space. Saved 52a1bf14.
