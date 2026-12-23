@@ -1027,6 +1027,30 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T23:46:24+00:00",
+      "elapsed_s": 2697,
+      "gap_s": 413,
+      "note": "replay passed (412.463 s)",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 412.463,
+        "exit": 0,
+        "log_sha256": "e1a8362661afafa7809b717e6f784d65fc59a04b7464a542b304e85d629c4667",
+        "ok": true,
+        "modules": 2097
+      },
+      "verified": true
     }
   ],
   "max_gap_s": 456
