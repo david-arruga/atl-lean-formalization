@@ -1756,3 +1756,4 @@ import ATL.Encoding.RelationStackSweep
 import ATL.Encoding.RelationStackCodes
 import ATL.Encoding.RelationStackTime
 import ATL.Encoding.RelationStackBank
+import ATL.Encoding.RelationStackVM
