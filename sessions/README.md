@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T23:17:08+00:00 | open | 15.7 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
+| 2026-12-23T23:28:01+00:00 | open | 26.6 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
@@ -41,3 +41,20 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T23:15:50+00:00 | 14.4 | 1856 / ad704247 on recovery/rep004-p3-1856-row-c058119d. Prepared Stream.row_halt covers decoding, dispatch, copies, cleanup and reversal. 14 mixed rows and two control cases passed in 39.112 s, seven replays 4.511 s. The previous five-player 81-game restricted trial passed in 67.284 s. 8815 queries matched. Next derive output-linear stream time, excluding plan construction. |
 | 2026-12-23T23:16:36+00:00 | 15.2 | Bound the prepared row by 46 physical ticks per output bit plus four passed |
 | 2026-12-23T23:17:08+00:00 | 15.7 | 1856 / Stream.row_bound passed focus. At most 46 ticks per framed bit plus four for decoding, cell execution, collection and reversal on a prepared stream. Next check all 27 ternary menu patterns including both sides of the physical halt and address plan preparation. |
+| 2026-12-23T23:19:14+00:00 | 17.8 | Compute an offset plus a product of framed radices with an exact counter clock passed |
+| 2026-12-23T23:20:00+00:00 | 18.6 | Route product and padded binary calls into the physical cell on the same tapes passed |
+| 2026-12-23T23:20:32+00:00 | 19.1 | Recover all four cell operands from unary radix lists and the row base passed |
+| 2026-12-23T23:20:57+00:00 | 19.5 | Convert the computed origin and gap and reclaim both unary counters passed |
+| 2026-12-23T23:21:22+00:00 | 19.9 | Prove finite physical first halt from framed factors through final reversal passed |
+| 2026-12-23T23:21:51+00:00 | 20.4 | Specialize the setup clock to actual radices, row base and selected action passed |
+| 2026-12-23T23:23:29+00:00 | 22.0 | Charge every padded increment and all product operands including zero leading digits passed |
+| 2026-12-23T23:24:34+00:00 | 23.1 | Bound the complete cell clock in players, row degree, base, register width and memberships passed |
+| 2026-12-23T23:25:12+00:00 | 23.8 | Reserve two stacks across the entire physical setup call passed |
+| 2026-12-23T23:25:31+00:00 | 24.1 | Dispatch radix requests without precomputing products or addresses passed |
+| 2026-12-23T23:25:59+00:00 | 24.5 | Read radix operands and zero the two padded registers with exact cost passed |
+| 2026-12-23T23:26:06+00:00 | 24.6 | Compose radix calls with cleanup and prefix preservation passed |
+| 2026-12-23T23:26:17+00:00 | 24.8 | Certify the finite radix dispatcher and its exact first physical halt passed |
+| 2026-12-23T23:26:28+00:00 | 25.0 | Prove exact first halt for direct row generation from raw radix commands passed |
+| 2026-12-23T23:27:17+00:00 | 25.8 | Build before axiom queries |
+| 2026-12-23T23:27:20+00:00 | 25.9 | Integrated direct rows, prepared and radix costs, first halts passed (queries only) |
+| 2026-12-23T23:28:01+00:00 | 26.6 | Prove the exact difference in physical clocks for radix and prepared rows passed |
