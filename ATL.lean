@@ -1793,3 +1793,4 @@ import ATL.Encoding.RelationStackValidated
 import ATL.Encoding.RelationStackModel
 import ATL.Encoding.RelationStackModelCodes
 import ATL.Encoding.RelationStackModelRoute
+import ATL.Encoding.RelationStackModels

@@ -10632,3 +10632,6 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.route_invalid
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.next_model
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.to_unpack
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.models_valid
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.models_invalid
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.models_bound
