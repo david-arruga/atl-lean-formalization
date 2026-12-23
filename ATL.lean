@@ -1882,3 +1882,6 @@ import ATL.Encoding.ArrivalCommonFirstSlot
 import ATL.Encoding.ArrivalCommonPermute
 import ATL.Encoding.ArrivalCommonOrderTime
 import ATL.Encoding.ArrivalCommonOrderHalt
+import ATL.Encoding.ArrivalCommonRestricted
+import ATL.Encoding.ArrivalCommonRestrictedWriter
+import ATL.Encoding.ArrivalCommonRestrictedCost
