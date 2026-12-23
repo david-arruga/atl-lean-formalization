@@ -1750,3 +1750,4 @@ import ATL.Encoding.RelationChoiceLower
 import ATL.Encoding.RelationChoiceAnswers
 import ATL.Complexity.DoubleSweep
 import ATL.Complexity.DoubleSweepPath
+import ATL.Complexity.DoubleSweepTime

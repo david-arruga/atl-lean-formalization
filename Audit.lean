@@ -10422,3 +10422,8 @@ end PrefixRegression
 #print axioms ATL.Complexity.DoubleSweep.cycle
 #print axioms ATL.Complexity.DoubleSweep.stored
 #print axioms ATL.Complexity.DoubleSweep.initial
+#print axioms ATL.Complexity.DoubleSweep.cost_succ
+#print axioms ATL.Complexity.DoubleSweep.path
+#print axioms ATL.Complexity.DoubleSweep.first_halt
+#print axioms ATL.Complexity.DoubleSweep.bound
+#print axioms ATL.Complexity.DoubleSweep.membership
