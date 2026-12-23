@@ -2,6 +2,23 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Common-row pass boundary
+
+23 December 2026 · REP-004 · 1840
+
+[RowPass](ATL/Encoding/ArrivalCommonPass.lean) consumes exactly one ordinary
+dictionary row, returns an arbitrary suffix and prepends the exact compact
+row to an arbitrary output prefix. The no-singleton theorem emits an empty
+common list and copies every slot unchanged. The executable regression
+checks all 4,096 two-player menu masks and transition tables used by the
+common-row family, plus the no-singleton branch. This checkpoint deliberately
+makes no physical-time claim: the finite tape control and the charge for every
+rewind and copy remain the next REP-004 step.
+
+Lean 4.33.1 completed the 2,001-job build. The new source module and focused
+diagnostic replayed with `leanchecker`. The four new proof declarations report
+only `propext`, `Classical.choice` and `Quot.sound`; no project axiom was added.
+
 ## Stable quotients and scheduled witness size
 
 23 December 2026 · 1838–1839

@@ -10742,3 +10742,7 @@ end PrefixRegression
 #print axioms ATL.TypeElimination.ScheduledModel.survivors_pos_of_accepts
 #print axioms ATL.TypeElimination.ScheduledModel.stateCount_bound
 #print axioms ATL.TypeElimination.ScheduledModel.satisfying_witness_bound
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.exact
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.no_singleton_select
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.no_singleton_pack
+#print axioms ATL.Encoding.Listed.Forward.Common.RowPass.no_singleton_exact

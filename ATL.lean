@@ -1807,6 +1807,7 @@ import ATL.Encoding.RelationStackBoundary
 import ATL.Encoding.ArrivalCommon
 import ATL.Encoding.ArrivalCommonMass
 import ATL.Encoding.ArrivalCommonWire
+import ATL.Encoding.ArrivalCommonPass
 import ATL.Encoding.ArrivalCommonBudget
 import ATL.Encoding.ArrivalCommonComparison
 import ATL.Deduction.Noncompactness
