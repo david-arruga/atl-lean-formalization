@@ -311,6 +311,186 @@
       "note": "1856 | Candidate b50449be on recovery/rep004-p3-1856-framed-c058119d. Blocks.emit_eq including first, last and singleton. Stride.proposal_halt emits the complete list from prepared registers. 64 radix triples, five mixed games, five register boundaries, seven new modules and both tests passed focused checks. 8790 queries matched. Next retry the five-player diagnostic and prove a wire cost bound.",
       "source_tree": "4d240e1535850ce5b3933d965a85e04f21d77044",
       "inputs": "3f6a9063ae18b9b18af15c74a123100e23e226d0d47afe5bc521040ebc27e50d"
+    },
+    {
+      "at": "2026-12-23T23:12:32+00:00",
+      "elapsed_s": 665,
+      "gap_s": 96,
+      "note": "Derive two-sided physical charges from the register ledger passed",
+      "source_tree": "453c57d07a0733f389ffb5010723865a5631e216",
+      "inputs": "2c480c7fcd6711b3e5dc4a64791a815125521464d0be4bc42af6a92d373bbae0",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideBudget"
+        ],
+        "seconds": 0.919,
+        "exit": 0,
+        "log_sha256": "ad3547900c2251aa84b22e79925f75851c4f96a65e9b6202e32fe9c2f43be207",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:12:46+00:00",
+      "elapsed_s": 679,
+      "gap_s": 14,
+      "note": "Load prepared commands and preserve the stream and accumulator across register calls passed",
+      "source_tree": "5a7e87456fd44a4f51d74d3825d8f271dd662d23",
+      "inputs": "3791ca34b142e6146d9eb3177ab765f5b9b6103afc7944a4bd0e1506ed699e1f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideStream"
+        ],
+        "seconds": 2.926,
+        "exit": 0,
+        "log_sha256": "6dac875327b454f562c768d05404ccb9f8b928cd46858487e1850378e3fdbe9f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:13:14+00:00",
+      "elapsed_s": 707,
+      "gap_s": 28,
+      "note": "Charge every command digit before handing over the loaded stacks passed",
+      "source_tree": "fe6c7f327655e742951cc99c705040b55498cdeb",
+      "inputs": "8401dea82c4756972a615d4ab789c55fbc662778f1384ec5cc5b884ac69d3627",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideLoad"
+        ],
+        "seconds": 1.021,
+        "exit": 0,
+        "log_sha256": "8e9aabc39a3ff3ed52e815ec8007cbc460bc07302ed5a3c99531f8476ca1fcf6",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:13:43+00:00",
+      "elapsed_s": 736,
+      "gap_s": 29,
+      "note": "Compose loaded cell calls with exact erasure and collection costs passed",
+      "source_tree": "4ac15ca684a2173615597e1c0c82c87f4711c9b4",
+      "inputs": "0361ca023ec60acfcd5796a1b6d887c8cc401ccca93c0eae4e07b66173924b37",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideCall"
+        ],
+        "seconds": 0.769,
+        "exit": 0,
+        "log_sha256": "b241ac3b20cd90321dc11208684fe267a495afdc73f5f6feaf3d2d762ef0e2f7",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:14:06+00:00",
+      "elapsed_s": 759,
+      "gap_s": 23,
+      "note": "Close the command stream with a first-halt proof on fifteen simultaneous tapes passed",
+      "source_tree": "33cd91ea0614571723376da29389a6dd7e1756ef",
+      "inputs": "4b4a103ebb3e50ce347f7be2a286fffe818af824dfa5e4a36ead4746a4a2cf34",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideDispatch"
+        ],
+        "seconds": 1.121,
+        "exit": 0,
+        "log_sha256": "87ffa3a59310b22608e3bea208bfb55ac975fc31dac7bb755abb8ad0e1de6ed5",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:14:28+00:00",
+      "elapsed_s": 781,
+      "gap_s": 22,
+      "note": "Prove the physical command stream emits the canonical compact row with exact first halt passed",
+      "source_tree": "c28ba03fcd7a9e86df51e5e66d28319bafd2c650",
+      "inputs": "959dd469953c725c5e9e4af1b727db9f809eab3cba2f077038d06942df5cbf08",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideRow"
+        ],
+        "seconds": 1.02,
+        "exit": 0,
+        "log_sha256": "8fd950cb285525bca30aa869b302a578c8f765b9d82967ceef09e117ca313231",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:15:42+00:00",
+      "elapsed_s": 855,
+      "gap_s": 74,
+      "note": "Build before axiom queries",
+      "source_tree": "973b7a77e422590c1d15b1f1cf2b22eab2d9c314",
+      "inputs": "7cf2b542599173b9e765ca2156ec544f3dd097515d7d18b192eab2f339db808a",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.775,
+        "exit": 0,
+        "log_sha256": "64aaf0267236b19c30822b4e19b66a41208da62bf95f54fac6f0957a8bd31ff1",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:15:45+00:00",
+      "elapsed_s": 858,
+      "gap_s": 3,
+      "note": "Prepared physical row including command decoding and reclamation passed (queries only)",
+      "source_tree": "973b7a77e422590c1d15b1f1cf2b22eab2d9c314",
+      "inputs": "7cf2b542599173b9e765ca2156ec544f3dd097515d7d18b192eab2f339db808a",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T230127-c058119d-22/Queries.lean"
+        ],
+        "seconds": 2.776,
+        "exit": 0,
+        "log_sha256": "f091c504f54ac3be12044a692b53e740262f21052d66e11e29bffee8afbf97de",
+        "ok": true,
+        "reports": 8815,
+        "requested": 8815,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:15:50+00:00",
+      "elapsed_s": 863,
+      "gap_s": 5,
+      "note": "1856 | ad704247 on recovery/rep004-p3-1856-row-c058119d. Prepared Stream.row_halt covers decoding, dispatch, copies, cleanup and reversal. 14 mixed rows and two control cases passed in 39.112 s, seven replays 4.511 s. The previous five-player 81-game restricted trial passed in 67.284 s. 8815 queries matched. Next derive output-linear stream time, excluding plan construction.",
+      "source_tree": "973b7a77e422590c1d15b1f1cf2b22eab2d9c314",
+      "inputs": "7cf2b542599173b9e765ca2156ec544f3dd097515d7d18b192eab2f339db808a"
     }
   ],
   "max_gap_s": 125
