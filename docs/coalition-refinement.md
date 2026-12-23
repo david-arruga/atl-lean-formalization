@@ -262,3 +262,18 @@ The [bank compiler](../ATL/Encoding/RelationStackBank.lean) maps the fifteen fie
 The [prefix criterion](../ATL/Encoding/RelationStackPrefix.lean) requires an actual finite generator on raw words. It must reject disallowed inputs or reach exactly the reversed program for the permitted instance. Each lane grows by at most one bit per sweep, so a d-step prefix on m bits leads to at most 8d + 7m + 4 sweeps in total. The empty cap is settled directly. The criterion has no positive-cap instance yet.
 
 The [point script](../ATL/Encoding/RelationStackPoint.lean) appends the address of the queried pair, then hands off to the loader. [Saved lanes](../ATL/Encoding/RelationStackFrame.lean) allow the [cell writer](../ATL/Encoding/RelationStackCell.lean) to exchange both address headers for the menu streams and restore them after writing. The [cursor operations](../ATL/Encoding/RelationStackCursor.lean) protect the other cursor, width and accumulated output. The [combined step](../ATL/Encoding/RelationStackWide.lean) writes one instruction and advances the right cursor on twenty lanes. It is valid for arbitrary logs and arbitrary remaining stream tails.
+
+## Comparison from prepared tables
+
+[Extra lanes](../ATL/Encoding/RelationStackExtra.lean) allow a generator to leave arbitrary auxiliary data at handoff. The continuation cannot read those lanes. The membership criterion still requires a finite generating stage, an input alignment proof and a polynomial time bound on all words, including rejections.
+
+[Column iteration](../ATL/Encoding/RelationStackLoop.lean) tests symbol presence. A false delimiter starts a valid empty menu and only a blank signals the end. Each iteration writes the instruction and advances the column cursor. The theorem covers any numbered suffix with an arbitrary prior log and output. Twice the sweep count is the original column clock plus six per column and one for the final test.
+
+[Row iteration](../ATL/Encoding/RelationStackLines.lean) rewinds the right cursor before each left advance. The [round](../ATL/Encoding/RelationStackRound.lean) restores the left cursor too and emits the four barrier bits. For tables of sizes q and r the output is exactly the reverse of cycleBits followed by the old output, and both tables are ready for reuse. Twice the round cost is Sweep.time + (6r + 8)q + 2. The [countdown](../ATL/Encoding/RelationStackIter.lean) uses three more lanes for the counter and the two query headers. It consumes one unary symbol per round and tests even a zero counter.
+
+The [prepared controller](../ATL/Encoding/RelationStackPrepared.lean) starts with forward menu streams, reversed seed bits, the unary width, qr in unary and two terminated headers. It runs qr rounds, routes the saved headers to the final read and evaluates the resulting program. For both modes, prepared_first proves the first answer equals VM.decision. Only prepared_iff uses legality to identify that answer with Related. The exact cost is
+
+    2 * preparedSteps = Pipeline.stagesTime + 1 + Pipeline.loadTime
+                        + qr * ((6r + 8)q + 4) + 7
+
+The left side counts two per sweep. The right side uses the physical pipeline clocks. Actual one-tape time also depends on the width of the bank on entry. The result starts from preparedData, so it leaves the cost of constructing that bank from the input word open.

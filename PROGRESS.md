@@ -2,11 +2,17 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Comparison from prepared tables
+
+23 December 2026 · EQ-006 · 1806–1811 · [556eafe0](https://github.com/david-arruga/atl-lean-formalization/commit/556eafe0c184d000cc2d377ec2321637a6ecb44b)
+
+The 23-lane controller decides the comparison from prepared menus, seed bits, the round count and the two query headers. Both modes have a proved first answer and an exact sweep count. EQ-006 remains partial on raw input. Lean 4.33.1 completed 1,958 jobs with 13 pre-existing warnings. The combined replay matches all 1,956 tracked modules exactly, using the separate 1,950-module replay through 1805 and the six new module replays. The 8,213 extracted queries include one report for each of the 150 theorems added since 1786. The independent kernel walk covered 56,384 roots and 62,636 declarations. Both checks found only propext, Classical.choice and Quot.sound. All 14 focused regression files compiled and replayed through 1805. For each of the 1,023 words of length zero through nine, both the direct evaluator and the reversed loader passed bit, first-time and previous-observation checks. Full Audit.lean finished through 1805 with 8,181 reports. Its only changes since then are the 32 additional dependency queries covered by the final extracted run.
+
 ## Loading and writing comparison cells
 
 23 December 2026 · EQ-006 · 1798–1805 · [55bcf4c6](https://github.com/david-arruga/atl-lean-formalization/commit/55bcf4c648f5b384d71c20258bff43b448243d79)
 
-On any reversed m-bit program the one-tape loader and evaluator halt within 100(m+2)² ticks. The twenty-lane writer emits a full comparison cell and advances its column. The loop and the raw input generator remain open. Both builds completed 1,952 jobs with the same 13 warnings. All eight new modules and four focused checks replayed. The 8,181 extracted queries and the independent walk of 56,263 roots and 62,514 declarations found only propext, Classical.choice and Quot.sound. The previous checkpoint passed the full audit and all 1,942 module replays. The new combined replay and full audit are running separately.
+On any reversed m-bit program the one-tape loader and evaluator halt within 100(m+2)² ticks. The twenty-lane writer emits a full comparison cell and advances its column. The loop and the raw input generator remain open. Both builds completed 1,952 jobs with the same 13 warnings. All eight new modules and four focused checks replayed. The 8,181 extracted queries and the independent walk of 56,263 roots and 62,514 declarations found only propext, Classical.choice and Quot.sound. The previous checkpoint passed the full audit and all 1,942 module replays. The separate replay later covered all 1,950 modules and the full audit matched all 8,181 reports.
 
 ## Routed stacks and postfix evaluation
 

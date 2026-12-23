@@ -924,3 +924,7 @@ The installed physical controller splits a stack operation across two ticks. Cou
 ## Loading and writing comparison cells
 
 The earlier fifteen-lane criterion suffices for the loader in isolation. During the table traversal, cursor logs must survive every cell. Keep a twenty-lane layout and state explicitly which lanes are unreadable by the embedded writer. Check for the presence of a row marker, including the false delimiter for an empty menu. The theorem on a cell assumes an encoded menu and leaves validation to the prefix.
+
+## Comparison from prepared tables
+
+Keep the width, the remaining rounds and the two final query indices distinct. Reusing the traversal indices for the queried pair would lose both addresses during rewind. Use a separate unary countdown and keep the query headers out of reach of the two loops. Count the last failed guard on each loop, even when a dimension is zero. A finite controller starting from prepared tables does not establish a polynomial one-tape decider on raw words.
