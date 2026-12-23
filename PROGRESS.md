@@ -8,6 +8,8 @@
 
 The 23-lane controller decides the comparison from prepared menus, seed bits, the round count and the two query headers. Both modes have a proved first answer and an exact sweep count. EQ-006 remains partial on raw input. Lean 4.33.1 completed 1,958 jobs with 13 pre-existing warnings. The combined replay matches all 1,956 tracked modules exactly, using the separate 1,950-module replay through 1805 and the six new module replays. The 8,213 extracted queries include one report for each of the 150 theorems added since 1786. The independent kernel walk covered 56,384 roots and 62,636 declarations. Both checks found only propext, Classical.choice and Quot.sound. All 14 focused regression files compiled and replayed through 1805. For each of the 1,023 words of length zero through nine, both the direct evaluator and the reversed loader passed bit, first-time and previous-observation checks. Full Audit.lean finished through 1805 with 8,181 reports. Its only changes since then are the 32 additional dependency queries covered by the final extracted run.
 
+Two additional direct execution trials for the complete round were stopped before they reported a result. They are excluded from the regression count. The proofs of round_run, iter_run and prepared_first passed kernel replay. For a future execution check, isolate the empty-table guard first and measure its elaboration and evaluation times separately.
+
 ## Loading and writing comparison cells
 
 23 December 2026 · EQ-006 · 1798–1805 · [55bcf4c6](https://github.com/david-arruga/atl-lean-formalization/commit/55bcf4c648f5b384d71c20258bff43b448243d79)
