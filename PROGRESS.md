@@ -26,24 +26,26 @@ Lean 4.33.1 and Lake used the pinned toolchain and a private copy of the build c
 | Source | Lake build | Dependency walk | Full Audit.lean | Public ATL replay |
 |---|---:|---:|---:|---:|
 | [45ae203b](https://github.com/david-arruga/atl-lean-formalization/commit/45ae203bb79a6cc5d9d23b0678bf5a6326214a7a) | 2,027 jobs in 4.013 s | 58,567 roots, 64,837 visited in 56.690 s | 8,553 reports in 537.688 s | 2,025 modules in 262.190 s |
-| [22e54e02](https://github.com/david-arruga/atl-lean-formalization/commit/22e54e02a563856841314c7846e4b1848198acfa) | 2,034 jobs in 3.017 s | 58,705 roots, 64,975 visited in 68.364 s | 8,584 reports in 555.522 s | 2032 modules in 262.767 s |
+| [22e54e02](https://github.com/david-arruga/atl-lean-formalization/commit/22e54e02a563856841314c7846e4b1848198acfa) | 2,034 jobs in 3.017 s | 58,705 roots, 64,975 visited in 68.364 s | 8,584 reports in 555.522 s | 2,032 modules in 262.767 s |
 
 The final audit covers 8,582 distinct names and preserves duplicate requests. Both walks and both audits reported only `propext`, `Classical.choice` and `Quot.sound`. All six diagnostics below exited successfully on the later revision. Durations are elapsed command times. Some checks overlapped.
 
-| Command after `lake env lean` | Time | Coverage |
-|---|---:|---|
-| [checks/ArrivalCommonPass.lean](checks/ArrivalCommonPass.lean) | 12.733 s | Row and dictionary reference contracts |
-| [checks/ArrivalCommon.lean](checks/ArrivalCommon.lean) | 25.696 s | Compact round trips and counting |
-| [checks/ArrivalCommonPhysical.lean](checks/ArrivalCommonPhysical.lean) | 0.863 s | Six prepared cases including empty and unequal proposals |
-| [checks/ArrivalCommonOrdinary.lean](checks/ArrivalCommonOrdinary.lean) | 2.573 s | 511 words and six composed readouts |
-| [checks/ArrivalCommonEndToEnd.lean](checks/ArrivalCommonEndToEnd.lean) | 4.330 s | Four exact clock tuples and 20 stage bounds |
-| [checks/ArrivalCommonTranslation.lean](checks/ArrivalCommonTranslation.lean) | 140.493 s | 19 complete tape trials and 4,096 suffix trials |
+| Command after `lake env lean` | Time | Compile again | Replay | Coverage |
+|---|---:|---:|---:|---|
+| [checks/ArrivalCommonPass.lean](checks/ArrivalCommonPass.lean) | 12.733 s | 17.405 s | 1.020 s | Row and dictionary reference contracts |
+| [checks/ArrivalCommon.lean](checks/ArrivalCommon.lean) | 25.696 s | 30.264 s | 1.011 s | Compact round trips and counting |
+| [checks/ArrivalCommonPhysical.lean](checks/ArrivalCommonPhysical.lean) | 0.863 s | 1.338 s | 2.394 s | Six prepared cases including empty and unequal proposals |
+| [checks/ArrivalCommonOrdinary.lean](checks/ArrivalCommonOrdinary.lean) | 2.573 s | 3.666 s | 2.570 s | 511 words and six composed readouts |
+| [checks/ArrivalCommonEndToEnd.lean](checks/ArrivalCommonEndToEnd.lean) | 4.330 s | 6.409 s | 1.109 s | Four exact clock tuples and 20 stage bounds |
+| [checks/ArrivalCommonTranslation.lean](checks/ArrivalCommonTranslation.lean) | 140.493 s | 135.056 s | 0.907 s | 19 complete tape trials and 4,096 suffix trials |
+
+The last two timing columns come from a second pass producing private `.olean` files and replaying each diagnostic module with `leanchecker -v`. All six passed. The published examples use the four tuples in ArrivalCommonEndToEnd. A separate exploratory evaluation with larger parameters was stopped without a result.
 
 ### Separate candidate for block 1847
 
 The branch `recovery/rep004-1847-25675dd0` contains [78eab012](https://github.com/david-arruga/atl-lean-formalization/commit/78eab0122d20011191298ed6979d01214a297058) for the minimum under exact expansion and [82fb3e4f](https://github.com/david-arruga/atl-lean-formalization/commit/82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396) for renamings and extensional menu equality at start copies. Its parent on main is [22e54e02](https://github.com/david-arruga/atl-lean-formalization/commit/22e54e02a563856841314c7846e4b1848198acfa). The [diagnostic on keys](https://github.com/david-arruga/atl-lean-formalization/blob/82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396/checks/ArrivalCommonMinimum.lean) checks 196 combinations of inline slots and common payloads, plus five padded dictionaries. The [menu diagnostic](https://github.com/david-arruga/atl-lean-formalization/blob/82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396/checks/ArrivalCommonSupport.lean) constructs redundant presentations and tests 16 games.
 
-The candidate built 2,042 jobs in 2.006 s with incremental reuse. The eight modules replayed separately. The query subset returned 8,613 of 8,613 reports in 2.686 s. The separate dependency walk covered 58,821 roots and 65,091 declarations in 86.649 s. No unexpected axiom occurred. These are development checks outside the main session fingerprint. The candidate still needs the complete audit with regressions and global replay after integration. See the [handoff](ESTADO.md#next-block).
+The key diagnostic compiled in 0.970 s and replayed in 0.902 s. The menu diagnostic compiled in 3.958 s and replayed in 0.877 s. The candidate built 2,042 jobs in 2.006 s with incremental reuse. The eight modules replayed separately in 1.224, 0.969, 0.971, 0.617, 0.667, 0.923, 0.822 and 0.669 s in the order listed in the [handoff](ESTADO.md#handoff-for-the-next-session). The query subset returned 8,613 of 8,613 reports in 2.686 s. The separate dependency walk covered 58,821 roots and 65,091 declarations in 86.649 s. No unexpected axiom occurred. These are development checks outside the main session fingerprint. The candidate still needs the complete audit with regressions and global replay after integration. See the [handoff](ESTADO.md#next-block).
 
 ## Common-row pass boundary
 
