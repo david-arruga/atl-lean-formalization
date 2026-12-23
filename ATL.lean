@@ -1758,3 +1758,4 @@ import ATL.Encoding.RelationStackTime
 import ATL.Encoding.RelationStackBank
 import ATL.Encoding.RelationStackVM
 import ATL.Encoding.RelationStackFuel
+import ATL.Encoding.RelationStackLink
