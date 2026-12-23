@@ -1882,3 +1882,13 @@ import ATL.Encoding.ArrivalCommonFirstSlot
 import ATL.Encoding.ArrivalCommonPermute
 import ATL.Encoding.ArrivalCommonOrderTime
 import ATL.Encoding.ArrivalCommonOrderHalt
+import ATL.Encoding.ArrivalCommonRestricted
+import ATL.Encoding.ArrivalCommonRestrictedWriter
+import ATL.Encoding.ArrivalCommonRestrictedCost
+import ATL.Encoding.ArrivalCommonBlocks
+import ATL.Encoding.ArrivalCommonStrideBits
+import ATL.Encoding.ArrivalCommonStrideControl
+import ATL.Encoding.ArrivalCommonStridePass
+import ATL.Encoding.ArrivalCommonStrideLoop
+import ATL.Encoding.ArrivalCommonStrideHalt
+import ATL.Encoding.ArrivalCommonStrideCell
