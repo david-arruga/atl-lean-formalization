@@ -89,7 +89,229 @@
       "note": "1856 | Only the six e3798784 files recovered. The head loop preserves tail order. Suffix and final address counts checked on 26 games. Initial diagnostic replay path mismatch resolved in the private Lake tree. All four targeted replays passed in 3.015 s. Next factor ranks into contiguous blocks.",
       "source_tree": "e9b28325b52268b0a89cb7bd88bf2c09f4a003f1",
       "inputs": "e04d1289403a2d86fc40459aed0314756b8d1cfb938cd10b2b381188a8554e27"
+    },
+    {
+      "at": "2026-12-23T23:04:32+00:00",
+      "elapsed_s": 185,
+      "gap_s": 125,
+      "note": "Factor restricted profiles into ordered intervals including endpoint and singleton cases passed",
+      "source_tree": "d0543476fcf66cbc592db4b3dc8da0a68993be4d",
+      "inputs": "80a0a9afd97cd98c46e9fe7c00b22ba2f44b1a460bf020dae11df82e1b96a6f5",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonBlocks"
+        ],
+        "seconds": 1.319,
+        "exit": 0,
+        "log_sha256": "ecfa9889b5c08d0061c75705334ea76c4d10c5c6906027c83d804d83eb8c1288",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:05:38+00:00",
+      "elapsed_s": 251,
+      "gap_s": 66,
+      "note": "Prove fixed-width addition with a masked gap and canonical wire readout passed",
+      "source_tree": "df8990ef3103f5ca6d4ce89128d1c38985f3a106",
+      "inputs": "9f847230ab9be9ed369e6ba6a0cf4a94b5bfc2479875066bb492211ee0f7b30e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideBits"
+        ],
+        "seconds": 1.624,
+        "exit": 0,
+        "log_sha256": "61d3d1446cb36d81c9256ce087d9ae8fd4f77c87184e666385800376c3eb5a36",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:06:15+00:00",
+      "elapsed_s": 288,
+      "gap_s": 37,
+      "note": "Stride controller with twelve control states passed",
+      "source_tree": "4dd1553da9620d4d9b927fa786eba58277982a4c",
+      "inputs": "53607b19d3bb797eb9315154f1cd68abc8ee530e060b17b8fbaab18b13e0d9ec",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideControl"
+        ],
+        "seconds": 1.324,
+        "exit": 0,
+        "log_sha256": "a70b3ff2422d4469f7aa3f69b5b2bd5625f9e1577a86c91ab16a1ab14a75448c",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:06:48+00:00",
+      "elapsed_s": 321,
+      "gap_s": 33,
+      "note": "Account for setup, all carry steps, conditional copy and gap restoration passed",
+      "source_tree": "48395a281efa790062927bc1c7e8294bbd6a1d3b",
+      "inputs": "997fac58266da210b71a38d6fe631759f506b5dc681198e544131288666a7884",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStridePass"
+        ],
+        "seconds": 0.873,
+        "exit": 0,
+        "log_sha256": "4bd44744066f91f334558bef54305047b475a65c0af495cc741d5572f9f8d2cd",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:07:29+00:00",
+      "elapsed_s": 362,
+      "gap_s": 41,
+      "note": "Prove the register loop emits exactly the requested runs with one jump per block passed",
+      "source_tree": "247a49eaaff358ba3fe32a1d784ee40b666b2cfc",
+      "inputs": "8b89179a7d0f365b23adf3f7b89325fb29fe0aa66e03708d3c4977ab75cc44da",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideLoop"
+        ],
+        "seconds": 0.969,
+        "exit": 0,
+        "log_sha256": "22b0c5c077d024731709f8406615090e38ae079e642e8c4bc6c160965a5e69d0",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:07:58+00:00",
+      "elapsed_s": 391,
+      "gap_s": 29,
+      "note": "Certify the exact first physical halt including setup and output reversal passed",
+      "source_tree": "dea3e8243131ba72ad7d3f51c3274469e902ddf9",
+      "inputs": "da19ea2bd984097ec4bbf137ddfd740ccc00e8f7b2c34d9b10613b796b69f895",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideHalt"
+        ],
+        "seconds": 0.867,
+        "exit": 0,
+        "log_sha256": "6fa6be2db4d59cde1db92d94afb1329ed1df321f2080f8b78408d54e9cc3ea63",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:09:25+00:00",
+      "elapsed_s": 478,
+      "gap_s": 87,
+      "note": "Frame the cell without supplying its membership count passed",
+      "source_tree": "06a3cf9e49c0ef257b9d8234c729a26b3abb0e34",
+      "inputs": "d1dc680b873c701584f10b8584dcef9cb7e487042bb6a7682e800e0d205c7fa4",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideHalt"
+        ],
+        "seconds": 3.384,
+        "exit": 0,
+        "log_sha256": "0c5f84a2922fac34e8853b29a2d40622e5fa92e50cfa18a88eca2bdfbd401fed",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:09:58+00:00",
+      "elapsed_s": 511,
+      "gap_s": 33,
+      "note": "Identify the physical result with the canonical framed proposal for every action passed",
+      "source_tree": "e5259fab2e06458d5c017d42eb563acf15d12bef",
+      "inputs": "38d692326b95082b1d14f2fb95c4970688b3b8cc87887ba2a62a51228967f6a3",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideCell"
+        ],
+        "seconds": 1.142,
+        "exit": 0,
+        "log_sha256": "52ee61b81c2423b6fdd53347c911499fd3f980fb45a37962b51b5ad45f042e4e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:10:35+00:00",
+      "elapsed_s": 548,
+      "gap_s": 37,
+      "note": "Build before axiom queries",
+      "source_tree": "4d240e1535850ce5b3933d965a85e04f21d77044",
+      "inputs": "3f6a9063ae18b9b18af15c74a123100e23e226d0d47afe5bc521040ebc27e50d",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.492,
+        "exit": 0,
+        "log_sha256": "ea8cff56d8363ce88445fc5d9683e22a4a3bcaaadc45c2139ec0078d266d7a09",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:10:38+00:00",
+      "elapsed_s": 551,
+      "gap_s": 3,
+      "note": "Public recovery, ordered blocks and framed stride first halt passed (queries only)",
+      "source_tree": "4d240e1535850ce5b3933d965a85e04f21d77044",
+      "inputs": "3f6a9063ae18b9b18af15c74a123100e23e226d0d47afe5bc521040ebc27e50d",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T230127-c058119d-13/Queries.lean"
+        ],
+        "seconds": 2.689,
+        "exit": 0,
+        "log_sha256": "9d7898c3eaf60efde80ccbc955471fff6ea59c3924b85a619646fe061cf1d621",
+        "ok": true,
+        "reports": 8790,
+        "requested": 8790,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:10:56+00:00",
+      "elapsed_s": 569,
+      "gap_s": 18,
+      "note": "1856 | Candidate b50449be on recovery/rep004-p3-1856-framed-c058119d. Blocks.emit_eq including first, last and singleton. Stride.proposal_halt emits the complete list from prepared registers. 64 radix triples, five mixed games, five register boundaries, seven new modules and both tests passed focused checks. 8790 queries matched. Next retry the five-player diagnostic and prove a wire cost bound.",
+      "source_tree": "4d240e1535850ce5b3933d965a85e04f21d77044",
+      "inputs": "3f6a9063ae18b9b18af15c74a123100e23e226d0d47afe5bc521040ebc27e50d"
     }
   ],
-  "max_gap_s": 29
+  "max_gap_s": 125
 }

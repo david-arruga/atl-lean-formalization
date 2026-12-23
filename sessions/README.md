@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T23:02:27+00:00 | open | 1.0 | 0.5 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
+| 2026-12-23T23:10:56+00:00 | open | 9.5 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
@@ -19,3 +19,14 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T23:02:15+00:00 | 0.8 | Build before axiom queries |
 | 2026-12-23T23:02:18+00:00 | 0.8 | Six-file recovery before contiguous blocks passed (queries only) |
 | 2026-12-23T23:02:27+00:00 | 1.0 | 1856 / Only the six e3798784 files recovered. The head loop preserves tail order. Suffix and final address counts checked on 26 games. Initial diagnostic replay path mismatch resolved in the private Lake tree. All four targeted replays passed in 3.015 s. Next factor ranks into contiguous blocks. |
+| 2026-12-23T23:04:32+00:00 | 3.1 | Factor restricted profiles into ordered intervals including endpoint and singleton cases passed |
+| 2026-12-23T23:05:38+00:00 | 4.2 | Prove fixed-width addition with a masked gap and canonical wire readout passed |
+| 2026-12-23T23:06:15+00:00 | 4.8 | Stride controller with twelve control states passed |
+| 2026-12-23T23:06:48+00:00 | 5.3 | Account for setup, all carry steps, conditional copy and gap restoration passed |
+| 2026-12-23T23:07:29+00:00 | 6.0 | Prove the register loop emits exactly the requested runs with one jump per block passed |
+| 2026-12-23T23:07:58+00:00 | 6.5 | Certify the exact first physical halt including setup and output reversal passed |
+| 2026-12-23T23:09:25+00:00 | 8.0 | Frame the cell without supplying its membership count passed |
+| 2026-12-23T23:09:58+00:00 | 8.5 | Identify the physical result with the canonical framed proposal for every action passed |
+| 2026-12-23T23:10:35+00:00 | 9.1 | Build before axiom queries |
+| 2026-12-23T23:10:38+00:00 | 9.2 | Public recovery, ordered blocks and framed stride first halt passed (queries only) |
+| 2026-12-23T23:10:56+00:00 | 9.5 | 1856 / Candidate b50449be on recovery/rep004-p3-1856-framed-c058119d. Blocks.emit_eq including first, last and singleton. Stride.proposal_halt emits the complete list from prepared registers. 64 radix triples, five mixed games, five register boundaries, seven new modules and both tests passed focused checks. 8790 queries matched. Next retry the five-player diagnostic and prove a wire cost bound. |
