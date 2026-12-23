@@ -1,0 +1,20 @@
+{
+  "id": "20261223T195043-25675dd0",
+  "start": "2026-12-23T19:50:43+00:00",
+  "state": "open",
+  "base": "945c81726a6704abf75c3e4adc37bd1f5746c8c2",
+  "base_tree": "e24de8a80da1dae133775fa4e69ca54d2f6458eb",
+  "goal": "REP-004 | implement the finite singleton search and prove exact head restoration and ticks on ordinary rows",
+  "owner_hash": "8ccca72624b33b0990a87159a372400a5eb5b4af336694bf91e75ff97412bdb2",
+  "events": [
+    {
+      "at": "2026-12-23T19:50:43+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "e24de8a80da1dae133775fa4e69ca54d2f6458eb",
+      "inputs": "461120d0ec7075541afd714908685b6da41bca31dbe0ddce736b99e2ae3f6ac5"
+    }
+  ],
+  "max_gap_s": 0
+}
