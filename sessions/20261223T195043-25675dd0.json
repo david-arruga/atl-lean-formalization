@@ -297,7 +297,78 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T20:26:48+00:00",
+      "elapsed_s": 2165,
+      "gap_s": 537,
+      "note": "audit passed (537.688 s)",
+      "source_tree": "cddbeb95c3dff38cc205271a9ea275116a91ed25",
+      "inputs": "267086e38025d615e127cc95a3da4c3c6d6cba2b677e279789269ecbbc2fc880",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 537.688,
+        "exit": 0,
+        "log_sha256": "3cc84f1f35b94df4037b71a87ab04a13b035c0b15d40dbcaacecaa388674f699",
+        "ok": true,
+        "reports": 8553,
+        "requested": 8553,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:31:11+00:00",
+      "elapsed_s": 2428,
+      "gap_s": 263,
+      "note": "replay passed (262.19 s)",
+      "source_tree": "cddbeb95c3dff38cc205271a9ea275116a91ed25",
+      "inputs": "267086e38025d615e127cc95a3da4c3c6d6cba2b677e279789269ecbbc2fc880",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 262.19,
+        "exit": 0,
+        "log_sha256": "2c3a262a071be5a412dca2294d7fcd2337e3c86e5a2dc44f372eafc7f1d184cc",
+        "ok": true,
+        "modules": 2025
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-23T20:31:24+00:00",
+      "elapsed_s": 2441,
+      "gap_s": 13,
+      "note": "REP-004 | 1845-46. Ordinary readout has finite control. Compression and readout cost 2D to 76D. Compact bits alone defeat uniform q^2 m. EndToEnd diagnostic passed in 4.659 s on these sources. Rerun full suite. passed",
+      "source_tree": "d584014843341610590dc9bc8bca5eb643aa69e9",
+      "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonFloor"
+        ],
+        "seconds": 8.27,
+        "exit": 0,
+        "log_sha256": "3738ef764a69013a6d6800c0fc3c5c2933d9a26f7e5dd96df9e1440bd2afd9d3",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 299
+  "max_gap_s": 537
 }

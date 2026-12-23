@@ -1841,3 +1841,10 @@ import ATL.Encoding.ArrivalCommonTable
 import ATL.Encoding.ArrivalCommonOutput
 import ATL.Encoding.ArrivalCommonOutputHalt
 import ATL.Encoding.ArrivalCommonOrdinary
+import ATL.Encoding.ArrivalCommonWidthCost
+import ATL.Encoding.ArrivalCommonLinearWriter
+import ATL.Encoding.ArrivalCommonReadCost
+import ATL.Encoding.ArrivalCommonIntermediate
+import ATL.Encoding.ArrivalCommonOutputTable
+import ATL.Encoding.ArrivalCommonEndToEnd
+import ATL.Encoding.ArrivalCommonFloor

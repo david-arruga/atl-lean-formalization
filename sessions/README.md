@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T20:17:51+00:00 | open | 27.1 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
+| 2026-12-23T20:31:24+00:00 | open | 40.7 | 8.9 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
 
@@ -28,3 +28,6 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T20:16:50+00:00 | 26.1 | Checking Final compact comparison, finite control, first halt and ordinary output |
 | 2026-12-23T20:16:54+00:00 | 26.2 | build passed (4.013 s) |
 | 2026-12-23T20:17:51+00:00 | 27.1 | dependencies passed (56.69 s) |
+| 2026-12-23T20:26:48+00:00 | 36.1 | audit passed (537.688 s) |
+| 2026-12-23T20:31:11+00:00 | 40.5 | replay passed (262.19 s) |
+| 2026-12-23T20:31:24+00:00 | 40.7 | REP-004 / 1845-46. Ordinary readout has finite control. Compression and readout cost 2D to 76D. Compact bits alone defeat uniform q^2 m. EndToEnd diagnostic passed in 4.659 s on these sources. Rerun full suite. passed |
