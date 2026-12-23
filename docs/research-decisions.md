@@ -932,3 +932,7 @@ Keep the width, the remaining rounds and the two final query indices distinct. R
 ## Comparison from the indexed output
 
 Keep the output of the shorter menu stream intact until both streams are empty. Do not initialize the zero headers for free. Count their creation in the last routing sweep. For executable regression checks materialize the vectors between sweeps. Reading a function-valued snapshot can recompute previous transitions. The separate snapshot identity test checks that materialization preserves every lane.
+
+## Comparison from label streams
+
+The two boards may have different widths. Preserve the width belonging to each board and restore the mask between boards. Check concrete grouped output against proposals independently of the sweep transitions, including multiplicity. A finite comparison suffix still requires a bounded input computation handling every malformed word.

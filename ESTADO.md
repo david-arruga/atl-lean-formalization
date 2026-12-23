@@ -2,16 +2,16 @@
 
 ## Start here · 23 December 2026
 
-**Status through block 1815 · EQ-006.** The 23-lane controller now starts at the indexed output. Its clock is polynomial at each fixed player cap. Producing the indexed output from arbitrary raw words remains open. [Verification](PROGRESS.md#comparison-from-the-indexed-output). The classical scope and inventory are unchanged.
+**Status through block 1823 · EQ-006.** The 43-lane finite controller starts from labels, binary fields, rows and the reversed mask. Validation and unpacking remain outside this suffix. [Verification](PROGRESS.md#comparison-from-label-streams). The classical scope and inventory are unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 650 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 658 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [0394a5ca](https://github.com/david-arruga/atl-lean-formalization/commit/0394a5ca136035271af8943d8f770e20afdc4389) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/0394a5ca136035271af8943d8f770e20afdc4389/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/0394a5ca136035271af8943d8f770e20afdc4389/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [b6853d58](https://github.com/david-arruga/atl-lean-formalization/commit/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#comparison-from-the-indexed-output) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#comparison-from-label-streams) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1205,15 +1205,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1812–1815.** [0394a5ca](https://github.com/david-arruga/atl-lean-formalization/commit/0394a5ca136035271af8943d8f770e20afdc4389). The 23-lane controller now starts at the indexed output. Its clock is polynomial at each fixed player cap. Producing the indexed output from arbitrary raw words remains open. [Checks](PROGRESS.md#comparison-from-the-indexed-output).
 
-**Inventory after block 1815.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1816–1823.** [b6853d58](https://github.com/david-arruga/atl-lean-formalization/commit/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb). The 43-lane finite controller starts from labels, binary fields, rows and the reversed mask. Validation and unpacking remain outside this suffix. [Checks](PROGRESS.md#comparison-from-label-streams).
+
+**Inventory after block 1823.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1816 · EQ-006. Compile the four grouping phases in VM.Rows.row. Use the local first-halt facts for Cut, Layer, Copies and Gather, and retain every live stream across phase changes. Then iterate the rows and group both boards.
+Block 1824 · EQ-006. Unpack both validated model words while retaining the mask. Route the two banks to seedData and charge both runs in sequence.
 
 ### Handoff for the next session
 
-See [Comparison from the indexed output](docs/coalition-refinement.md#comparison-from-the-indexed-output). Retain the checked cost model and avoid using the abstract Driver type as evidence of finite control. ChoiceGraph.hard_iff covers both modes at all positive player caps. The upper bound must account for validation and all compiler phases on raw comparison words.
+See [Comparison from label streams](docs/coalition-refinement.md#comparison-from-label-streams). Retain the checked cost model and avoid using the abstract Driver type as evidence of finite control. ChoiceGraph.hard_iff covers both modes at all positive player caps. The upper bound must account for validation and all compiler phases on raw comparison words.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 

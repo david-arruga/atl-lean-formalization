@@ -2,6 +2,12 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Comparison from label streams
+
+23 December 2026 · EQ-006 · 1816–1823 · [b6853d58](https://github.com/david-arruga/atl-lean-formalization/commit/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb)
+
+The 43-lane finite controller starts from labels, binary fields, rows and the reversed mask. Validation and unpacking remain outside this suffix. Lean 4.33.1 built 1,973 jobs with 13 prior warnings. The baseline and incremental replays covered all 1,971 modules. All 8,280 extracted queries passed. The independent walk inspected 56,729 roots and 62,981 declarations with only propext, Classical.choice and Quot.sound. Focused checks covered 48 two-player trials, all eight masks on a three-player witness, 60 conversion cases, unequal widths, empty fields and all 237 seed controls. First-halt tests compare both modes and both membership values.
+
 ## Comparison from the indexed output
 
 23 December 2026 · EQ-006 · 1812–1815 · [0394a5ca](https://github.com/david-arruga/atl-lean-formalization/commit/0394a5ca136035271af8943d8f770e20afdc4389)
