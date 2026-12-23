@@ -30,3 +30,4 @@
 - 2026-12-23T10:04:58Z | CHECKING | 1794 | Explicit codes for lane and state types compiled and replayed. Input alignment proved for empty lanes and all-bit lanes; testing holes.
 - 2026-12-23T10:05:54Z | VERIFIED | 1794 | StackSweep.halt and membership replayed. A two-bit test and a hole counterexample verify interface boundaries. Saved f5400d87.
 - 2026-12-23T10:06:51Z | CHECKING | 1795 | Published tree: all 1,935 modules replayed together. Bank mapping and exact menu input elaborated after fixing finite-index cases.
+- 2026-12-23T10:08:21Z | VERIFIED | 1795 | StackSweep.first_halt compiles localTape from menu input at cost d*(2*m+d+1), d=t/2+1. Only top symbols are read. Saved 6ad8b0ce.
