@@ -10427,3 +10427,11 @@ end PrefixRegression
 #print axioms ATL.Complexity.DoubleSweep.first_halt
 #print axioms ATL.Complexity.DoubleSweep.bound
 #print axioms ATL.Complexity.DoubleSweep.membership
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.beyond
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.selected
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.grows
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.update_column
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.send_at
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.back_at
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.round
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.step_eq
