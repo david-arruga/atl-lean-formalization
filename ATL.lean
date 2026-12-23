@@ -1787,3 +1787,5 @@ import ATL.Encoding.RelationStackFour
 import ATL.Encoding.RelationStackBinary
 import ATL.Encoding.RelationStackSeedCodes
 import ATL.Encoding.RelationStackSeed
+import ATL.Encoding.RelationStackUnpackCodes
+import ATL.Encoding.RelationStackUnpack

@@ -10610,3 +10610,7 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_poly
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_first
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_forward
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.exchange_banks
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.to_seed
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.read_game
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.unpack_run
