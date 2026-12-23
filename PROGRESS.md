@@ -2,6 +2,12 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Fixed cap comparison on arbitrary words
+
+23 December 2026 · EQ-006 · 1824–1832 · [4aea4300](https://github.com/david-arruga/atl-lean-formalization/commit/4aea4300c38d59b1b3517a51973c097dfe078162)
+
+For each fixed player cap both word languages belong to P. They are P-complete exactly for positive caps. The independent replay and source review for the catalogue are in progress. The two builds reached 1,986 jobs with 13 prior warnings. Cumulative kernel replay matched all 1,984 modules. Twenty test modules compiled and replayed. The 8,322 extracted reports and a separate walk of 57,018 roots and 63,270 declarations found only propext, Classical.choice and Quot.sound. Tests included each strict truncation of two valid encodings, both possible trailing bits, cap zero, empty and ambiguous proposals and all four combinations of model validity. Sixteen controller runs from raw words matched the functional decision.
+
 ## Comparison from label streams
 
 23 December 2026 · EQ-006 · 1816–1823 · [b6853d58](https://github.com/david-arruga/atl-lean-formalization/commit/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb)

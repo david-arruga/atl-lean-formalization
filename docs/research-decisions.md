@@ -936,3 +936,7 @@ Keep the output of the shorter menu stream intact until both streams are empty. 
 ## Comparison from label streams
 
 The two boards may have different widths. Preserve the width belonging to each board and restore the mask between boards. Check concrete grouped output against proposals independently of the sweep transitions, including multiplicity. A finite comparison suffix still requires a bounded input computation handling every malformed word.
+
+## Fixed cap comparison on arbitrary words
+
+Compile validation with a rejecting exit. The syntax reader may finish with an error and either model call can fail. The second call must preserve the translated first board. Rejection skips every subsequent computation. A legal negative instance still runs the comparison. Both cases yield false in the decision language.
