@@ -1,0 +1,20 @@
+{
+  "id": "20261223T205233-4caedbd1",
+  "start": "2026-12-23T20:52:33+00:00",
+  "state": "open",
+  "base": "f1a49b736da93b2262b50c05a1747f1663f85d5b",
+  "base_tree": "abf92600d081d784aeb897443c6319ce29f98cb9",
+  "goal": "REP-004 | review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout",
+  "owner_hash": "304e14132da43dab40b3951b4e29b1d43d4964675dc20240afcce9908174bc86",
+  "events": [
+    {
+      "at": "2026-12-23T20:52:33+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "abf92600d081d784aeb897443c6319ce29f98cb9",
+      "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd"
+    }
+  ],
+  "max_gap_s": 0
+}
