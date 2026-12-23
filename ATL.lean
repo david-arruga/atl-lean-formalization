@@ -1745,3 +1745,4 @@ import ATL.Encoding.RelationChoiceChallengeScan
 import ATL.Encoding.RelationChoiceSecondTable
 import ATL.Encoding.RelationChoiceFrame
 import ATL.Encoding.RelationChoiceBody
+import ATL.Encoding.RelationChoiceWriter
