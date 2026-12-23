@@ -1833,3 +1833,11 @@ import ATL.Encoding.ArrivalCommonClock
 import ATL.Encoding.ArrivalCommonPipeline
 import ATL.Encoding.ArrivalCommonTranslation
 import ATL.Encoding.ArrivalCommonStress
+import ATL.Encoding.ArrivalCommonFinite
+import ATL.Encoding.ArrivalCommonCovers
+import ATL.Encoding.ArrivalCommonActions
+import ATL.Encoding.ArrivalCommonLocality
+import ATL.Encoding.ArrivalCommonTable
+import ATL.Encoding.ArrivalCommonOutput
+import ATL.Encoding.ArrivalCommonOutputHalt
+import ATL.Encoding.ArrivalCommonOrdinary

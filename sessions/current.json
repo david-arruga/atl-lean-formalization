@@ -218,6 +218,27 @@
       "note": "Verification interrupted during Audit.lean after build and dependencies passed at fa1e0283. Session command lock released, no result or replay. Rerun all four stages after adding finite transition graph and ordered readout.",
       "source_tree": "028e2234ab272a9d9d7e87c2d18c7b1b3b04969e",
       "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c"
+    },
+    {
+      "at": "2026-12-23T20:16:41+00:00",
+      "elapsed_s": 1558,
+      "gap_s": 69,
+      "note": "Finite control and ordinary output | 511 words and six complete physical readouts passed in 2.306 s. Rerun full suite on final sources passed",
+      "source_tree": "86f042ac86d482e7cf7dfe048fd9282e54258ee8",
+      "inputs": "267086e38025d615e127cc95a3da4c3c6d6cba2b677e279789269ecbbc2fc880",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonOrdinary"
+        ],
+        "seconds": 0.417,
+        "exit": 0,
+        "log_sha256": "8d144c3fb06ff683a16c7f51b2294daf1a7a3e83484c7f3c2fcc0e49f1bc6a1f",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 299
