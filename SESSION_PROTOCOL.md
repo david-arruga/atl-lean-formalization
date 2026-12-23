@@ -37,6 +37,9 @@ python3 scripts/session.py focus "Row pass" --module ATL.Encoding.ArrivalCommonP
 
 Replace the example module with the actual changed target. Run relevant diagnostics under checks/ separately and record their exact results. Prefer new downstream modules when that preserves natural mathematical boundaries. Even a small edit to a central import can trigger a large rebuild. Reuse focused builds while iterating. Avoid repeating a full check for every intermediate lemma.
 
+For an early dependency check after updating the public imports and Audit.lean, run
+`python3 scripts/session.py queries "Public axioms" --timeout 300`. This builds the default targets first and checks the exact multiset of named axiom queries. It skips examples and other regression commands in Audit.lean. A successful query run cannot authorize full closure. Use it when useful during development, avoiding duplication immediately before the full suite. To close a partial run, repeat focus on the intended module immediately before checkpoint.
+
 ## Close or hand off
 
 Plan the verification window from observed durations, including a margin for publication. The last five minutes may be insufficient. Use one of these outcomes.

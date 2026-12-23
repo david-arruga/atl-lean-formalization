@@ -33,7 +33,7 @@ build) [ "$MODE" != timeout ] || sleep 10
        [ "$MODE" != broken ] || exit 1 ;;
 'env lean checks/KernelDependencies.lean') echo 'roots=3, visited=4, axioms=[propext]' ;;
 'build ATL.Test') exit 0 ;;
-'env lean Audit.lean') [ "$MODE" != missing ] || exit 0
+'env lean Audit.lean'|'env lean '*Queries.lean) [ "$MODE" != missing ] || exit 0
        echo "'result' depends on axioms: [${AXIOM:-propext}]" ;;
 'env leanchecker -v ATL.Test') echo 'replaying ATL.Test' ;;
 'env leanchecker -v ATL') echo 'replaying ATL'
@@ -121,6 +121,14 @@ esac
             (self.root/'sessions'/(name+'.json')).write_text(json.dumps(data))
         self.call('status',ok=False)
         self.assertEqual(self.record()['state'],'open')
+
+    def test_fast_queries(self):
+        self.start()
+        self.call('queries','Early audit')
+        self.assertEqual(self.record()['events'][-1]['result']['reports'],1)
+        self.call('finish','Wrong promotion',ok=False)
+        self.call('queries','Missing result',MODE='missing',ok=False)
+        self.call('queries','Unexpected dependency',AXIOM='other',ok=False)
 
     def test_partial_checkpoint(self):
         self.start()

@@ -93,7 +93,7 @@ def check(name, cmd, folder, timeout):
                         axioms=sorted(a.strip() for a in match[3].split(',') if a.strip()))
         info['ok'] &= bool(match and info['roots'] and info['visited'] >= info['roots']
                            and set(info['axioms']) <= ALLOWED)
-    if name == 'audit':
+    if name in ('audit','queries'):
         info.update(audit(text, Path('Audit.lean').read_text()))
         info['ok'] &= info['complete'] and not info['unexpected']
     if name in ('replay','module-replay'):
@@ -147,7 +147,7 @@ def save(run, note, **extra):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['start','mark','focus','checkpoint','verify','finish','blocked','recover','status'])
+    parser.add_argument('action', choices=['start','mark','focus','queries','checkpoint','verify','finish','blocked','recover','status'])
     parser.add_argument('note', nargs='?', default='')
     parser.add_argument('--module', help='ATL module to compile for a focused check')
     parser.add_argument('--base', help='Remote main SHA checked by operator')
@@ -230,6 +230,28 @@ def main():
         require(sources()==fingerprint, 'Inputs changed during verification')
         save(run, args.note + (' passed' if result['ok'] else ' failed'), inputs=fingerprint,
              result=result, verified=False)
+        if not result['ok']:
+            raise SystemExit(1)
+    elif args.action == 'queries':
+        folder = private / (run['id']+'-'+str(len(run['events'])))
+        folder.mkdir(exist_ok=True)
+        started = time.monotonic()
+        build = check('build', ['lake','build'], folder, args.timeout)
+        clean()
+        require(sources()==fingerprint, 'Inputs changed during verification')
+        save(run, 'Build before axiom queries', inputs=fingerprint, result=build, verified=False)
+        remaining = args.timeout - (time.monotonic() - started)
+        if not build['ok'] or remaining <= 0:
+            raise SystemExit('Build failed or budget exhausted')
+        source = Path('Audit.lean').read_text().splitlines()
+        query_file = folder / 'Queries.lean'
+        query_file.write_text(''.join(line + '\n' for line in source
+                                     if line.startswith(('import ', '#print axioms '))))
+        result = check('queries', ['lake','env','lean',str(query_file)],folder,remaining)
+        clean()
+        require(sources()==fingerprint, 'Inputs changed during verification')
+        save(run, args.note + (' passed' if result['ok'] else ' failed') + ' (queries only)',
+             inputs=fingerprint, result=result, verified=False)
         if not result['ok']:
             raise SystemExit(1)
     elif args.action == 'checkpoint':
