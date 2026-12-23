@@ -35,3 +35,4 @@
 - 2026-12-23T10:09:50Z | VERIFIED | 1796 | StackSweep.evaluate and correct replayed for the single-tape VM. Four direct machine tests passed. The input is still generated code. Saved 3f69ca33.
 - 2026-12-23T10:10:50Z | CHECKING | 1797 | Full 1792 audit passed all 8,097 queries. Found a decreasing rank for arbitrary postfix code; every live transition decreases fuel.
 - 2026-12-23T10:11:42Z | VERIFIED | 1797 | StackSweep.postfix_inP replayed. First halt is bounded by 64*(m+2)^2 for arbitrary VM words. Generated codes agree with Related on legal inputs. Saved 85a14605.
+- 2026-12-23T10:12:43Z | CHECKING | 1797 | 1,944 jobs passed with 13 prior warnings. 8,132 axiom queries passed. Direct VM tests exhaustive through 6 bits so far. Checking reversal and handoff.
