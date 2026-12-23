@@ -10,3 +10,4 @@
 - 2026-12-23T10:58:09Z | VERIFIED | 1812 | Two arbitrary streams reverse in max(lengths)+1 sweeps. The 23-lane controller from the menu phase returns the exact comparison bit. Saved 8faf669e.
 - 2026-12-23T10:58:58Z | CHECKING | 1813 | 16129/16129 pairs passed for streams of lengths 0 to 6. RepeatCount.build now transfers the product, restores the width and returns the expected bit in Lean.
 - 2026-12-23T10:59:30Z | VERIFIED | 1813 | The count stage composes with the menu reversals and decision. The exact time relative to Pipeline.remaining includes every handoff. Saved 49a8f620.
+- 2026-12-23T11:00:36Z | CHECKING | 1814 | 256/256 product and reversal trials passed, q and r from 0 to 15. index_forward identifies the physical Pipeline.forward boundary. Exact suffix clock and polynomial bound typecheck.
