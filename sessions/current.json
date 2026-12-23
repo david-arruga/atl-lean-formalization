@@ -173,6 +173,38 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T21:07:04+00:00",
+      "elapsed_s": 871,
+      "gap_s": 283,
+      "note": "replay passed (283.163 s)",
+      "source_tree": "dda0e9d00fecd5091629c16b9cd3a9ca9f3333a8",
+      "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 283.163,
+        "exit": 0,
+        "log_sha256": "23513fb001dd0fd05f29786637712ecdfb27400843feddba42cc4b24859b5010",
+        "ok": true,
+        "modules": 2040
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-23T21:07:13+00:00",
+      "elapsed_s": 880,
+      "gap_s": 9,
+      "note": "1847 | Replayed 2040 modules after all 8613 audit reports. Next integrate normalized transport and delayed readout, tested separately during the replay.",
+      "source_tree": "dda0e9d00fecd5091629c16b9cd3a9ca9f3333a8",
+      "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9"
     }
   ],
   "max_gap_s": 464
