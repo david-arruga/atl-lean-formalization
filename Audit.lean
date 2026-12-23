@@ -10914,3 +10914,17 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.profile_floor
 #print axioms ATL.Encoding.Listed.Forward.Common.index_floor
 #print axioms ATL.Encoding.Listed.Forward.Common.output_obstruction
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.slot_cost
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.target_cost
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.stored_le
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.bits_le
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.distinct
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.subset_sum
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.inject_sum
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.key_count
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.cost
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.rekey
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.shortest
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.physical
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.sharp
+#print axioms ATL.Encoding.Listed.Forward.Common.Minimum.obstruction

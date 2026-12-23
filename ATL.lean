@@ -1848,3 +1848,7 @@ import ATL.Encoding.ArrivalCommonIntermediate
 import ATL.Encoding.ArrivalCommonOutputTable
 import ATL.Encoding.ArrivalCommonEndToEnd
 import ATL.Encoding.ArrivalCommonFloor
+import ATL.Encoding.ArrivalCommonMinimum
+import ATL.Encoding.ArrivalCommonKeys
+import ATL.Encoding.ArrivalCommonOptimal
+import ATL.Encoding.ArrivalCommonOutputBound
