@@ -1747,3 +1747,4 @@ import ATL.Encoding.RelationChoiceFrame
 import ATL.Encoding.RelationChoiceBody
 import ATL.Encoding.RelationChoiceWriter
 import ATL.Encoding.RelationChoiceLower
+import ATL.Encoding.RelationChoiceAnswers

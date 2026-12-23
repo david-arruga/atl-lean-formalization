@@ -10405,3 +10405,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.hard
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.zero_empty
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.hard_iff
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.legal_output
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.uncapped
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.answer_iff
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.test_iff
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.uncapped_hard
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.negative_hard
