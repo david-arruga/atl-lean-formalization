@@ -19,7 +19,7 @@ lake env lean -o .lake/build/lib/lean/checks/NoncompactnessTables.olean checks/N
 lake env leanchecker -v checks.NoncompactnessTables
 ```
 
-Both complete runs of Audit.lean and a separate extraction matched the 8,400 requested axiom reports, with 8,398 distinct names. StateCount.load and StateCount.first_three already had repeated queries. Three kernel walks visited 63,541 declarations from 57,286 roots. Only propext, Classical.choice and Quot.sound were found.
+Both complete runs of Audit.lean and a separate extraction matched the 8,400 requested axiom reports, with 8,398 distinct names. StateCount.load and StateCount.first_three already had repeated queries. Three kernel walks visited 63,541 declarations from 57,286 roots. A separate walk starting only from the 59 new theorems visited 7,819 declarations. Only propext, Classical.choice and Quot.sound were found. Fresh replay also passed on a temporary import of the two new endpoints with the 59 axiom queries.
 
 The independent clean build started from [beff8f7f](https://github.com/david-arruga/atl-lean-formalization/commit/beff8f7fbfa7f8b0375b070d723f5c856d31e8bc). Its public sources, import root and audit driver match 53848aae. The last separately compiled small-game diagnostic was added at 53848aae. All three new diagnostics passed against the clean library. Verbose fresh replay succeeded on ATL alone and on an aggregate import of ATL, the nine examples and all 62 diagnostics. The earlier interrupted replay at the 1835 checkpoint concerned an older tree.
 
