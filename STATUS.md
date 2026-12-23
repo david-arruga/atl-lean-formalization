@@ -37,3 +37,4 @@
 - 2026-12-23T11:21:11Z | CHECKING | 1823 | Seed writer and exact physical projection accepted. Running all 237 control round-trips and four label-to-decision paths. Earlier build 1971 jobs and 8274 queries passed.
 - 2026-12-23T11:22:49Z | VERIFIED | 1823 | Seed projection and both verdict modes passed, with 237 finite control round trips. Saved b6853d58.
 - 2026-12-23T11:24:07Z | VERIFIED | 1823 | Verified through 1823 on main. All 1971 modules replayed cumulatively, 8280 queries passed, 56729 roots and 62981 declarations checked. Working on unpacking.
+- 2026-12-23T11:25:58Z | VERIFIED | 1824 | The two sequential readers reach seedData exactly. Both bank tests and all 220 stage controls passed. Saved 67397648.
