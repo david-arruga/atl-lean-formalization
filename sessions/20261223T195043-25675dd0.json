@@ -35,7 +35,28 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T19:58:20+00:00",
+      "elapsed_s": 457,
+      "gap_s": 249,
+      "note": "REP-004 | full and one project the prepared physical halt to RowPass. Linear bound includes search, rewind, slots and reverse flush. Six tape regressions passed in 1.058 s passed",
+      "source_tree": "dabe1182b7cdd324768eb5d10043f559cf7bf618",
+      "inputs": "7fbce98a01e8c466a568b2481eac5ec16b18871437e62f70e138264fef1dbce9",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonLinear"
+        ],
+        "seconds": 0.366,
+        "exit": 0,
+        "log_sha256": "5534eaa51b2608040fdf58cabd43899597edd1d6190592ebdfa58420aeb3c87b",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 208
+  "max_gap_s": 249
 }
