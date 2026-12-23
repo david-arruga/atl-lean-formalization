@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T20:16:41+00:00 | open | 26.0 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
+| 2026-12-23T20:17:51+00:00 | open | 27.1 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
 
@@ -25,3 +25,6 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T20:10:49+00:00 | 20.1 | dependencies passed (74.155 s) |
 | 2026-12-23T20:15:32+00:00 | 24.8 | Verification interrupted during Audit.lean after build and dependencies passed at fa1e0283. Session command lock released, no result or replay. Rerun all four stages after adding finite transition graph and ordered readout. |
 | 2026-12-23T20:16:41+00:00 | 26.0 | Finite control and ordinary output / 511 words and six complete physical readouts passed in 2.306 s. Rerun full suite on final sources passed |
+| 2026-12-23T20:16:50+00:00 | 26.1 | Checking Final compact comparison, finite control, first halt and ordinary output |
+| 2026-12-23T20:16:54+00:00 | 26.2 | build passed (4.013 s) |
+| 2026-12-23T20:17:51+00:00 | 27.1 | dependencies passed (56.69 s) |

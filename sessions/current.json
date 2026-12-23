@@ -239,6 +239,64 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T20:16:50+00:00",
+      "elapsed_s": 1567,
+      "gap_s": 9,
+      "note": "Checking Final compact comparison, finite control, first halt and ordinary output",
+      "source_tree": "5b483ea142e7080ee171cbcd1cf69d26e7a4bdd6",
+      "inputs": "267086e38025d615e127cc95a3da4c3c6d6cba2b677e279789269ecbbc2fc880",
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:16:54+00:00",
+      "elapsed_s": 1571,
+      "gap_s": 4,
+      "note": "build passed (4.013 s)",
+      "source_tree": "5b483ea142e7080ee171cbcd1cf69d26e7a4bdd6",
+      "inputs": "267086e38025d615e127cc95a3da4c3c6d6cba2b677e279789269ecbbc2fc880",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.013,
+        "exit": 0,
+        "log_sha256": "f6d7d82fc8a484b67bfb1939e43b83a887fb8ed7a88b28b99acc7bf5c7bab2ba",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:17:51+00:00",
+      "elapsed_s": 1628,
+      "gap_s": 57,
+      "note": "dependencies passed (56.69 s)",
+      "source_tree": "5b483ea142e7080ee171cbcd1cf69d26e7a4bdd6",
+      "inputs": "267086e38025d615e127cc95a3da4c3c6d6cba2b677e279789269ecbbc2fc880",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 56.69,
+        "exit": 0,
+        "log_sha256": "23dca3da2472937d56c076fa6daa65bc0285c0972bf92353814bc70a6e3ec8b8",
+        "ok": true,
+        "roots": 58567,
+        "visited": 64837,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 299
