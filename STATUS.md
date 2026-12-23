@@ -63,3 +63,4 @@
 - 2026-12-23T10:37:26Z | CHECKING | 1809 | Full kernel replay matched all 1950 modules through 1805. Repetition proof typechecks. Awaiting larger round regression runs and full Audit.lean.
 - 2026-12-23T10:37:49Z | VERIFIED | 1809 | The complete stage writes cycleBits exactly. The new clock is bounded by the previous budget plus an explicit quadratic term after doubling. Large regression cases are still running. Saved 0d17b524.
 - 2026-12-23T10:38:21Z | VERIFIED | 1810 | The twenty-three-lane stage executes any number of rounds and preserves both query headers. The bound includes all countdown tests. Saved 15786713.
+- 2026-12-23T10:39:25Z | VERIFIED | 1811 | prepared_first and prepared_time compose all rounds with point lookup and evaluation. The input is a prepared bank, not a raw word. Saved 556eafe0.
