@@ -1,4 +1,4 @@
-import ATL.Encoding.RelationStackMenus
+import ATL.Encoding.RelationStackCount
 
 namespace ATL.Checks.RelationStackMenus
 open Encoding Listed.Relation Listed.Relation.StackSweep
@@ -47,5 +47,22 @@ def trial (x y : Word) (r : Nat) : Bool :=
 #guard trial [true,false,true,false] [false,true] 3
 #guard trial [true,false] [false,true,false,true] 4
 #guard trial [false,true,true] [true,true,false] 5
+
+/-- Include the product script and both menu reversals. The two
+headers and the seed have different bit patterns. -/
+def countTrial (q r : Nat) (x y : Word) : Bool :=
+  let u := [true,false]
+  let v := [true,true,false]
+  let o := [false,true,true,false]
+  let a := splice (countStage ()) (extendStage (menuStage ()))
+  let e := joinData (layout ⟨x,[],0⟩ ⟨y,[],0⟩ r o) (registers (q*r) u v)
+  checkStage a (countBank q r x.reverse y.reverse o u v) e
+    (VM.RepeatCount.ticks q r+3+(max x.length y.length+1))
+
+#guard countTrial 0 0 [] []
+#guard countTrial 3 0 [true,false] []
+#guard countTrial 0 3 [] [false,true]
+#guard countTrial 1 4 [false] [true,true,false]
+#guard countTrial 3 2 [true,false,true] [false]
 
 end ATL.Checks.RelationStackMenus
