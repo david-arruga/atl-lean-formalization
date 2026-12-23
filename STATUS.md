@@ -28,3 +28,4 @@
 - 2026-12-23T10:02:54Z | RUNNING | 1793 | Column semantics replayed: simultaneous routing, push, keep, pop, clearing and growth by at most one. Implementing two-pass control.
 - 2026-12-23T10:04:03Z | VERIFIED | 1793 | StackSweep.step_eq handles all lanes at once. All 3600 paired operation checks passed. Saved 04f77dcb.
 - 2026-12-23T10:04:58Z | CHECKING | 1794 | Explicit codes for lane and state types compiled and replayed. Input alignment proved for empty lanes and all-bit lanes; testing holes.
+- 2026-12-23T10:05:54Z | VERIFIED | 1794 | StackSweep.halt and membership replayed. A two-bit test and a hole counterexample verify interface boundaries. Saved f5400d87.
