@@ -59,3 +59,4 @@
 - 2026-12-23T10:33:09Z | VERIFIED | 1806 | The finite-prefix criterion now allows any finite family of extra stacks, even nonempty at handoff. The final query preserves them. Saved 5138d1a9.
 - 2026-12-23T10:34:12Z | VERIFIED | 1807 | A finite column loop writes precisely the numbered suffix, including empty menus. Twice its cost equals the old clock plus 6 per column and 1. Saved 3349c474.
 - 2026-12-23T10:35:11Z | VERIFIED | 1808 | The row loop writes the entire row-major payload, resets each column cursor and retains the row log. Exact overhead proved. Saved aeee3475.
+- 2026-12-23T10:36:16Z | CHECKING | 1809 | Round proof compiled and replayed. Checking all 20 lanes on empty, rectangular and square tables. Next iterate a unary number of complete rounds.
