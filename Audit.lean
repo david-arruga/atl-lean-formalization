@@ -10652,3 +10652,11 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_inP
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_complete
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_complete_iff
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.same_limit
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.sweep_poly
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.deadline_poly
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_decides
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_observe
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_accepts
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.tape_polynomial

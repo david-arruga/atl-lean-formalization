@@ -1800,3 +1800,4 @@ import ATL.Encoding.RelationStackReaderCodes
 import ATL.Encoding.RelationStackRaw
 import ATL.Encoding.RelationStackValidate
 import ATL.Encoding.RelationStackComplete
+import ATL.Encoding.RelationStackTape
