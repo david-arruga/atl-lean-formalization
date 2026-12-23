@@ -15,3 +15,4 @@
 - 2026-12-23T09:52:06Z | RUNNING | 1791 | Clean build passed. Kernel replay and full Audit.lean running. Starting a finite two-pass compiler for the InP bridge; unrestricted Driver is insufficient.
 - 2026-12-23T09:52:51Z | CHECKING | 1791 | DoubleSweep finite control, column alphabet, machine decoding and growth law elaborated. Preparing exact TickPath proof.
 - 2026-12-23T09:54:00Z | CHECKING | 1791 | Exact sweep path: generalized the input proof to non-injective encodings. Fixed stored-view unfolding. Checking the compiled module.
+- 2026-12-23T09:54:15Z | VERIFIED | 1791 | DoubleSweep.initial and stored take exactly 2*(width+1) live ticks including the empty input. Saved 64d49e9d.
