@@ -10568,3 +10568,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.routed_local
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.bank_injective
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.routed_physical
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.cut_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.layer_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.copies_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.gather_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.one_row
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.one_row_time
