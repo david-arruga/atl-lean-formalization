@@ -2,6 +2,10 @@
 
 These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.md). The [roadmap](ROADMAP.md) orders the proofs. Check the catalogue for the status of each construction. The [December source audit](docs/audit-2026-12-13.md) records the current implementation.
 
+[ArrivalCommon](ATL/Encoding/ArrivalCommon.lean) through [ArrivalCommonSharp](ATL/Encoding/ArrivalCommonSharp.lean) form a second dictionary layer on query-free arrival tables. The [wire comparison](docs/arrival-wire.md#sharing-singleton-proposals) distinguishes byte recovery, semantic preservation and bit length from physical time.
+
+[Noncompactness](ATL/Deduction/Noncompactness.lean) reuses the empty-coalition predecessor, outcome existence, the path interpretation and finite conjunctions. [NoncompactnessSize](ATL/Deduction/NoncompactnessSize.lean) uses stabilization from the empty region to count the exact states needed for each initial segment.
+
 [RelationReader](ATL/Encoding/RelationReader.lean) through [RelationLinear](ATL/Encoding/RelationLinear.lean) implement exact syntax recovery on three stacks and bound first halt by a decreasing potential.
 
 [RelationBank](ATL/Encoding/RelationBank.lean) through [RelationPhysical](ATL/Encoding/RelationPhysical.lean) lower the syntax pass to fifteen work tapes and a read-only input tape.

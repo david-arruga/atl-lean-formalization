@@ -54,6 +54,8 @@ In [ScheduledModel](../ATL/Satisfiability/ScheduledModel.lean), let R count surv
 
 Use one player and one atom p. Take the empty coalition's eventual p together with the formulas obtained by applying its next operator n times to ¬p for every natural n, including zero. For any finite subset, put the first p strictly after all selected depths on a finite deterministic chain ending in a self-loop. For the whole set, use outcome existence and show that every depth on that outcome satisfies ¬p. This would separate finite satisfiability of every finite subset from joint satisfiability, clarifying the scope of DED-016. Stop at this example unless a public theorem requires a stronger consequence relation.
 
+**Checked at block 1837.** [Noncompactness.noncompact](../ATL/Deduction/Noncompactness.lean#L122) quantifies over finite subsets by enumeration and excludes a joint model even on arbitrary state spaces. Each finite conjunction is also [consistent](../ATL/Deduction/Noncompactness.lean#L135) in the existing premise-free calculus. If the delays are exactly 0 through d−1 and the eventuality is included, [sharp](../ATL/Deduction/NoncompactnessSize.lean#L60) gives minimum size d+1, including d = 0. This settles the example without extending the consequence relation.
+
 ## Evidence needed for the central claims
 
 Use [AHK02, §3.2 and Theorem 5.2](https://www.cis.upenn.edu/~alur/Jacm02.pdf) as a reference for the strategic semantics and the explicit model-checking bound. The following are acceptance questions for the next stage. Check existing evidence first.

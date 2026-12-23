@@ -2,6 +2,14 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Local references and finite premises
+
+23 December 2026 · 1836–1837 · [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46)
+
+The three updates between ad3e7a45 and the starting tip 93d608ea changed only documentation. [Local references](docs/arrival-wire.md#sharing-singleton-proposals) preserve the whole dictionary. The tight size bound for this binary format does not supply a machine clock. [The second result](docs/coverage-review-5.md#limits-of-completeness-for-sets-of-premises) separates finite satisfiability of each fragment from joint satisfiability. No theorem about an infinitary derivation system is assumed.
+
+Lean 4.33.1 built 1,998 jobs. The 13 linter warnings were in unchanged files. The 59 new theorem names were checked via the public import. [Arrival checks](checks/ArrivalCommon.lean) cover 16 menu masks times 256 tables, ten diagonal cases and seven mixed families. [Premise checks](checks/Noncompactness.lean) evaluate the eventuality and all delays through d+1 at every state for d from 0 to 16. The empty fragment and a nonconsecutive fragment with a repeated depth are included. Both test modules replayed. Whole-library verification is in progress.
+
 ## Concrete comparison machines
 
 23 December 2026 · EQ-006 · 1833–1835 · [ad3e7a45](https://github.com/david-arruga/atl-lean-formalization/commit/ad3e7a453415a2c6a5df6b174bfa34032c2d0662)

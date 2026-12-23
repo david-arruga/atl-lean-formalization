@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Local references and finite premises
+
+23 December 2026 · Blocks 1836–1837
+
+The diagonal for REP-004 repeats the same proposal for each one-action player. Dropping those players would change the signature. Instead [the compact table](arrival-wire.md#sharing-singleton-proposals) keeps their slots and resolves each locally. The numbered hits retain the identity of profiles. Exact table equality permits reusing the original covering bisimulation. Two separate families test the cost of literal repetition and the tight bit budget for the compact encoding.
+
+DED-016 concerns a single formula. The [premise example](coverage-review-5.md#limits-of-completeness-for-sets-of-premises) tests the missing quantifier over finite subsets directly. A list represents a finite set and may repeat formulas. The existing conjunction and consistency interface handles every such list. For the size lower bound, starting reachability from the empty set counts the target itself as the first strict increase. This removes one otherwise unused state from the deadline. The example uses no infinitary proof calculus.
+
 ## Initial sweep and positive claims
 
 22 December 2026 · EQ-006 · 1778–1779 · [982f3f28](https://github.com/david-arruga/atl-lean-formalization/commit/982f3f28995ad5c17ce8160e1580002dd0e65db3)

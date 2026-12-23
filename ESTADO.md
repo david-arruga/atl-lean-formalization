@@ -2,18 +2,18 @@
 
 ## Start here · 23 December 2026
 
-**Status through block 1835 · EQ-006.** [Verified sources](https://github.com/david-arruga/atl-lean-formalization/commit/ad3e7a453415a2c6a5df6b174bfa34032c2d0662). Simulation and bisimulation on listed pointed ATS words belong to P at each fixed player cap and are P-complete exactly for positive caps. The same log-space map lands on legal one-player pairs in both modes. The named one-tape machines share a polynomial deadline at fixed cap. Their actual clocks have no polynomial bound uniform in the cap. See [comparison_complete_iff](ATL/Encoding/RelationStackComplete.lean#L35), [common_reduction](ATL/Encoding/RelationStackReduction.lean#L20) and [cap_boundary](ATL/Encoding/RelationStackBoundary.lean#L33).
+**Status through block 1837 · REP-004 and the finite-premise example.** [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46) on main. [The compact table](docs/arrival-wire.md#sharing-singleton-proposals) recovers the original query-free dictionary, all players, the pointed pair and both directions of coverage. Its worst-case length is Θ(N·indexWidth(N)²) for N ordinary model bits. REP-004 remains partial for the unqualified physical comparison. [Noncompactness](ATL/Deduction/Noncompactness.lean#L122) holds with one player and one atom. The first d delays together with the eventuality require [exactly d+1 states](ATL/Deduction/NoncompactnessSize.lean#L60).
 
-Lean 4.33.1 built 1,990 jobs with 13 prior warnings. Kernel replay covered all 1,988 modules in batches. The 8,341 reports and two independent walks of 57,046 roots and 63,298 declarations found only propext, Classical.choice and Quot.sound. All 128 added theorem names matched. The executor disconnected during an additional fresh-environment replay. Its result is unknown. The inventory is pending reconciliation.
+**Verification.** Lean 4.33.1 built 1,998 jobs with 13 prior warnings. All 59 new theorem queries passed via the public import. The two new test modules compiled and replayed. Full replay, the complete audit and the inventory reconciliation are in progress. [Verification record](PROGRESS.md#local-references-and-finite-premises).
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 667 follow-up blocks.
+**Scope.** The classical ATL conventions are unchanged. The [fifth review](docs/coverage-review-5.md) retains its historical baseline. The finite-premise example is settled under DED-016. The quotient and scheduled-size candidates still need reuse checks. The [inventory](ROADMAP.md#core-checkpoint) currently records 22 partial or open IDs pending reconciliation of EQ-006.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [ad3e7a45](https://github.com/david-arruga/atl-lean-formalization/commit/ad3e7a453415a2c6a5df6b174bfa34032c2d0662) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/ad3e7a453415a2c6a5df6b174bfa34032c2d0662/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/ad3e7a453415a2c6a5df6b174bfa34032c2d0662/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/177f02773dd557d63b086485b059822be3a07b46/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/177f02773dd557d63b086485b059822be3a07b46/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#fixed-cap-comparison-on-arbitrary-words) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#local-references-and-finite-premises) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1209,17 +1209,23 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1816–1823.** [b6853d58](https://github.com/david-arruga/atl-lean-formalization/commit/b6853d58749a864c7bdc4fdae2c243a59fe2e9cb). The 43-lane finite controller starts from labels, binary fields, rows and the reversed mask. Validation and unpacking remain outside this suffix. [Checks](PROGRESS.md#comparison-from-label-streams).
 
-**EQ-006 · 1824–1832.** [ad3e7a45](https://github.com/david-arruga/atl-lean-formalization/commit/ad3e7a453415a2c6a5df6b174bfa34032c2d0662). For each fixed player cap both word languages belong to P. They are P-complete exactly for positive caps. The independent replay and source review for the catalogue are in progress. [Checks](PROGRESS.md#fixed-cap-comparison-on-arbitrary-words).
+**EQ-006 · 1824–1832.** [4aea4300](https://github.com/david-arruga/atl-lean-formalization/commit/4aea4300c38d59b1b3517a51973c097dfe078162). For each fixed player cap both word languages belong to P. They are P-complete exactly for positive caps. The independent replay and source review for the catalogue are in progress. [Checks](PROGRESS.md#fixed-cap-comparison-on-arbitrary-words).
 
 **Inventory after block 1832.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
+**EQ-006 · 1833–1835.** [ad3e7a45](https://github.com/david-arruga/atl-lean-formalization/commit/ad3e7a453415a2c6a5df6b174bfa34032c2d0662). The fixed-cap classification covers all words. The same legal one-player pair witnesses both reductions. The cap separation concerns the specified machines.
+
+**REP-004 · 1836.** [292fde62](https://github.com/david-arruga/atl-lean-formalization/commit/292fde62d168821957b1c8bdc10f325f62b8b78a) and [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46). Local references recover the exact listed row even with repeated successors. Counting the two reference layers gives a tight bit bound. The physical literal writer and its diagonal obstruction remain unchanged.
+
+**DED-016 scope · 1837.** [f09c4e8d](https://github.com/david-arruga/atl-lean-formalization/commit/f09c4e8dbb049512af6326d3229babd5a3f3afa9) and [44097dcf](https://github.com/david-arruga/atl-lean-formalization/commit/44097dcf757a2ec4e046d62f2adb3201571e5bed). Every finite fragment is realized in a numbered finite game. The entire theory has no pointed model, including on infinite carriers. The initial segments have sharp finite model sizes.
+
 ### Next block
 
-Block 1836. Reconcile EQ-006 with the catalogue and counts using the verified code and source qualifications. For REP-004 test compact references for singleton menus using Bare.table and Full.active. Prove exact reconstruction before charging memberships and references against Bare.bits.
+Block 1838 · REP-004. Start with [Common.field](ATL/Encoding/ArrivalCommonWire.lean) and [Bare.comparison](ATL/Encoding/ArrivalBareComparison.lean). Specify a sequential pass on the actual dictionary word. For each row, locate the first one-action proposal or emit an empty common list, restore the row head, then emit the player slots. First prove an exact row trace with arbitrary suffix and output prefix, including the no-singleton case. Charge every rewind and copy. Compose with the first halt of the dictionary machine only after proving the whole pass. Test whether the resulting ticks are cubic in the original model bits.
 
 ### Handoff for the next session
 
-REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
+Compare main with [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46). Retain the [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). A bound for the new layout would still need an explicit size convention for comparison with LMO08. Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) when identifying fixed-A simulation with the complementary dual test. No remaining proof is needed for the noncompactness example.
 
 ### What remains after encoding
 

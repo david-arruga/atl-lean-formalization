@@ -4,6 +4,30 @@
 
 For the literal model and the source comparison, see [materializing every row](#materializing-every-row) and [comparison with LMO08](#comparison-with-lmo08). For the shared endpoints, see [model and word interfaces](#model-and-word-interfaces) and [model size and time](#model-size-and-time). Earlier sections describe the separate intermediate writers and the costs included at each stage.
 
+## Sharing singleton proposals
+
+The [ordinary dictionary](../ATL/Encoding/ArrivalBareComparison.lean) shares a source row among its arrivals. [Common.compress](../ATL/Encoding/ArrivalCommon.lean) also shares one list **inside** that row. The encoder takes the dictionary alone. It picks the first one-action player, if present, and saves that proposal as the common list. With no such player the common list is empty. A zero outer list length in a player's slot refers to the common list. Every other slot contains its original menu. In particular, a menu containing an empty proposal has outer length one.
+
+For one action, every joint profile passes the action filter. Its destination is the numbered hit for that exact profile. Two profiles still have different identifiers when they lead to the same underlying state. This proves equality in enumeration order, which permits replacing the entire dictionary function. [Exact reconstruction and coverage](../ATL/Encoding/ArrivalCommon.lean#L113) apply to tables produced from games. They preserve labels, all player positions, both directions of state coverage, the initial pair, validity and reduction. Arbitrary listed rows with unrelated one-action proposals need not round-trip.
+
+Write k for the number of players, p for the number of atoms, q for source states, m for the total number of profiles, u = q + m and w = indexWidth(u). At source state s write D for its profile count and a for the number of players with at least two actions **there**. [The row identities](../ATL/Encoding/ArrivalCommonMass.lean) give the following counts.
+
+| Row at s | Stored memberships | Local references | Original row memberships |
+|---|---:|---:|---:|
+| All menus singleton | D | k | kD |
+| Mixed | (a+1)D | k−a | kD |
+| No singleton | kD | 0 | kD |
+
+Let M be the sum of stored memberships over the q dictionary rows and I the number of inline proposals. The [wire length](../ATL/Encoding/ArrivalCommonWire.lean#L103) in bits is
+
+    k + p + u + q + 4 + w + u·indexWidth(q) + q·(p + 1 + k) + 2I + M·(1 + w).
+
+The k terminators per row already include the one-bit local references. The u fixed-width dictionary keys are a separate charge. Reading returns exactly the caller's suffix and restoring the decoded table recovers the original dictionary. Parsing a compressed table alone gives no semantic guarantee about an arbitrary input.
+
+For N ordinary query-free input bits, [the budget](../ATL/Encoding/ArrivalCommonBudget.lean) gives at most N references of each kind, I ≤ M and M ≤ (w+1)m. Indeed 2^a ≤ D bounds local activity even if most players never vary. The word uses at most (10 + w + (w+1)(w+3))N bits, hence at most 19N² + 13N. With v = indexWidth(N), [the sharper bound](../ATL/Encoding/ArrivalCommonSharp.lean) is 19Nv². For arbitrarily large N the output has at least Nv²/256 bits. In this family one player has one action and n others have two. There are 2^n profiles at one looping state, one reference and (n+1)·2^n stored memberships.
+
+[The diagonal comparison](../ATL/Encoding/ArrivalCommonComparison.lean) gives a different stress test. With r ≥ 2 players and r choices for just one player, the compact dictionary stores 2r memberships and r−1 references. The ordinary dictionary stores r² memberships. The literal listed model stores (r+1)r². Its actual writer retains the previous conditional cubic bound and its obstruction without activity. These compact estimates concern the specific encoded output. A physical time bound for constructing it still requires a machine proof. [Executable checks](../checks/ArrivalCommon.lean) compare restored bytes and counts.
+
 ## Materializing every row
 
 [Full.comparison](../ATL/Encoding/ListedProjectExpandComparison.lean) takes the same ordinary input as [Bare.comparison](#model-and-word-interfaces). The first thirty work tapes build the dictionary. One control tick switches the roles of the output tape and a blank source tape in a second thirty-tape bank. This is a fixed permutation of tape names. No head moves across the word at that switch. The second bank uses two simultaneous ticks per stack step. The first stage stays idle during expansion.
