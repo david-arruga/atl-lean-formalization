@@ -368,6 +368,64 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T20:31:47+00:00",
+      "elapsed_s": 2464,
+      "gap_s": 23,
+      "note": "Checking REP-004 through ordinary output finite control, linear overhead, tight diagonal and compact profile obstruction",
+      "source_tree": "3d5ea469a183018bae1f00aaa6e43db67ffd8713",
+      "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd",
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:31:50+00:00",
+      "elapsed_s": 2467,
+      "gap_s": 3,
+      "note": "build passed (3.017 s)",
+      "source_tree": "3d5ea469a183018bae1f00aaa6e43db67ffd8713",
+      "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.017,
+        "exit": 0,
+        "log_sha256": "63b657dac2d82121de943fb46c0b39ba5efda689d616271eb7a393b9baba8569",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:32:59+00:00",
+      "elapsed_s": 2536,
+      "gap_s": 69,
+      "note": "dependencies passed (68.364 s)",
+      "source_tree": "3d5ea469a183018bae1f00aaa6e43db67ffd8713",
+      "inputs": "0fe46df6e745b7c03561477f68029b7b428e64d8ea503cfe7eeaf2696ecbc3fd",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 68.364,
+        "exit": 0,
+        "log_sha256": "cd913228482885064f96468a91357039ea6f0586cdcd19705c43d54652e57edb",
+        "ok": true,
+        "roots": 58705,
+        "visited": 64975,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 537
