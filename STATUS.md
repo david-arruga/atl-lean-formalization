@@ -54,3 +54,4 @@
 - 2026-12-23T10:28:18Z | RUNNING | 1804 | Cursor routing in progress. Checking exact restoration of the other cursor, width and program output for either orientation.
 - 2026-12-23T10:29:14Z | VERIFIED | 1804 | Twenty-lane cursor routing preserves the opposite cursor, the width and all output. Eight direct transfers passed. Saved 45f02597.
 - 2026-12-23T10:30:19Z | VERIFIED | 1805 | write_advance emits one complete instruction and advances the right cursor while preserving the left one. Saved 55bcf4c6.
+- 2026-12-23T10:31:07Z | CHECKING | 1805 | Both builds completed 1952 jobs. All 13 warnings are pre-existing. Full Audit.lean and clean replay running. Session Lean diff to 1805 adds 2475 lines and deletes none.
