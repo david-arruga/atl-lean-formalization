@@ -31,3 +31,4 @@
 - 2026-12-23T10:05:54Z | VERIFIED | 1794 | StackSweep.halt and membership replayed. A two-bit test and a hole counterexample verify interface boundaries. Saved f5400d87.
 - 2026-12-23T10:06:51Z | CHECKING | 1795 | Published tree: all 1,935 modules replayed together. Bank mapping and exact menu input elaborated after fixing finite-index cases.
 - 2026-12-23T10:08:21Z | VERIFIED | 1795 | StackSweep.first_halt compiles localTape from menu input at cost d*(2*m+d+1), d=t/2+1. Only top symbols are read. Saved 6ad8b0ce.
+- 2026-12-23T10:09:14Z | CHECKING | 1796 | Specializing the compiler to the 18-state postfix VM. Checking first halt on generated code and the quadratic simulation overhead.
