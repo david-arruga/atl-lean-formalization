@@ -43,3 +43,4 @@
 - 2026-12-23T11:28:34Z | VERIFIED | 1826 | Valid models transfer all twenty stacks, invalid models reject within Model.time. Empty and ambiguous proposals both rejected. Saved 1d0e9be1.
 - 2026-12-23T11:29:12Z | RUNNING | 1827 | All 327 model modes now have a finite numbering in Lean. Implementing rejection after a successful first call and preserving the untouched streams.
 - 2026-12-23T11:30:17Z | VERIFIED | 1827 | All 327 controls round-trip. Valid calls preserve the other stream and mask and produce the exact unpack bank. Reject propagates across protected lanes and composition. Saved 114c0635.
+- 2026-12-23T11:31:11Z | VERIFIED | 1828 | Parsed pairs now reach the exact unpack bank or reject by work K n + 4. All four combinations of model validity passed. Saved 4ff98253.
