@@ -1,6 +1,6 @@
 import checks.RelationStackRound
 import checks.RelationStackMenus
-import ATL.Encoding.RelationStackBoth
+import ATL.Encoding.RelationStackNumbers
 
 namespace ATL.Checks.RelationStackBoth
 open Encoding Listed Listed.Relation Listed.Relation.StackSweep
@@ -48,5 +48,31 @@ def trial (member : Bool) :=
 #guard batchCode.1 == 64
 #guard bothCode.1 == 130
 #guard (List.finRange bothCode.1).all fun i => bothCode.2.encode (bothCode.2.decode i) == i
+
+def answerAt {Q : Type} (a : Controller Q PairLane) (s : Data PairLane)
+    (last : Nat) (expected : Bool) : Bool := Id.run do
+  let mut pc := a.start
+  let mut data := snapshot s
+  for _ in [:last] do
+    if (a.answer pc).isSome then return false
+    let x := readBank data
+    let (p,b) := a.rule pc (column x 0)
+    data := snapshot (StackSweep.apply b x)
+    pc := p
+  return a.answer pc == some expected
+
+def fromUnary (member back : Bool) :=
+  let z := RelationStackMenus.fork member
+  let t := groupingSteps z + indexSteps z back
+  let T := numbersSuffix 1 back
+  t ≤ T.budget (pair.bits z).length &&
+    answerAt T.device (numbersData z) t (member && !back)
+
+#guard groupingCode.1 == 134
+#guard (List.finRange 43).all fun i => pairCode.encode (pairCode.decode i) == i
+#guard fromUnary false false
+#guard fromUnary true false
+#guard fromUnary true true
+#guard fromUnary false true
 
 end ATL.Checks.RelationStackBoth
