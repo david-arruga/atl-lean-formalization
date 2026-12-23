@@ -47,3 +47,4 @@
 - 2026-12-23T11:32:00Z | VERIFIED | 1829 | The splitter restores both words within 3n+5 sweeps, including routing. Four full-bank tests passed. Saved 65a97ff9.
 - 2026-12-23T11:33:16Z | CHECKING | 1830 | The raw reader compiles on arbitrary words with a K+26n+4 bound, including cap generation and both patch sweeps. Through 1829 all 8308 audit queries and the independent walk passed.
 - 2026-12-23T11:33:49Z | VERIFIED | 1830 | Reader correctness on all words, all 210 controls and both masks passed. Tested every strict truncation of both examples, trailing bits and cap zero. Saved ebba7d8d.
+- 2026-12-23T11:35:00Z | VERIFIED | 1831 | Full validation feeds the exact successful bank or rejects, including malformed input, cap zero and either invalid board. All 13 prefix checks passed. Saved 1e099d3c.
