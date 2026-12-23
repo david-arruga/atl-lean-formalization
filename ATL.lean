@@ -1770,3 +1770,4 @@ import ATL.Encoding.RelationStackExtra
 import ATL.Encoding.RelationStackLoop
 import ATL.Encoding.RelationStackLines
 import ATL.Encoding.RelationStackRound
+import ATL.Encoding.RelationStackIter
