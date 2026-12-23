@@ -10392,3 +10392,4 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.written
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.table
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.output_eq
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.SecondTable.frame_run
