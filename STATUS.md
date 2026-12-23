@@ -21,3 +21,4 @@
 - 2026-12-23T11:06:14Z | CHECKING | 1816 | 25 new theorem reports match by name. Starting dependency-ordered regression and kernel replay of the grouping, gather, pipeline and new stack examples.
 - 2026-12-23T11:07:17Z | CHECKING | 1816 | Review: legal-input correctness is distinct from raw-word rejection. Checked 13122 independent clock identities. The next four-stage row should satisfy 2*sweeps = Rows.time + 13 incl. loop test.
 - 2026-12-23T11:08:41Z | VERIFIED | 1816 | Review passed original grouping, gather and pipeline regressions. The row test uses nonempty input only after proving k>0. Saved suffixes will be tested with nonempty tails.
+- 2026-12-23T11:09:42Z | CHECKING | 1817 | 12 regression files passed with replay. Fresh baseline build completed all 1958 jobs. one_row and the predicted +13 time identity accepted. Kernel replay running.
