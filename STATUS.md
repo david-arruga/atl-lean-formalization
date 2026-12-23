@@ -48,3 +48,4 @@
 - 2026-12-23T10:23:22Z | VERIFIED | 1800 | A finite generator with a polynomial sweep bound suffices for InP. The zero player cap is discharged unconditionally. Saved 7510468e.
 - 2026-12-23T10:24:44Z | VERIFIED | 1801 | The point script, loader and evaluator compose with an exact first halt. Four direct runs check all fifteen lanes. Saved 7e98a593.
 - 2026-12-23T10:25:42Z | CHECKING | 1802 | Framed scripts and stage composition typecheck. The loader has passed direct tests at every length through 7 bits. Full audit at 1797 matched all 8132 reports.
+- 2026-12-23T10:25:56Z | VERIFIED | 1802 | Framed scripts protect arbitrary saved lanes until exit. Spliced stages preserve the exact sum of transfer times. Saved ee33b81d.
