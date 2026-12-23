@@ -68,3 +68,4 @@
 - 2026-12-23T10:41:05Z | VERIFIED | 1811 | Dependency walk passed: 56384 roots, 62636 declarations. All 1023 postfix words through nine bits passed both entry paths. English handoff drafted for 1812.
 - 2026-12-23T10:42:08Z | VERIFIED | 1811 | main verified at 66b06bcd (code 556eafe0). Full Audit.lean matched 8181 through 1805. All 32 further queries included in final 8213. Awaiting supplementary round trials.
 - 2026-12-23T10:43:05Z | CHECKING | 1811 | Confirmed the remote handoff at block 1812. Working tree clean, no deleted Lean lines. Supplementary round checks are still running and excluded from main.
+- 2026-12-23T10:44:12Z | CHECKING | 1811 | Stopped both supplementary round example runs without results before the deadline. They are excluded from the published checks. General round and prepared decision theorems replayed.
