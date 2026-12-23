@@ -22,3 +22,4 @@
 - 2026-12-23T09:57:20Z | CHECKING | 1792 | Clean baseline replay passed. Manifest plus new modules matches 1,935 distinct names. Lengths 10 and 11 passed. Rechecking all dependencies.
 - 2026-12-23T09:58:43Z | VERIFIED | 1792 | 1,937 jobs and 8,097 axiom reports passed. Dependency walk: 55,727 roots, 61,974 declarations, standard axioms only. Preparing checkpoint.
 - 2026-12-23T09:59:53Z | VERIFIED | 1792 | Published main 63d1e6d0. Verified all 24,573 sample machine executions through 12 bits. Beginning first scope and proof review.
+- 2026-12-23T10:00:26Z | CHECKING | 1792 | Review: hard_iff quantifies over each mode and cap. The sweep theorem requires explicit finite codes, not a generic Driver. Replaying the published tree in the clean worktree.
