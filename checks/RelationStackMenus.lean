@@ -1,0 +1,51 @@
+import ATL.Encoding.RelationStackMenus
+
+namespace ATL.Checks.RelationStackMenus
+open Encoding Listed.Relation Listed.Relation.StackSweep
+open Listed.Forward
+
+abbrev Snapshot := Vector Word 15 × Vector Word 5 × Vector Word 3
+
+def snapshot (s : Data IterLane) : Snapshot :=
+  (Vector.ofFn (fun i : Port => s (.inl (.inl i))),
+   Vector.ofFn (fun j : Extra => s (.inl (.inr j))),
+   Vector.ofFn (fun k : Fin 3 => s (.inr k)))
+
+def readBank (v : Snapshot) : Data IterLane :=
+  Sum.elim (Sum.elim (fun i => v.1[i.val]) (fun j => v.2.1[j.val])) (fun k => v.2.2[k.val])
+
+example (s : Data IterLane) : readBank (snapshot s) = s := by
+  funext k
+  rcases k with (i|j)|k <;> simp [readBank,snapshot]
+
+def checkStage {Q : Type} (a : Stage Q Unit IterLane) (s e : Data IterLane) (last : Nat) :
+    Bool := Id.run do
+  let mut pc := a.start
+  let mut data := snapshot s
+  for n in [:last] do
+    if (a.answer pc).isSome then return false
+    let x := readBank data
+    let (p,b) := a.rule pc (column x 0)
+    data := snapshot (StackSweep.apply b x)
+    match p with
+    | .inl q => pc := q
+    | .inr _ => return n+1 == last && data == snapshot e
+  return false
+
+def trial (x y : Word) (r : Nat) : Bool :=
+  let a := [true,false]
+  let b := [false,true,true]
+  let o := [false,false,true]
+  let f := registers 3 [false] [true,true,false]
+  let s := joinData (turning r o x y a b) f
+  let t := joinData (layout ⟨x.reverse ++ a,[],0⟩ ⟨y.reverse ++ b,[],0⟩ r o) f
+  checkStage (extendStage (menuStage ())) s t (max x.length y.length+1)
+
+#guard trial [] [] 0
+#guard trial [false] [] 1
+#guard trial [] [true,false] 2
+#guard trial [true,false,true,false] [false,true] 3
+#guard trial [true,false] [false,true,false,true] 4
+#guard trial [false,true,true] [true,true,false] 5
+
+end ATL.Checks.RelationStackMenus

@@ -10543,3 +10543,10 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.prepared_first
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.prepared_iff
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.prepared_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.put_menus
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.turn_both
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.menu_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.menus_transfer
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.menus_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.turn_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.menus_time

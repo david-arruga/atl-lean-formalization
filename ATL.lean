@@ -1772,3 +1772,4 @@ import ATL.Encoding.RelationStackLines
 import ATL.Encoding.RelationStackRound
 import ATL.Encoding.RelationStackIter
 import ATL.Encoding.RelationStackPrepared
+import ATL.Encoding.RelationStackMenus
