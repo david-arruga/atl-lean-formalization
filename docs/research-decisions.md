@@ -920,3 +920,7 @@ A common reduction for all positive caps is possible because caps constrain the 
 ## Routed stacks and postfix evaluation
 
 The installed physical controller splits a stack operation across two ticks. Counting a half-written push as a final state would be unsound. Use Local.observation to recover an even first halt, then charge one further sweep to read the bit. For arbitrary postfix words, a rank argument covers truncated instructions independently of all assumptions about code generation.
+
+## Loading and writing comparison cells
+
+The earlier fifteen-lane criterion suffices for the loader in isolation. During the table traversal, cursor logs must survive every cell. Keep a twenty-lane layout and state explicitly which lanes are unreadable by the embedded writer. Check for the presence of a row marker, including the false delimiter for an empty menu. The theorem on a cell assumes an encoded menu and leaves validation to the prefix.

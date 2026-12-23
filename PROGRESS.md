@@ -2,6 +2,12 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Loading and writing comparison cells
+
+23 December 2026 · EQ-006 · 1798–1805 · [55bcf4c6](https://github.com/david-arruga/atl-lean-formalization/commit/55bcf4c648f5b384d71c20258bff43b448243d79)
+
+On any reversed m-bit program the one-tape loader and evaluator halt within 100(m+2)² ticks. The twenty-lane writer emits a full comparison cell and advances its column. The loop and the raw input generator remain open. Both builds completed 1,952 jobs with the same 13 warnings. All eight new modules and four focused checks replayed. The 8,181 extracted queries and the independent walk of 56,263 roots and 62,514 declarations found only propext, Classical.choice and Quot.sound. The previous checkpoint passed the full audit and all 1,942 module replays. The new combined replay and full audit are running separately.
+
 ## Routed stacks and postfix evaluation
 
 23 December 2026 · EQ-006 · 1793–1797 · [85a14605](https://github.com/david-arruga/atl-lean-formalization/commit/85a14605810d13c2f5a2729aef35258611b6d9a4)
