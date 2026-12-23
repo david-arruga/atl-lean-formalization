@@ -60,3 +60,4 @@
 - 2026-12-23T10:34:12Z | VERIFIED | 1807 | A finite column loop writes precisely the numbered suffix, including empty menus. Twice its cost equals the old clock plus 6 per column and 1. Saved 3349c474.
 - 2026-12-23T10:35:11Z | VERIFIED | 1808 | The row loop writes the entire row-major payload, resets each column cursor and retains the row log. Exact overhead proved. Saved aeee3475.
 - 2026-12-23T10:36:16Z | CHECKING | 1809 | Round proof compiled and replayed. Checking all 20 lanes on empty, rectangular and square tables. Next iterate a unary number of complete rounds.
+- 2026-12-23T10:37:26Z | CHECKING | 1809 | Full kernel replay matched all 1950 modules through 1805. Repetition proof typechecks. Awaiting larger round regression runs and full Audit.lean.
