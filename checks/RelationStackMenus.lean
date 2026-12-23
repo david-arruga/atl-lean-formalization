@@ -1,4 +1,4 @@
-import ATL.Encoding.RelationStackCount
+import ATL.Encoding.RelationStackIndex
 
 namespace ATL.Checks.RelationStackMenus
 open Encoding Listed.Relation Listed.Relation.StackSweep
@@ -64,5 +64,39 @@ def countTrial (q r : Nat) (x y : Word) : Bool :=
 #guard countTrial 0 3 [] [false,true]
 #guard countTrial 1 4 [false] [true,true,false]
 #guard countTrial 3 2 [true,false,true] [false]
+
+open Listed Listed.Relation
+
+def answerAt {Q : Type} (a : Controller Q IterLane) (s : Data IterLane)
+    (last : Nat) (expected : Bool) : Bool := Id.run do
+  let mut pc := a.start
+  let mut data := snapshot s
+  for _ in [:last] do
+    if (a.answer pc).isSome then return false
+    let x := readBank data
+    let (p,b) := a.rule pc (column x 0)
+    data := snapshot (StackSweep.apply b x)
+    pc := p
+  return a.answer pc == some expected
+
+/-- Unequal state counts and a nonzero right query. Simulation and
+bisimulation give different answers for the selected player. -/
+def fork (member : Bool) : Instance :=
+  let one : Block.Positive := ⟨1,by decide⟩
+  let two : Block.Positive := ⟨2,by decide⟩
+  let x : Fin 1 → Row 1 1 1 := fun _ => ⟨#v[false],fun _ => [[0]],by simp⟩
+  let y : Fin 2 → Row 1 1 2 := fun i => ⟨#v[i == 0],fun _ => [[1],[0]],by simp⟩
+  ⟨⟨one,one,one,⟨0,by decide⟩,x⟩,#v[member],two,⟨1,by decide⟩,y⟩
+
+def complete (member back : Bool) : Bool :=
+  let z := fork member
+  let expected := member && !back
+  (limited 1 (pair.bits z) back).1 == some expected &&
+    answerAt (fromIndex back) (indexedData z) (indexSteps z back) expected
+
+#guard complete true false
+#guard complete true true
+#guard complete false false
+#guard complete false true
 
 end ATL.Checks.RelationStackMenus
