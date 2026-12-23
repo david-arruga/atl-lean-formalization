@@ -10604,3 +10604,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_bound
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_poly
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.save_seed
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_poly
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.seed_forward
