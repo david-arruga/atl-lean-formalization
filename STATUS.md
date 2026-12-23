@@ -70,3 +70,4 @@
 - 2026-12-23T10:43:05Z | CHECKING | 1811 | Confirmed the remote handoff at block 1812. Working tree clean, no deleted Lean lines. Supplementary round checks are still running and excluded from main.
 - 2026-12-23T10:44:12Z | CHECKING | 1811 | Stopped both supplementary round example runs without results before the deadline. They are excluded from the published checks. General round and prepared decision theorems replayed.
 - 2026-12-23T10:44:45Z | VERIFIED | 1811 | Confirmed final main 5607941f with pending example runs documented. 25 proof blocks, 30 commits, 150 theorem reports. Clean local tree. Final status due 10:45:20 UTC.
+- 2026-12-23T10:45:21Z | DONE | 1811 | 60 min completed. main 5607941f, code 556eafe0. Build 1958 jobs, replay 1956 modules, 8213 queries, walk 62636 declarations. Two supplementary round trials unresolved. Resume EQ-006 at 1812: Pipeline.menus to preparedData.
