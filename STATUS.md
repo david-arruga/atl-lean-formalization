@@ -29,3 +29,4 @@
 - 2026-12-23T11:14:38Z | CHECKING | 1820 | numbers_forward identifies the physical split exactly. grouping_bound pays for both passes and mask reversal. The halting theorem from unary fields checks in Lean.
 - 2026-12-23T11:15:09Z | VERIFIED | 1820 | numbersSuffix covers the two boards, mask and comparison. Four complete runs from unary data passed with exact first-halt checks. Saved 7b85cb7b.
 - 2026-12-23T11:16:20Z | CHECKING | 1821 | field_run verifies arbitrary fixed-width lists, including empty input, with a saved width and cleared workspace. Starting lane-by-lane tests of the converter.
+- 2026-12-23T11:16:51Z | VERIFIED | 1821 | Conversion of arbitrary lists preserves all other fields. All sixty checks across five stream slots and three width slots passed. Saved e2b535ce.
