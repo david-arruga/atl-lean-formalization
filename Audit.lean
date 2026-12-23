@@ -10638,3 +10638,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.split_until
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.split_out
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.split_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.log_plan
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.parse_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.mark_cap
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.fuel_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.reader_run
