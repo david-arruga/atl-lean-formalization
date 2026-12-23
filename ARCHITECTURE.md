@@ -34,7 +34,7 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [RelationRepeatCount](ATL/Encoding/RelationRepeatCount.lean) through [RelationPipelineLower](ATL/Encoding/RelationPipelineLower.lean) connect full binary decision and polynomial domination to the physical cap separation.
 
-[RelationChoice](ATL/Encoding/RelationChoice.lean) through [RelationChoiceFrame](ATL/Encoding/RelationChoiceFrame.lean) connect the claim-game invariant, serial graph presentations, bijective vertex numbering, exact output sizes, a full bit stream, a seven-register prefix through the entire left table, a restoring right frame and the conditional log-space reduction for both comparison modes.
+[RelationChoice](ATL/Encoding/RelationChoice.lean) through [RelationChoiceAnswers](ATL/Encoding/RelationChoiceAnswers.lean) connect the claim-game invariant, serial graph presentations, bijective vertex numbering, exact output sizes, a full bit stream, a seven-register prefix through the entire left table, a restoring right frame and a shared log-space reduction for both comparison modes. [DoubleSweep](ATL/Complexity/DoubleSweep.lean) compiles finite passes with a tagged first column, one extra blank and a reverse pass. Its [time transfer](ATL/Complexity/DoubleSweepTime.lean) requires an actual finite implementation.
 
 [PairRefinement](ATL/Model/PairRefinement.lean), [CoalitionRefinement](ATL/Model/CoalitionRefinement.lean) and [CoalitionRounds](ATL/Model/CoalitionRounds.lean) derive finite stopping and maximality from covering lists and connect the surviving pairs to indexed ATS matching.
 

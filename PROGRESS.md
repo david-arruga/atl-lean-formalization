@@ -2,6 +2,12 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Comparison hardness and finite sweeps
+
+23 December 2026 · EQ-006 · 1787–1792 · [9b74b7a7](https://github.com/david-arruga/atl-lean-formalization/commit/9b74b7a7708c79d2da9a1662f67c6901d1201075)
+
+The [lower bound](ATL/Encoding/RelationChoiceLower.lean) is unconditional at every positive player cap. The [first-halt transfer](ATL/Complexity/DoubleSweepTime.lean) applies to finite sweep programs. The pipeline instance remains open. Lean 4.33.1 completed 1,937 jobs with 13 prior warnings. The resumed clean baseline replay and seven new replays match exactly 1,935 module names. Both check files compiled and replayed. All 8,097 extracted queries passed. The independent kernel walk covered 55,727 roots and 61,974 declarations with only propext, Classical.choice and Quot.sound. An additional run of [trial](checks/DoubleSweepTime.lean) checked all 8,191 binary words through length 12 with each of three starting controls, including immediate halt. The sample checks examine the head, tape, earlier observations and final bit.
+
 ## Left table and right frame
 
 23 December 2026 · EQ-006 · 1780–1786 · [1b5fba45](https://github.com/david-arruga/atl-lean-formalization/commit/1b5fba45ee0e22a7098ec6388ed66e722e67730c)

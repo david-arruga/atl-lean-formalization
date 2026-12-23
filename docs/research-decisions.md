@@ -912,3 +912,7 @@ A user starting with dense tables also needs a cost for building the index. The 
 ## Reusing the comparison table · 23 December 2026
 
 Keep the predecessor pair live to avoid subtracting a width from a variable address. Move the source offset into the static plan. For challenge pins, rotate only while emitting the edge so the original label and question retain their index. The second graph changes the start field alone. Reuse the row calls after restoring the counters. The [checked cut](coalition-refinement.md#left-table-and-right-frame) leaves the final composition open.
+
+## From the comparison writer to single-tape time · 23 December 2026
+
+A common reduction for all positive caps is possible because caps constrain the one-player output only. Exact negative answers prevent malformed encodings from witnessing hardness. For the upper bound, a generic Driver can inspect arbitrary data in one transition. Use a finite pair of local passes instead. Forward control carries pushed bits and reverse control can carry popped successors. [First halt](../ATL/Complexity/DoubleSweepTime.lean) counts each return to the left edge, including the last one.
