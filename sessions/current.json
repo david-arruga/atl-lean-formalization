@@ -56,7 +56,74 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T19:58:41+00:00",
+      "elapsed_s": 478,
+      "gap_s": 21,
+      "note": "Build before axiom queries",
+      "source_tree": "5885d8880dc026dfa2493fbffb80f6dd55655905",
+      "inputs": "7fbce98a01e8c466a568b2481eac5ec16b18871437e62f70e138264fef1dbce9",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.73,
+        "exit": 0,
+        "log_sha256": "4243729dc231deb25bcfcac6ce454a041020892ca0fd9e0bea88b7849e21c354",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T19:58:44+00:00",
+      "elapsed_s": 481,
+      "gap_s": 3,
+      "note": "Prepared dictionary public dependency reports passed (queries only)",
+      "source_tree": "5885d8880dc026dfa2493fbffb80f6dd55655905",
+      "inputs": "7fbce98a01e8c466a568b2481eac5ec16b18871437e62f70e138264fef1dbce9",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T195043-25675dd0-3/Queries.lean"
+        ],
+        "seconds": 2.932,
+        "exit": 0,
+        "log_sha256": "29e17e4dfc13030fe9e0d5283a686abda42d7a4c406886f393a95bca349070fb",
+        "ok": true,
+        "reports": 8478,
+        "requested": 8478,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:03:43+00:00",
+      "elapsed_s": 780,
+      "gap_s": 299,
+      "note": "Writer.transfer and cubic | Bare.encode alone supplies every count. The 15-tape first halt preserves the suffix and produces Common.encode in forward order. Next connect Gate passed",
+      "source_tree": "8f0ef80b2859a1490012147676d1932cfb91459d",
+      "inputs": "479ddc6e3ae557171b67ac11ec97469a96279a4786c0114592a3f5c146553ebd",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonClock"
+        ],
+        "seconds": 0.677,
+        "exit": 0,
+        "log_sha256": "2081514c7127ce628c7868de2dcd2154ea3a80225d291f8d935b33f577eec1ee",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 249
+  "max_gap_s": 299
 }

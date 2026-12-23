@@ -1824,3 +1824,9 @@ import ATL.Encoding.ArrivalCommonSlots
 import ATL.Encoding.ArrivalCommonDictionary
 import ATL.Encoding.ArrivalCommonPhysical
 import ATL.Encoding.ArrivalCommonLinear
+import ATL.Encoding.ArrivalCommonWriter
+import ATL.Encoding.ArrivalCommonOrder
+import ATL.Encoding.ArrivalCommonHeader
+import ATL.Encoding.ArrivalCommonReferences
+import ATL.Encoding.ArrivalCommonHalt
+import ATL.Encoding.ArrivalCommonClock
