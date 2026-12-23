@@ -56,3 +56,4 @@
 - 2026-12-23T10:30:19Z | VERIFIED | 1805 | write_advance emits one complete instruction and advances the right cursor while preserving the left one. Saved 55bcf4c6.
 - 2026-12-23T10:31:07Z | CHECKING | 1805 | Both builds completed 1952 jobs. All 13 warnings are pre-existing. Full Audit.lean and clean replay running. Session Lean diff to 1805 adds 2475 lines and deletes none.
 - 2026-12-23T10:32:17Z | VERIFIED | 1805 | Published c7df4afb on main by fast forward. Extracted 8181 queries and kernel walk of 56263 roots passed. Next extend loader to auxiliary lanes.
+- 2026-12-23T10:33:09Z | VERIFIED | 1806 | The finite-prefix criterion now allows any finite family of extra stacks, even nonempty at handoff. The final query preserves them. Saved 5138d1a9.
