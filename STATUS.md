@@ -24,3 +24,4 @@
 - 2026-12-23T09:59:53Z | VERIFIED | 1792 | Published main 63d1e6d0. Verified all 24,573 sample machine executions through 12 bits. Beginning first scope and proof review.
 - 2026-12-23T10:00:26Z | CHECKING | 1792 | Review: hard_iff quantifies over each mode and cap. The sweep theorem requires explicit finite codes, not a generic Driver. Replaying the published tree in the clean worktree.
 - 2026-12-23T10:00:52Z | VERIFIED | 1792 | Full Audit.lean at 1789 passed all 8,075 queries. Report count checked against that exact revision after 22 new queries were added. Clean 1792 build passed.
+- 2026-12-23T10:02:07Z | CHECKING | 1792 | Published clean checkout: 404 kernel modules reported, 1732 audit lines. Review complete. Next: synchronous stack columns.
