@@ -41,3 +41,4 @@
 - 2026-12-23T10:15:35Z | VERIFIED | 1797 | Published second checkpoint 2743f739. Review: the raw comparison language still requires validation and code generation. Preparing charged stack handoffs.
 - 2026-12-23T10:16:45Z | RUNNING | 1798 | Review complete. Copies.send reverses pending bits into left and right. Only the left copy becomes menu; all other lanes must be cleared. Charging the handoff.
 - 2026-12-23T10:17:56Z | VERIFIED | 1798 | Transfer and before_run compose local programs without restarting. All 1023 postfix words through 9 bits passed direct time and bit checks. Saved 48b63773.
+- 2026-12-23T10:19:32Z | CHECKING | 1799 | 1798 handoff checkpoint 48b63773. Kernel replay through 1797 has exited. Full dependency query run still active. Inspecting loader.
