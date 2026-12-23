@@ -44,3 +44,4 @@
 - 2026-12-23T11:29:12Z | RUNNING | 1827 | All 327 model modes now have a finite numbering in Lean. Implementing rejection after a successful first call and preserving the untouched streams.
 - 2026-12-23T11:30:17Z | VERIFIED | 1827 | All 327 controls round-trip. Valid calls preserve the other stream and mask and produce the exact unpack bank. Reject propagates across protected lanes and composition. Saved 114c0635.
 - 2026-12-23T11:31:11Z | VERIFIED | 1828 | Parsed pairs now reach the exact unpack bank or reject by work K n + 4. All four combinations of model validity passed. Saved 4ff98253.
+- 2026-12-23T11:32:00Z | VERIFIED | 1829 | The splitter restores both words within 3n+5 sweeps, including routing. Four full-bank tests passed. Saved 65a97ff9.
