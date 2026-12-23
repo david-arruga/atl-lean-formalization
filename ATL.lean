@@ -1794,3 +1794,4 @@ import ATL.Encoding.RelationStackModel
 import ATL.Encoding.RelationStackModelCodes
 import ATL.Encoding.RelationStackModelRoute
 import ATL.Encoding.RelationStackModels
+import ATL.Encoding.RelationStackSplit
