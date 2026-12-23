@@ -10841,3 +10841,12 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.Writer.table_le
 #print axioms ATL.Encoding.Listed.Forward.Common.Writer.intermediate
 #print axioms ATL.Encoding.Listed.Forward.Common.Writer.cubic
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.add
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.upstream
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.switch
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.handoff
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.downstream
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.physical
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.cubic
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.input_cubic
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.comparison

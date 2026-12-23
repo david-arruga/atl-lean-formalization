@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T20:03:43+00:00 | open | 13.0 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
+| 2026-12-23T20:06:05+00:00 | open | 15.4 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
 
@@ -18,3 +18,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T19:58:41+00:00 | 8.0 | Build before axiom queries |
 | 2026-12-23T19:58:44+00:00 | 8.0 | Prepared dictionary public dependency reports passed (queries only) |
 | 2026-12-23T20:03:43+00:00 | 13.0 | Writer.transfer and cubic / Bare.encode alone supplies every count. The 15-tape first halt preserves the suffix and produces Common.encode in forward order. Next connect Gate passed |
+| 2026-12-23T20:06:05+00:00 | 15.4 | Pipeline.comparison / first halt and global bisimulation in 1312 N^3 ticks for N original bits. Switch lemma avoids defeq timeout. Next stress the complete run and audit passed |

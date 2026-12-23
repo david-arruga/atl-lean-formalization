@@ -123,6 +123,27 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T20:06:05+00:00",
+      "elapsed_s": 922,
+      "gap_s": 142,
+      "note": "Pipeline.comparison | first halt and global bisimulation in 1312 N^3 ticks for N original bits. Switch lemma avoids defeq timeout. Next stress the complete run and audit passed",
+      "source_tree": "30854287f6ce316a3c277064dd0fb4021888e4c1",
+      "inputs": "26900585b83cf562569d434da10c4e8426b9f19e7e3d83736b07f91951c15b8d",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonTranslation"
+        ],
+        "seconds": 0.568,
+        "exit": 0,
+        "log_sha256": "bfc5ed3a9ff00682095b62403671f3742ba11525975b059dfe2aac64b4843862",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 299

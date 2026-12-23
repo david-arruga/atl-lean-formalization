@@ -1830,3 +1830,5 @@ import ATL.Encoding.ArrivalCommonHeader
 import ATL.Encoding.ArrivalCommonReferences
 import ATL.Encoding.ArrivalCommonHalt
 import ATL.Encoding.ArrivalCommonClock
+import ATL.Encoding.ArrivalCommonPipeline
+import ATL.Encoding.ArrivalCommonTranslation
