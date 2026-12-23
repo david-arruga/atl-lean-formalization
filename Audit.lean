@@ -10595,3 +10595,12 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.open_field
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.close_field
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.field_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.five_ext
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.four_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.fields_route
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.single_point
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_forward
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_poly
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.binary_first
