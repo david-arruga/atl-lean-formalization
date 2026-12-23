@@ -4,7 +4,7 @@
 
 ## Deletion rounds
 
-[AHKV98, pp. 7–9 and 16](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=7) compares two designated states for one coalition. Page 4 fixes the agent set for complexity. Page 9 counts strict removals of state pairs. The semantic bound below does not require finite action sets or a bound on the number of agents.
+[AHKV98, pp. 7–9 and 16](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=7) compares two designated states for one coalition. [Section 3, p. 6](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=6) introduces the comparison with fixed sets of propositions and agents. The word languages here fix a player cap and encode the alphabet explicitly. Page 9 counts strict removals of state pairs. The semantic bound below does not require finite action sets or a bound on the number of agents.
 
 [Refinement.round](../ATL/Model/CoalitionRefinement.lean) starts with equal labels. Retain an old pair when every required source move has a target move whose every reply has a related source reply. In the reverse direction swap the games and transpose the same relation. The required families may differ. The empty backward family gives simulation. Two identical families give bisimulation. In particular a singleton family never silently acquires its complement.
 
@@ -299,3 +299,9 @@ The left side counts two per sweep. The right side uses the physical pipeline cl
 [Model validation](../ATL/Encoding/RelationStackModel.lean) compiles the twenty fields of a model deck. A fault rejects before the next stage. [Two calls](../ATL/Encoding/RelationStackModels.lean) cost at most W + 4 where W = 384 n^(K+3). The proof uses the separate bound of W on twice each local running time. [Splitting](../ATL/Encoding/RelationStackSplit.lean) restores the shared header and both inputs within 3n + 5 sweeps.
 
 [Reading](../ATL/Encoding/RelationStackRaw.lean) starts with the word on one lane and writes K marks. Each serial step pays for the basic command and the conditional patch, even when the latter leaves the bank unchanged. This costs at most K + 26n + 4 sweeps. [Composition](../ATL/Encoding/RelationStackValidate.lean) handles every word. Only a permitted word starts the comparison suffix. [Classification](../ATL/Encoding/RelationStackComplete.lean) combines the resulting upper bound with the same log-space reduction for both modes. At cap zero every word is rejected.
+
+## Scope of the fixed-cap result
+
+For classical ATL the [family characterization](../ATL/Model/CoalitionFamily.lean#L43) uses just the coalitions admitted by the syntax. Requiring all coalitions recovers alternating bisimulation on CGSs. Testing only A in both directions need not preserve a modality for the complement of A. The [five-state pair](model-representations.md#which-coalitions-must-be-matched) and [source determinacy](#source-determinacy) qualify the comparison with [AHKV98, Theorems 6 and 9](https://www.cs.huji.ac.il/~ornak/publications/concur98.pdf#page=14). The catalogue records the relationship for classical ATL. It makes no claim to a proof of the full ATL* statements.
+
+For the comparison problems in Theorems 3 and 8, the [word classification](../ATL/Encoding/RelationStackComplete.lean#L35) is per fixed cap. The [common reduction](../ATL/Encoding/RelationStackReduction.lean#L20) always outputs a legal one-player pair. At cap zero every word is rejected. [The boundary family](../ATL/Encoding/RelationStackBoundary.lean#L33) tests the two sides of the cutoff with the same word. The [clock separation](../ATL/Encoding/RelationStackTapeLower.lean#L75) concerns the named machines. It gives no lower bound for all decision procedures.

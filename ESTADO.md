@@ -4,9 +4,9 @@
 
 **Status through block 1837 · REP-004 and the finite-premise example.** [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46) on main. [The compact table](docs/arrival-wire.md#sharing-singleton-proposals) recovers the original query-free dictionary, all players, the pointed pair and both directions of coverage. Its worst-case length is Θ(N·indexWidth(N)²) for N ordinary model bits. REP-004 remains partial for the unqualified physical comparison. [Noncompactness](ATL/Deduction/Noncompactness.lean#L122) holds with one player and one atom. The first d delays together with the eventuality require [exactly d+1 states](ATL/Deduction/NoncompactnessSize.lean#L60).
 
-**Verification.** Lean 4.33.1 built 1,998 jobs with 13 prior warnings. All 59 new theorem queries passed via the public import. The two new test modules compiled and replayed. Full replay, the complete audit and the inventory reconciliation are in progress. [Verification record](PROGRESS.md#local-references-and-finite-premises).
+**Verification.** Lean 4.33.1 built 1,998 jobs with 13 prior warnings. Kernel replay matched all 1,996 project modules and 61 separate diagnostics. All 59 new theorems were checked from the public import. The 8,400 extracted reports and a direct dependency walk over 57,286 roots and 63,541 declarations used only propext, Classical.choice and Quot.sound. The additional fresh replays and the monolithic driver are still running. [Verification record](PROGRESS.md#local-references-and-finite-premises).
 
-**Scope.** The classical ATL conventions are unchanged. The [fifth review](docs/coverage-review-5.md) retains its historical baseline. The finite-premise example is settled under DED-016. The quotient and scheduled-size candidates still need reuse checks. The [inventory](ROADMAP.md#core-checkpoint) currently records 22 partial or open IDs pending reconciliation of EQ-006.
+**Scope.** The classical ATL conventions are unchanged. The [fifth review](docs/coverage-review-5.md) retains its historical baseline. The finite-premise example is settled under DED-016. The quotient and scheduled-size candidates still need reuse checks. The [inventory](ROADMAP.md#core-checkpoint) now has 21 partial or open IDs. EQ-006 is proved for its classical ATL comparison, including the qualifications on complementary coalitions. REP-004 is the remaining partial priority target.
 
 | Anchor | Revision or evidence |
 |---|---|
@@ -1218,6 +1218,8 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 **REP-004 · 1836.** [292fde62](https://github.com/david-arruga/atl-lean-formalization/commit/292fde62d168821957b1c8bdc10f325f62b8b78a) and [177f0277](https://github.com/david-arruga/atl-lean-formalization/commit/177f02773dd557d63b086485b059822be3a07b46). Local references recover the exact listed row even with repeated successors. Counting the two reference layers gives a tight bit bound. The physical literal writer and its diagonal obstruction remain unchanged.
 
 **DED-016 scope · 1837.** [f09c4e8d](https://github.com/david-arruga/atl-lean-formalization/commit/f09c4e8dbb049512af6326d3229babd5a3f3afa9) and [44097dcf](https://github.com/david-arruga/atl-lean-formalization/commit/44097dcf757a2ec4e046d62f2adb3201571e5bed). Every finite fragment is realized in a numbered finite game. The entire theory has no pointed model, including on infinite carriers. The initial segments have sharp finite model sizes.
+
+**Inventory after block 1837.** 118 unique IDs with 5 definitions, 92 proved, 5 partial and 16 open. Eleven of the twelve initial priority targets are proved. The five partial entries are REP-004, REP-006, SAT-012, SAT-025 and SAT-029.
 
 ### Next block
 
