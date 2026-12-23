@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T21:33:04+00:00 | open | 40.5 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
+| 2026-12-23T21:36:54+00:00 | open | 44.4 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
@@ -43,3 +43,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T21:25:26+00:00 | 32.9 | build passed (0.919 s) |
 | 2026-12-23T21:26:23+00:00 | 33.8 | dependencies passed (56.423 s) |
 | 2026-12-23T21:33:04+00:00 | 40.5 | audit passed (401.729 s) |
+| 2026-12-23T21:36:54+00:00 | 44.4 | replay passed (229.234 s) |
