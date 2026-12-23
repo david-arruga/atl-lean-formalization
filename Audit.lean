@@ -10643,3 +10643,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.mark_cap
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.fuel_run
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.reader_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.validation_poly
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.raw_path
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.raw_aligned
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.raw_initial
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.full_feed
