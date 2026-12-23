@@ -10475,3 +10475,11 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.load_time
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.loaded_generated
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.load_correct
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.transfer_fits
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.rejected
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.with_loader
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.generated_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.prefix_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.inP_of_generator
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.zero_generates
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.zero_inP
