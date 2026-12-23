@@ -26,3 +26,4 @@
 - 2026-12-23T11:11:55Z | VERIFIED | 1818 | The grouping loop agrees with all board menus. Its doubled cost is Rows.ticks plus 13 per row and one final test. Direct two-player checks passed. Saved e9f19ec9.
 - 2026-12-23T11:13:06Z | CHECKING | 1819 | 48 two-player cases and all 8 three-player masks matched the independent proposal oracle. Lean accepts both_run with two sequential passes, reusing the restored mask and preserving headers.
 - 2026-12-23T11:13:40Z | VERIFIED | 1819 | Two grouping passes preserve the seed and both point fields on 43 lanes. All 130 controls and two asymmetric comparisons passed direct checks. Saved b1bc3600.
+- 2026-12-23T11:14:38Z | CHECKING | 1820 | numbers_forward identifies the physical split exactly. grouping_bound pays for both passes and mask reversal. The halting theorem from unary fields checks in Lean.
