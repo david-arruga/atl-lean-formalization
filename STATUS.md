@@ -7,3 +7,4 @@
 - 2026-12-23T10:55:13Z | VERIFIED | 1812 | 50/50 additional round trials passed on two-state tables in both modes. Baseline clean build 527/1958. Next verify simultaneous menu reversal with unequal lengths.
 - 2026-12-23T10:55:55Z | CHECKING | 1812 | Baseline incremental build and 8213 queries passed. Clean build at 646 jobs. Fields mapped: two reverse streams, output, width, unary count, two headers. No raw-word membership claim.
 - 2026-12-23T10:57:30Z | CHECKING | 1812 | Lean accepted menu_run, menus_transfer, menus_first and exact time. The shorter stream freezes. Both may be empty. Preparing direct checks of all 23 lanes.
+- 2026-12-23T10:58:09Z | VERIFIED | 1812 | Two arbitrary streams reverse in max(lengths)+1 sweeps. The 23-lane controller from the menu phase returns the exact comparison bit. Saved 8faf669e.
