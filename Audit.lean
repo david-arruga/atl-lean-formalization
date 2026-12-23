@@ -10562,3 +10562,5 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.index_time
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.index_bound
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.suffix_polynomial
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.fed_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.inP_of_feed
