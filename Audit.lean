@@ -10574,3 +10574,10 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.gather_run
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.one_row
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.one_row_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.batch_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.batch_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.game_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.game_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.game_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.board_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.board_bound
