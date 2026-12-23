@@ -2,6 +2,20 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Direct proposal generation
+
+23 December 2026 · REP-004 · Block 1856 · [f6921222](https://github.com/david-arruga/atl-lean-formalization/commit/f69212224b11a124c106cbf43f2af84411ddfb83) · [Session evidence](sessions/20261223T230127-c058119d.json) · [Technical note](docs/direct-generation.md)
+
+The recovered six files and the ordered-block and physical proofs add 31 modules and 156 public theorem queries. The compact translation preserves the suffix. Prepared and radix commands agree on the row bits, with an exact time difference. Original game decoding into these commands remains open.
+
+Lean 4.33.1 completed 2,099 build jobs. The dependency walk checked 60,520 roots and visited 66,800 declarations. Only propext, Classical.choice and Quot.sound appeared. All 8,890 audit reports matched, including multiplicities. Kernel replay matched all 2,097 source modules. The four stages took 0.567, 68.010, 455.980 and 412.463 seconds respectively.
+
+All six diagnostics were compiled and replayed individually or in focused groups. An initial search-path error for the first diagnostic was corrected before replay. The 26 recovery games, 64 radix triples, boundary registers, prepared rows, setup calls and radix rows passed. Extended tests covered all 27 ternary three-player patterns. The previous five-player recovery test passed on 81 games in 67.284 seconds. Separate runs of both row controls on 51 five-player rows also checked the clock difference in 30.722 seconds.
+
+[Isolated source follow-up](https://github.com/david-arruga/atl-lean-formalization/commit/597fe84ff6f3e0446ee42e9a3677935fdf053887) builds on the verified inputs in a separate checkout. It links a functional extractor on promised source words to the dictionary machine. Two modules and a 48-game diagnostic passed focused checks and replay. It is not included in the global counts above.
+
+[Resource observations](docs/direct-generation.md#verification-environment) distinguish measured process data from the earlier unexplained exit 137.
+
 ## Minimum words and first halts
 
 23 December 2026 · REP-004 · [Technical note](docs/minimum-and-readout.md) · [Session evidence](sessions/20261223T205233-4caedbd1.json)
@@ -26,7 +40,7 @@ Each diagnostic was also compiled and replayed separately. Times in seconds foll
 
 ### Direct generation candidate
 
-Block 1856 is separate from main. [e3798784](https://github.com/david-arruga/atl-lean-formalization/commit/e3798784bce59cb5d0d86e94b9840da3585d45d2) on `recovery/rep004-1856-4caedbd1` contains six files relative to the checked source commit. The input action is fixed before enumeration. The output preserves profile order, code and suffix. The number of full profiles sent to the address function equals compact stored memberships. This measure is independent of the physical clock. The three modules add 17 audit queries.
+At the end of block 1855 the initial 1856 candidate was separate from main. [e3798784](https://github.com/david-arruga/atl-lean-formalization/commit/e3798784bce59cb5d0d86e94b9840da3585d45d2) on `recovery/rep004-1856-4caedbd1` contains six files relative to the checked source commit. The input action is fixed before enumeration. The output preserves profile order, code and suffix. The number of full profiles sent to the address function equals compact stored memberships. This measure is independent of the physical clock. The three modules add 17 audit queries.
 
 | Isolated check | Seconds | Result |
 |---|---:|---|
@@ -37,7 +51,7 @@ Block 1856 is separate from main. [e3798784](https://github.com/david-arruga/atl
 | Diagnostic | 1.559 | 26 games passed |
 | Individual replays | 1.040, 1.956, 0.859, 0.743 | Restricted, RestrictedWriter, RestrictedCost and the diagnostic passed |
 
-The 2,065 pre-existing module objects under ATL matched the checked build byte for byte. This comparison excludes the changed root module. The exit cause is unconfirmed. Keep the candidate separate until a complete instrumented verification succeeds. The [main monitor](sessions/README.md) records the successful verification through 1855 only.
+The 2,065 pre-existing module objects under ATL matched the checked build byte for byte. This comparison excludes the changed root module. The exit cause is unconfirmed. The earlier successful run covered 1855 only. The integrated verification above supersedes this isolated attempt.
 
 ## Physical common-row translation
 

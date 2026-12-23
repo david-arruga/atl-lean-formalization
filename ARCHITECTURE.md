@@ -6,6 +6,8 @@ These findings describe proof obligations for the [catalogue](THEOREM_CATALOGUE.
 
 [Minimum words and first halts](docs/minimum-and-readout.md) adds two layers to that construction. Normalized menus anchor the bit floors for both layouts. The marker reader keeps two bits in finite control and returns to zero on the existing output tape. It saves three ticks. The exact menu-order penalty concerns already prepared rows. Reordering the source would require a separate algorithm.
 
+[Direct generation](docs/direct-generation.md) adds two fifteen-tape row machines. Stream loads a prepared interval plan. RadixRow computes each plan from unary factors. Both use the same low-end first counter loop and return a framed compact row. The compiler from a raw game word remains separate.
+
 [Noncompactness](ATL/Deduction/Noncompactness.lean) reuses the empty-coalition predecessor, outcome existence, the path interpretation and finite conjunctions. [NoncompactnessSize](ATL/Deduction/NoncompactnessSize.lean) uses stabilization from the empty region to count the exact states needed for each initial segment.
 
 [RelationReader](ATL/Encoding/RelationReader.lean) through [RelationLinear](ATL/Encoding/RelationLinear.lean) implement exact syntax recovery on three stacks and bound first halt by a decreasing potential.

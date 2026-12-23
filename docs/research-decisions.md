@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Direct generation without a plain intermediate row
+
+23 December 2026 · REP-004 · Block 1856
+
+Filtering every profile for each action was unnecessary. Fixing a coordinate splits the mixed-radix table into ordered intervals. Proving list equality first protects the wire order and makes the typed index proof independent of the physical implementation. The [two row interfaces](direct-generation.md) separate an output-linear counter loop from the cost of deriving operands. One test for the distinction is action zero. A zero offset still needs a complete scan of the suffix factors. The exact clock difference retains this term.
+
+The radix input repeats suffix factors and supplies the source base. The next step is to construct that input physically. Retain the original cubic route until a replacement is checked on the original words.
+
 ## The cost of the intermediate representation
 
 23 December 2026 · REP-004 · Blocks 1847–1855
