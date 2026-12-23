@@ -19,3 +19,4 @@
 - 2026-12-23T11:04:46Z | VERIFIED | 1815 | Published 1a654abe through 1815 by fast forward. Outstanding round tests recovered. Next compile local grouping stages with explicit saved lanes.
 - 2026-12-23T11:05:36Z | VERIFIED | 1816 | routed_physical charges two sweeps beyond the local clock and preserves saved lanes. Tape injectivity recovers the exact output bank. Saved 989454d1.
 - 2026-12-23T11:06:14Z | CHECKING | 1816 | 25 new theorem reports match by name. Starting dependency-ordered regression and kernel replay of the grouping, gather, pipeline and new stack examples.
+- 2026-12-23T11:07:17Z | CHECKING | 1816 | Review: legal-input correctness is distinct from raw-word rejection. Checked 13122 independent clock identities. The next four-stage row should satisfy 2*sweeps = Rows.time + 13 incl. loop test.
