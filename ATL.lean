@@ -1766,3 +1766,4 @@ import ATL.Encoding.RelationStackFrame
 import ATL.Encoding.RelationStackCell
 import ATL.Encoding.RelationStackCursor
 import ATL.Encoding.RelationStackWide
+import ATL.Encoding.RelationStackExtra
