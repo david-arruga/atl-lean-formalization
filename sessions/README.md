@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T21:36:54+00:00 | open | 44.4 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
+| 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
@@ -44,3 +44,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T21:26:23+00:00 | 33.8 | dependencies passed (56.423 s) |
 | 2026-12-23T21:33:04+00:00 | 40.5 | audit passed (401.729 s) |
 | 2026-12-23T21:36:54+00:00 | 44.4 | replay passed (229.234 s) |
+| 2026-12-23T21:52:29+00:00 | 59.9 | REP-004 1847-55 verified at a31e7899. Final interval covered documentation and the isolated 1856 trial. Review Restricted.order at e3798784 on recovery/rep004-1856-4caedbd1. All 8751 branch queries and individual replays passed but full branch replay exited 137 after 605 modules. Extra 27 three-player games passed. Larger five-player trials exceeded 46 and 20 s budgets. Apply only six files and rerun full checks. |

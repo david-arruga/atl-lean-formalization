@@ -1,7 +1,7 @@
 {
   "id": "20261223T205233-4caedbd1",
   "start": "2026-12-23T20:52:33+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "f1a49b736da93b2262b50c05a1747f1663f85d5b",
   "base_tree": "abf92600d081d784aeb897443c6319ce29f98cb9",
   "goal": "REP-004 | review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout",
@@ -600,7 +600,15 @@
         "modules": 2066
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-23T21:52:29+00:00",
+      "elapsed_s": 3596,
+      "gap_s": 935,
+      "note": "REP-004 1847-55 verified at a31e7899. Final interval covered documentation and the isolated 1856 trial. Review Restricted.order at e3798784 on recovery/rep004-1856-4caedbd1. All 8751 branch queries and individual replays passed but full branch replay exited 137 after 605 modules. Extra 27 three-player games passed. Larger five-player trials exceeded 46 and 20 s budgets. Apply only six files and rerun full checks.",
+      "source_tree": "d9a3cfcf0e961d1ec2d1abc70598216cd7f97cda",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e"
     }
   ],
-  "max_gap_s": 464
+  "max_gap_s": 935
 }
