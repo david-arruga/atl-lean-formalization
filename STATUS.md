@@ -26,3 +26,4 @@
 - 2026-12-23T10:00:52Z | VERIFIED | 1792 | Full Audit.lean at 1789 passed all 8,075 queries. Report count checked against that exact revision after 22 new queries were added. Clean 1792 build passed.
 - 2026-12-23T10:02:07Z | CHECKING | 1792 | Published clean checkout: 404 kernel modules reported, 1732 audit lines. Review complete. Next: synchronous stack columns.
 - 2026-12-23T10:02:54Z | RUNNING | 1793 | Column semantics replayed: simultaneous routing, push, keep, pop, clearing and growth by at most one. Implementing two-pass control.
+- 2026-12-23T10:04:03Z | VERIFIED | 1793 | StackSweep.step_eq handles all lanes at once. All 3600 paired operation checks passed. Saved 04f77dcb.
