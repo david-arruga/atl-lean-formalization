@@ -33,3 +33,4 @@
 - 2026-12-23T11:17:36Z | CHECKING | 1822 | All 60 field tests passed. four_run now handles arbitrary left and right widths, and fields_route restores all the saved data. Independent walk through 1820 passed 56633 roots.
 - 2026-12-23T11:18:44Z | CHECKING | 1822 | binary_forward and binary_first accepted. The four-stream clock is bounded by 4 * Numeral.budget + 13. Testing asymmetric widths and both answer modes.
 - 2026-12-23T11:19:20Z | VERIFIED | 1822 | The finite comparison suffix now starts at the binary field boundary. Unequal widths, empty streams and four first-halt comparisons passed. Saved 3a3e078c.
+- 2026-12-23T11:20:12Z | RUNNING | 1823 | Binary-entry tests and module replay passed. Label and seed controls numbered by finite sums and products. Connecting Seed.first to the binary-entry suffix.
