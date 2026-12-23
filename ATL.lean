@@ -1779,3 +1779,5 @@ import ATL.Encoding.RelationStackSuffix
 import ATL.Encoding.RelationStackRouted
 import ATL.Encoding.RelationStackGroup
 import ATL.Encoding.RelationStackBatch
+import ATL.Encoding.RelationStackRowCodes
+import ATL.Encoding.RelationStackBoth

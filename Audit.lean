@@ -10581,3 +10581,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.game_bound
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.board_run
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.board_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.pair_ext
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.switch_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.finish_pair
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.saved_transfer
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.both_run
