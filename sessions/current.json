@@ -520,7 +520,422 @@
       "note": "1856 | Stream.row_bound passed focus. At most 46 ticks per framed bit plus four for decoding, cell execution, collection and reversal on a prepared stream. Next check all 27 ternary menu patterns including both sides of the physical halt and address plan preparation.",
       "source_tree": "175aa8f72fb83027e6d91cb324dc77543ce745bb",
       "inputs": "646bfe1d75cb7a46ffdfa4a8778a147c5a8b43d913ba8c8f5044d15d821b7205"
+    },
+    {
+      "at": "2026-12-23T23:19:14+00:00",
+      "elapsed_s": 1067,
+      "gap_s": 126,
+      "note": "Compute an offset plus a product of framed radices with an exact counter clock passed",
+      "source_tree": "cc54624d14b76cec373ec109ded69b056ac3ff62",
+      "inputs": "6bda37acaa2fdb3de4412901574264d29485b3cd2498baafc40606d147f3173d",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideProduct"
+        ],
+        "seconds": 1.688,
+        "exit": 0,
+        "log_sha256": "832ea7311876d6d50ad7fc6ac3673f2098295da844dda0e97014d68df4b5d788",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:20:00+00:00",
+      "elapsed_s": 1113,
+      "gap_s": 46,
+      "note": "Route product and padded binary calls into the physical cell on the same tapes passed",
+      "source_tree": "0bf30bfd891b41e5ddb390d73e8b7c42e3122007",
+      "inputs": "6b6f1c79bdbbec2b1f558dac2c50b5bf925a6f45be06367aae7aa09e2c160ae6",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideSetup"
+        ],
+        "seconds": 7.774,
+        "exit": 0,
+        "log_sha256": "93adc8f5ac1fb20a20981bee0138666737bd9304039ecda33dd934d77cbe64d8",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:20:32+00:00",
+      "elapsed_s": 1145,
+      "gap_s": 32,
+      "note": "Recover all four cell operands from unary radix lists and the row base passed",
+      "source_tree": "07c331be81b3a8ab629e277d98e854846461cd6f",
+      "inputs": "a4e7ab9475cf101e8488ffc659b86b08d267e40034be2e60908c53576a2074f7",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideOperands"
+        ],
+        "seconds": 1.321,
+        "exit": 0,
+        "log_sha256": "960ccc4f742d99c1151ae87794dfef71de88ef4cb3c628344b0e6793b26d666b",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:20:57+00:00",
+      "elapsed_s": 1170,
+      "gap_s": 25,
+      "note": "Convert the computed origin and gap and reclaim both unary counters passed",
+      "source_tree": "a490f618c2c0316bb171ef12c821aaa25f821fcc",
+      "inputs": "0a06ac389b938385ebe46cc3786dd5e17701d515fdfb7c6f16c23c70ba060e51",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideConvert"
+        ],
+        "seconds": 1.068,
+        "exit": 0,
+        "log_sha256": "2a39fd7a5737303177706542ba8f79c2c7ee603b7b15ac918ee8be8f1b908cfc",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:21:22+00:00",
+      "elapsed_s": 1195,
+      "gap_s": 25,
+      "note": "Prove finite physical first halt from framed factors through final reversal passed",
+      "source_tree": "0b40cbb1afc17c1a6886f125158943555cdac5e5",
+      "inputs": "a7079e08163b5f4b692f93c6c2c68c075ce6efcfd0f5c69bb1e7c315fdbdcbdb",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideReady"
+        ],
+        "seconds": 1.018,
+        "exit": 0,
+        "log_sha256": "fdf20a3db358249d37080616671c9c617c9d60244593386c45d53b98de96076f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:21:51+00:00",
+      "elapsed_s": 1224,
+      "gap_s": 29,
+      "note": "Specialize the setup clock to actual radices, row base and selected action passed",
+      "source_tree": "77405e0a0792caf9481af0694f76566fee3ffe73",
+      "inputs": "cc4baecff2d70ee45665eaf14d11ccd585511e6b1af0d4f3249b67d8af8ccbe5",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideRadices"
+        ],
+        "seconds": 0.97,
+        "exit": 0,
+        "log_sha256": "e807f89c919e056d80982b08bbc62922f42b26d88cf4a4870d48a7efe8f80d71",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:23:29+00:00",
+      "elapsed_s": 1322,
+      "gap_s": 98,
+      "note": "Charge every padded increment and all product operands including zero leading digits passed",
+      "source_tree": "97a0588d3a402efe9cf60ee8a8a1016024bfeb6a",
+      "inputs": "6ff32633c8950cf8d63ec70379eed831edf7ecacef94dcb24cfe8bc83cb9b27e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStridePrice"
+        ],
+        "seconds": 0.977,
+        "exit": 0,
+        "log_sha256": "1e248aa2c326c4ebb257ec482aea0c74bada7e592fd5d616e49137c8033ecb9a",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:24:34+00:00",
+      "elapsed_s": 1387,
+      "gap_s": 65,
+      "note": "Bound the complete cell clock in players, row degree, base, register width and memberships passed",
+      "source_tree": "022143827b7097dc674a30325f3dbd041d5fc137",
+      "inputs": "b49acdf6e93dc60bb6e4fa5cd3307fa27e036e81fc424967fee4100a924e8db1",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideEstimate"
+        ],
+        "seconds": 1.231,
+        "exit": 0,
+        "log_sha256": "1f9d316173a13b51f584685477f4988f00c0ae340300f3c9fe135434054ccfed",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:25:12+00:00",
+      "elapsed_s": 1425,
+      "gap_s": 38,
+      "note": "Reserve two stacks across the entire physical setup call passed",
+      "source_tree": "40e577205ae1847925dd70f2dabd6803f394fd5b",
+      "inputs": "6d87d5ddc4ac228d4ef18cd1b165552e16811cbaf1a91be74afffe20fe2b988e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonStrideEstimate"
+        ],
+        "seconds": 13.413,
+        "exit": 0,
+        "log_sha256": "01bdd93ae91136b8efb929252b826633f7aad0dcfd458f978bd50e173c32f557",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:25:31+00:00",
+      "elapsed_s": 1444,
+      "gap_s": 19,
+      "note": "Dispatch radix requests without precomputing products or addresses passed",
+      "source_tree": "a20b01c277653cb7b27babffd26f8bf711943ab8",
+      "inputs": "b60c045687200d94aafae8e6c2b5d61e746671f25c3fc8e181b6f40067a79b2e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixControl"
+        ],
+        "seconds": 7.298,
+        "exit": 0,
+        "log_sha256": "9376ef9fb01afcae7c89af1e5f7b46cee29496cdf6ce49cef14a888429045b33",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:25:59+00:00",
+      "elapsed_s": 1472,
+      "gap_s": 28,
+      "note": "Read radix operands and zero the two padded registers with exact cost passed",
+      "source_tree": "c42ddbec7646a6948035e751c8a7e4359a3462bc",
+      "inputs": "99a0a99c5e75b6bf6582188a7fba0e17c7fb2c12e040cc1c43cab99fb5e14217",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixLoad"
+        ],
+        "seconds": 0.977,
+        "exit": 0,
+        "log_sha256": "6577ca71d8f04d4cf8212d9dfb5ab6e888b90d9c6c8e29157723788022e1fba9",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:26:06+00:00",
+      "elapsed_s": 1479,
+      "gap_s": 7,
+      "note": "Compose radix calls with cleanup and prefix preservation passed",
+      "source_tree": "4e7d8b6040cc8eda79fe630d0a6bd258f7ea7d33",
+      "inputs": "69458b1e34662502927185e52f2be723c769cda51a3e6f2a11196c0ddf894e58",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixCall"
+        ],
+        "seconds": 0.968,
+        "exit": 0,
+        "log_sha256": "36ba8313c462cd3765fa519fd47752e907f216c81b2280f7c068cb287e2c9510",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:26:17+00:00",
+      "elapsed_s": 1490,
+      "gap_s": 11,
+      "note": "Certify the finite radix dispatcher and its exact first physical halt passed",
+      "source_tree": "2b729be353e6b5eb7941be543e95bb8b1d01ed19",
+      "inputs": "e947e7f30fc1d25b39e6de666959b85ea0b5ed71961d59aaedbd43be0f224c0d",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixDispatch"
+        ],
+        "seconds": 0.971,
+        "exit": 0,
+        "log_sha256": "0bee4f898a9f4388ccb286d2117920f34e89df48a46753569f7b3836bdc9d71b",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:26:28+00:00",
+      "elapsed_s": 1501,
+      "gap_s": 11,
+      "note": "Prove exact first halt for direct row generation from raw radix commands passed",
+      "source_tree": "44f2fbeefc7a69dbde6b6e24a85e9386bdd372bc",
+      "inputs": "cb9cd29295fdc5a87f2b4b131db4855f358e22f4b9481e39ee871ca97a192ad8",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixRow"
+        ],
+        "seconds": 1.019,
+        "exit": 0,
+        "log_sha256": "0d716983fb013684b939ed3da329aeeb76061fe945e7f7d78133009ea0783a9a",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:27:17+00:00",
+      "elapsed_s": 1550,
+      "gap_s": 49,
+      "note": "Build before axiom queries",
+      "source_tree": "c1e92163139a6655e236b2f66e292d86a09bc107",
+      "inputs": "eeffe0ca32029965e74d42e8af8eca40c732ce7c8d84b9706e6968fdde26dbcb",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 10.811,
+        "exit": 0,
+        "log_sha256": "a6fdb8289c3e1764bbeaa34fdb3dceb15ed41f82c8148186da8baaeed441a2b8",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:27:20+00:00",
+      "elapsed_s": 1553,
+      "gap_s": 3,
+      "note": "Integrated direct rows, prepared and radix costs, first halts passed (queries only)",
+      "source_tree": "c1e92163139a6655e236b2f66e292d86a09bc107",
+      "inputs": "eeffe0ca32029965e74d42e8af8eca40c732ce7c8d84b9706e6968fdde26dbcb",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T230127-c058119d-41/Queries.lean"
+        ],
+        "seconds": 3.484,
+        "exit": 0,
+        "log_sha256": "c09ddbbc19e9924b81c663ea0d08c0f22263a0344df7afa8dfdf339175037ea9",
+        "ok": true,
+        "reports": 8883,
+        "requested": 8883,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:28:01+00:00",
+      "elapsed_s": 1594,
+      "gap_s": 41,
+      "note": "Prove the exact difference in physical clocks for radix and prepared rows passed",
+      "source_tree": "f18676cd4dd12257e96fd3b85fc08a6220ca92d5",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixLedger"
+        ],
+        "seconds": 1.232,
+        "exit": 0,
+        "log_sha256": "292bdae2424112f90afc383cf4cf74a510cd80f9bb3d27228812b6a9f3261cfd",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:28:19+00:00",
+      "elapsed_s": 1612,
+      "gap_s": 18,
+      "note": "Build before axiom queries",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.591,
+        "exit": 0,
+        "log_sha256": "4939ec6d1c448b742e5150bef8c06d419cdca20f539bb7de8da3ad5dcf482fec",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:28:22+00:00",
+      "elapsed_s": 1615,
+      "gap_s": 3,
+      "note": "Final public ledger and all new dependencies passed (queries only)",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T230127-c058119d-44/Queries.lean"
+        ],
+        "seconds": 2.849,
+        "exit": 0,
+        "log_sha256": "db69c8ede50147e7d64c114911719d49eea1ab36ec76b798dc9e7df6f293105a",
+        "ok": true,
+        "reports": 8890,
+        "requested": 8890,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T23:28:45+00:00",
+      "elapsed_s": 1638,
+      "gap_s": 23,
+      "note": "1856 | Frozen candidate f6921222 on recovery/rep004-p3-1856-integrated-c058119d. RadixRow.row_halt and row_difference. All 27 three-player patterns passed both register and whole-row diagnostics. Setup tested again after moving scratch. All 8890 requests matched. Next compare actual five-player runs and reserve one integrated verification.",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
     }
   ],
-  "max_gap_s": 125
+  "max_gap_s": 126
 }
