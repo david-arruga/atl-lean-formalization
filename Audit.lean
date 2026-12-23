@@ -10490,3 +10490,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.pointed_first
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.pointed_result
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.point_clock
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.protect_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.framed_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.framed_script
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.splice_right
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.splice_run
