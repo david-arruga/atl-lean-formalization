@@ -30,3 +30,4 @@
 - 2026-12-23T11:15:09Z | VERIFIED | 1820 | numbersSuffix covers the two boards, mask and comparison. Four complete runs from unary data passed with exact first-halt checks. Saved 7b85cb7b.
 - 2026-12-23T11:16:20Z | CHECKING | 1821 | field_run verifies arbitrary fixed-width lists, including empty input, with a saved width and cleared workspace. Starting lane-by-lane tests of the converter.
 - 2026-12-23T11:16:51Z | VERIFIED | 1821 | Conversion of arbitrary lists preserves all other fields. All sixty checks across five stream slots and three width slots passed. Saved e2b535ce.
+- 2026-12-23T11:17:36Z | CHECKING | 1822 | All 60 field tests passed. four_run now handles arbitrary left and right widths, and fields_route restores all the saved data. Independent walk through 1820 passed 56633 roots.
