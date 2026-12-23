@@ -42,3 +42,4 @@
 - 2026-12-23T10:16:45Z | RUNNING | 1798 | Review complete. Copies.send reverses pending bits into left and right. Only the left copy becomes menu; all other lanes must be cleared. Charging the handoff.
 - 2026-12-23T10:17:56Z | VERIFIED | 1798 | Transfer and before_run compose local programs without restarting. All 1023 postfix words through 9 bits passed direct time and bit checks. Saved 48b63773.
 - 2026-12-23T10:19:32Z | CHECKING | 1799 | 1798 handoff checkpoint 48b63773. Kernel replay through 1797 has exited. Full dependency query run still active. Inspecting loader.
+- 2026-12-23T10:20:48Z | CHECKING | 1799 | Loader proof accepted. Exact 2*d = Pipeline.loadTime+3, arbitrary inputs within 100*(m+2)^2. Checking compiled examples and replay.
