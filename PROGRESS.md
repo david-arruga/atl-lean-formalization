@@ -2,6 +2,12 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Comparison from the indexed output
+
+23 December 2026 · EQ-006 · 1812–1815 · [0394a5ca](https://github.com/david-arruga/atl-lean-formalization/commit/0394a5ca136035271af8943d8f770e20afdc4389)
+
+The 23-lane controller now starts at the indexed output. Its clock is polynomial at each fixed player cap. Producing the indexed output from arbitrary raw words remains open. Lean 4.33.1 built 1,962 jobs with 13 prior warnings. All four new modules and three focused test files replayed. The 8,234 extracted queries and the independent walk of 56,493 roots and 62,745 declarations found only propext, Classical.choice and Quot.sound. All six previously outstanding round examples now pass with materialized snapshots. Additional runs checked 50 table pairs and modes, all 16,129 pairs of binary streams up to length six and 256 dimension pairs from 0 to 15. All 207 simulation and 281 bisimulation controls and all 23 lanes round-trip. Four runs from indexed data check the first answer against limited on a pair with different verdicts.
+
 ## Comparison from prepared tables
 
 23 December 2026 · EQ-006 · 1806–1811 · [556eafe0](https://github.com/david-arruga/atl-lean-formalization/commit/556eafe0c184d000cc2d377ec2321637a6ecb44b)

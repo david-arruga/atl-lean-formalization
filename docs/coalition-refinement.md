@@ -277,3 +277,11 @@ The [prepared controller](../ATL/Encoding/RelationStackPrepared.lean) starts wit
                         + qr * ((6r + 8)q + 4) + 7
 
 The left side counts two per sweep. The right side uses the physical pipeline clocks. Actual one-tape time also depends on the width of the bank on entry. The result starts from preparedData, so it leaves the cost of constructing that bank from the input word open.
+
+## Comparison from the indexed output
+
+[Menu reversal](../ATL/Encoding/RelationStackMenus.lean) pops both streams concurrently and freezes an accumulator when its input is exhausted. The final sweep routes both accumulators and writes two zero headers. The cost on lengths a and b is max(a,b)+1, including two empty streams.
+
+[Counting](../ATL/Encoding/RelationStackCount.lean) runs RepeatCount.build on unary q and r. The script restores the width, leaves qr in unary and protects the seed, menus and two addresses. One further sweep moves the product into the counter and retrieves the seed. [Index routing](../ATL/Encoding/RelationStackIndex.lean) takes the seed bank, reversed menus and two query headers. The physical projection after routing is definitionally equal to Pipeline.forward applied to Indexed.answer. Twice the suffix sweep count equals Pipeline.remaining plus qr((6r+8)q+4)+11. Both state counts are bounded by the input length, so the additional term is polynomial.
+
+[Finite composition](../ATL/Encoding/RelationStackSuffix.lean) numbers every control state and each lane. A suffix has a proof of its answer and a polynomial clock on legal instances under a fixed cap. Further stages may preserve extra lanes or prepend a bounded computation. Only the raw input stage must handle all words. It must reject disallowed words and deliver exactly the specified bank on permitted inputs. That last obligation still requires validation and all preceding transformations.

@@ -928,3 +928,7 @@ The earlier fifteen-lane criterion suffices for the loader in isolation. During 
 ## Comparison from prepared tables
 
 Keep the width, the remaining rounds and the two final query indices distinct. Reusing the traversal indices for the queried pair would lose both addresses during rewind. Use a separate unary countdown and keep the query headers out of reach of the two loops. Count the last failed guard on each loop, even when a dimension is zero. A finite controller starting from prepared tables does not establish a polynomial one-tape decider on raw words.
+
+## Comparison from the indexed output
+
+Keep the output of the shorter menu stream intact until both streams are empty. Do not initialize the zero headers for free. Count their creation in the last routing sweep. For executable regression checks materialize the vectors between sweeps. Reading a function-valued snapshot can recompute previous transitions. The separate snapshot identity test checks that materialization preserves every lane.
