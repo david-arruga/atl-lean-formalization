@@ -23,3 +23,4 @@
 - 2026-12-23T09:58:43Z | VERIFIED | 1792 | 1,937 jobs and 8,097 axiom reports passed. Dependency walk: 55,727 roots, 61,974 declarations, standard axioms only. Preparing checkpoint.
 - 2026-12-23T09:59:53Z | VERIFIED | 1792 | Published main 63d1e6d0. Verified all 24,573 sample machine executions through 12 bits. Beginning first scope and proof review.
 - 2026-12-23T10:00:26Z | CHECKING | 1792 | Review: hard_iff quantifies over each mode and cap. The sweep theorem requires explicit finite codes, not a generic Driver. Replaying the published tree in the clean worktree.
+- 2026-12-23T10:00:52Z | VERIFIED | 1792 | Full Audit.lean at 1789 passed all 8,075 queries. Report count checked against that exact revision after 22 new queries were added. Clean 1792 build passed.
