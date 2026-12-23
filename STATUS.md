@@ -58,3 +58,4 @@
 - 2026-12-23T10:32:17Z | VERIFIED | 1805 | Published c7df4afb on main by fast forward. Extracted 8181 queries and kernel walk of 56263 roots passed. Next extend loader to auxiliary lanes.
 - 2026-12-23T10:33:09Z | VERIFIED | 1806 | The finite-prefix criterion now allows any finite family of extra stacks, even nonempty at handoff. The final query preserves them. Saved 5138d1a9.
 - 2026-12-23T10:34:12Z | VERIFIED | 1807 | A finite column loop writes precisely the numbered suffix, including empty menus. Twice its cost equals the old clock plus 6 per column and 1. Saved 3349c474.
+- 2026-12-23T10:35:11Z | VERIFIED | 1808 | The row loop writes the entire row-major payload, resets each column cursor and retains the row log. Exact overhead proved. Saved aeee3475.
