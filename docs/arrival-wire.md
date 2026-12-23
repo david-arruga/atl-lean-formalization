@@ -6,24 +6,7 @@ For the literal model and the source comparison, see [materializing every row](#
 
 ## Sharing singleton proposals
 
-The first executable boundary for a physical compaction pass is
-[RowPass](../ATL/Encoding/ArrivalCommonPass.lean). It reads one row through
-the ordinary row codec, preserves an arbitrary unread suffix and prepends
-the corresponding `Common.field` bytes to an arbitrary output prefix. Its
-exact trace includes the case with no singleton menu: the common target list
-is empty and every player slot is copied unchanged.
-The selected branch is also explicit: `find?` supplies a menu of length one,
-that proposal becomes the common target list, and every singleton slot is a
-local reference while every other slot is copied. This is a semantic
-row-pass specification, not yet a physical tape clock; rewinds and copies
-still have to be implemented and charged before composing it with
-`Bare.comparison`.
-
-`RowPass.exact_list` composes that boundary over the actual concatenated
-ordinary row words. It preserves the final suffix and records that repeated
-prepending leaves the compact rows in reverse order above the old output.
-Consequently a physical dictionary pass must also restore forward order and
-charge that reversal; the theorem does not hide it in a functional append.
+[Physical compaction](physical-compaction.md) implements [RowPass](../ATL/Encoding/ArrivalCommonPass.lean) with finite control. Search, rewind, slot copying, restoration and row reversal all contribute to the clock. [Scanner.full](../ATL/Encoding/ArrivalCommonPhysical.lean#L116) preserves the suffix and the old output, with rows prepended in reverse order. [Writer.transfer](../ATL/Encoding/ArrivalCommonHalt.lean) reads all counts and restores forward order. The [complete translator](../ATL/Encoding/ArrivalCommonTranslation.lean#L21) starts from the original ordinary model bits.
 
 The [ordinary dictionary](../ATL/Encoding/ArrivalBareComparison.lean) shares a source row among its arrivals. [Common.compress](../ATL/Encoding/ArrivalCommon.lean) also shares one list **inside** that row. The encoder takes the dictionary alone. It picks the first one-action player, if present, and saves that proposal as the common list. With no such player the common list is empty. A zero outer list length in a player's slot refers to the common list. Every other slot contains its original menu. In particular, a menu containing an empty proposal has outer length one.
 
@@ -45,7 +28,7 @@ The k terminators per row already include the one-bit local references. The u fi
 
 For N ordinary query-free input bits, [the budget](../ATL/Encoding/ArrivalCommonBudget.lean) gives at most N references of each kind, I ≤ M and M ≤ (w+1)m. Indeed 2^a ≤ D bounds local activity even if most players never vary. The word uses at most (10 + w + (w+1)(w+3))N bits, hence at most 19N² + 13N. With v = indexWidth(N), [the sharper bound](../ATL/Encoding/ArrivalCommonSharp.lean) is 19Nv². For arbitrarily large N the output has at least Nv²/256 bits. In this family one player has one action and n others have two. There are 2^n profiles at one looping state, one reference and (n+1)·2^n stored memberships.
 
-[The diagonal comparison](../ATL/Encoding/ArrivalCommonComparison.lean) gives a different stress test. With r ≥ 2 players and r choices for just one player, the compact dictionary stores 2r memberships and r−1 references. The ordinary dictionary stores r² memberships. The literal listed model stores (r+1)r². Its actual writer retains the previous conditional cubic bound and its obstruction without activity. These compact estimates concern the specific encoded output. A physical time bound for constructing it still requires a machine proof. [Executable checks](../checks/ArrivalCommon.lean) compare restored bytes and counts.
+[The diagonal comparison](../ATL/Encoding/ArrivalCommonComparison.lean) gives a different stress test. With r ≥ 2 players and r choices for just one player, the compact dictionary stores 2r memberships and r−1 references. The ordinary dictionary stores r² memberships. The literal listed model stores (r+1)r². Its actual writer retains the previous conditional cubic bound and its obstruction without activity. The [physical gap](../ATL/Encoding/ArrivalCommonStress.lean#L58) compares the literal length with the complete compact running time. [Executable checks](../checks/ArrivalCommon.lean) compare restored bytes and counts.
 
 ### Comparing the stored words
 
@@ -85,6 +68,7 @@ At first halt the entire listed frame is present, in increasing cell positions s
 
 | Direction and convention | Upper bound in simultaneous ticks |
 |---|---|
+| Explicit to compact, N ordinary input bits, variable signature | [1312N³](../ATL/Encoding/ArrivalCommonTranslation.lean#L21) with stack output or [1379N³](../ATL/Encoding/ArrivalCommonOrdinary.lean#L89) with ordinary output |
 | Explicit to literal listed, k ≤ K players and p ≤ P atoms | [831(K+P+1)³+400(K+P)+1](../ATL/Encoding/ListedProjectExpandComparison.lean) times (q+m)³ |
 | Same machine, supplied signature and each table entry charged for k coordinates plus one target | [1232](../ATL/Encoding/ListedProjectExpandUniform.lean) times (k+p+q+m+km)³ |
 | Same machine, N ordinary input bits, every player has at least two actions somewhere | [1232](../ATL/Encoding/ListedProjectExpandActive.lean) times (2N)³ |
@@ -92,7 +76,7 @@ At first halt the entire listed frame is present, in increasing cell positions s
 
 The coordinate charge changes the size measure only. The reader does not receive a second coordinate array. Activity need not occur at the same state and actions need not have different effects. It ensures k times the target width fits within 8N. With an unbounded signature and no such premise, [Full.no_uniform_cube](../ATL/Encoding/ListedProjectExpandSeparation.lean) exceeds every cubic multiplier beyond every input threshold, in both literal output bits and elapsed ticks. This proof removes the query from both words. [Full.fixedSharp](../ATL/Encoding/ListedProjectExpandSeparation.lean) separately shows cubic growth for this schedule even with one player and one atom.
 
-Thus both degrees are obtained for fixed signatures with ordinary explicit tables and reduced set presentations. The direct bound also admits a variable player interpretation charging all coordinates. We leave REP-004 partial for the unqualified size comparison. Counting just q+m leaves even the signature unbounded. The sharper q²m estimate on page 20 does not hold for this schedule. That schedule alone cannot rule out other translations. See [uniform signature obstructions](#uniform-signature-obstructions) for separate lower bounds. The [start copies](model-representations.md#cgs-to-ats-with-coverage-of-every-state) are needed to handle original states without incoming edges. The inverse proof uses direct enumeration of complete profiles.
+Thus both degrees are obtained for fixed signatures with ordinary explicit tables and reduced set presentations. The direct bound also admits a variable player interpretation charging all coordinates. We leave REP-004 partial for the unqualified size comparison. Counting just q+m leaves even the signature unbounded. The sharper q²m estimate on page 20 fails for this schedule and even for the [canonical compact bit length](../ATL/Encoding/ArrivalCommonFloor.lean). Other encodings and translations remain possible. See [uniform signature obstructions](#uniform-signature-obstructions) for separate lower bounds. The [start copies](model-representations.md#cgs-to-ats-with-coverage-of-every-state) are needed to handle original states without incoming edges. The inverse proof uses direct enumeration of complete profiles.
 
 ## What is the input size?
 

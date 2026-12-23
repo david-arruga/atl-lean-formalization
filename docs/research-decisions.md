@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Physical construction of local references
+
+23 December 2026 · REP-004 · Blocks 1841–1846
+
+A short compact word alone gives no time bound for producing it. Keep the existing arrival machine and switch on its actual first halt. Share the output tape so the handoff costs one control transition. The [sharper accounting](physical-compaction.md#where-the-cubic-cost-occurs) charges even width computation linearly in the intermediate bits on generated tables. The last stage has tight worst-case order N²·indexWidth(N). The starting schedule already costs cubic time on one-player games. The [compact bit floor](../ATL/Encoding/ArrivalCommonFloor.lean) separately explains why improving that schedule alone cannot give the source proof’s stronger profile estimate for this output. The alternative of repeatedly expanding the dictionary has a provable [layout gap](../ATL/Encoding/ArrivalCommonStress.lean#L58).
+
+The prepared row contract prepends output. Calling it once per key and transferring each result to a reverse buffer preserves key order after the final turn. A separate [ordinary output proof](physical-compaction.md#result-and-cost-convention) charges the last copy and rewind for consumers that expect cell zero. Both conventions preserve all signature positions. Neither prices the materialization of the extensional ATS.
+
 ## Local references and finite premises
 
 23 December 2026 · Blocks 1836–1837
