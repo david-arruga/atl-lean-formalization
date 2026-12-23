@@ -10516,3 +10516,10 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.final_query
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.splice_reject
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.through_query
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.keep_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.loop_exit
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.loop_body
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.loop_step
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.has_row
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.col_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.col_time
