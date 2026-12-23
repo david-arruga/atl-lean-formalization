@@ -24,3 +24,4 @@
 - 2026-12-23T11:09:42Z | CHECKING | 1817 | 12 regression files passed with replay. Fresh baseline build completed all 1958 jobs. one_row and the predicted +13 time identity accepted. Kernel replay running.
 - 2026-12-23T11:10:31Z | VERIFIED | 1817 | The row transfer and exact cost replayed. Interleaved, empty and grand coalitions all passed direct checks with live suffixes. Saved 96e11720.
 - 2026-12-23T11:11:55Z | VERIFIED | 1818 | The grouping loop agrees with all board menus. Its doubled cost is Rows.ticks plus 13 per row and one final test. Direct two-player checks passed. Saved e9f19ec9.
+- 2026-12-23T11:13:06Z | CHECKING | 1819 | 48 two-player cases and all 8 three-player masks matched the independent proposal oracle. Lean accepts both_run with two sequential passes, reusing the restored mask and preserving headers.
