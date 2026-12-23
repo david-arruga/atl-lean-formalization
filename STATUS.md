@@ -7,3 +7,4 @@
 - 2026-12-23T09:47:23Z | RUNNING | 1787 | Lean accepted states_run, body_run and right_run. Checking the exact row sequence and kernel replay.
 - 2026-12-23T09:47:43Z | VERIFIED | 1787 | Block 1787 replay passed. Saved 30298531. Next: combine the two tables and prove the space bound.
 - 2026-12-23T09:48:16Z | VERIFIED | 1788 | Full word transducer verified: first halt, exact output and (4+7*(3*c+2))*log2(m+2) space. Saved 52a1bf14.
+- 2026-12-23T09:48:45Z | CHECKING | 1789 | Lean accepted Writers, PHard and the shared reduction for both modes. Checking necessity of K > 0.
