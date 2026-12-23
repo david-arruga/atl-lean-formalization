@@ -11,12 +11,12 @@ dictionary row, returns an arbitrary suffix and prepends the exact compact
 row to an arbitrary output prefix. The no-singleton theorem emits an empty
 common list and copies every slot unchanged. The executable regression
 checks all 4,096 two-player menu masks and transition tables used by the
-common-row family, plus the no-singleton branch. This checkpoint deliberately
+common-row family, plus explicit selected-singleton and no-singleton branches. This checkpoint deliberately
 makes no physical-time claim: the finite tape control and the charge for every
 rewind and copy remain the next REP-004 step.
 
 Lean 4.33.1 completed the 2,001-job build. The new source module and focused
-diagnostic replayed with `leanchecker`. The four new proof declarations report
+diagnostic replayed with `leanchecker`. The seven new proof declarations report
 only `propext`, `Classical.choice` and `Quot.sound`; no project axiom was added.
 
 ## Stable quotients and scheduled witness size

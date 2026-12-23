@@ -23,6 +23,23 @@ theorem exact (r : Row k p u) (hp : 0 < p) (suffix output : Word) :
       some (suffix, (outputField k p u hp).bits (pack r) ++ output) := by
   simp [run, Field.roundTrip]
 
+theorem selected_singleton (r : Row k p u) (a : Fin k)
+    (h : select r = some a) : (r.moves a).length = 1 := by
+  unfold select at h
+  have hit := List.find?_some h
+  exact beq_iff_eq.mp hit
+
+theorem selected_targets (r : Row k p u) (a : Fin k)
+    (h : select r = some a) :
+    (pack r).targets = (r.moves a).head (List.ne_nil_of_length_pos (r.positive a)) := by
+  simp [pack, h]
+
+theorem selected_slots (r : Row k p u) (a : Fin k)
+    (h : select r = some a) :
+    (pack r).slots = fun b => if (r.moves b).length = 1 then [] else r.moves b := by
+  funext b
+  simp [pack, h]
+
 theorem no_singleton_select (r : Row k p u)
     (h : ∀ a, (r.moves a).length ≠ 1) : select r = none := by
   apply List.find?_eq_none.mpr

@@ -11,7 +11,10 @@ The first executable boundary for a physical compaction pass is
 the ordinary row codec, preserves an arbitrary unread suffix and prepends
 the corresponding `Common.field` bytes to an arbitrary output prefix. Its
 exact trace includes the case with no singleton menu: the common target list
-is empty and every player slot is copied unchanged. This is a semantic
+is empty and every player slot is copied unchanged.
+The selected branch is also explicit: `find?` supplies a menu of length one,
+that proposal becomes the common target list, and every singleton slot is a
+local reference while every other slot is copied. This is a semantic
 row-pass specification, not yet a physical tape clock; rewinds and copies
 still have to be implemented and charged before composing it with
 `Bare.comparison`.

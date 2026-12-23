@@ -33,7 +33,17 @@ def trial (mask table : Nat) : Bool :=
   (Common.pack r).targets == [] &&
     (List.finRange d.players.val).all fun a => (Common.pack r).slots a == r.moves a
 
+#guard
+  let d := Bare.table (game 0 173)
+  let r := d.dict (d.ref ⟨0, d.states.property⟩)
+  let a : Fin d.players.val := ⟨0, d.players.property⟩
+  Common.select r == some a &&
+    (Common.pack r).targets == (r.moves a).head!
+
 #print axioms Common.RowPass.exact
+#print axioms Common.RowPass.selected_singleton
+#print axioms Common.RowPass.selected_targets
+#print axioms Common.RowPass.selected_slots
 #print axioms Common.RowPass.no_singleton_select
 #print axioms Common.RowPass.no_singleton_pack
 #print axioms Common.RowPass.no_singleton_exact
