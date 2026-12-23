@@ -37,3 +37,4 @@
 - 2026-12-23T10:11:42Z | VERIFIED | 1797 | StackSweep.postfix_inP replayed. First halt is bounded by 64*(m+2)^2 for arbitrary VM words. Generated codes agree with Related on legal inputs. Saved 85a14605.
 - 2026-12-23T10:12:43Z | CHECKING | 1797 | 1,944 jobs passed with 13 prior warnings. 8,132 axiom queries passed. Direct VM tests exhaustive through 6 bits so far. Checking reversal and handoff.
 - 2026-12-23T10:14:15Z | CHECKING | 1797 | Postfix exhaustive tests through 7 bits. Clean kernel replay: 204 modules reported. Full audit: 1732 lines.
+- 2026-12-23T10:15:02Z | CHECKING | 1797 | Reviewing postconditions: fault exposes a defaulted stack bit, not validation. Tests through 8 bits passed. Preparing the second recovery point.
