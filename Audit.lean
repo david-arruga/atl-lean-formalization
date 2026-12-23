@@ -10456,3 +10456,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.evaluate
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.clock_le
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.correct
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.decreases
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.terminates
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.total
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.postfix_inP
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.generated
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.generated_iff

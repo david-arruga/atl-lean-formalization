@@ -1757,3 +1757,4 @@ import ATL.Encoding.RelationStackCodes
 import ATL.Encoding.RelationStackTime
 import ATL.Encoding.RelationStackBank
 import ATL.Encoding.RelationStackVM
+import ATL.Encoding.RelationStackFuel
