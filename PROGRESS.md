@@ -2,6 +2,49 @@
 
 23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Physical common-row translation
+
+23 December 2026 · REP-004 · Blocks 1841–1846 · [Technical note](docs/physical-compaction.md) · [Session evidence](sessions/20261223T195043-25675dd0.json)
+
+The classical ATL semantics and catalogue inventory are unchanged. The result concerns a valid pointed game encoded without a formula. It produces a self-contained compact ATS code and relates the two starts by an alternating bisimulation covering both carriers. The clock stops at this word. It excludes decoding and extensional materialization.
+
+| Block | Checked claim |
+|---|---|
+| 1841 | [Prepared rows](ATL/Encoding/ArrivalCommonPhysical.lean) project the first physical halt to the row and dictionary passes. The [clock](ATL/Encoding/ArrivalCommonLinear.lean) charges at most 20 times the row payload length plus 24 ticks per row and two final ticks. |
+| 1842 | [The full writer](ATL/Encoding/ArrivalCommonHalt.lean) reads all counts and references, restores the row order and leaves the suffix untouched. |
+| 1843 | [The shared tape](ATL/Encoding/ArrivalCommonTranslation.lean) carries the intermediate word across one dispatch. The first halt costs at most 1312N³. [One-player games](ATL/Encoding/ArrivalCommonStress.lean) attain cubic order for this schedule. |
+| 1844 | [Finite local control](ATL/Encoding/ArrivalCommonTable.lean) covers every control and observation. [Ordinary readout](ATL/Encoding/ArrivalCommonOrdinary.lean) costs 2L + 3 additional ticks and returns the head to zero. |
+| 1845 | [The extended table](ATL/Encoding/ArrivalCommonOutputTable.lean) includes the readout. [The ordinary run](ATL/Encoding/ArrivalCommonEndToEnd.lean) costs at most 1379N³. The post-Gate clock lies between 2D and 76D for D intermediate bits. Its worst-case order is N²·indexWidth(N). |
+| 1846 | [The canonical bit floor](ATL/Encoding/ArrivalCommonFloor.lean) gives m·indexWidth(q+m) bits. Even one player, one atom and one state suffice to exceed any given multiple of q²m at arbitrarily large input lengths. |
+
+The distinction between counting explicit memberships and storing references remains essential for [LMO08](docs/physical-compaction.md#limits-of-the-comparison). REP-004 stays partial.
+
+### Checks on main
+
+Lean 4.33.1 and Lake used the pinned toolchain and a private copy of the build cache. At [fa1e0283](https://github.com/david-arruga/atl-lean-formalization/commit/fa1e0283e98cdc73c07e0de7f8556e8362049aff) verification stopped during the audit after successful build and dependency stages of 4.875 s and 74.155 s. No audit result or replay was inferred. The next two full runs used separate source fingerprints.
+
+| Source | Lake build | Dependency walk | Full Audit.lean | Public ATL replay |
+|---|---:|---:|---:|---:|
+| [45ae203b](https://github.com/david-arruga/atl-lean-formalization/commit/45ae203bb79a6cc5d9d23b0678bf5a6326214a7a) | 2,027 jobs in 4.013 s | 58,567 roots, 64,837 visited in 56.690 s | 8,553 reports in 537.688 s | 2,025 modules in 262.190 s |
+| [22e54e02](https://github.com/david-arruga/atl-lean-formalization/commit/22e54e02a563856841314c7846e4b1848198acfa) | 2,034 jobs in 3.017 s | 58,705 roots, 64,975 visited in 68.364 s | 8,584 reports in 555.522 s | 2032 modules in 262.767 s |
+
+The final audit covers 8,582 distinct names and preserves duplicate requests. Both walks and both audits reported only `propext`, `Classical.choice` and `Quot.sound`. All six diagnostics below exited successfully on the later revision. Durations are elapsed command times. Some checks overlapped.
+
+| Command after `lake env lean` | Time | Coverage |
+|---|---:|---|
+| [checks/ArrivalCommonPass.lean](checks/ArrivalCommonPass.lean) | 12.733 s | Row and dictionary reference contracts |
+| [checks/ArrivalCommon.lean](checks/ArrivalCommon.lean) | 25.696 s | Compact round trips and counting |
+| [checks/ArrivalCommonPhysical.lean](checks/ArrivalCommonPhysical.lean) | 0.863 s | Six prepared cases including empty and unequal proposals |
+| [checks/ArrivalCommonOrdinary.lean](checks/ArrivalCommonOrdinary.lean) | 2.573 s | 511 words and six composed readouts |
+| [checks/ArrivalCommonEndToEnd.lean](checks/ArrivalCommonEndToEnd.lean) | 4.330 s | Four exact clock tuples and 20 stage bounds |
+| [checks/ArrivalCommonTranslation.lean](checks/ArrivalCommonTranslation.lean) | 140.493 s | 19 complete tape trials and 4,096 suffix trials |
+
+### Separate candidate for block 1847
+
+The branch `recovery/rep004-1847-25675dd0` contains [78eab012](https://github.com/david-arruga/atl-lean-formalization/commit/78eab0122d20011191298ed6979d01214a297058) for the minimum under exact expansion and [82fb3e4f](https://github.com/david-arruga/atl-lean-formalization/commit/82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396) for renamings and extensional menu equality at start copies. Its parent on main is [22e54e02](https://github.com/david-arruga/atl-lean-formalization/commit/22e54e02a563856841314c7846e4b1848198acfa). The [diagnostic on keys](https://github.com/david-arruga/atl-lean-formalization/blob/82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396/checks/ArrivalCommonMinimum.lean) checks 196 combinations of inline slots and common payloads, plus five padded dictionaries. The [menu diagnostic](https://github.com/david-arruga/atl-lean-formalization/blob/82fb3e4f69139b2e6e5ad25c0c4e9b8c35d59396/checks/ArrivalCommonSupport.lean) constructs redundant presentations and tests 16 games.
+
+The candidate built 2,042 jobs in 2.006 s with incremental reuse. The eight modules replayed separately. The query subset returned 8,613 of 8,613 reports in 2.686 s. The separate dependency walk covered 58,821 roots and 65,091 declarations in 86.649 s. No unexpected axiom occurred. These are development checks outside the main session fingerprint. The candidate still needs the complete audit with regressions and global replay after integration. See the [handoff](ESTADO.md#next-block).
+
 ## Common-row pass boundary
 
 23 December 2026 · REP-004 · 1840

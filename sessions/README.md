@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T20:42:14+00:00 | open | 51.5 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
+| 2026-12-23T20:46:37+00:00 | open | 55.9 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
 
@@ -35,3 +35,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T20:31:50+00:00 | 41.1 | build passed (3.017 s) |
 | 2026-12-23T20:32:59+00:00 | 42.3 | dependencies passed (68.364 s) |
 | 2026-12-23T20:42:14+00:00 | 51.5 | audit passed (555.522 s) |
+| 2026-12-23T20:46:37+00:00 | 55.9 | replay passed (262.767 s) |
