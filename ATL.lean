@@ -1804,3 +1804,8 @@ import ATL.Encoding.RelationStackTape
 import ATL.Encoding.RelationStackTapeLower
 import ATL.Encoding.RelationStackReduction
 import ATL.Encoding.RelationStackBoundary
+import ATL.Encoding.ArrivalCommon
+import ATL.Encoding.ArrivalCommonMass
+import ATL.Encoding.ArrivalCommonWire
+import ATL.Encoding.ArrivalCommonBudget
+import ATL.Encoding.ArrivalCommonComparison
