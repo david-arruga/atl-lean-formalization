@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T20:09:21+00:00 | open | 18.6 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
+| 2026-12-23T20:15:32+00:00 | open | 24.8 | 5.0 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
 
@@ -20,3 +20,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T20:03:43+00:00 | 13.0 | Writer.transfer and cubic / Bare.encode alone supplies every count. The 15-tape first halt preserves the suffix and produces Common.encode in forward order. Next connect Gate passed |
 | 2026-12-23T20:06:05+00:00 | 15.4 | Pipeline.comparison / first halt and global bisimulation in 1312 N^3 ticks for N original bits. Switch lemma avoids defeq timeout. Next stress the complete run and audit passed |
 | 2026-12-23T20:09:21+00:00 | 18.6 | Translation stress / 19 complete tape trials plus 4096 suffix runs passed in 145.775 s. Sharp input cube and unbounded literal gap. Start full verification before the finite-control audit. |
+| 2026-12-23T20:09:30+00:00 | 18.8 | Checking REP-004 through the compact model comparison and stress tests |
+| 2026-12-23T20:09:35+00:00 | 18.9 | build passed (4.875 s) |
+| 2026-12-23T20:10:49+00:00 | 20.1 | dependencies passed (74.155 s) |
+| 2026-12-23T20:15:32+00:00 | 24.8 | Verification interrupted during Audit.lean after build and dependencies passed at fa1e0283. Session command lock released, no result or replay. Rerun all four stages after adding finite transition graph and ordered readout. |

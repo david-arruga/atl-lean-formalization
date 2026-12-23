@@ -152,6 +152,72 @@
       "note": "Translation stress | 19 complete tape trials plus 4096 suffix runs passed in 145.775 s. Sharp input cube and unbounded literal gap. Start full verification before the finite-control audit.",
       "source_tree": "39cc7b7ab960730349a6a814bdacebde0d5bff16",
       "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c"
+    },
+    {
+      "at": "2026-12-23T20:09:30+00:00",
+      "elapsed_s": 1127,
+      "gap_s": 9,
+      "note": "Checking REP-004 through the compact model comparison and stress tests",
+      "source_tree": "028e2234ab272a9d9d7e87c2d18c7b1b3b04969e",
+      "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c",
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:09:35+00:00",
+      "elapsed_s": 1132,
+      "gap_s": 5,
+      "note": "build passed (4.875 s)",
+      "source_tree": "028e2234ab272a9d9d7e87c2d18c7b1b3b04969e",
+      "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.875,
+        "exit": 0,
+        "log_sha256": "19a2d8a6622304ec93e73eaa5f9d414a4f6e680b763e1ba89e0021db3e57e062",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:10:49+00:00",
+      "elapsed_s": 1206,
+      "gap_s": 74,
+      "note": "dependencies passed (74.155 s)",
+      "source_tree": "028e2234ab272a9d9d7e87c2d18c7b1b3b04969e",
+      "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 74.155,
+        "exit": 0,
+        "log_sha256": "f46d008c2054e2e0500299bd8ae53d4d87828c8cf63d7a11c8fa0dfa2fd1dcd0",
+        "ok": true,
+        "roots": 58202,
+        "visited": 64462,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T20:15:32+00:00",
+      "elapsed_s": 1489,
+      "gap_s": 283,
+      "note": "Verification interrupted during Audit.lean after build and dependencies passed at fa1e0283. Session command lock released, no result or replay. Rerun all four stages after adding finite transition graph and ordered readout.",
+      "source_tree": "028e2234ab272a9d9d7e87c2d18c7b1b3b04969e",
+      "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c"
     }
   ],
   "max_gap_s": 299
