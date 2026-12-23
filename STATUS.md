@@ -12,3 +12,4 @@
 - 2026-12-23T10:59:30Z | VERIFIED | 1813 | The count stage composes with the menu reversals and decision. The exact time relative to Pipeline.remaining includes every handoff. Saved 49a8f620.
 - 2026-12-23T11:00:36Z | CHECKING | 1814 | 256/256 product and reversal trials passed, q and r from 0 to 15. index_forward identifies the physical Pipeline.forward boundary. Exact suffix clock and polynomial bound typecheck.
 - 2026-12-23T11:00:55Z | VERIFIED | 1814 | The indexed output routes to the exact physical counter start. The suffix has a polynomial clock for each fixed player cap. Saved c75764f9.
+- 2026-12-23T11:01:52Z | CHECKING | 1815 | The entire counted comparison controller now has an explicit finite numbering. Lean accepts composition with a bounded prefix, including early rejection. Testing both control sizes.
