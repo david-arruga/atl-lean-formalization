@@ -205,6 +205,81 @@
       "note": "1847 | Replayed 2040 modules after all 8613 audit reports. Next integrate normalized transport and delayed readout, tested separately during the replay.",
       "source_tree": "dda0e9d00fecd5091629c16b9cd3a9ca9f3333a8",
       "inputs": "84b3d07776620555edc2b305c5f1114c53a6db77b9a68754a5613e3e23920cd9"
+    },
+    {
+      "at": "2026-12-23T21:07:35+00:00",
+      "elapsed_s": 902,
+      "gap_s": 22,
+      "note": "Normalized menus, tape minimum, delayed first halt and pointwise optimality passed",
+      "source_tree": "a10b496af6f3eaf55f2fc1d5f2b96a1fa51fda02",
+      "inputs": "b7871afad675e010ce491921cb9f596703094ff8d605c491dfd80a995b389556",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonOnline"
+        ],
+        "seconds": 13.838,
+        "exit": 0,
+        "log_sha256": "507c4cd2fe693ac055ebd3ac0c06eb3d449ea1a62645fa76e2a67805e4a35461",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:08:06+00:00",
+      "elapsed_s": 933,
+      "gap_s": 31,
+      "note": "Build before axiom queries",
+      "source_tree": "a10b496af6f3eaf55f2fc1d5f2b96a1fa51fda02",
+      "inputs": "b7871afad675e010ce491921cb9f596703094ff8d605c491dfd80a995b389556",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.127,
+        "exit": 0,
+        "log_sha256": "5bebf10d2add390ba6f50005e3d04726da9dcf2715ceaacd53e38fadbf5d4ff6",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:08:09+00:00",
+      "elapsed_s": 936,
+      "gap_s": 3,
+      "note": "Normalized and marker public dependencies passed (queries only)",
+      "source_tree": "a10b496af6f3eaf55f2fc1d5f2b96a1fa51fda02",
+      "inputs": "b7871afad675e010ce491921cb9f596703094ff8d605c491dfd80a995b389556",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261223T205233-4caedbd1-12/Queries.lean"
+        ],
+        "seconds": 2.781,
+        "exit": 0,
+        "log_sha256": "e1e7042d04eaf78a8992741115c27420e7873bd1f52aede17e72a1675568eeef",
+        "ok": true,
+        "reports": 8676,
+        "requested": 8676,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:08:32+00:00",
+      "elapsed_s": 959,
+      "gap_s": 23,
+      "note": "1848-51 | Normalized checks 0.916 s, 8191 delayed readouts and eight integrated trials 12.748 s passed. Extended twelve-trial run pending. Next verify all inputs.",
+      "source_tree": "0ecee6bc8ff45af046ac8732a77836bbcc122260",
+      "inputs": "dbdb07a80eecca2b23044278f553d94564eaaff6cc80bcba4c69c2c511468b63"
     }
   ],
   "max_gap_s": 464

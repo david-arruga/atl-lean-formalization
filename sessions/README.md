@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T21:07:13+00:00 | open | 14.7 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
+| 2026-12-23T21:08:32+00:00 | open | 16.0 | 7.7 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
 ## Latest session
@@ -24,3 +24,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T21:02:21+00:00 | 9.8 | audit passed (463.533 s) |
 | 2026-12-23T21:07:04+00:00 | 14.5 | replay passed (283.163 s) |
 | 2026-12-23T21:07:13+00:00 | 14.7 | 1847 / Replayed 2040 modules after all 8613 audit reports. Next integrate normalized transport and delayed readout, tested separately during the replay. |
+| 2026-12-23T21:07:35+00:00 | 15.0 | Normalized menus, tape minimum, delayed first halt and pointwise optimality passed |
+| 2026-12-23T21:08:06+00:00 | 15.6 | Build before axiom queries |
+| 2026-12-23T21:08:09+00:00 | 15.6 | Normalized and marker public dependencies passed (queries only) |
+| 2026-12-23T21:08:32+00:00 | 16.0 | 1848-51 / Normalized checks 0.916 s, 8191 delayed readouts and eight integrated trials 12.748 s passed. Extended twelve-trial run pending. Next verify all inputs. |
