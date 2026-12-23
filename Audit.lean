@@ -10367,3 +10367,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.three_run
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.cells_run
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.empty
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.split
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.zero
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.block_run
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.complete
+#print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.PositiveTags.prefix_space
