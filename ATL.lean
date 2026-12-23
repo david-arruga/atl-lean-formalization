@@ -1768,3 +1768,4 @@ import ATL.Encoding.RelationStackCursor
 import ATL.Encoding.RelationStackWide
 import ATL.Encoding.RelationStackExtra
 import ATL.Encoding.RelationStackLoop
+import ATL.Encoding.RelationStackLines

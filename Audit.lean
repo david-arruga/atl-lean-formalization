@@ -10523,3 +10523,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.has_row
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.col_run
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.col_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.reset_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.line_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.row_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.reset_time
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.row_time
