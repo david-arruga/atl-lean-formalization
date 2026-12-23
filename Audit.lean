@@ -10483,3 +10483,10 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.inP_of_generator
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.zero_generates
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.zero_inP
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.script_transfer
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.route_out
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.point_transfer
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.point_program
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.pointed_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.pointed_result
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.point_clock
