@@ -1763,3 +1763,4 @@ import ATL.Encoding.RelationStackInstall
 import ATL.Encoding.RelationStackPrefix
 import ATL.Encoding.RelationStackPoint
 import ATL.Encoding.RelationStackFrame
+import ATL.Encoding.RelationStackCell
