@@ -1,0 +1,20 @@
+{
+  "id": "20261223T230127-c058119d",
+  "start": "2026-12-23T23:01:27+00:00",
+  "state": "open",
+  "base": "1212c6d8a43839df420273661b2f4bc839632050",
+  "base_tree": "2676706329a3d32fd4180b493ec20389c50ce3dc",
+  "goal": "REP004-P3-1856 | REP-004 | verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell",
+  "owner_hash": "1fb48f3333673ce5c663d222eb74746df89594b6d873b388928269366d9b2afc",
+  "events": [
+    {
+      "at": "2026-12-23T23:01:27+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "2676706329a3d32fd4180b493ec20389c50ce3dc",
+      "inputs": "2d3580c6ca8d8117de6920751d5ed34ae23489d8ff1000e55791476fe65de69e"
+    }
+  ],
+  "max_gap_s": 0
+}
