@@ -1748,3 +1748,5 @@ import ATL.Encoding.RelationChoiceBody
 import ATL.Encoding.RelationChoiceWriter
 import ATL.Encoding.RelationChoiceLower
 import ATL.Encoding.RelationChoiceAnswers
+import ATL.Complexity.DoubleSweep
+import ATL.Complexity.DoubleSweepPath

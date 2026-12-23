@@ -10411,3 +10411,14 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.test_iff
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.uncapped_hard
 #print axioms ATL.Encoding.Listed.Relation.ChoiceGraph.negative_hard
+#print axioms ATL.Complexity.DoubleSweep.length
+#print axioms ATL.Complexity.DoubleSweep.live
+#print axioms ATL.Complexity.DoubleSweep.tick
+#print axioms ATL.Complexity.DoubleSweep.read_sym
+#print axioms ATL.Complexity.DoubleSweep.return_one
+#print axioms ATL.Complexity.DoubleSweep.finish_one
+#print axioms ATL.Complexity.DoubleSweep.outward
+#print axioms ATL.Complexity.DoubleSweep.pad
+#print axioms ATL.Complexity.DoubleSweep.cycle
+#print axioms ATL.Complexity.DoubleSweep.stored
+#print axioms ATL.Complexity.DoubleSweep.initial
