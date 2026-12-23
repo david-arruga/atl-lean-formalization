@@ -10499,3 +10499,9 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.cell_transfer
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.cell_time
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.cell_bound
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.sweep_ext
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.enter_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.leave_eq
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.cursor_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.advance_run
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.rewind_run
