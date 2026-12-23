@@ -4,3 +4,4 @@
 - 2026-12-23T09:45:31Z | RUNNING | 1787 | Started EQ-006 at 09:45:20 UTC. Checking main and Lean 4.33.1.
 - 2026-12-23T09:46:02Z | CHECKING | 1787 | Confirmed tree 55bcc54a matches GitHub main 1ca7a6ce. Resumed clean build and queued kernel replay. Manual execution owns this run; duplicate timer disabled.
 - 2026-12-23T09:46:55Z | CHECKING | 1787 | ✔ [1731/1930] Built ATL.Complexity.SATDirectionChoice (497ms)
+- 2026-12-23T09:47:23Z | RUNNING | 1787 | Lean accepted states_run, body_run and right_run. Checking the exact row sequence and kernel replay.
