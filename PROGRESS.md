@@ -24,6 +24,21 @@ The intermediate audit matched 8,676 requests but its replay exited 137 after 1,
 
 Each diagnostic was also compiled and replayed separately. Times in seconds follow the order Minimum, Support, Normalized, Marker, Savings, Order. Lean took 0.811, 3.405, 0.646, 12.916, 9.535 and 2.165. Kernel replay took 0.955, 0.903, 0.732, 0.777, 0.759 and 0.752. Larger Marker and Order ranges passed in 601.771 and 143.813 seconds respectively. The [reproduction instructions](docs/minimum-and-readout.md#reproduction) distinguish the extended trials from the checked-in defaults.
 
+### Direct generation candidate
+
+Block 1856 is separate from main. [e3798784](https://github.com/david-arruga/atl-lean-formalization/commit/e3798784bce59cb5d0d86e94b9840da3585d45d2) on `recovery/rep004-1856-4caedbd1` contains six files relative to the checked source commit. The input action is fixed before enumeration. The output preserves profile order, code and suffix. The number of full profiles sent to the address function equals compact stored memberships. This measure is independent of the physical clock. The three modules add 17 audit queries.
+
+| Isolated check | Seconds | Result |
+|---|---:|---|
+| Lake | 2.325 | 2,071 jobs passed |
+| Dependency scan | 58.808 | 59,463 roots, 65,738 declarations and the same three dependencies |
+| Audit | 456.251 | 8,751 reports matched |
+| Global replay | 117.617 | Interrupted with exit 137 after 605 module announcements |
+| Diagnostic | 1.559 | 26 games passed |
+| Individual replays | 1.040, 1.956, 0.859, 0.743 | Restricted, RestrictedWriter, RestrictedCost and the diagnostic passed |
+
+The 2,065 pre-existing module objects under ATL matched the checked build byte for byte. This comparison excludes the changed root module. The exit cause is unconfirmed. Keep the candidate separate until a complete instrumented verification succeeds. The [main monitor](sessions/README.md) records the successful verification through 1855 only.
+
 ## Physical common-row translation
 
 23 December 2026 · REP-004 · Blocks 1841–1846 · [Technical note](docs/physical-compaction.md) · [Session evidence](sessions/20261223T195043-25675dd0.json)
