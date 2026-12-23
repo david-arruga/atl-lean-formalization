@@ -1799,3 +1799,4 @@ import ATL.Encoding.RelationStackParse
 import ATL.Encoding.RelationStackReaderCodes
 import ATL.Encoding.RelationStackRaw
 import ATL.Encoding.RelationStackValidate
+import ATL.Encoding.RelationStackComplete

@@ -10648,3 +10648,7 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.raw_aligned
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.raw_initial
 #print axioms ATL.Encoding.Listed.Relation.StackSweep.full_feed
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_first
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_inP
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_complete
+#print axioms ATL.Encoding.Listed.Relation.StackSweep.comparison_complete_iff
