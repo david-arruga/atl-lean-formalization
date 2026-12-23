@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T23:28:45+00:00 | open | 27.3 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
+| 2026-12-23T23:30:36+00:00 | open | 29.1 | 2.1 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
@@ -61,3 +61,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T23:28:19+00:00 | 26.9 | Build before axiom queries |
 | 2026-12-23T23:28:22+00:00 | 26.9 | Final public ledger and all new dependencies passed (queries only) |
 | 2026-12-23T23:28:45+00:00 | 27.3 | 1856 / Frozen candidate f6921222 on recovery/rep004-p3-1856-integrated-c058119d. RadixRow.row_halt and row_difference. All 27 three-player patterns passed both register and whole-row diagnostics. Setup tested again after moving scratch. All 8890 requests matched. Next compare actual five-player runs and reserve one integrated verification. |
+| 2026-12-23T23:30:36+00:00 | 29.1 | 1856 / Before sole full verification at f6921222, input cd74aa4f. All 156 new public theorems queried. 2097 source/object names match. Both row machines and clock identity passed 51 more five-player rows in 30.722 s. No concurrent Lean jobs. About 7.7 GiB available, no visible cgroup counters. LEAN_NUM_THREADS=3. Next inspect all four results and exact replay set. |

@@ -935,6 +935,14 @@
       "note": "1856 | Frozen candidate f6921222 on recovery/rep004-p3-1856-integrated-c058119d. RadixRow.row_halt and row_difference. All 27 three-player patterns passed both register and whole-row diagnostics. Setup tested again after moving scratch. All 8890 requests matched. Next compare actual five-player runs and reserve one integrated verification.",
       "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
       "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
+    },
+    {
+      "at": "2026-12-23T23:30:36+00:00",
+      "elapsed_s": 1749,
+      "gap_s": 111,
+      "note": "1856 | Before sole full verification at f6921222, input cd74aa4f. All 156 new public theorems queried. 2097 source/object names match. Both row machines and clock identity passed 51 more five-player rows in 30.722 s. No concurrent Lean jobs. About 7.7 GiB available, no visible cgroup counters. LEAN_NUM_THREADS=3. Next inspect all four results and exact replay set.",
+      "source_tree": "2ea2d2edb2137888e56dd680b2f94ef3d03dd36e",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
     }
   ],
   "max_gap_s": 126
