@@ -364,6 +364,38 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T21:21:07+00:00",
+      "elapsed_s": 1714,
+      "gap_s": 222,
+      "note": "replay failed (222.405 s)",
+      "source_tree": "ef4f9c3a1ce9fc2f62f855ca1d63815ab07f4b3d",
+      "inputs": "dbdb07a80eecca2b23044278f553d94564eaaff6cc80bcba4c69c2c511468b63",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 222.405,
+        "exit": 137,
+        "log_sha256": "c0ffecfb17c490aec5b753acbdb8b42b40a879b8d7280e0630b650d5c4847914",
+        "ok": false,
+        "modules": 1565
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-23T21:21:32+00:00",
+      "elapsed_s": 1739,
+      "gap_s": 25,
+      "note": "Marker audit passed. Replay exited 137 after 1565 modules at 222.405 s. A concurrent exploratory build used a module name already in the import graph in the scratch area. Separate that experiment and rerun all checks without overlapping resource-heavy commands.",
+      "source_tree": "ef4f9c3a1ce9fc2f62f855ca1d63815ab07f4b3d",
+      "inputs": "dbdb07a80eecca2b23044278f553d94564eaaff6cc80bcba4c69c2c511468b63"
     }
   ],
   "max_gap_s": 464
