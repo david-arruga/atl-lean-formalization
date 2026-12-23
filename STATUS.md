@@ -54,3 +54,4 @@
 - 2026-12-23T11:39:17Z | VERIFIED | 1832 | Published through 1832 on main with the raw-input P-completeness theorem and 20 replayed checks. Independent full rerun continues.
 - 2026-12-23T11:39:57Z | VERIFIED | 1833 | Named one-tape decider with exact first-halt cost, a common polynomial for both modes and acceptance iff a legal pointed relation exists. Saved 4154fdcf.
 - 2026-12-23T11:41:09Z | VERIFIED | 1834 | For these finite machines valid first-halt time dominates the square of the expanded left transition count. A single reduced witness size works for every mask and both modes. No uniform clock. Saved df74a724.
+- 2026-12-23T11:42:12Z | CHECKING | 1835 | Common reduction proved: one bit, one log-space map to a legal one-player grand-coalition pair even on no instances, valid for every positive cap and either mode. Testing both sides of the cap on all four two-player masks.
