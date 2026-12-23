@@ -1,17 +1,17 @@
 # ATL Lean Formalization · Project checkpoint
 
-## Start here · 22 December 2026
+## Start here · 23 December 2026
 
-**Status through block 1779.** [Initial sweep and positive claims](docs/coalition-refinement.md#initial-sweep-and-positive-claims) · EQ-006. The seven-register prefix covers all initial claim tags. Positive-time claims have a checked schedule and pin addresses. Their physical writer remains open. Hardness at each positive player cap remains conditional on a log-space writer. The [signature qualification](docs/arrival-wire.md#comparison-with-lmo08) on REP-004 remains. No catalogue status changed.
+**Status through block 1786 · EQ-006.** ChallengeTags.prefix_space reaches the end of the left table. SecondTable.frame_run emits the separator, unary vertex count and right start index from the restored bank. Composition with the second table remains open. Session interrupted after the first review. [Verification](PROGRESS.md#left-table-and-right-frame). The classical scope and inventory are unchanged.
 
-**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 614 follow-up blocks.
+**Scope.** The [fifth review](docs/coverage-review-5.md) groups the outstanding entries into 12 classical theory targets, 16 conditional comparisons and four reserve routes. The three additional candidates await reuse checks. The [current inventory](ROADMAP.md#core-checkpoint) has 22 partial or open entries after 621 follow-up blocks.
 
 | Anchor | Revision or evidence |
 |---|---|
-| Last checked Lean sources and baseline before the documentation update | [982f3f28](https://github.com/david-arruga/atl-lean-formalization/commit/982f3f28995ad5c17ce8160e1580002dd0e65db3) · Lean 4.33.1 |
-| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/982f3f28995ad5c17ce8160e1580002dd0e65db3/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/982f3f28995ad5c17ce8160e1580002dd0e65db3/SCOPE.md) · [Current proof order](ROADMAP.md) |
+| Last checked Lean sources and baseline before the documentation update | [1b5fba45](https://github.com/david-arruga/atl-lean-formalization/commit/1b5fba45ee0e22a7098ec6388ed66e722e67730c) · Lean 4.33.1 |
+| Scope at this checkpoint | [Mission](https://github.com/david-arruga/atl-lean-formalization/blob/1b5fba45ee0e22a7098ec6388ed66e722e67730c/MISSION.md) · [Conventions](https://github.com/david-arruga/atl-lean-formalization/blob/1b5fba45ee0e22a7098ec6388ed66e722e67730c/SCOPE.md) · [Current proof order](ROADMAP.md) |
 | Rationale | [Research decisions](docs/research-decisions.md) · [Event bounds](docs/word-evaluation.md) · [Validation and indexing](docs/validation-machine.md) · [Reverse execution](docs/reverse-execution.md) · [Selection and readout](docs/atom-selection.md) · [Row indexing](docs/row-index.md) · [Physical predecessor](docs/predecessor-machine.md) · [Successor stream](docs/successor-stream.md) · [Staged predecessor](docs/staged-predecessor.md) · [Restoring query](docs/restoring-query.md) · [Region decision](docs/region-decision.md) · [P-completeness](docs/explicit-completeness.md) · [Sparse regions](docs/sparse-regions.md) · [Indexed graph programs](docs/indexed-graph.md) · [Direct writer](docs/direct-endpoints.md) · [Strategic X](docs/strategic-next.md) · [Temporal worklists](docs/strategic-worklist.md) · [Indexed writer](docs/indexed-writer.md) · [Menu preparation](docs/menu-preparation.md) · [Formula fetch](docs/formula-fetch.md) · [Flat labels](docs/label-addressing.md) · [Compiler stack](docs/compiler-stack.md) · [Indexed time](docs/ahk52.md) |
-| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#initial-sweep-and-positive-claims) · [Fifth review](docs/coverage-review-5.md) |
+| Evidence | [Catalogue](THEOREM_CATALOGUE.md) · [Verification record](PROGRESS.md#left-table-and-right-frame) · [Fifth review](docs/coverage-review-5.md) |
 
 ### What we are building
 
@@ -1193,15 +1193,17 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 **EQ-006 · 1778–1779.** [982f3f28](https://github.com/david-arruga/atl-lean-formalization/commit/982f3f28995ad5c17ce8160e1580002dd0e65db3). The seven-register prefix covers all initial claim tags. Positive-time claims have a checked schedule and pin addresses. Their physical writer remains open. [Checks](PROGRESS.md#initial-sweep-and-positive-claims).
 
-**Inventory after block 1779.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
+**EQ-006 · 1780–1786.** [1b5fba45](https://github.com/david-arruga/atl-lean-formalization/commit/1b5fba45ee0e22a7098ec6388ed66e722e67730c). ChallengeTags.prefix_space reaches the end of the left table. SecondTable.frame_run emits the separator, unary vertex count and right start index from the restored bank. Composition with the second table remains open. [Checks](PROGRESS.md#left-table-and-right-frame).
+
+**Inventory after block 1786.** 118 unique IDs with 5 definitions, 91 proved, 6 partial and 16 open. EQ-006 and REP-004 remain the two partial priority targets.
 
 ### Next block
 
-Block 1780 · EQ-006. Use the predecessor pair j as the live counter. Shift Pins.claimBand and StateRows.claimPlan by one circular width to address the current claim. Prove the shifted band and plan correct, then combine Pins.writePin_run with PositiveTags.destination_eq and Questions.fixed_run. Check both pin sides, valid and failed proposals, and the empty positive range at H = 0.
+Block 1787 · EQ-006. Compose the row calls from marker six, chain the frame and second table and discharge Writers for both modes at all positive caps.
 
 ### Handoff for the next session
 
-Use the exact cut and the restored tape in the latest [writer checkpoint](docs/coalition-refinement.md#initial-sweep-and-positive-claims). Keep the unrestricted stream proof separate from the machine. ChoiceGraph.hard_of_writers still assumes Writers. Pipeline.uniform and Pipeline.separation settle the fixed-cap physical clock and its limitation. The bridge to Complexity.InP is also pending.
+Use the exact cut and the restored tape in the latest [writer checkpoint](docs/coalition-refinement.md#left-table-and-right-frame). Keep the unrestricted stream proof separate from the machine. ChoiceGraph.hard_of_writers still assumes Writers. Pipeline.uniform and Pipeline.separation settle the fixed-cap physical clock and its limitation. The bridge to Complexity.InP is also pending.
 
 REP-004 has both conditional machine bounds and [two signature obstructions](docs/arrival-wire.md#uniform-signature-obstructions). Reopen for a specific cost convention or a compact translation. Keep AHKV98 fixed-A simulation distinct from the complementary dual test. Preserve the [source condition](docs/coalition-refinement.md#source-determinacy) when identifying them. Inspect changes since the source anchor before resuming.
 

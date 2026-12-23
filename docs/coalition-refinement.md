@@ -231,4 +231,10 @@ Let W be the circular width, C the cell count and T the triple count. Each pair 
 
 [PositiveTags](../ATL/Encoding/RelationChoicePositiveTags.lean) numbers the remaining claim pairs by j from zero to HW exclusive. Their actual pair index W+j advances time by one and preserves the address. A correct proposal leads to the challenge for j and the proposed triple. Every other proposal leads to Lose. Both preserve the pin side. After these claims exactly nine rows per challenge remain in the left table.
 
-The positive-time writer still needs label and reply offsets for W+j while the destination uses j. Challenge pins must handle both circular boundaries. The separator, right start and second table also remain. The full unrestricted stream already agrees with reductionWord. The proof of a physical writer for the full word remains open.
+## Left table and right frame
+
+[PositiveWriter](../ATL/Encoding/RelationChoicePositiveWriter.lean) moves W groups into the left margin and leaves HW groups. Adding four strides to both clock coefficient and bias advances a plan by W = 4(H+1). The pin target still uses j. [PositiveScan](../ATL/Encoding/RelationChoicePositiveScan.lean) restores the bank after all proposals. The schedule is empty at H = 0. Physical loops use PairLimit.positive for machine deadlines.
+
+[ChallengeTags](../ATL/Encoding/RelationChoiceChallengeTags.lean) exhausts the remaining nine rows per challenge. [ChallengePins](../ATL/Encoding/RelationChoiceChallengePins.lean) visits the circular neighbour only during the destination field. Both rotations preserve time and are undone before the next row. [ChallengeScan](../ATL/Encoding/RelationChoiceChallengeScan.lean) proves the blank-tape prefix through the last left row.
+
+[SecondTable](../ATL/Encoding/RelationChoiceSecondTable.lean) identifies the shared row sequence. [Frame](../ATL/Encoding/RelationChoiceFrame.lean) writes the separate right frame with start one. Next compose the state routines lifted from marker five with all tag scans at marker six. Chain the frame and body onto ChallengeTags.complete, use SecondTable.output_eq and RootTags.space_bound, then supply reduction_presents to discharge Writers.

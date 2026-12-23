@@ -1,6 +1,12 @@
 # Literature review and proof coverage
 
-22 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+
+## Left table and right frame
+
+23 December 2026 · EQ-006 · 1780–1786 · [1b5fba45](https://github.com/david-arruga/atl-lean-formalization/commit/1b5fba45ee0e22a7098ec6388ed66e722e67730c)
+
+ChallengeTags.prefix_space reaches the end of the left table. SecondTable.frame_run emits the separator, unary vertex count and right start index from the restored bank. Composition with the second table remains open. Lean 4.33.1 completed 1,930 incremental jobs with 13 existing warnings. The baseline kernel replay and seven new replays together match all 1,928 module names. The root gained imports only. All seven new check files and 19 related prior checks compiled and replayed. The 8,063 extracted axiom queries and the independent walk of 55,550 roots and 61,797 declarations found only propext, Classical.choice and Quot.sound. The complete Audit.lean ran on the baseline. The clean rebuild was interrupted before completion. No claim of full writer correctness or unconditional hardness is made.
 
 ## Initial sweep and positive claims
 
