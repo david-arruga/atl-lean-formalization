@@ -10850,3 +10850,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.cubic
 #print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.input_cubic
 #print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.comparison
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.inputSize
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.lower
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.sharp
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.stress
+#print axioms ATL.Encoding.Listed.Forward.Common.Pipeline.gap

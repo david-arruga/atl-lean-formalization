@@ -1832,3 +1832,4 @@ import ATL.Encoding.ArrivalCommonHalt
 import ATL.Encoding.ArrivalCommonClock
 import ATL.Encoding.ArrivalCommonPipeline
 import ATL.Encoding.ArrivalCommonTranslation
+import ATL.Encoding.ArrivalCommonStress

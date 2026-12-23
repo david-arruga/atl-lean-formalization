@@ -144,6 +144,14 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-23T20:09:21+00:00",
+      "elapsed_s": 1118,
+      "gap_s": 196,
+      "note": "Translation stress | 19 complete tape trials plus 4096 suffix runs passed in 145.775 s. Sharp input cube and unbounded literal gap. Start full verification before the finite-control audit.",
+      "source_tree": "39cc7b7ab960730349a6a814bdacebde0d5bff16",
+      "inputs": "0bbc9542d28e1e3c3f78334bcbae590d60e43e84238cf8ec874f7294c173fd0c"
     }
   ],
   "max_gap_s": 299
