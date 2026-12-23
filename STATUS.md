@@ -61,3 +61,4 @@
 - 2026-12-23T11:48:14Z | CHECKING | 1835 | Both final builds passed. Six additional earlier ChoiceGraph tests replayed, including predecessor offsets, failed proposals, both sides and zero height. Independent kernel walk identical. Reviewing catalogue and handoff links before publication.
 - 2026-12-23T11:49:45.171Z | CHECKING | 1835 | All verified code through 1835 confirmed on main ad3e7a45. Local executor went offline during the optional extra --fresh check. The module replays and both dependency walks had already passed. Publishing the handoff via GitHub.
 - 2026-12-23T11:51:40.129Z | VERIFIED | 1835 | Verified main 93d608ea. Code ad3e7a45, handoff b653f7ed, progress 708b0dd4. Optional fresh replay interrupted. Catalogue evidence updated, status and inventory reconciliation pending at block 1836.
+- 2026-12-23T11:51:55.378Z | DONE | 1835 | Session closed. Verified main 93d608ea. Resume 1836 per ESTADO.md.
