@@ -5,3 +5,4 @@
 - 2026-12-23T10:53:43Z | CHECKING | 1812 | All six previous round cases now pass in 4.1 s with concrete vector snapshots. The original function-valued snapshot was too slow. Checking snapshot equality and replay.
 - 2026-12-23T10:54:07Z | VERIFIED | 1812 | Round examples and snapshot identity passed Lean and kernel replay. Recovery commit 68060a1c. Planning simultaneous pop/push with a charged terminal route.
 - 2026-12-23T10:55:13Z | VERIFIED | 1812 | 50/50 additional round trials passed on two-state tables in both modes. Baseline clean build 527/1958. Next verify simultaneous menu reversal with unequal lengths.
+- 2026-12-23T10:55:55Z | CHECKING | 1812 | Baseline incremental build and 8213 queries passed. Clean build at 646 jobs. Fields mapped: two reverse streams, output, width, unary count, two headers. No raw-word membership claim.
