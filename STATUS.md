@@ -46,3 +46,4 @@
 - 2026-12-23T10:21:30Z | VERIFIED | 1799 | The reversed loader and evaluator halt within 100(m+2)^2 ticks. Generated code agrees with Related in both modes. Saved f6ec4723.
 - 2026-12-23T10:22:17Z | RUNNING | 1800 | Lean accepts transfer growth and early rejection. The time bound now includes loading even when several lanes duplicate the same source.
 - 2026-12-23T10:23:22Z | VERIFIED | 1800 | A finite generator with a polynomial sweep bound suffices for InP. The zero player cap is discharged unconditionally. Saved 7510468e.
+- 2026-12-23T10:24:44Z | VERIFIED | 1801 | The point script, loader and evaluator compose with an exact first halt. Four direct runs check all fifteen lanes. Saved 7e98a593.
