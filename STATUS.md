@@ -31,3 +31,4 @@
 - 2026-12-23T11:16:20Z | CHECKING | 1821 | field_run verifies arbitrary fixed-width lists, including empty input, with a saved width and cleared workspace. Starting lane-by-lane tests of the converter.
 - 2026-12-23T11:16:51Z | VERIFIED | 1821 | Conversion of arbitrary lists preserves all other fields. All sixty checks across five stream slots and three width slots passed. Saved e2b535ce.
 - 2026-12-23T11:17:36Z | CHECKING | 1822 | All 60 field tests passed. four_run now handles arbitrary left and right widths, and fields_route restores all the saved data. Independent walk through 1820 passed 56633 roots.
+- 2026-12-23T11:18:44Z | CHECKING | 1822 | binary_forward and binary_first accepted. The four-stream clock is bounded by 4 * Numeral.budget + 13. Testing asymmetric widths and both answer modes.
