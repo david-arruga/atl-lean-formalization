@@ -14,7 +14,28 @@
       "note": "Started",
       "source_tree": "e24de8a80da1dae133775fa4e69ca54d2f6458eb",
       "inputs": "461120d0ec7075541afd714908685b6da41bca31dbe0ddce736b99e2ae3f6ac5"
+    },
+    {
+      "at": "2026-12-23T19:54:11+00:00",
+      "elapsed_s": 208,
+      "gap_s": 208,
+      "note": "REP-004 | inspect distinguishes the outer length from the proposal length and preserves the exact suffix, writes and counter clocks passed",
+      "source_tree": "c0cd7944c816c99075c268982a3caf937a0b4b68",
+      "inputs": "f511b95d401ad897944f6a1c33fc8040baefe6a8f0eab635eaa04d62d83c4d50",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonMenu"
+        ],
+        "seconds": 0.316,
+        "exit": 0,
+        "log_sha256": "f1dcb255210d89927388be75106c53c88068f9ca168ddba282b6c55fb0c6ce73",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 208
 }
