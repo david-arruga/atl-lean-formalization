@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T03:55:35+00:00 | open | 48.0 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
+| 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
 | 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
@@ -38,3 +38,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T03:41:15+00:00 | 33.7 | dependencies passed (44.244 s) |
 | 2026-12-24T03:47:47+00:00 | 40.2 | audit passed (392.535 s) |
 | 2026-12-24T03:55:35+00:00 | 48.0 | replay passed (467.776 s) |
+| 2026-12-24T04:07:16+00:00 | 59.7 | GREEN REP-004 / 1858 checked at cb591ece and integrated at d4babd52. Exact 2130-module replay, 9108 reports. Join emits only the dictionary. Next 1859 prove Writer.preamble (Bare.table g) equals Preamble.output plus original destination blocks via Slices.copied, then retain the start and targets physically. YELLOW structural transfer. No experimental source delta. |
