@@ -2,6 +2,14 @@
 
 24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Direct compact compiler
+
+24 December 2026 · REP-004 · Block 1859 · [e0d0fab9](https://github.com/david-arruga/atl-lean-formalization/commit/e0d0fab99ef5f001a2b12d0410976fb15ad1610e) · [session](sessions/20261224T050912-7a424306.json) · [verification record](sessions/20261224T050912-7a424306.md) · [measure comparison](docs/rep004-correspondence.md)
+
+Lean 4.33.1 passed 2,156 build jobs. The dependency walk checked 63,074 roots and visited 69,358 declarations. Only propext, Classical.choice and Quot.sound appeared. All 9,223 audit reports matched with multiplicity (9,221 distinct names). Kernel replay matched all 2,154 source modules exactly once. Stage durations were 2.323, 38.791, 331.862 and 367.115 seconds.
+
+The first run stopped during replay. Recovery integrated 24 modules, 115 additional theorem queries and three diagnostics on unchanged scientific inputs. The restoring census now retains the original target bits separately. A single finite controller emits the whole compact word at its first halt and preserves any suffix. The exact clock includes command generation. The 3130B³ and 3130N³ bounds count simultaneous pulses for B = k+p+q+m and N bare bits. The literal writer and reverse reader retain their own assumptions. Catalogue status stays partial.
+
 ## Physical radix driver
 
 24 December 2026 · REP-004 · Block 1858 · [cb591ece](https://github.com/david-arruga/atl-lean-formalization/commit/cb591ece98d1ff2b071ede7fa3da6ada861eac2a) · [Session](sessions/20261224T030734-07cb3daf.json) · [Resources](sessions/20261224T030734-07cb3daf.md) · [Technical note](docs/radix-driver.md)

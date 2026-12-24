@@ -6,11 +6,11 @@ This record explains the mathematical purpose of the implementation choices. The
 
 ## Retaining references during the restoring census
 
-24 December 2026 · REP-004 · Block 1859 · Interrupted, candidate only
+24 December 2026 · REP-004 · Block 1859 · Recovered and verified
 
 The [recovery candidate](https://github.com/david-arruga/atl-lean-formalization/commit/7c512d5d4bf12fd6354d4dfa5537253ba531bbc1) addresses a missing input of Join.readback. An identical directory can accompany different starts or transition targets. A second observation of the original stream would need its own head and clock proof. The census already reads each target bit once on its outward pass and restores the entire input on return. A simultaneous write on successful target reads retains the ordered references, including duplicates. Saving only those reads keeps the reversal independent of the full row history. This requires a separate invariant and preservation through the later dictionary phases.
 
-The [account and diagnostics](../sessions/20261224T040837-d8e653b4.md#exact-account) charge both command traversals, setup, selection, repetition, restoration, base changes and both saved fields. The cost depends on the signature and the output uses shared proposals. Keep the two directions of the source comparison separate. The full kernel replay was interrupted, so these changes remain outside the checked baseline.
+The [account and diagnostics](../sessions/20261224T040837-d8e653b4.md#exact-account) charge both command traversals, setup, selection, repetition, restoration, base changes and both saved fields. The cost depends on the signature and the output uses shared proposals. Keep the two directions of the source comparison separate. The initial replay was interrupted. The [recovery run](../sessions/20261224T050912-7a424306.md) completed all four stages on the original inputs. The [comparison](rep004-correspondence.md) identifies the conditions for the two literal clocks. Neither the controller nor another change of dictionary layout resolves the signature convention.
 
 ## The physical boundary of direct generation
 

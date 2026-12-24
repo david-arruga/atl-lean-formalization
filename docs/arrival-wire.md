@@ -64,6 +64,8 @@ At first halt the entire listed frame is present, in increasing cell positions s
 
 ## Comparison with LMO08
 
+See also the [statement-by-statement comparison](rep004-correspondence.md), including the direct compiler, signature assumptions and separate extensional obligations.
+
 [Definitions 2.1–2.3](https://arxiv.org/pdf/0804.2435#page=3) and [Theorem 4.2(3–4)](https://arxiv.org/pdf/0804.2435#page=18) use transition table size for explicit games and set memberships for ATSs. They do not fix a binary layout for action coordinates or a separate alphabet charge. The following are physical time bounds for positive finite signatures and nonempty menus. The two endpoints match every state on each side under alternating bisimulation.
 
 | Direction and convention | Upper bound in simultaneous ticks |
