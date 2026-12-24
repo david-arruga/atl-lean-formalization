@@ -177,6 +177,122 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T13:20:32+00:00",
+      "elapsed_s": 2012,
+      "gap_s": 256,
+      "note": "replay passed (255.99 s)",
+      "source_tree": "2d3b4582898652a5d84b688985be4ce7fe95ebe2",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 255.99,
+        "exit": 0,
+        "log_sha256": "9da12507b68aeeaf496929390f8c69c48e48c8b8c86532a5280633d958664a72",
+        "ok": true,
+        "modules": 2154
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-24T13:21:09+00:00",
+      "elapsed_s": 2049,
+      "gap_s": 37,
+      "note": "14:21:09 Madrid | 647e7c68 verified, exact 2154 replays. New private diagnostic on recovery/rep004-r24-01-ad1eb15d at 07905f22. Four axiom checks and independent replay passed. Freeze changed inputs for full protocol. No promotion.",
+      "source_tree": "8f9736dfc71bdee11dec707a3b0f082a70573ad4",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
+    },
+    {
+      "at": "2026-12-24T13:21:09+00:00",
+      "elapsed_s": 2049,
+      "gap_s": 0,
+      "note": "Checking ATL-R24-01 | 07905f22, diagnostics only. Price comparisons and distributed activity obstruction. Writer on main 9872a708.",
+      "source_tree": "8f9736dfc71bdee11dec707a3b0f082a70573ad4",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59",
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:21:11+00:00",
+      "elapsed_s": 2051,
+      "gap_s": 2,
+      "note": "build passed (2.038 s)",
+      "source_tree": "8f9736dfc71bdee11dec707a3b0f082a70573ad4",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.038,
+        "exit": 0,
+        "log_sha256": "a5c5bf0013d84000124814fc014c95c06d16f384e467e857d8a67539644600e2",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:21:58+00:00",
+      "elapsed_s": 2098,
+      "gap_s": 47,
+      "note": "dependencies passed (47.438 s)",
+      "source_tree": "8f9736dfc71bdee11dec707a3b0f082a70573ad4",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 47.438,
+        "exit": 0,
+        "log_sha256": "b125a87a3e7c8530109e20856d3051897dfd3fdede1fb3d2141bfbb0da6ff351",
+        "ok": true,
+        "roots": 63074,
+        "visited": 69358,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:28:33+00:00",
+      "elapsed_s": 2493,
+      "gap_s": 395,
+      "note": "audit passed (394.19 s)",
+      "source_tree": "8f9736dfc71bdee11dec707a3b0f082a70573ad4",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 394.19,
+        "exit": 0,
+        "log_sha256": "25d5effff526e0e4570b59c34e54532fa8181da4f24e0be0b7530ea24dc58790",
+        "ok": true,
+        "reports": 9223,
+        "requested": 9223,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 609
