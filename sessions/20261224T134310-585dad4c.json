@@ -1,7 +1,7 @@
 {
   "id": "20261224T134310-585dad4c",
   "start": "2026-12-24T13:43:10+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "f774e074aa3ea4df712eba465a0cc26fd529ee7f",
   "base_tree": "df0d77d792a07d35fdf2042325ea68e1691a1b2b",
   "goal": "ATL-R24-02 | REP-004 | Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03.",
@@ -296,7 +296,15 @@
         "modules": 2156
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-24T14:41:49+00:00",
+      "elapsed_s": 3519,
+      "gap_s": 760,
+      "note": "15:41:49 Madrid | ATL-R24-02 sole writer. Verified 1d99acc6 including the Moore product and both REP-004 criteria. Fresh replay matched bytes. REP-004 remains Partial on source pricing. Next REP-006 class predicates over the same nonempty signature, local functions before joint moves, finite witness and forgetful inclusion.",
+      "source_tree": "c12941305d61e0da9f53ccf674cfc602b95b254a",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9"
     }
   ],
-  "max_gap_s": 582
+  "max_gap_s": 760
 }
