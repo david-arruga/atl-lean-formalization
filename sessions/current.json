@@ -139,7 +139,15 @@
       "note": "1859 GREEN | f73306f7 Compiler.comparison focused, 17 physical checks passed and 9163 earlier queries matched. Charged B=k+p+q+m, exact direct pulse count at most 3130 B^3 and 3130 N^3. Testing width edges and cost identities next. YELLOW for extensional transfer.",
       "source_tree": "705ee56ef875ce2c41578e77dbecdb638fe2d168",
       "inputs": "cb4e6f686c7d3bea638c6397c522449a75096ef91aa45b4751d9fd81cacc9631"
+    },
+    {
+      "at": "2026-12-24T04:34:46+00:00",
+      "elapsed_s": 1569,
+      "gap_s": 788,
+      "note": "1859 | 88c660ba on recovery/rep004-1859-d8e653b4. 16 independent physical fixtures passed in 252.452 s including width changes and valid-game tails. Compiler.exactTime, separation and sharp built incrementally. Refined 3200 B^2 max(k,W) bound. Clock diagnostics active since 04:29:38 UTC, global verification pending. YELLOW for any structural extrapolation.",
+      "source_tree": "eec4f053b76ab854c63156347e73b25f5465e188",
+      "inputs": "eb538531084608bb48f85085fd5b574697dba83188cca3e449e31d54faff3f4b"
     }
   ],
-  "max_gap_s": 348
+  "max_gap_s": 788
 }
