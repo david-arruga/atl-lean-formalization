@@ -30,6 +30,85 @@
       "note": "14:53:10 Madrid | ATL-R24-02 sole writer on 71706ec2. 088c8fa1 preserved on recovery/rep004-r24-02-585dad4c. Five axiom queries and module replay passed. Test evidence includes equal-length reverse frames, renumbered forward inputs, source review. R24-01 already closed. Cold build in progress. No promotion.",
       "source_tree": "c94ba18e1e94233ea7f2cee4514a269620ba1011",
       "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
+    },
+    {
+      "at": "2026-12-24T13:56:45+00:00",
+      "elapsed_s": 815,
+      "gap_s": 215,
+      "note": "14:56:43 Madrid | ATL-R24-02, candidate 088c8fa1 preserved. Independent cold build passed. Check literal costs. passed",
+      "source_tree": "9efd2e3b15221fe8909afa55338db24b2ac4747a",
+      "inputs": "3a72f34cbeccdc4a44a0078290b65974e5c4102b57972c637fb4c1f944de9706",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ListedProjectCriteria"
+        ],
+        "seconds": 1.528,
+        "exit": 0,
+        "log_sha256": "4eda39e90226e062c52b67e7c2be1aeb233b531b34e86bacc8562a0fe9a69a59",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:56:45+00:00",
+      "elapsed_s": 815,
+      "gap_s": 0,
+      "note": "Checking 14:56:45 Madrid | ATL-R24-02 on ce33ef49. Candidate 088c8fa1, two criteria, five new audit queries. Verify on fresh products. No catalogue change.",
+      "source_tree": "9efd2e3b15221fe8909afa55338db24b2ac4747a",
+      "inputs": "3a72f34cbeccdc4a44a0078290b65974e5c4102b57972c637fb4c1f944de9706",
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:56:47+00:00",
+      "elapsed_s": 817,
+      "gap_s": 2,
+      "note": "build passed (2.564 s)",
+      "source_tree": "9efd2e3b15221fe8909afa55338db24b2ac4747a",
+      "inputs": "3a72f34cbeccdc4a44a0078290b65974e5c4102b57972c637fb4c1f944de9706",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.564,
+        "exit": 0,
+        "log_sha256": "2360d27590954fca17e6811f856cc1f2d541a0421d8b4968e9034632d5fffc5e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:57:39+00:00",
+      "elapsed_s": 869,
+      "gap_s": 52,
+      "note": "dependencies passed (51.599 s)",
+      "source_tree": "9efd2e3b15221fe8909afa55338db24b2ac4747a",
+      "inputs": "3a72f34cbeccdc4a44a0078290b65974e5c4102b57972c637fb4c1f944de9706",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 51.599,
+        "exit": 0,
+        "log_sha256": "1be0f7fba5a0d39b684eec5630cdbf4e0bba1a917f2f156bc93aef5b882a685b",
+        "ok": true,
+        "roots": 63102,
+        "visited": 69386,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 582
