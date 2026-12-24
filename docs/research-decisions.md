@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## What counts as a translation
+
+24 December 2026 · REP-004 · [Source matrix](rep004-acceptance.md) · [Standalone check](../checks/Rep004Acceptance.lean)
+
+The literal and compact machines answer different questions. One choice per player somewhere in the game suffices for the activity theorem on bare bits. It does not suffice for a cubic literal frame in q+m. When many states can enter a state with many profiles, each incoming copy repeats its proposals at the output identifier width. The new family has one atom and every player can affect the next label somewhere. A simultaneous availability bound 2^k ≤ m together with p ≤ a(q+m) does suffice. Neither bound is a general premise of LMO08 Theorem 4.2.
+
+For reverse translation, the polynomial factor in Model.onLists lets an exponentially bounded alphabet fit a single-exponential clock on a reduced listing. Completely free labels would still permit unbounded output at fixed structural size. These checks clarify when the existing proofs apply. They leave the source convention open.
+
 ## Retaining references during the restoring census
 
 24 December 2026 · REP-004 · Block 1859 · Recovered and verified

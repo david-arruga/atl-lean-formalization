@@ -40,7 +40,7 @@ In reverse, [Reader](../ATL/Encoding/ListedProjectAnswer.lean) pays 3L+2 ticks t
 
 ## Decision boundary
 
-**YELLOW for a fidelity review.** Retain the conditional judgments separately. Before another implementation, identify an explicit requirement in (3) or (4) that the corresponding endpoint misses under an agreed cost model. A smaller constant or another compact layout would leave the signature question unchanged.
+**Fidelity review completed.** The [acceptance matrix](rep004-acceptance.md#decision-for-r24-02) retains the conditional judgments separately. Before another implementation, identify an explicit requirement in (3) or (4) that the corresponding endpoint misses under an agreed cost model. A smaller constant or another compact layout would leave the signature question unchanged.
 
 **RED for changing the catalogue convention.** Under the unit-entry interpretation, arbitrary free players conflict with a uniform extensional bound even for a single atom ([Signature.player_floor](../ATL/Encoding/SignaturePlayers.lean)). Arbitrary free valuations conflict with any uniform length bound for self-contained faithful binary output in either direction ([Signature.beyond and ticks](../ATL/Encoding/SignatureBoundary.lean)). The first argument does not bound compressed bits. The second excludes side information about the original valuation. Neither assigns these conventions to LMO08.
 

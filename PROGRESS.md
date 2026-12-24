@@ -2,6 +2,14 @@
 
 24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Source comparison for REP-004
+
+24 December 2026 · Phase I · [Standalone check](checks/Rep004Acceptance.lean) · [Matrix](docs/rep004-acceptance.md) · [Verification](sessions/20261224T124700-ad1eb15d.md#candidate-verification)
+
+[07905f22](https://github.com/david-arruga/atl-lean-formalization/commit/07905f22563194da47f47c62c3e91b4829017e2e) adds private checks of the conditional literal and reverse costs. A family with a varying menu for every player somewhere needs more than any uniform cubic number of bits in states plus entries for the specific expanded frame. This explains why Full.active on input bits cannot be substituted for a comparison in the unit-entry measure. REP-004 remains partial under the unqualified attribution.
+
+Lean 4.33.1 passed build, the checked dependency walk, Audit and global replay on fingerprint 2e1acc54. The 9,223 reports matched 9,221 distinct names with multiplicity and all 2,154 ATL modules replayed once. The separate diagnostic also passed its four axiom queries, dependency walk and replay. No public import, catalogue status or convention changed.
+
 ## Direct compact compiler
 
 24 December 2026 · REP-004 · Block 1859 · [e0d0fab9](https://github.com/david-arruga/atl-lean-formalization/commit/e0d0fab99ef5f001a2b12d0410976fb15ad1610e) · [session](sessions/20261224T050912-7a424306.json) · [verification record](sessions/20261224T050912-7a424306.md) · [measure comparison](docs/rep004-correspondence.md)
