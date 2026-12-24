@@ -105,7 +105,15 @@
       "note": "1859 | All 36 physical endpoints matched independent words. Reverse enumeration passed 20 further tests including duplicated members versus duplicated supports. Arrival, ListedSets, ListedProjectModel and ListedProjectExpand passed. Next isolate exhaustive preamble checks across 9 pairs of menu positions, two starts and 16 tables.",
       "source_tree": "d5cce18dcb2810a56c4bc7e064bc4407aed0b515",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T05:24:12+00:00",
+      "elapsed_s": 900,
+      "gap_s": 492,
+      "note": "1859 | 96 of 288 isolated preamble cases passed, including repeated singleton slots, both starts, all destinations and a second valid game in the tail. For fixed source lengths 26 and compact lengths 57, observed extensional sizes 21 and 17. YELLOW for any storage transfer. Continue checking e0d0fab9.",
+      "source_tree": "03976730dc354b860c29032cc48485e30272ead8",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
-  "max_gap_s": 189
+  "max_gap_s": 492
 }
