@@ -14,7 +14,15 @@
       "note": "Started",
       "source_tree": "df0d77d792a07d35fdf2042325ea68e1691a1b2b",
       "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
+    },
+    {
+      "at": "2026-12-24T13:43:28+00:00",
+      "elapsed_s": 18,
+      "gap_s": 18,
+      "note": "14:43:28 Madrid | ATL-R24-02 writer | d781889d verified on main. Readback f774e074 checks-passed. Begin cache-free build on independent exact checkout. No status change. Next compare source size and representation promises.",
+      "source_tree": "1fdec58116fb00f697f99792579122ad5ecd258b",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 18
 }
