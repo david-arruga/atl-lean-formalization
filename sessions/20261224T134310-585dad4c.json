@@ -1,0 +1,20 @@
+{
+  "id": "20261224T134310-585dad4c",
+  "start": "2026-12-24T13:43:10+00:00",
+  "state": "open",
+  "base": "f774e074aa3ea4df712eba465a0cc26fd529ee7f",
+  "base_tree": "df0d77d792a07d35fdf2042325ea68e1691a1b2b",
+  "goal": "ATL-R24-02 | REP-004 | Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03.",
+  "owner_hash": "b4990469a40635d791eb2c57a843809e4715fab2f022916e545f9a616e51d817",
+  "events": [
+    {
+      "at": "2026-12-24T13:43:10+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "df0d77d792a07d35fdf2042325ea68e1691a1b2b",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
+    }
+  ],
+  "max_gap_s": 0
+}
