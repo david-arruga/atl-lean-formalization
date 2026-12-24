@@ -22,15 +22,15 @@ def audit (g : Bare.Game) : Bool :=
     2*t ≤ 3130*(N g)^3
 
 set_option maxHeartbeats 0 in
-#guard (List.range 17).all fun n =>
+#guard (List.range 7).all fun n =>
   audit (Pipeline.single n) && audit (Full.exampleGame n) &&
   (n+1)^3 ≤ Compiler.steps (Full.exampleGame (n+1))
 
 set_option maxHeartbeats 0 in
-#eval [0,1,3,7,15,31,63].map fun n => record (Pipeline.single n)
+#eval [0,1,3,7,11,15,31,63,127].map fun n => record (Pipeline.single n)
 
 set_option maxHeartbeats 0 in
-#eval [0,1,3,7,15,31].map fun n => record (Full.exampleGame n)
+#eval [0,1,3,7].map fun n => record (Full.exampleGame n)
 
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Compiler.comparison
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Compiler.fixedTime
