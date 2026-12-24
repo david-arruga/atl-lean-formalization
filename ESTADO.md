@@ -2,7 +2,9 @@
 
 ## Start here · 24 December 2026
 
-**Phase I · ATL-R24-01 after block 1859 · REP-004 remains partial.** The [acceptance matrix](docs/rep004-acceptance.md) settles the conditional comparisons. Bounded signatures give both degrees for serial, positive, numbered inputs with literal output. Variable signatures require justified pricing or domination. The [diagnostic](checks/Rep004Acceptance.lean) proves that distributed activity alone cannot buy cubic literal length in states plus profile entries. The catalogue and scope are unchanged.
+**Phase I · ATL-R24-02 after block 1859 · REP-004 remains partial.** The [presentation tests](docs/rep004-cost-tests.md) characterize when each existing literal clock meets its bound. The [first verification](sessions/20261224T134310-585dad4c.md#literal-translator-verification) passed on [088c8fa1](https://github.com/david-arruga/atl-lean-formalization/commit/088c8fa1a749c14072fc13be7636113168628248). The [Moore step](docs/phase-one-priorities.md) is a separate candidate awaiting its own verification.
+
+**R24-01.** The [acceptance matrix](docs/rep004-acceptance.md) settles the conditional comparisons. Bounded signatures give both degrees for serial, positive, numbered inputs with literal output. Variable signatures require justified pricing or domination. The [diagnostic](checks/Rep004Acceptance.lean) proves that distributed activity alone cannot buy cubic literal length in states plus profile entries. The catalogue and scope are unchanged.
 
 **Compiler baseline.** The [direct compact compiler](ATL/Encoding/ArrivalCommonRadixCompilerComparison.lean) starts with a promised bare game and arbitrary suffix. The first halt returns the complete compact word and the untouched suffix. Both carriers are covered and the starts are related. See the [measure comparison](docs/rep004-correspondence.md) before interpreting the clock.
 

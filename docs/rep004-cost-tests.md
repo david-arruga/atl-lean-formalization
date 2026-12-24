@@ -2,9 +2,7 @@
 
 24 December 2026 · Phase I · [R24-01 matrix](rep004-acceptance.md) · [Existing comparisons](rep004-correspondence.md) · [R24-02 evidence](../sessions/20261224T134310-585dad4c.md)
 
-**Candidate at 088c8fa1.** Focused replay passed. The full verification is pending.
-
-**Verdict.** Retain Partial for the source attribution. Both numbered translations meet the degrees under the positive, playable, bounded-signature conventions in the matrix. The [cost criteria](https://github.com/david-arruga/atl-lean-formalization/blob/088c8fa1a749c14072fc13be7636113168628248/ATL/Encoding/ListedProjectCriteria.lean) decide what remains to check on a proposed class of presentations for the existing literal translators. A failure of one translator does not rule out a different translation. No endpoint, menu or physical instruction has changed.
+**Verdict.** Retain Partial for the source attribution. Both numbered translations meet the degrees under the positive, playable, bounded-signature conventions in the matrix. The [cost criteria](../ATL/Encoding/ListedProjectCriteria.lean) decide what remains to check on a proposed class of presentations for the existing literal translators. A failure of one translator does not rule out a different translation. No endpoint, menu or physical instruction has changed.
 
 ## Reading the source a second time
 
@@ -33,7 +31,7 @@ Here k counts players, p atoms, q CGS states and m complete legal profiles summe
 
 All names below are in ATL.Encoding.Listed.Wire.Pull.Project. For g let d = Bare.table g. For every reference i in [keysOf d](../ATL/Encoding/ListedProjectExpandTable.lean) count all bits of the dictionary rows through i **inclusive**, plus indexWidth(q) per visited row. Sum those costs over references, with multiplicity, to obtain V = Expand.Full.prefixTotal g. This input statistic uses the fixed order and projected destination keys. It does not simulate the machine.
 
-[Expand.Full.prefix_bounds and cubic_iff](https://github.com/david-arruga/atl-lean-formalization/blob/088c8fa1a749c14072fc13be7636113168628248/ATL/Encoding/ListedProjectCriteria.lean) give
+[Expand.Full.prefix_bounds and cubic_iff](../ATL/Encoding/ListedProjectCriteria.lean) give
 
 * 2V ≤ T ≤ 936B³ + 48V.
 * Fix any family and size Z. If one constant a satisfies B≤aZ throughout, then a uniform T≤cZ³ exists **iff** a uniform V≤dZ³ exists. One can take c=936a³+48d for sufficiency.
@@ -60,9 +58,9 @@ This derivation is a hand count using the proved criterion. The table contrasts 
 
 Write Eᵢ for the product of the listed menu lengths in row i. This counts joint positions, even when different positions have the same support. The following are arithmetic statements about Reader.time. For **valid** inputs [Reader.first](../ATL/Encoding/ListedProjectAnswer.lean) connects this number with first halt. No successful run on malformed words is asserted.
 
-* [Model.entries_floor](https://github.com/david-arruga/atl-lean-formalization/blob/088c8fa1a749c14072fc13be7636113168628248/ATL/Encoding/ListedProjectCriteria.lean) gives Eᵢ≤T for every row. Each [Resolve group](../ATL/Encoding/ListedProjectGroups.lean) costs at least one step. Also T≥3L+2 by definition.
-* [Model.frame_bound](https://github.com/david-arruga/atl-lean-formalization/blob/088c8fa1a749c14072fc13be7636113168628248/ATL/Encoding/ListedProjectCriteria.lean) gives T≤2^(9+b+3a) if L≤2^a and all Eᵢ≤2^b. This applies [Model.subtotal](../ATL/Encoding/ListedProjectTotal.lean) directly to the real frame.
-* [Model.exponential_iff](https://github.com/david-arruga/atl-lean-formalization/blob/088c8fa1a749c14072fc13be7636113168628248/ATL/Encoding/ListedProjectCriteria.lean) fixes a family and a positive measure Z. The condition ∃c ∀x in the family, T(x)≤2^(cZ(x)) is equivalent to ∃d ∀x in the family, L(x)≤2^(dZ(x)) and ∀i, Eᵢ(x)≤2^(dZ(x)). The forward implication keeps c. The backward implication can take c=9+4d.
+* [Model.entries_floor](../ATL/Encoding/ListedProjectCriteria.lean) gives Eᵢ≤T for every row. Each [Resolve group](../ATL/Encoding/ListedProjectGroups.lean) costs at least one step. Also T≥3L+2 by definition.
+* [Model.frame_bound](../ATL/Encoding/ListedProjectCriteria.lean) gives T≤2^(9+b+3a) if L≤2^a and all Eᵢ≤2^b. This applies [Model.subtotal](../ATL/Encoding/ListedProjectTotal.lean) directly to the real frame.
+* [Model.exponential_iff](../ATL/Encoding/ListedProjectCriteria.lean) fixes a family and a positive measure Z. The condition ∃c ∀x in the family, T(x)≤2^(cZ(x)) is equivalent to ∃d ∀x in the family, L(x)≤2^(dZ(x)) and ∀i, Eᵢ(x)≤2^(dZ(x)). The forward implication keeps c. The backward implication can take c=9+4d.
 
 With Z=S this is a **linear exponent**, a specific sufficient interpretation of exponential time. For a polynomial exponent use Z=S^j with a fixed positive j and then quantify over j. Failure at j=1 alone cannot exclude every polynomial exponent.
 

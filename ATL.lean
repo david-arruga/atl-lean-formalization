@@ -1598,6 +1598,7 @@ import ATL.Encoding.ListedProjectRow
 import ATL.Encoding.ListedProjectSingleton
 import ATL.Encoding.ListedProjectAnswer
 import ATL.Encoding.ListedProjectComparison
+import ATL.Encoding.ListedProjectCriteria
 import ATL.Encoding.ListedProjectConnect
 import ATL.Encoding.ListedProjectControlModel
 import ATL.Encoding.ListedProjectCut

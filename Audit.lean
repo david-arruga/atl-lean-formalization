@@ -9337,6 +9337,11 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.fixedSharp
 #print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.priced
 #print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.uniform
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.prefix_bounds
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Expand.Full.cubic_iff
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Model.entries_floor
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Model.frame_bound
+#print axioms ATL.Encoding.Listed.Wire.Pull.Project.Model.exponential_iff
 #print axioms ATL.Model.Refinement.mono
 #print axioms ATL.Model.Refinement.down
 #print axioms ATL.Model.Refinement.labels

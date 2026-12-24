@@ -2,6 +2,12 @@
 
 24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Literal translation costs
+
+24 December 2026 · Phase I · [Cost criteria](ATL/Encoding/ListedProjectCriteria.lean) · [Decision and examples](docs/rep004-cost-tests.md) · [Verification](sessions/20261224T134310-585dad4c.md#literal-translator-verification)
+
+Each argument uses the existing first-halt time. The forward criterion counts actual dictionary prefixes when the signature and source structure fit a linear budget. The reverse criterion separates frame length and local profile products, including repetitions. The source attribution remains partial. Lean 4.33.1 verified 9,228 queries and 2,155 module replays on 3a72f34c.
+
 ## Source comparison for REP-004
 
 24 December 2026 · Phase I · [Standalone check](checks/Rep004Acceptance.lean) · [Matrix](docs/rep004-acceptance.md) · [Verification](sessions/20261224T124700-ad1eb15d.md#candidate-verification)
