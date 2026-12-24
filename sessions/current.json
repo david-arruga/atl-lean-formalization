@@ -97,6 +97,14 @@
       "note": "1859 | Compiler 17 games, Fields 16 raw comparisons, Clock and 9223 query reports passed. Isolated oracle matched 12 sets of compact, literal, reverse words and sizes. Next run the three physical endpoints independently. No transfer between encodings.",
       "source_tree": "b7374527a0d31a8d102fa59381d1cd977924c953",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T05:16:00+00:00",
+      "elapsed_s": 408,
+      "gap_s": 143,
+      "note": "1859 | All 36 physical endpoints matched independent words. Reverse enumeration passed 20 further tests including duplicated members versus duplicated supports. Arrival, ListedSets, ListedProjectModel and ListedProjectExpand passed. Next isolate exhaustive preamble checks across 9 pairs of menu positions, two starts and 16 tables.",
+      "source_tree": "d5cce18dcb2810a56c4bc7e064bc4407aed0b515",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
   "max_gap_s": 189
