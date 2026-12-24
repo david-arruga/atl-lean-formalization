@@ -1926,3 +1926,7 @@ import ATL.Encoding.ArrivalCommonRadixActions
 import ATL.Encoding.ArrivalCommonRadixArity
 import ATL.Encoding.ArrivalCommonRadixInline
 import ATL.Encoding.ArrivalCommonRadixMenus
+import ATL.Encoding.ArrivalCommonRadixProtect
+import ATL.Encoding.ArrivalCommonRadixPrefix
+import ATL.Encoding.ArrivalCommonRadixPacking
+import ATL.Encoding.ArrivalCommonRadixProgram

@@ -35,7 +35,82 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T03:09:57+00:00",
+      "elapsed_s": 143,
+      "gap_s": 104,
+      "note": "1858 GREEN | recovery/rep004-1858-07cb3daf fa035e5d. Seven blobs checked, focus 634 jobs, both guards passed on 30 action and 8 inline games. Next query integrated imports and protect labels below unary scratch.",
+      "source_tree": "40a88949f145f28b18e15a17944e402784db9c88",
+      "inputs": "9e20180597411f5648c3536430960f00c6bb62bc6c56d6291c7dc6bbbe487a03"
+    },
+    {
+      "at": "2026-12-24T03:10:10+00:00",
+      "elapsed_s": 156,
+      "gap_s": 13,
+      "note": "Build before axiom queries",
+      "source_tree": "2d62e0c8403ba6c73a829852f4987d9b744867e7",
+      "inputs": "9e20180597411f5648c3536430960f00c6bb62bc6c56d6291c7dc6bbbe487a03",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.927,
+        "exit": 0,
+        "log_sha256": "f9fc5a8708e8f6ffc0d3e351379a5b42db9f62e4eb04d68020fa7d0565ad9eac",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:10:14+00:00",
+      "elapsed_s": 160,
+      "gap_s": 4,
+      "note": "1858 recovered public imports passed (queries only)",
+      "source_tree": "2d62e0c8403ba6c73a829852f4987d9b744867e7",
+      "inputs": "9e20180597411f5648c3536430960f00c6bb62bc6c56d6291c7dc6bbbe487a03",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261224T030734-07cb3daf-3/Queries.lean"
+        ],
+        "seconds": 3.282,
+        "exit": 0,
+        "log_sha256": "9e51176d8dfbbb4164d707c6b6ce3076d4957c62ea9025be0cd3aafccdd5cb79",
+        "ok": true,
+        "reports": 8999,
+        "requested": 8999,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:12:45+00:00",
+      "elapsed_s": 311,
+      "gap_s": 151,
+      "note": "Exact protected row first halt and clock identity passed",
+      "source_tree": "d6f8d2cbdb3c7305c46535e0d5833f9245864f4d",
+      "inputs": "aee2345130e5d4fdd6e5e933094fa49144cee9f43632f3bb5a2cdba7b3c3c3b1",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixProgram"
+        ],
+        "seconds": 0.747,
+        "exit": 0,
+        "log_sha256": "0e3d74e25230e868f913d89e777760e1817ff144de0b409736248df01c802515",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 39
+  "max_gap_s": 151
 }

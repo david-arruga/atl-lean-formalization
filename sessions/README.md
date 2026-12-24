@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T03:08:13+00:00 | open | 0.7 | 0.7 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
+| 2026-12-24T03:12:45+00:00 | open | 5.2 | 2.5 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
 | 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
@@ -18,3 +18,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 |---|---:|---|
 | 2026-12-24T03:07:34+00:00 | 0.0 | Started |
 | 2026-12-24T03:08:13+00:00 | 0.7 | Recovered inline sweep and Lake cache validation passed |
+| 2026-12-24T03:09:57+00:00 | 2.4 | 1858 GREEN / recovery/rep004-1858-07cb3daf fa035e5d. Seven blobs checked, focus 634 jobs, both guards passed on 30 action and 8 inline games. Next query integrated imports and protect labels below unary scratch. |
+| 2026-12-24T03:10:10+00:00 | 2.6 | Build before axiom queries |
+| 2026-12-24T03:10:14+00:00 | 2.7 | 1858 recovered public imports passed (queries only) |
+| 2026-12-24T03:12:45+00:00 | 5.2 | Exact protected row first halt and clock identity passed |
