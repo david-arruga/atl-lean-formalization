@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T04:42:10+00:00 | open | 33.5 | 13.1 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
+| 2026-12-24T04:49:56+00:00 | open | 41.3 | 13.1 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
 | 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
@@ -31,3 +31,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T04:37:59+00:00 | 29.4 | 24 public modules including signature-dependent bounds passed (queries only) |
 | 2026-12-24T04:38:11+00:00 | 29.6 | Freeze 7c512d5d4bf12fd6354d4dfa5537253ba531bbc1 / 9223 public queries matched. 17 joined and 16 independent physical cases passed. Broad clock evaluation stopped manually at 451 s (130), bounded tests passed with single-player clocks through 128 profiles. GREEN to verify once. YELLOW for source measures. |
 | 2026-12-24T04:42:10+00:00 | 33.5 | Start integral verification on 7c512d5d / Independent physical comparison of both controllers for 4, 8, 12 and 16 actions passed in 202.897 s. Both last-live pulses and all output cells matched. No further source changes. |
+| 2026-12-24T04:42:16+00:00 | 33.6 | Checking 1859 / direct compact model and charged clocks at 7c512d5d |
+| 2026-12-24T04:42:17+00:00 | 33.7 | build passed (1.527 s) |
+| 2026-12-24T04:43:04+00:00 | 34.5 | dependencies passed (46.569 s) |
+| 2026-12-24T04:49:56+00:00 | 41.3 | audit passed (411.929 s) |
