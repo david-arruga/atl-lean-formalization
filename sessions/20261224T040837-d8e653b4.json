@@ -1,0 +1,20 @@
+{
+  "id": "20261224T040837-d8e653b4",
+  "start": "2026-12-24T04:08:37+00:00",
+  "state": "open",
+  "base": "2a3fb5e77bdc0157720702362b7ee1f227b3ac92",
+  "base_tree": "6375fe84471c342762aace15cbe51371d66ebdef",
+  "goal": "ATL-N24-03 | REP-004 1859 | Factor the pointed preamble and retain original destinations with a restoring physical scan",
+  "owner_hash": "efbfb219c3103286284acb2b54973586728080c7bb8fe597e0d3da5a657812cf",
+  "events": [
+    {
+      "at": "2026-12-24T04:08:37+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "6375fe84471c342762aace15cbe51371d66ebdef",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d"
+    }
+  ],
+  "max_gap_s": 0
+}
