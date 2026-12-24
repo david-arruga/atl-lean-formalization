@@ -1921,3 +1921,8 @@ import ATL.Encoding.ArrivalCommonRadixRequest
 import ATL.Encoding.ArrivalCommonRadixSeek
 import ATL.Encoding.ArrivalCommonRadixShared
 import ATL.Encoding.ArrivalCommonRadixLabels
+import ATL.Encoding.ArrivalCommonRadixRepeat
+import ATL.Encoding.ArrivalCommonRadixActions
+import ATL.Encoding.ArrivalCommonRadixArity
+import ATL.Encoding.ArrivalCommonRadixInline
+import ATL.Encoding.ArrivalCommonRadixMenus
