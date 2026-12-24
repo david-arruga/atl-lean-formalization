@@ -36,6 +36,8 @@ All names below are in ATL.Encoding.Listed.Wire.Pull.Project. For g let d = Bare
 * 2V ≤ T ≤ 936B³ + 48V.
 * Fix any family and size Z. If one constant a satisfies B≤aZ throughout, then a uniform T≤cZ³ exists **iff** a uniform V≤dZ³ exists. One can take c=936a³+48d for sufficiency.
 
+At Z=N take a=1 without any activity or signature condition. [Bare.size](../ATL/Encoding/ArrivalBareInterface.lean) and [inputBits](../ATL/Encoding/ArrivalBareGame.lean) give B≤N. The [checked specialization](../sessions/20261224T134310-585dad4c.md#priceprobeslean) therefore reduces the literal cubic bit question exactly to V=O(N³) on the proposed family. That test can fail. The separate compact compiler has no such premise.
+
 Each [lookup](../ATL/Encoding/ListedProjectExpandLookup.lean) restores the scanned prefix. Its fee is between the proposed count and 24 times that count by [walk_le](../ATL/Encoding/ListedProjectExpandPrices.lean), positive widths and nonempty prefixes. The two physical pulses per stack step give the factors 2 and 48. Setup and the [first stage](../ATL/Encoding/ArrivalGateModel.lean) are included. This refines the sufficient Full.priced test when only a few references scan the long rows. [Full.no_uniform_cube](../ATL/Encoding/ListedProjectExpandSeparation.lean) separately handles the bare diagonal without activity. There is no need to reason through a query-bearing word for that clock obstruction.
 
 ### Same word lengths, different cubic behavior
@@ -61,6 +63,8 @@ Write Eᵢ for the product of the listed menu lengths in row i. This counts join
 * [Model.entries_floor](../ATL/Encoding/ListedProjectCriteria.lean) gives Eᵢ≤T for every row. Each [Resolve group](../ATL/Encoding/ListedProjectGroups.lean) costs at least one step. Also T≥3L+2 by definition.
 * [Model.frame_bound](../ATL/Encoding/ListedProjectCriteria.lean) gives T≤2^(9+b+3a) if L≤2^a and all Eᵢ≤2^b. This applies [Model.subtotal](../ATL/Encoding/ListedProjectTotal.lean) directly to the real frame.
 * [Model.exponential_iff](../ATL/Encoding/ListedProjectCriteria.lean) fixes a family and a positive measure Z. The condition ∃c ∀x in the family, T(x)≤2^(cZ(x)) is equivalent to ∃d ∀x in the family, L(x)≤2^(dZ(x)) and ∀i, Eᵢ(x)≤2^(dZ(x)). The forward implication keeps c. The backward implication can take c=9+4d.
+
+For the [specialization to actual frames](../sessions/20261224T134310-585dad4c.md#priceprobeslean), take Z=S after Model.attach. The dummy query adds no field to the counted frame. The numerical criterion holds for arbitrary presented frames. To identify the time with the correct first halt for the translation, keep the validity hypothesis of Model.comparison.
 
 With Z=S this is a **linear exponent**, a specific sufficient interpretation of exponential time. For a polynomial exponent use Z=S^j with a fixed positive j and then quantify over j. Failure at j=1 alone cannot exclude every polynomial exponent.
 

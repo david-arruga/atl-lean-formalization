@@ -194,6 +194,10 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Game.reachUntil_unfold
 #print axioms ATL.Derivable.sound_model
 #print axioms ATL.Model.satisfies_of_transition_relation
+#print axioms ATL.Model.Moore.own
+#print axioms ATL.Model.Moore.sectionLaw
+#print axioms ATL.Model.Moore.commute
+#print axioms ATL.Model.Moore.truth
 #print axioms ATL.FinalTree.Folded.transition_state
 #print axioms ATL.FinalTree.Folded.satisfies_state
 #print axioms ATL.FinalTree.Folded.finite_model_of_satisfies

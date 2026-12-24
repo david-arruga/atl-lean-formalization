@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T14:19:38+00:00 | open | 36.5 | 9.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
+| 2026-12-24T14:29:09+00:00 | open | 46.0 | 9.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
 | 2026-12-24T13:42:31+00:00 | checks-passed | 55.5 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
 | 2026-12-24T06:08:22+00:00 | checks-passed | 59.2 | 15.7 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
 | 2026-12-24T05:08:17+00:00 | blocked | 59.7 | 13.4 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
@@ -35,3 +35,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T14:10:49+00:00 | 27.6 | build passed (3.028 s) |
 | 2026-12-24T14:11:34+00:00 | 28.4 | dependencies passed (45.629 s) |
 | 2026-12-24T14:19:38+00:00 | 36.5 | audit passed (483.925 s) |
+| 2026-12-24T14:29:09+00:00 | 46.0 | replay passed (570.601 s) |

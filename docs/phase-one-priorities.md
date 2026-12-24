@@ -4,8 +4,6 @@
 
 **Work on REP-006 first.** It has a finite witness available and a short, falsifiable condition on each local update. FP-014 is the next independent semantic comparison. SAT-012 unlocks SAT-030 and needs a larger investment in run semantics. These priorities describe work inside Phase I. The 21 partial or open entries and their scope are unchanged.
 
-First step preserved on a separate branch. The global checks on that candidate are pending.
-
 ## Three candidates
 
 | Target | Verified foundation | Work to accept | Risk and value |
@@ -20,13 +18,17 @@ First step preserved on a separate branch. The global checks on that candidate a
 
 ### Objection to the isomorphism shortcut
 
-Consider two agents with two moves each and five states modulo 5. From s let the joint action (i,j) lead to s+1+2i+j modulo 5. Every row hits the other four states exactly once. Every state is reachable. This satisfies row injectivity in Definition 6.3. In a product with five elements one of the two factors has size one. Varying that player's move cannot change the singleton coordinate, and cannot change the other player's coordinate by Definition 6.2. That contradicts injectivity. Thus one cannot assume an isomorphism on the original carrier from row injectivity alone. This objection leaves the satisfiability claim in Theorem 6.4 intact.
+Consider two agents with two moves each and five states modulo 5. From s let the joint action (i,j) lead to s+1+2i+j modulo 5. Every row hits the other four states exactly once. Every state is reachable. This satisfies row injectivity in Definition 6.3. In a product with five elements one of the two factors has size one. Varying that player's move cannot change the singleton coordinate, and cannot change the other player's coordinate by Definition 6.2. That contradicts injectivity. Thus one cannot assume an isomorphism on the original carrier from row injectivity alone. The [finite check](../sessions/20261224T134310-585dad4c.md#fivelean) tests row injectivity, coverage and the cardinality obstruction. This objection leaves the satisfiability claim in Theorem 6.4 intact.
 
 ### Construct a product instead
 
 For a uniform move type D with a fallback action and a source transition δ, fix an agent a₀. Use the entire product of local memories S × Option D. At a copy of s put (s,none) in every coordinate. Define a total projection π. Read the stored state s at a₀. If that entry has no action, return s. Otherwise apply δ at s to all stored actions, using the fallback for any missing field. This convention interprets even inconsistent tuples. At x player a writes (π(x),some j(a)). The new coordinate depends on x and j(a) alone. For any tuple x and joint action j the projection of the updated tuple is exactly δ(π(x),j). Pull labels back along π.
 
-The [product step](https://github.com/david-arruga/atl-lean-formalization/blob/3eab2c90c53abb158372eac67546984be1075a0a/ATL/Model/Moore.lean) provides the split projection, local control, commutation for **all** tuples and preservation of satisfaction via the [history transfer](../ATL/Model/Transfer.lean). Pointwise preservation avoids assuming that an observed successor uniquely identifies the previous action. On finite uniform sources the product has (|S|·(1+|D|))^n elements. This is a witness count, without an efficiency claim.
+The [product step](../ATL/Model/Moore.lean) provides the split projection, local control, commutation for **all** tuples and preservation of satisfaction via the [history transfer](../ATL/Model/Transfer.lean). Pointwise preservation avoids assuming that an observed successor uniquely identifies the previous action. On finite uniform sources the product has (|S|·(1+|D|))^n elements. This is a witness count, without an efficiency claim.
+
+The [tested specialization](../sessions/20261224T134310-585dad4c.md#bridgeprobelean) takes an arbitrary pointed model over Fin n with n positive. It uses FinalTree.Folded.finite_model_of_satisfies with f.baseAtom. A uniform finite product suffices as the existential witness. Quantification over products in the class definition must still allow different coordinate types, state-dependent menus and infinite carriers.
+
+Place the local functions **before** the universal joint move. Equivalently, test agreement at each player against every pair of joint moves with the same action there. A local action can always be extended by choosing one legal action for every other player. See the [dependent-menu test](../sessions/20261224T134310-585dad4c.md#menuslean). It allows observation of the full current state and rejects swapping the updates of two players. Choosing a fresh function after seeing the profile would accept even this swap.
 
 **Next acceptance check.** Define the source and Moore satisfiability predicates over the same numbered signature, with arbitrary per-agent local types and legal menu counts. Prove the unrestricted-to-Moore implication by specializing the finite witness at the formula's base atom. Its model already uses a single positive finite menu. Supply a₀=0 and fallback=0 with the two positivity proofs. Instantiate truth at the copy of the witness state. For the converse forget the product proof, retaining the actual model and point. Check that the formal predicates express the source class before adjusting the catalogue. A theorem restricted to one convenient witness shape alone does not define the general target class.
 
@@ -41,6 +43,8 @@ Start with a bounded one-step predecessor game and its dual. Then relate finite 
 [GvD06, Def. 48 and Thms. 50–51](../BIBLIOGRAPHY.md#gvd06) require a language equality before reducing to nonemptiness. Start with a signed closure and the positive and negative one-step transitions. For positive X choose one coalition move and require all consistent children. For negative X require a refuting child for each such move. Distinct states of the automaton may occupy the same tree direction. Verify satisfaction of the positive Boolean transition and acceptance along every infinite run branch. The temporal obligations must distinguish ongoing invariants from unfulfilled eventualities. Check a perpetual postponement and an immediate goal. Fix the finite alphabet of relevant atoms, the profile indexing and the available branching theorem. Verify the chosen branching degree against the statement before attributing an exact construction. Keep the nonemptiness algorithm and its dependence on player count separate.
 
 ## Inventory by next decision
+
+See also the [checked dependency paths](../sessions/20261224T134310-585dad4c.md#dependency-based-triage).
 
 The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites. The order here weighs new use, risk of convention drift and how much existing proof can be reused. It is not a claim that one group imports another. The first three entries are compared above.
 

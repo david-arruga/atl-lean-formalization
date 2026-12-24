@@ -331,6 +331,7 @@ import ATL.Model.ArrivalSize
 import ATL.Model.PositiveSimulation
 import ATL.Model.FixedCoalitionTest
 import ATL.Model.HennessyMilner
+import ATL.Model.Moore
 import ATL.Model.BisimulationDepth
 import ATL.CTL.Expressiveness
 import ATL.Model.FiniteTurnBased

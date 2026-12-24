@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Where to resume after the cost comparison
+
+24 December 2026 · Phase I · [Cost criteria](rep004-cost-tests.md) · [Moore comparison](phase-one-priorities.md#moore-synchronous-frames)
+
+The forward clock can differ even with the same input and output lengths. Count the prefixes actually scanned. In reverse, the number of menu combinations can change at fixed length and set size. Both exact tests apply to the existing schedules. Neither chooses a price convention for LMO08. The remaining attribution question gives no reason for another machine.
+
+For REP-006, control of the next coordinate is the invariant of interest. A row can have distinct outcomes for every profile even on a carrier that has no suitable product decomposition. Building a full product and projecting histories keeps the strategic quantifiers intact. Uniform moves suffice for the finite witness. The statement about classes needs a separate review of menu and state quantification.
+
 ## What counts as a translation
 
 24 December 2026 · REP-004 · [Source matrix](rep004-acceptance.md) · [Standalone check](../checks/Rep004Acceptance.lean)

@@ -2,6 +2,12 @@
 
 24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Moore synchronous product
+
+24 December 2026 · Phase I · [Moore](ATL/Model/Moore.lean) · [3eab2c90](https://github.com/david-arruga/atl-lean-formalization/commit/3eab2c90c53abb158372eac67546984be1075a0a) · [Combined verification](sessions/20261224T134310-585dad4c.md#combined-verification)
+
+A distinguished player and fallback action suffice for a split projection and local updates on the entire product. The update commutes with the transition, so the existing history theorem transfers satisfaction. The four public queries passed together with the five translation queries on Lean 4.33.1. The [test of the finite witness](sessions/20261224T134310-585dad4c.md#bridgeprobelean) and [finite obstruction](sessions/20261224T134310-585dad4c.md#fivelean) were checked separately. REP-006 remains partial pending a class-level statement with both inclusions. No scope or status changes.
+
 ## Literal translation costs
 
 24 December 2026 · Phase I · [Cost criteria](ATL/Encoding/ListedProjectCriteria.lean) · [Decision and examples](docs/rep004-cost-tests.md) · [Verification](sessions/20261224T134310-585dad4c.md#literal-translator-verification)

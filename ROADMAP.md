@@ -97,6 +97,8 @@ The [fifth literature review](docs/coverage-review-5.md) proposes priorities for
 
 ## Core checkpoint
 
+The [Phase I review](docs/phase-one-priorities.md) compares the remaining obligations, with [Moore synchronous frames](docs/phase-one-priorities.md#moore-synchronous-frames) first after the translation review.
+
 18 December 2026 · [Verification record](PROGRESS.md#tight-satisfiability-and-core-inventory)
 
 The 70 core entries have five definitions and 65 proved claims. All four finite CGS satisfiability languages have EXPTIME-completeness proofs. [Tight](ATL/Complexity/TightComplete.lean) and [general](ATL/Complexity/GeneralComplete.lean) differ even on empty support. [Fixed](ATL/Complexity/FixedComplete.lean) and [supplied](ATL/Complexity/SuppliedComplete.lean) differ in where the signature is chosen. The [validity theorem](ATL/Complexity/ValidComplete.lean) fixes a positive player count. For model checking, preserve the distinction between [indexed time](docs/ahk52.md) and [binary decision complexity](docs/explicit-completeness.md).
