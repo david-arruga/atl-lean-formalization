@@ -1,7 +1,7 @@
 {
   "id": "20261224T020656-b8eaaecb",
   "start": "2026-12-24T02:06:56+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "fc819696a8c1f0b6ac787e116cb16013a46da845",
   "base_tree": "b528cef82ad4111e19aba5d3d88c5883d87f22c2",
   "goal": "ATL-N24-01 | REP-004 1857 | Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first.",
@@ -276,6 +276,14 @@
         "modules": 2105
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-24T03:06:03+00:00",
+      "elapsed_s": 3547,
+      "gap_s": 636,
+      "note": "GREEN REP-004 | 1857 checked at b208f76f, integrated at 6cbcdff4. Exact 2105-module replay and 8959 matched reports. Next review only the seven added files b208f76f to bc6e786f on recovery/rep004-1857-b8eaaecb. All five isolated replays and 40 queries passed. Connect MenusRun to Labels with paid layout and handoff. No global verification of the isolated delta. YELLOW for structural transfers.",
+      "source_tree": "b689d9ddfc80d353c7c722369c645a2484509c67",
+      "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7"
     }
   ],
   "max_gap_s": 1102
