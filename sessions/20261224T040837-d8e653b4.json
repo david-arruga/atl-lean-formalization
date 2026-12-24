@@ -1,7 +1,7 @@
 {
   "id": "20261224T040837-d8e653b4",
   "start": "2026-12-24T04:08:37+00:00",
-  "state": "open",
+  "state": "blocked",
   "base": "2a3fb5e77bdc0157720702362b7ee1f227b3ac92",
   "base_tree": "6375fe84471c342762aace15cbe51371d66ebdef",
   "goal": "ATL-N24-03 | REP-004 1859 | Factor the pointed preamble and retain original destinations with a restoring physical scan",
@@ -322,6 +322,13 @@
       "note": "1859 | Interrupted during kernel replay. Recovered disk after host disconnect, 1206 complete module announcements out of 2154 and no exit status. First three log hashes checked. Separate two-thread leanchecker on exactly the 24 new modules passed in 15.023 s. No promotion. Recording recovery details for 7c512d5d.",
       "source_tree": "3848e4e3a58ed801a7b1e34c5848beb493a21d31",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T05:08:17+00:00",
+      "elapsed_s": 3580,
+      "gap_s": 296,
+      "note": "1859 BLOCKED | Full replay interrupted after audit. No exit code recovered. Separate replay passed for the 24 additions. Last full baseline 1858. GREEN recover only the 29 scientific paths from recovery/rep004-1859-d8e653b4 at 7c512d5d, confirm 647e7c68 and run one complete suite on the candidate before promotion. YELLOW for any further transfer to structural size.",
+      "source_tree": "3848e4e3a58ed801a7b1e34c5848beb493a21d31"
     }
   ],
   "max_gap_s": 805
