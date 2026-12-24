@@ -35,7 +35,28 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T04:14:47+00:00",
+      "elapsed_s": 370,
+      "gap_s": 348,
+      "note": "Exact finite bare compiler with retained start and original targets passed",
+      "source_tree": "ef449281d5ee33deecdfb4c948ce8464394978ed",
+      "inputs": "c1c968e75978c564d59933f436d965a445870dc80b547b9c58b78e4222e02efe",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixCompilerPhysical"
+        ],
+        "seconds": 0.521,
+        "exit": 0,
+        "log_sha256": "52629c841a94510d77f7e641ec19a9f3fb12720cd31f4a741b68ef774a19ea31",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 22
+  "max_gap_s": 348
 }
