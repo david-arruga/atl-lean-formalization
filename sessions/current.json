@@ -168,6 +168,90 @@
       "note": "GREEN | Frozen b208f76f on recovery/rep004-1857-b8eaaecb. All eight public modules and 69 added theorem queries matched statically. Labels.physical and Seek.physical passed tape checks for 60 rows. Request diagnostic including remaining-row suffixes and physical label and shared entry matched Source.extract on 30 games. One full verify next. Inline scheduling is still functional. No structural bound is transferred.",
       "source_tree": "107f4908b16e122bc4c4d81dd4f984ca6a075929",
       "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7"
+    },
+    {
+      "at": "2026-12-24T02:39:06+00:00",
+      "elapsed_s": 1930,
+      "gap_s": 14,
+      "note": "Checking REP-004 1857 | b208f76f | functional game extraction and physical labels, shared choice and individual requests",
+      "source_tree": "107f4908b16e122bc4c4d81dd4f984ca6a075929",
+      "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7",
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:39:10+00:00",
+      "elapsed_s": 1934,
+      "gap_s": 4,
+      "note": "build passed (3.947 s)",
+      "source_tree": "107f4908b16e122bc4c4d81dd4f984ca6a075929",
+      "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.947,
+        "exit": 0,
+        "log_sha256": "65c0bc0c3fc2b482868f7ea1099e482c6fee60db806aea0a9ee4e2f85c24e865",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:40:04+00:00",
+      "elapsed_s": 1988,
+      "gap_s": 54,
+      "note": "dependencies passed (53.583 s)",
+      "source_tree": "107f4908b16e122bc4c4d81dd4f984ca6a075929",
+      "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 53.583,
+        "exit": 0,
+        "log_sha256": "525bb4619b741d9efe26f3c350330d4fadf30bb18120215c927e1cd9387957e6",
+        "ok": true,
+        "roots": 60992,
+        "visited": 67276,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:46:51+00:00",
+      "elapsed_s": 2395,
+      "gap_s": 407,
+      "note": "audit passed (406.648 s)",
+      "source_tree": "107f4908b16e122bc4c4d81dd4f984ca6a075929",
+      "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 406.648,
+        "exit": 0,
+        "log_sha256": "4095746f3912170e68f90f965df40cea51bf0729ca7300fc364f12659d1e1a8b",
+        "ok": true,
+        "reports": 8959,
+        "requested": 8959,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 1102
