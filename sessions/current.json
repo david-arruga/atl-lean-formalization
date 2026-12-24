@@ -1,7 +1,7 @@
 {
   "id": "20261224T124700-ad1eb15d",
   "start": "2026-12-24T12:47:00+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "94949f2ef54281e47ce7c647cdd6ac29cedd3c29",
   "base_tree": "195a1a4e35f8a63ee26946950b8a76859a223f18",
   "goal": "ATL-R24-01 | REP-004 | Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered.",
@@ -317,6 +317,14 @@
         "modules": 2154
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-24T13:42:31+00:00",
+      "elapsed_s": 3331,
+      "gap_s": 609,
+      "note": "14:42:31 Madrid | ATL-R24-01 writer | 3916644b, verified 2e1acc54. Four stages and separate diagnostic passed. REP-004 Partial. R24-02: check source justification of table entry prices, labels and listing promises before applying transfers. Distributed activity does not suffice in H. No ID or scope change.",
+      "source_tree": "f8cca52af572cd9d73538709eea519311fa01d77",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
     }
   ],
   "max_gap_s": 609
