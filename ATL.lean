@@ -1920,3 +1920,4 @@ import ATL.Encoding.ArrivalCommonRadixFrame
 import ATL.Encoding.ArrivalCommonRadixRequest
 import ATL.Encoding.ArrivalCommonRadixSeek
 import ATL.Encoding.ArrivalCommonRadixShared
+import ATL.Encoding.ArrivalCommonRadixLabels

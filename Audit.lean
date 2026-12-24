@@ -11284,3 +11284,8 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Seek.ledger
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Seek.complete
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Seek.physical
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Labels.link
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Labels.read
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Labels.write
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Labels.complete
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Labels.physical

@@ -1,7 +1,8 @@
-import ATL.Encoding.ArrivalCommonRadixRequest
+import ATL.Encoding.ArrivalCommonRadixLabels
 
 /-! Compare the actual tape contents, including arbitrary continuations.
-The outer traversal and literal commands here are still functional. -/
+Row traversal, inline scheduling and inline literals remain functional.
+Labels, the shared choice and individual inline requests use physical tapes. -/
 namespace ATL.Checks.ArrivalCommonRadixRequest
 open Encoding Encoding.Listed Encoding.Listed.Forward Common Restricted
 open Wire.Pull.Project.Expand
@@ -43,10 +44,18 @@ def tapeCode : RadixRow.Command → Word
       (Direct.base x s) x.game.copies.length []
     observe (Local.after Select.prog (2*Select.steps r.p) (Local.install init)).tapes.dst
 
+def tapeRow (tail : Word) : Word :=
+  let v' := ((List.finRange x.players.val).flatMap (RadixRow.menu x s)).flatMap
+    (tapeCode x s tail)
+  let t := 2*Labels.steps (x.rows s).menus x.atoms.val (Direct.base x s) x.game.copies.length
+  let z := Labels.boot ((x.rows s).bits ++ tail) x.atoms.val x.players.val (Direct.base x s)
+    x.game.copies.length [] v'
+  observe (Local.after Labels.prog t (Local.install z)).tapes.dst
+
 def compare (g : Bare.Game) (tail : Word) : Bool :=
   let z := Bare.attach g
   let l := List.finRange z.states.val
-  let w := l.flatMap fun r => (RadixRow.commands z r).flatMap (tapeCode z r tail)
+  let w := l.flatMap fun r => tapeRow z r (Source.later z (l.drop (r.val+1)) tail)
   Source.extract (Bare.bits g ++ tail) == some (w,tail) &&
     l.all fun r => (List.finRange z.players.val).all fun a =>
       (List.finRange (z.game.moveCount r a)).all fun i => test z r tail [false,true] a i
