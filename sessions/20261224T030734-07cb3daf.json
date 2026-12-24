@@ -1,0 +1,20 @@
+{
+  "id": "20261224T030734-07cb3daf",
+  "start": "2026-12-24T03:07:34+00:00",
+  "state": "open",
+  "base": "02afb52a260a6c3f20f02736066cdccb89d9e32e",
+  "base_tree": "30b4a01f86bfa1511172fb0a97c0c7822e592386",
+  "goal": "ATL-N24-02 | REP-004 1858 | Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus",
+  "owner_hash": "ba5bbf053d6f462f410bd782cad120625303556bbc556713993d315f8c3f966f",
+  "events": [
+    {
+      "at": "2026-12-24T03:07:34+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "30b4a01f86bfa1511172fb0a97c0c7822e592386",
+      "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7"
+    }
+  ],
+  "max_gap_s": 0
+}
