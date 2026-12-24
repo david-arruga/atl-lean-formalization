@@ -280,6 +280,90 @@
       "note": "Freeze cb591ece98d1ff2b071ede7fa3da6ada861eac2a | 25 modules, 149 new public queries, six diagnostics passed including nine joined runs. Starting one integral verification with three threads. Exact dictionary output only, preamble separate.",
       "source_tree": "044c3fb22f6afd639dc1a6084e54dc9bf42e47f8",
       "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d"
+    },
+    {
+      "at": "2026-12-24T03:40:26+00:00",
+      "elapsed_s": 1972,
+      "gap_s": 8,
+      "note": "Checking 1858 cb591ece | Single bare extraction and compact dictionary on arbitrary suffix",
+      "source_tree": "8ab5669f7ecef48e48d5bb1238295cfbc9427f1f",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d",
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:40:31+00:00",
+      "elapsed_s": 1977,
+      "gap_s": 5,
+      "note": "build passed (4.843 s)",
+      "source_tree": "8ab5669f7ecef48e48d5bb1238295cfbc9427f1f",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.843,
+        "exit": 0,
+        "log_sha256": "d0c01b9efc63b71b038798beedc755be962b8f920ba8b9dd190311021f2cca94",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:41:15+00:00",
+      "elapsed_s": 2021,
+      "gap_s": 44,
+      "note": "dependencies passed (44.244 s)",
+      "source_tree": "8ab5669f7ecef48e48d5bb1238295cfbc9427f1f",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 44.244,
+        "exit": 0,
+        "log_sha256": "78868cba33f5947690a9c08e74700261f51d2b6d261b3681d07ab0bb34021ea8",
+        "ok": true,
+        "roots": 62500,
+        "visited": 68784,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:47:47+00:00",
+      "elapsed_s": 2413,
+      "gap_s": 392,
+      "note": "audit passed (392.535 s)",
+      "source_tree": "8ab5669f7ecef48e48d5bb1238295cfbc9427f1f",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 392.535,
+        "exit": 0,
+        "log_sha256": "75be328782f243c7e4efcda053b7dec3ae6dfc8fa7ed74c16ecbba680c04f804",
+        "ok": true,
+        "reports": 9108,
+        "requested": 9108,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 771
