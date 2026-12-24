@@ -193,7 +193,36 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T03:33:17+00:00",
+      "elapsed_s": 1543,
+      "gap_s": 771,
+      "note": "1858 GREEN | 9068 queries passed on the 72f0ca0c directory inputs. Extended directory tape regression still active after 760 s. 2380facd is a separate uncompiled raw-entry draft. No integral promotion yet.",
+      "source_tree": "a835f9c3bfa06ba3e1f7d95582b7898cf83901e9",
+      "inputs": "41a94dffeddf74067c5f13dcc34d7ccdbd1813e2cbd971b11337755c42f172ea"
+    },
+    {
+      "at": "2026-12-24T03:33:59+00:00",
+      "elapsed_s": 1585,
+      "gap_s": 42,
+      "note": "Exact first halt on bare input plus suffix passed",
+      "source_tree": "303b94863cad8307f3a5a2fa01fda0d0127ea276",
+      "inputs": "0b577ab137b42a11920ec9e458de3be899d75ab5b7b0e4b81d375abe2ac4ae6b",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixExtract"
+        ],
+        "seconds": 0.317,
+        "exit": 0,
+        "log_sha256": "5cf5cf27a0cec77c28b15d93f7cee3c8ad3c80d13ccaa45873c0adea34980f19",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 400
+  "max_gap_s": 771
 }

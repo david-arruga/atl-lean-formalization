@@ -65,7 +65,7 @@ theorem prepared :
     Local.add,parsed,cleared _ _ _ _ _ _ (by simp [putIndex_length]),Local.add]
   change Local.run prog _ (Local.run prog _ (census (entry x u))) = _
   rw [Local.segment _ _ census censusStep (count x u),Local.add prog 1]
-  exact initialize (rows x u) x.players.val x.atoms.val x.states.val
+  exact launch (rows x u) x.players.val x.atoms.val x.states.val
     (indexWidth x.states.val) x.game.copies.length z
 
 end ATL.Encoding.Listed.Forward.Common.Restricted.Extract

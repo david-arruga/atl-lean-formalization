@@ -50,8 +50,9 @@ theorem cleared (h : l.length = d) :
   have g := point m (push l []) (push (Pilot.pair k p) []) k p n d n d
   have e := pair m (push (Pilot.pair k p) []) k p n d n d
   simp only [push,List.append_nil,List.length_reverse,h] at g
-  simp only [push,List.append_nil,List.length_reverse,Pilot.pair,List.length_append,putHeader_length] at e
+  simp only [push,List.append_nil,List.length_reverse,Pilot.pair,List.length_append,putHeader_length,List.length_nil,Nat.add_zero] at e
   rw [cleanTime,Local.add prog 1]
+  simp only [push,List.append_nil]
   change Local.run prog _
     (clean .point m l.reverse (Pilot.pair k p).reverse k p n d n d) = _
   rw [Local.add,g,Local.add,Pilot.pair,e,Local.add,states,duplicate]
@@ -80,7 +81,7 @@ theorem seed :
 
 def frame (m : Word) (k p n d b : Nat) := Prime.upper (Census.done m p k n d b).data
 
-theorem initialize (pos : 0 < b) :
+theorem launch (pos : 0 < b) :
     Local.run prog (Gauge.widthTime b + (1 + ((b+1)+(n+1))))
       (width (Gauge.loadWidth (frame m k p n d b) b)) =
       directory (Driver.ready m [] p k n (indexWidth b) d n) := by

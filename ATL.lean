@@ -1938,3 +1938,7 @@ import ATL.Encoding.ArrivalCommonRadixStore
 import ATL.Encoding.ArrivalCommonRadixTransfer
 import ATL.Encoding.ArrivalCommonRadixBatch
 import ATL.Encoding.ArrivalCommonRadixDirectoryRun
+import ATL.Encoding.ArrivalCommonRadixRaw
+import ATL.Encoding.ArrivalCommonRadixClean
+import ATL.Encoding.ArrivalCommonRadixOriginal
+import ATL.Encoding.ArrivalCommonRadixExtract
