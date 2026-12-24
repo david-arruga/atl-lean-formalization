@@ -121,6 +121,14 @@
       "note": "1859 | Writer active on e0d0fab9. All Lean blobs match the recovery candidate. Added imports exactly match the 24 module paths and 115 distinct new audit names agree with the theorem name counts. 208 preamble cases passed. No promotion until full replay.",
       "source_tree": "29493c1941817d3267a14c4476a28b9b3ae4aa46",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T05:39:21+00:00",
+      "elapsed_s": 1809,
+      "gap_s": 313,
+      "note": "1859 | Freeze e0d0fab99ef5f001a2b12d0410976fb15ad1610e for one integral verification. Only session records changed, same 647e7c68 inputs. 272 isolated cases passed so far. GREEN for verification only. The literal comparison requires a signature allowance and the reverse bound prices p and reduced sets.",
+      "source_tree": "f8816d2c5c61b6b3e784e58698b5aafd4988853d",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
   "max_gap_s": 596
