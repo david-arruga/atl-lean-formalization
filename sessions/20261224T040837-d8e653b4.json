@@ -222,6 +222,14 @@
       "note": "Freeze 7c512d5d4bf12fd6354d4dfa5537253ba531bbc1 | 9223 public queries matched. 17 joined and 16 independent physical cases passed. Broad clock evaluation stopped manually at 451 s (130), bounded tests passed with single-player clocks through 128 profiles. GREEN to verify once. YELLOW for source measures.",
       "source_tree": "3b609e386a91a9156d03379023d7e8670af57699",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T04:42:10+00:00",
+      "elapsed_s": 2013,
+      "gap_s": 239,
+      "note": "Start integral verification on 7c512d5d | Independent physical comparison of both controllers for 4, 8, 12 and 16 actions passed in 202.897 s. Both last-live pulses and all output cells matched. No further source changes.",
+      "source_tree": "4dbdeffda84b94a282c08256651b4371114ea5bf",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
   "max_gap_s": 788
