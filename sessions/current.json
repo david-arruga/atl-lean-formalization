@@ -1,7 +1,7 @@
 {
   "id": "20261224T050912-7a424306",
   "start": "2026-12-24T05:09:12+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "0113d6248fac12b152b19a8f9569152f4377094f",
   "base_tree": "3a40a6b20e1fe1d48c1d2006969f881f14121be0",
   "goal": "ATL-N24-04 | REP-004 1859 recovery | Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures",
@@ -245,7 +245,15 @@
         "modules": 2154
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-24T06:08:22+00:00",
+      "elapsed_s": 3550,
+      "gap_s": 943,
+      "note": "1859 verified | Integrated 156410fa after all four stages, 2154 exact replays. REP-004 partial. YELLOW compare Full.uniform and Model.comparison with source pricing. RED before a convention change. Final gap includes Figure 5, recovered host, signature tests and documentation. One optional compact test timed out.",
+      "source_tree": "f17fc168138907bdba79bb98ce7b61a3fcb6ab9b",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
-  "max_gap_s": 596
+  "max_gap_s": 943
 }

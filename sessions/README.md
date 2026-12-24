@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T05:52:39+00:00 | open | 43.5 | 9.9 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
+| 2026-12-24T06:08:22+00:00 | checks-passed | 59.2 | 15.7 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
 | 2026-12-24T05:08:17+00:00 | blocked | 59.7 | 13.4 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
@@ -34,3 +34,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T05:41:00+00:00 | 31.8 | dependencies passed (38.791 s) |
 | 2026-12-24T05:46:32+00:00 | 37.3 | audit passed (331.862 s) |
 | 2026-12-24T05:52:39+00:00 | 43.5 | replay passed (367.115 s) |
+| 2026-12-24T06:08:22+00:00 | 59.2 | 1859 verified / Integrated 156410fa after all four stages, 2154 exact replays. REP-004 partial. YELLOW compare Full.uniform and Model.comparison with source pricing. RED before a convention change. Final gap includes Figure 5, recovered host, signature tests and documentation. One optional compact test timed out. |
