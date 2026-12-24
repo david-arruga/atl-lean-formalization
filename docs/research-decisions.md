@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Paying for the radix command stream
+
+24 December 2026 · REP-004 · Block 1857
+
+[Request preparation](radix-extraction.md) isolates the assumption that previously hid the selection and duplication of factors. The earlier Scanner reads expanded proposals. Its proof cannot establish a search on the original headers. A protected tape lets Labels retain the label prefix while Seek calls Select. Returning to the menu boundary lets the next stage reuse the same source. The price includes rewinding. The representation still shares proposals and labels, so this clock has no direct interpretation as the structural estimate of Theorem 4.2.
+
 ## Direct generation without a plain intermediate row
 
 23 December 2026 · REP-004 · Block 1856

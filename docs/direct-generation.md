@@ -43,7 +43,7 @@ The common header generation, collection and reversal costs cancel. The prepared
 
 Construct the radix command stream from a framed source row, without listing the ordinary proposals. First prove an exact suffix-preserving decomposition of the source menu headers into earlier, current and later radices. Then charge the physical selection, replication and base updates. Maintain the separate directory and reference obligations when connecting the result to the original input.
 
-An [isolated implementation](https://github.com/david-arruga/atl-lean-formalization/commit/597fe84ff6f3e0446ee42e9a3677935fdf053887) now covers the functional part of this interface. The full verification on main excludes that follow-up.
+An [isolated implementation](https://github.com/david-arruga/atl-lean-formalization/commit/597fe84ff6f3e0446ee42e9a3677935fdf053887) now covers the functional part of this interface. The 1856 verification excluded that follow-up. [Block 1857](radix-extraction.md) integrates its three files and adds physical request preparation.
 
 ## Verification environment
 

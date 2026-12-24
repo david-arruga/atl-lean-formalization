@@ -1,6 +1,14 @@
 # Literature review and proof coverage
 
-23 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+
+## Radix extraction
+
+24 December 2026 · REP-004 · Block 1857 · [b208f76f](https://github.com/david-arruga/atl-lean-formalization/commit/b208f76f8a26ab8299fb2b756e72cc2ffcdff190) · [session](sessions/20261224T020656-b8eaaecb.json) · [Technical note](docs/radix-extraction.md)
+
+Lean 4.33.1 passed 2,107 build jobs, 60,992 dependency roots, 67,276 visited declarations, 8,959 matching audit reports and an exact replay of all 2,105 modules. Only propext, Classical.choice and Quot.sound appeared. Four stage durations in seconds were 3.947, 53.583, 406.648 and 516.298. Input fingerprint `4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7`. The [resource notes](sessions/20261224T020656-b8eaaecb.md) distinguish cold setup from final verification. The earlier query-only pass preceded Seek and Labels.
+
+Source.extract_eq connects the raw game to a functional command stream. Select.request, Seek.physical and Labels.physical give exact first halts for single requests, shared selection and row entry. The 48-game directory test and two 30-game physical tests passed. Inline repetition remains outside this snapshot. No structural bound changed.
 
 ## Direct proposal generation
 
