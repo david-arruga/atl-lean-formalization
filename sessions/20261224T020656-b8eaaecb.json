@@ -1,0 +1,20 @@
+{
+  "id": "20261224T020656-b8eaaecb",
+  "start": "2026-12-24T02:06:56+00:00",
+  "state": "open",
+  "base": "fc819696a8c1f0b6ac787e116cb16013a46da845",
+  "base_tree": "b528cef82ad4111e19aba5d3d88c5883d87f22c2",
+  "goal": "ATL-N24-01 | REP-004 1857 | Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first.",
+  "owner_hash": "089b6d6bc12f31cdc9e65c96947344df5eab41f9e0775ecd033baed4f6bb03fa",
+  "events": [
+    {
+      "at": "2026-12-24T02:06:56+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "b528cef82ad4111e19aba5d3d88c5883d87f22c2",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
+    }
+  ],
+  "max_gap_s": 0
+}
