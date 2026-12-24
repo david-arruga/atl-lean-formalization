@@ -251,6 +251,35 @@
       "note": "1858 GREEN | c314f076. 30 contiguous directories passed in 769.716 s, 10 bare games passed after fixing the start proof in the diagnostic. Join.physical focused on dictionary only. Next test suffix and exact halt through dictionary emission, then freeze.",
       "source_tree": "bd0dfc512c6a4db593f515f7d8619fea50851cbd",
       "inputs": "4592a228e804d12894e11966428a53d3e7ba5ef94510d213691fa7395cdea120"
+    },
+    {
+      "at": "2026-12-24T03:39:08+00:00",
+      "elapsed_s": 1894,
+      "gap_s": 114,
+      "note": "Exact decoder boundary from the joined output tapes passed",
+      "source_tree": "2bf6d33e26ffd215e74b43ef36840cc48cb69d0b",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixReadback"
+        ],
+        "seconds": 0.619,
+        "exit": 0,
+        "log_sha256": "da6d5e28551a1dae930387258ff1df916f0fd638714bd73ddbde998b5c408466",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:40:18+00:00",
+      "elapsed_s": 1964,
+      "gap_s": 70,
+      "note": "Freeze cb591ece98d1ff2b071ede7fa3da6ada861eac2a | 25 modules, 149 new public queries, six diagnostics passed including nine joined runs. Starting one integral verification with three threads. Exact dictionary output only, preamble separate.",
+      "source_tree": "044c3fb22f6afd639dc1a6084e54dc9bf42e47f8",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d"
     }
   ],
   "max_gap_s": 771
