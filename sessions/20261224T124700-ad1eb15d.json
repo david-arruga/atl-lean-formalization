@@ -1,0 +1,20 @@
+{
+  "id": "20261224T124700-ad1eb15d",
+  "start": "2026-12-24T12:47:00+00:00",
+  "state": "open",
+  "base": "94949f2ef54281e47ce7c647cdd6ac29cedd3c29",
+  "base_tree": "195a1a4e35f8a63ee26946950b8a76859a223f18",
+  "goal": "ATL-R24-01 | REP-004 | Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered.",
+  "owner_hash": "45f22e62f366ead9c171418aa94f7afa642b2243aa814153baeb1d93072db092",
+  "events": [
+    {
+      "at": "2026-12-24T12:47:00+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "195a1a4e35f8a63ee26946950b8a76859a223f18",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    }
+  ],
+  "max_gap_s": 0
+}
