@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T05:10:10+00:00 | open | 1.0 | 0.6 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
+| 2026-12-24T05:13:37+00:00 | open | 4.4 | 3.1 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
 | 2026-12-24T05:08:17+00:00 | blocked | 59.7 | 13.4 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
@@ -21,3 +21,6 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T05:09:12+00:00 | 0.0 | Started |
 | 2026-12-24T05:09:47+00:00 | 0.6 | Recovered 647e7c68 and validated private Lake cache on the compiler comparison passed |
 | 2026-12-24T05:10:10+00:00 | 1.0 | 1859 GREEN / Candidate e0d0fab9 on recovery/rep004-1859-7a424306 restores exactly 29 paths, 647e7c68 verified. Focus passed after moving an untracked Python cache. Next replay physical diagnostics, then check the cost hypotheses before one full suite. |
+| 2026-12-24T05:13:19+00:00 | 4.1 | Build before axiom queries |
+| 2026-12-24T05:13:23+00:00 | 4.2 | 1859 recovery / Exact multiset of public axiom queries passed (queries only) |
+| 2026-12-24T05:13:37+00:00 | 4.4 | 1859 / Compiler 17 games, Fields 16 raw comparisons, Clock and 9223 query reports passed. Isolated oracle matched 12 sets of compact, literal, reverse words and sizes. Next run the three physical endpoints independently. No transfer between encodings. |
