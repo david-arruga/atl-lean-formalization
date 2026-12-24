@@ -64,7 +64,82 @@
       "note": "GREEN REP-004 | efc55b09 on recovery/rep004-1857-b8eaaecb adds timed request generation to 3944c6f6. Directory diagnostic passed on 48 games. Actual tape reads checked against extract on 30 two-row games, all players and actions with continuations and first halts. Caller still supplies player position, index, width and base. Next cold public build and queries. Keep validation and materialization separate.",
       "source_tree": "1e6c8de34ee62e689c45d4782397201e3e7b6f2e",
       "inputs": "dc4a4d1670686b15bdb35429c5522376783365cd9b1c96247e98a8e50c4a451e"
+    },
+    {
+      "at": "2026-12-24T02:34:32+00:00",
+      "elapsed_s": 1656,
+      "gap_s": 1102,
+      "note": "Build before axiom queries",
+      "source_tree": "da4f6d73f6d668920ae0ee8c800dcf59c38ca6ae",
+      "inputs": "dc4a4d1670686b15bdb35429c5522376783365cd9b1c96247e98a8e50c4a451e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1087.588,
+        "exit": 0,
+        "log_sha256": "52942f62af334f96e3af4dca025563b16014ce2224972cf037afaa39aed6b0e7",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:34:36+00:00",
+      "elapsed_s": 1660,
+      "gap_s": 4,
+      "note": "Functional extraction and timed request public dependencies passed (queries only)",
+      "source_tree": "da4f6d73f6d668920ae0ee8c800dcf59c38ca6ae",
+      "inputs": "dc4a4d1670686b15bdb35429c5522376783365cd9b1c96247e98a8e50c4a451e",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261224T020656-b8eaaecb-4/Queries.lean"
+        ],
+        "seconds": 3.872,
+        "exit": 0,
+        "log_sha256": "d54b7dfdcc97fe0c38033f77e8c51d5caae8db13a77cd9dae848974924584a41",
+        "ok": true,
+        "reports": 8937,
+        "requested": 8937,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:35:16+00:00",
+      "elapsed_s": 1700,
+      "gap_s": 40,
+      "note": "Seek.physical and Seek.ledger for both shared branches passed",
+      "source_tree": "380cc6b6692960be8a70c4cd4fcdebaf0210487d",
+      "inputs": "ccbeea34daf3ea83092e0116e3b6b1d112cfa8aab230af2be94622a6998033f4",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixShared"
+        ],
+        "seconds": 3.039,
+        "exit": 0,
+        "log_sha256": "f212ce72d3ccc14fb1091a12980fee303cfaa801128dceb31cdd8cefc2e9f966",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:35:48+00:00",
+      "elapsed_s": 1732,
+      "gap_s": 32,
+      "note": "GREEN | e478b6ac on recovery/rep004-1857-b8eaaecb adds Seek.physical after the 8937-query checkpoint. Both first-singleton and no-match paths restore the menu tape. Physical readback and first halt passed on 60 rows. Initial focus refused an untracked test before launch, now committed. Next check the label boundary and freeze for full verification. Inline repetition and base updates remain distinct.",
+      "source_tree": "380cc6b6692960be8a70c4cd4fcdebaf0210487d",
+      "inputs": "ccbeea34daf3ea83092e0116e3b6b1d112cfa8aab230af2be94622a6998033f4"
     }
   ],
-  "max_gap_s": 434
+  "max_gap_s": 1102
 }
