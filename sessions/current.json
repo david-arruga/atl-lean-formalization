@@ -93,6 +93,64 @@
       "note": "14:05:05 Madrid | Writer on 4bf50595. Cold build 1945/2156 observed at 14:04:54, no check claim yet. 12 diagnostics passed. Physical sample 128 games on both forward endpoints. 65025 ATS validity checks agreed, 185 legal rows. Verified parameter examples in session note. No status change. Next complete physical perturbations and check fresh build.",
       "source_tree": "0e02522925cd7612b7cc70ba9af383fae195a362",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T13:08:20+00:00",
+      "elapsed_s": 1280,
+      "gap_s": 195,
+      "note": "Checking ATL-R24-01 | Writer on cf972eda at 14:08 Madrid. Cold 2156 jobs, 2154 exact modules, reverse 740 physical variants passed. Check fresh 647e7c68 before handoff. No status change.",
+      "source_tree": "af74252fc2ad15549a8ee238483add19eb0cd04f",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:08:21+00:00",
+      "elapsed_s": 1281,
+      "gap_s": 1,
+      "note": "build passed (0.924 s)",
+      "source_tree": "af74252fc2ad15549a8ee238483add19eb0cd04f",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 0.924,
+        "exit": 0,
+        "log_sha256": "72943fb171c473b0d494ad0140167abd126c2267d7a88bb0fbf583906b504733",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T13:09:08+00:00",
+      "elapsed_s": 1328,
+      "gap_s": 47,
+      "note": "dependencies passed (46.996 s)",
+      "source_tree": "af74252fc2ad15549a8ee238483add19eb0cd04f",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 46.996,
+        "exit": 0,
+        "log_sha256": "b125a87a3e7c8530109e20856d3051897dfd3fdede1fb3d2141bfbb0da6ff351",
+        "ok": true,
+        "roots": 63074,
+        "visited": 69358,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 609
