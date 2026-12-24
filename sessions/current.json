@@ -110,7 +110,36 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T03:13:07+00:00",
+      "elapsed_s": 333,
+      "gap_s": 22,
+      "note": "1858 GREEN | 9fccaf19 focused PrefixRun.physical. One first halt with charged setup and teardown, overhead 2(k+b+W)+7 stack steps. 8999 earlier queries matched. Next inspect 60 row executions including suffix and continuation.",
+      "source_tree": "80f37247b9e62055a56d97f56485bf6e23b383d8",
+      "inputs": "aee2345130e5d4fdd6e5e933094fa49144cee9f43632f3bb5a2cdba7b3c3c3b1"
+    },
+    {
+      "at": "2026-12-24T03:19:47+00:00",
+      "elapsed_s": 733,
+      "gap_s": 400,
+      "note": "Directory sweep, projected Census and paid parameter transfers passed",
+      "source_tree": "94c7f17e6b9ced8f047bfff3cc4b665b76e01e2c",
+      "inputs": "312f740a92542e49ed9c4dab0d89fee1aca6cdd721876bf49d2b483efbc7bd5c",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixDirectoryRun"
+        ],
+        "seconds": 0.518,
+        "exit": 0,
+        "log_sha256": "0748753eebc6ead881c2743edf34a366adb10b92d96c492e46f5977b6f3b7d61",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 151
+  "max_gap_s": 400
 }
