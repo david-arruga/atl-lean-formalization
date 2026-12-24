@@ -129,6 +129,14 @@
       "note": "1859 | Freeze e0d0fab99ef5f001a2b12d0410976fb15ad1610e for one integral verification. Only session records changed, same 647e7c68 inputs. 272 isolated cases passed so far. GREEN for verification only. The literal comparison requires a signature allowance and the reverse bound prices p and reduced sets.",
       "source_tree": "f8816d2c5c61b6b3e784e58698b5aafd4988853d",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T05:40:11+00:00",
+      "elapsed_s": 1859,
+      "gap_s": 50,
+      "note": "1859 | 288 of 288 isolated physical comparisons passed across the complete two-state family. Start verify on e0d0fab9, 647e7c68. Check the exact replay multiset against tracked modules before promotion.",
+      "source_tree": "c261c9ad17fd7343bd882a920987e9bd5d1c3a24",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
   "max_gap_s": 596

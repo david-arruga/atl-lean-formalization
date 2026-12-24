@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T05:39:21+00:00 | open | 30.1 | 9.9 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
+| 2026-12-24T05:40:11+00:00 | open | 31.0 | 9.9 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
 | 2026-12-24T05:08:17+00:00 | blocked | 59.7 | 13.4 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
@@ -28,3 +28,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T05:24:12+00:00 | 15.0 | 1859 / 96 of 288 isolated preamble cases passed, including repeated singleton slots, both starts, all destinations and a second valid game in the tail. For fixed source lengths 26 and compact lengths 57, observed extensional sizes 21 and 17. YELLOW for any storage transfer. Continue checking e0d0fab9. |
 | 2026-12-24T05:34:08+00:00 | 24.9 | 1859 / Writer active on e0d0fab9. All Lean blobs match the recovery candidate. Added imports exactly match the 24 module paths and 115 distinct new audit names agree with the theorem name counts. 208 preamble cases passed. No promotion until full replay. |
 | 2026-12-24T05:39:21+00:00 | 30.1 | 1859 / Freeze e0d0fab99ef5f001a2b12d0410976fb15ad1610e for one integral verification. Only session records changed, same 647e7c68 inputs. 272 isolated cases passed so far. GREEN for verification only. The literal comparison requires a signature allowance and the reverse bound prices p and reduced sets. |
+| 2026-12-24T05:40:11+00:00 | 31.0 | 1859 / 288 of 288 isolated physical comparisons passed across the complete two-state family. Start verify on e0d0fab9, 647e7c68. Check the exact replay multiset against tracked modules before promotion. |
