@@ -85,7 +85,15 @@
       "note": "13:54:56 Madrid | Writer on e3478c3a. Matrix drafted. Lean matched 1352 bare, 288 reduced and six repeated cases. Physical reverse 294 passed. Two conditional price derivations checked privately. Forward physical sample and diagnostics running. No change of convention or Lean inputs. First mark correctly refused unstaged docs, now committed. Next check source edge cases and verification.",
       "source_tree": "103aeebd0a325df7f4cfc63db73355bb8a5bafac",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T13:05:05+00:00",
+      "elapsed_s": 1085,
+      "gap_s": 609,
+      "note": "14:05:05 Madrid | Writer on 4bf50595. Cold build 1945/2156 observed at 14:04:54, no check claim yet. 12 diagnostics passed. Physical sample 128 games on both forward endpoints. 65025 ATS validity checks agreed, 185 legal rows. Verified parameter examples in session note. No status change. Next complete physical perturbations and check fresh build.",
+      "source_tree": "0e02522925cd7612b7cc70ba9af383fae195a362",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
-  "max_gap_s": 395
+  "max_gap_s": 609
 }

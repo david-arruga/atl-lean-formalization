@@ -28,9 +28,9 @@ The [decision record](docs/research-decisions.md) explains the distinct upper-bo
 |---|---:|---:|---:|---:|---:|
 | Core | 5 | 65 | 0 | 0 | 70 |
 | Route | 0 | 10 | 2 | 4 | 16 |
-| Comparison | 0 | 11 | 4 | 12 | 27 |
+| Comparison | 0 | 12 | 3 | 12 | 27 |
 | Test | 0 | 5 | 0 | 0 | 5 |
-| Total | 5 | 91 | 6 | 16 | 118 |
+| Total | 5 | 92 | 5 | 16 | 118 |
 
 - **Core** sets the reference targets for classical ATL on explicit CGSs, including the agreed complexity and signature results. All 65 claims have proofs under the conventions of the individual rows.
 - **Route** identifies intermediate results and alternative proofs. The proposed proofs use the arena, elimination and CTL transfer groups. Within these groups SAT-025 needs a writer, SAT-010 supplies an existing special case and SAT-029 is a useful estimate. A direct proof from a machine does not settle a theorem about a different reduction source.
