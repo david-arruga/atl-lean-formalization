@@ -1946,6 +1946,11 @@ import ATL.Encoding.ArrivalCommonRadixGuard
 import ATL.Encoding.ArrivalCommonRadixJoin
 import ATL.Encoding.ArrivalCommonRadixHandoff
 import ATL.Encoding.ArrivalCommonRadixReadback
+import ATL.Encoding.ArrivalCommonRadixCompilerLedger
+import ATL.Encoding.ArrivalCommonRadixCompilerLimits
+import ATL.Encoding.ArrivalCommonRadixCompilerSharp
+import ATL.Encoding.ArrivalCommonRadixLower
+import ATL.Encoding.ArrivalCommonRadixScale
 import ATL.Encoding.ArrivalCommonRadixClock
 import ATL.Encoding.ArrivalCommonRadixCompilerComparison
 import ATL.Encoding.ArrivalCommonRadixCubic

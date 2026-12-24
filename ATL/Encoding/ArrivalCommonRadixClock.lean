@@ -15,7 +15,7 @@ theorem rows (l : List (State x)) :
     omega
 
 theorem batch :
-    bill (Source.allRows x) ≤ 691*(B x)^3 := by
+    bill (Source.allRows x) ≤ 691*U x := by
   have g := rows x (List.finRange x.states.val)
   rw [List.length_finRange,show ((List.finRange x.states.val).map (degree x)).sum =
     x.game.transitionCount from (GameBounds.count_eq x).symm] at g
@@ -23,14 +23,15 @@ theorem batch :
   have a := Nat.mul_le_mul_right (21*B x) q
   have b := Nat.mul_le_mul_right (2*allowance x) m
   unfold allowance B at *
+  have t := (scales x).2.2.1
+  unfold B at t
   rw [Nat.mul_left_comm (Measure.units x) 21,← Nat.pow_two] at a
-  rw [Nat.mul_left_comm (Measure.units x) 2,Nat.mul_left_comm (Measure.units x) 335,Nat.mul_comm (Measure.units x)
-    ((Measure.units x)^2),← Nat.pow_succ,show Nat.succ 2 = 3 by rfl] at b
+  rw [Nat.mul_left_comm (Measure.units x) 2,Nat.mul_left_comm (Measure.units x) 335,← U] at b
   rw [Source.allRows]
   omega
 
 theorem combined :
-    Driver.steps x + RadixRow.steps (Source.allRows x) ≤ 1401*(B x)^3 + 4 := by
+    Driver.steps x + RadixRow.steps (Source.allRows x) ≤ 1401*U x + 4 := by
   have e := account (Source.allRows x)
   have f : (Source.allRows x).flatMap RadixRow.code = Driver.output x := rfl
   rw [f] at e
@@ -38,16 +39,39 @@ theorem combined :
   have := driver x
   omega
 
-theorem prepare :
-    Compiler.setup x ≤ 131*(B x)^3 := by
-  have h := Measure.setup x
-  have g : Compiler.setup x ≤ Engine.setup x := by
-    rw [Compiler.setup,Engine.setup,Engine.remaining]
+theorem census :
+    Census.time x ≤ 91*U x := by
+  have a := (Measure.scans x).1
+  have c := Measure.bound x
+  have q := (Measure.scale x).2.1
+  have g : 11*x.players.val+8 ≤ 19*A x := by
+    have := players x
+    have := x.players.property
     omega
-  obtain ⟨k,_,_,_,a,b⟩ := Measure.scale x
-  unfold B
+  have b := Nat.mul_le_mul g c
+  rw [Nat.mul_mul_mul_comm,Nat.mul_comm (A x)] at b
+  rw [Census.time,Census.price,Measure.raw,show (Slices.parts x).length = x.states.val by
+    simp [Slices.parts]]
+  have pos := (scales x).1
+  have le := (Measure.scale x).2.2.2.2.1
+  have h := (scales x).2.2.1
+  rw [layout] at h ⊢
+  unfold B at *
   omega
 
-variable (g : Bare.Game)
+theorem prepare : Compiler.setup x ≤ 160*U x := by
+  obtain ⟨_,q,_,u,l,_⟩ := Measure.scale x
+  have a := Prime.width_le _ _ q
+  have b := Prime.width_le _ _ u
+  have c := census x
+  have d := Measure.preamble x
+  have f := (Measure.widths x).1
+  have g : x.players.val+x.atoms.val+x.states.val ≤ Measure.units x := by
+    unfold Measure.units; omega
+  have pos := (scales x).1
+  have h := (scales x).2.2.1
+  unfold B at *
+  unfold Compiler.setup Pilot.time Pilot.price
+  omega
 
 end ATL.Encoding.Listed.Forward.Common.Restricted.DirectCost

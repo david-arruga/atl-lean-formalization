@@ -34,23 +34,22 @@ theorem sharedTime : Seek.steps d b n ≤ 165*M := by
     simp only [Seek.hitTime]
     omega
 
-theorem sweep : MenusRun.cost d b n k ≤ 440*M^2 := by
+theorem sweep : MenusRun.cost d b n k ≤ (2*k+entries d)*(220*M) := by
   have h := scaled (List.finRange k) (MenusRun.toll d b n) (fun i => (d i).val+1)
     (220*M) (toll f)
   rw [Measure.digits] at h
-  have e := Nat.mul_le_mul_right (220*M) (Nat.add_le_add f.digits f.players)
-  rw [Nat.add_mul M,Nat.mul_left_comm M 220,← Nat.pow_two] at e
+  have e := Measure.arities d
   rw [MenusRun.cost,List.take_of_length_le (by simp)]
-  omega
+  exact Nat.le_trans h (Nat.mul_le_mul_right _ (by omega))
 
-theorem program (p : Nat) (hp : p ≤ M) : PrefixRun.steps d b n p ≤ 640*M^2 := by
+theorem program (p : Nat) (hp : p ≤ M) : PrefixRun.steps d b n p ≤
+    200*M + (2*k+entries d)*(220*M) := by
   have h := sharedTime f
   have g := sweep f
   have := f.players
   have := f.offset
   have := f.width
   have := f.positive
-  have le : M ≤ M^2 := by rw [Nat.pow_two]; exact Nat.le_mul_of_pos_right _ f.positive
   rw [PrefixRun.steps,PrefixRun.loadTime,PrefixRun.unloadTime,PrefixRun.tailTime]
   omega
 

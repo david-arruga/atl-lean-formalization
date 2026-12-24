@@ -3,7 +3,7 @@ import ATL.Encoding.ArrivalCommonRadixRequestCost
 namespace ATL.Encoding.Listed.Forward.Common.Restricted.DirectCost
 open RadixRow
 variable (x : GameInput) (s : State x) (a : Player x)
-def allowance := 335*(B x)^2
+def allowance := 335*R x
 
 theorem append (c d : List Command) : bill (c++d) = bill c + bill d := by
   simp [bill]
@@ -19,9 +19,9 @@ theorem commonCost : bill (RadixRow.shared x s) ≤ allowance x := by
   unfold RadixRow.shared
   cases choose x s with
   | none =>
-    change 7 ≤ 335*(B x)^2
+    change 7 ≤ 335*R x
     have := (rowFits x s).positive
-    have le : B x ≤ (B x)^2 := (Measure.scale x).2.2.2.2.1
+    have le := (scales x).2.1
     omega
   | some a =>
     simp only [bill,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.add_zero]
