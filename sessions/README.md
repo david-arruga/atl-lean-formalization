@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T13:09:08+00:00 | open | 22.1 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
+| 2026-12-24T13:16:16+00:00 | open | 29.3 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
 | 2026-12-24T06:08:22+00:00 | checks-passed | 59.2 | 15.7 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
 | 2026-12-24T05:08:17+00:00 | blocked | 59.7 | 13.4 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
@@ -28,3 +28,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T13:08:20+00:00 | 21.3 | Checking ATL-R24-01 / Writer on cf972eda at 14:08 Madrid. Cold 2156 jobs, 2154 exact modules, reverse 740 physical variants passed. Check fresh 647e7c68 before handoff. No status change. |
 | 2026-12-24T13:08:21+00:00 | 21.4 | build passed (0.924 s) |
 | 2026-12-24T13:09:08+00:00 | 22.1 | dependencies passed (46.996 s) |
+| 2026-12-24T13:16:16+00:00 | 29.3 | audit passed (427.807 s) |

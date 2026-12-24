@@ -151,6 +151,32 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T13:16:16+00:00",
+      "elapsed_s": 1756,
+      "gap_s": 428,
+      "note": "audit passed (427.807 s)",
+      "source_tree": "674c0e133c77b131fa8635f4aab503ea212091f1",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 427.807,
+        "exit": 0,
+        "log_sha256": "25d5effff526e0e4570b59c34e54532fa8181da4f24e0be0b7530ea24dc58790",
+        "ok": true,
+        "reports": 9223,
+        "requested": 9223,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 609
