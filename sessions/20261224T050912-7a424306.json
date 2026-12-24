@@ -14,7 +14,28 @@
       "note": "Started",
       "source_tree": "3a40a6b20e1fe1d48c1d2006969f881f14121be0",
       "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d"
+    },
+    {
+      "at": "2026-12-24T05:09:47+00:00",
+      "elapsed_s": 35,
+      "gap_s": 35,
+      "note": "Recovered 647e7c68 and validated private Lake cache on the compiler comparison passed",
+      "source_tree": "5eab9816f386043993af375650efcb19259d4eec",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixCompilerComparison"
+        ],
+        "seconds": 0.416,
+        "exit": 0,
+        "log_sha256": "9500ffd46458b54b6201a605966ccf5b643542265df1289da4b56e37c8519b14",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 35
 }
