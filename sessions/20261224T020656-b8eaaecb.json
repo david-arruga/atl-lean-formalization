@@ -14,7 +14,57 @@
       "note": "Started",
       "source_tree": "b528cef82ad4111e19aba5d3d88c5883d87f22c2",
       "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
+    },
+    {
+      "at": "2026-12-24T02:14:10+00:00",
+      "elapsed_s": 434,
+      "gap_s": 434,
+      "note": "Cold build of the functional extractor passed",
+      "source_tree": "3f68cbbcdd36c411d27a6d135ff7b9433a65743a",
+      "inputs": "15300bb18b2250d9bb9dbc256cf9d272babd3353844ea7a1cef94f5eab78fa44",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixDirectory"
+        ],
+        "seconds": 416.064,
+        "exit": 0,
+        "log_sha256": "95aae558ca62ea4fb1bf30c17692d6cc0eab9f63345d4d4825941352d9acc399",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:15:59+00:00",
+      "elapsed_s": 543,
+      "gap_s": 109,
+      "note": "Check Select.request and ledger on the original menu tape passed",
+      "source_tree": "1e6c8de34ee62e689c45d4782397201e3e7b6f2e",
+      "inputs": "dc4a4d1670686b15bdb35429c5522376783365cd9b1c96247e98a8e50c4a451e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixRequest"
+        ],
+        "seconds": 4.532,
+        "exit": 0,
+        "log_sha256": "794f65b376d28033616ab2dee550c1a86299b0d230a796c94f8fb84da70420a8",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T02:16:10+00:00",
+      "elapsed_s": 554,
+      "gap_s": 11,
+      "note": "GREEN REP-004 | efc55b09 on recovery/rep004-1857-b8eaaecb adds timed request generation to 3944c6f6. Directory diagnostic passed on 48 games. Actual tape reads checked against extract on 30 two-row games, all players and actions with continuations and first halts. Caller still supplies player position, index, width and base. Next cold public build and queries. Keep validation and materialization separate.",
+      "source_tree": "1e6c8de34ee62e689c45d4782397201e3e7b6f2e",
+      "inputs": "dc4a4d1670686b15bdb35429c5522376783365cd9b1c96247e98a8e50c4a451e"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 434
 }
