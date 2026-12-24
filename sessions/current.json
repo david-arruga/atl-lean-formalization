@@ -147,7 +147,61 @@
       "note": "1858 GREEN | 72f0ca0c. PrefixRun passed 60 row comparisons. Driver.extracted focused, no supplied row bases after the first. Next test directory cells and derive both widths from Pilot, Census and Gauge on promised bits. Structural transfer stays YELLOW.",
       "source_tree": "9d1674845c8e01859089ab436470cb2964d99495",
       "inputs": "312f740a92542e49ed9c4dab0d89fee1aca6cdd721876bf49d2b483efbc7bd5c"
+    },
+    {
+      "at": "2026-12-24T03:20:22+00:00",
+      "elapsed_s": 768,
+      "gap_s": 12,
+      "note": "Build before axiom queries",
+      "source_tree": "0d81bdbc88374d56d6ec0459948ffc98d12d6afc",
+      "inputs": "312f740a92542e49ed9c4dab0d89fee1aca6cdd721876bf49d2b483efbc7bd5c",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 5.246,
+        "exit": 0,
+        "log_sha256": "485f54e4d27cdb15134e48a0e672ccd9e2a9ca465bcfdc8f7210b3116074dc7e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:20:26+00:00",
+      "elapsed_s": 772,
+      "gap_s": 4,
+      "note": "Directory audit including protected state and projected Census passed (queries only)",
+      "source_tree": "0d81bdbc88374d56d6ec0459948ffc98d12d6afc",
+      "inputs": "312f740a92542e49ed9c4dab0d89fee1aca6cdd721876bf49d2b483efbc7bd5c",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261224T030734-07cb3daf-9/Queries.lean"
+        ],
+        "seconds": 3.59,
+        "exit": 0,
+        "log_sha256": "51fa1082f0e42f557cfb3ace3cb24bfe6f7b23285d988d77ce12ce848b942888",
+        "ok": true,
+        "reports": 9068,
+        "requested": 9068,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:33:17+00:00",
+      "elapsed_s": 1543,
+      "gap_s": 771,
+      "note": "1858 GREEN | 9068 queries passed on the 72f0ca0c directory inputs. Extended directory tape regression still active after 760 s. 2380facd is a separate uncompiled raw-entry draft. No integral promotion yet.",
+      "source_tree": "a835f9c3bfa06ba3e1f7d95582b7898cf83901e9",
+      "inputs": "41a94dffeddf74067c5f13dcc34d7ccdbd1813e2cbd971b11337755c42f172ea"
     }
   ],
-  "max_gap_s": 400
+  "max_gap_s": 771
 }
