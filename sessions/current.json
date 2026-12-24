@@ -113,7 +113,15 @@
       "note": "1859 | 96 of 288 isolated preamble cases passed, including repeated singleton slots, both starts, all destinations and a second valid game in the tail. For fixed source lengths 26 and compact lengths 57, observed extensional sizes 21 and 17. YELLOW for any storage transfer. Continue checking e0d0fab9.",
       "source_tree": "03976730dc354b860c29032cc48485e30272ead8",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T05:34:08+00:00",
+      "elapsed_s": 1496,
+      "gap_s": 596,
+      "note": "1859 | Writer active on e0d0fab9. All Lean blobs match the recovery candidate. Added imports exactly match the 24 module paths and 115 distinct new audit names agree with the theorem name counts. 208 preamble cases passed. No promotion until full replay.",
+      "source_tree": "29493c1941817d3267a14c4476a28b9b3ae4aa46",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
-  "max_gap_s": 492
+  "max_gap_s": 596
 }
