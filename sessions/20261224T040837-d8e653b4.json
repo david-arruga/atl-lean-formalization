@@ -14,7 +14,28 @@
       "note": "Started",
       "source_tree": "6375fe84471c342762aace15cbe51371d66ebdef",
       "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d"
+    },
+    {
+      "at": "2026-12-24T04:08:59+00:00",
+      "elapsed_s": 22,
+      "gap_s": 22,
+      "note": "Validate private cache and Join interface passed",
+      "source_tree": "093e7e3c019388d46622f929ace64442e40079c3",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixReadback"
+        ],
+        "seconds": 0.57,
+        "exit": 0,
+        "log_sha256": "6505e83dbfc54e96517278162ed79d9bc8ab056caa402e311fe782ef805e9190",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 22
 }
