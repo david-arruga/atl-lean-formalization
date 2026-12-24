@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T04:34:46+00:00 | open | 26.1 | 13.1 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
+| 2026-12-24T04:38:11+00:00 | open | 29.6 | 13.1 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
 | 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
@@ -26,3 +26,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T04:21:23+00:00 | 12.8 | Full direct clock in charged units, original bits and explicit signature allowance passed |
 | 2026-12-24T04:21:38+00:00 | 13.0 | 1859 GREEN / f73306f7 Compiler.comparison focused, 17 physical checks passed and 9163 earlier queries matched. Charged B=k+p+q+m, exact direct pulse count at most 3130 B^3 and 3130 N^3. Testing width edges and cost identities next. YELLOW for extensional transfer. |
 | 2026-12-24T04:34:46+00:00 | 26.1 | 1859 / 88c660ba on recovery/rep004-1859-d8e653b4. 16 independent physical fixtures passed in 252.452 s including width changes and valid-game tails. Compiler.exactTime, separation and sharp built incrementally. Refined 3200 B^2 max(k,W) bound. Clock diagnostics active since 04:29:38 UTC, global verification pending. YELLOW for any structural extrapolation. |
+| 2026-12-24T04:37:45+00:00 | 29.1 | Exact cost decomposition, comparison with previous clock and variable-player stress passed |
+| 2026-12-24T04:37:53+00:00 | 29.3 | Build before axiom queries |
+| 2026-12-24T04:37:59+00:00 | 29.4 | 24 public modules including signature-dependent bounds passed (queries only) |
+| 2026-12-24T04:38:11+00:00 | 29.6 | Freeze 7c512d5d4bf12fd6354d4dfa5537253ba531bbc1 / 9223 public queries matched. 17 joined and 16 independent physical cases passed. Broad clock evaluation stopped manually at 451 s (130), bounded tests passed with single-player clocks through 128 profiles. GREEN to verify once. YELLOW for source measures. |

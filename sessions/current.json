@@ -147,6 +147,81 @@
       "note": "1859 | 88c660ba on recovery/rep004-1859-d8e653b4. 16 independent physical fixtures passed in 252.452 s including width changes and valid-game tails. Compiler.exactTime, separation and sharp built incrementally. Refined 3200 B^2 max(k,W) bound. Clock diagnostics active since 04:29:38 UTC, global verification pending. YELLOW for any structural extrapolation.",
       "source_tree": "eec4f053b76ab854c63156347e73b25f5465e188",
       "inputs": "eb538531084608bb48f85085fd5b574697dba83188cca3e449e31d54faff3f4b"
+    },
+    {
+      "at": "2026-12-24T04:37:45+00:00",
+      "elapsed_s": 1748,
+      "gap_s": 179,
+      "note": "Exact cost decomposition, comparison with previous clock and variable-player stress passed",
+      "source_tree": "ef54d4974b7e888e75b6760ead9f99ba9b732b90",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixCompilerLedger"
+        ],
+        "seconds": 0.62,
+        "exit": 0,
+        "log_sha256": "885841b7c3b127b8811f83fd352bc1ec773a723a9588cfc539df1e4c9e8923ea",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T04:37:53+00:00",
+      "elapsed_s": 1756,
+      "gap_s": 8,
+      "note": "Build before axiom queries",
+      "source_tree": "ef54d4974b7e888e75b6760ead9f99ba9b732b90",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 8.28,
+        "exit": 0,
+        "log_sha256": "3a2c07ff5c818826fa2ccfe8d1030e9cd9ab0381f4bae13ae265b217269adf2e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T04:37:59+00:00",
+      "elapsed_s": 1762,
+      "gap_s": 6,
+      "note": "24 public modules including signature-dependent bounds passed (queries only)",
+      "source_tree": "ef54d4974b7e888e75b6760ead9f99ba9b732b90",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "queries",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          ".git/atl-session/20261224T040837-d8e653b4-10/Queries.lean"
+        ],
+        "seconds": 5.28,
+        "exit": 0,
+        "log_sha256": "5c1a1bd13ec4e15faea106807067aa034154fbffffb879c1413b11cce785a047",
+        "ok": true,
+        "reports": 9223,
+        "requested": 9223,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T04:38:11+00:00",
+      "elapsed_s": 1774,
+      "gap_s": 12,
+      "note": "Freeze 7c512d5d4bf12fd6354d4dfa5537253ba531bbc1 | 9223 public queries matched. 17 joined and 16 independent physical cases passed. Broad clock evaluation stopped manually at 451 s (130), bounded tests passed with single-player clocks through 128 profiles. GREEN to verify once. YELLOW for source measures.",
+      "source_tree": "3b609e386a91a9156d03379023d7e8670af57699",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
   "max_gap_s": 788
