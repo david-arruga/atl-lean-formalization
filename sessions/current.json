@@ -201,6 +201,56 @@
       "note": "1858 GREEN | 9068 queries passed on the 72f0ca0c directory inputs. Extended directory tape regression still active after 760 s. 2380facd is a separate uncompiled raw-entry draft. No integral promotion yet.",
       "source_tree": "a835f9c3bfa06ba3e1f7d95582b7898cf83901e9",
       "inputs": "41a94dffeddf74067c5f13dcc34d7ccdbd1813e2cbd971b11337755c42f172ea"
+    },
+    {
+      "at": "2026-12-24T03:33:59+00:00",
+      "elapsed_s": 1585,
+      "gap_s": 42,
+      "note": "Exact first halt on bare input plus suffix passed",
+      "source_tree": "303b94863cad8307f3a5a2fa01fda0d0127ea276",
+      "inputs": "0b577ab137b42a11920ec9e458de3be899d75ab5b7b0e4b81d375abe2ac4ae6b",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixExtract"
+        ],
+        "seconds": 0.317,
+        "exit": 0,
+        "log_sha256": "5cf5cf27a0cec77c28b15d93f7cee3c8ad3c80d13ccaa45873c0adea34980f19",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:36:56+00:00",
+      "elapsed_s": 1762,
+      "gap_s": 177,
+      "note": "Joined bare word to dictionary with suffix protected under width counter passed",
+      "source_tree": "0fdf0686d875cba5137f786b05f58b625d26b81b",
+      "inputs": "4592a228e804d12894e11966428a53d3e7ba5ef94510d213691fa7395cdea120",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixHandoff"
+        ],
+        "seconds": 0.521,
+        "exit": 0,
+        "log_sha256": "ebe6370cfb70de288890abf3646952f437f8bec6a349d1201ae0784c8103e79a",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:37:14+00:00",
+      "elapsed_s": 1780,
+      "gap_s": 18,
+      "note": "1858 GREEN | c314f076. 30 contiguous directories passed in 769.716 s, 10 bare games passed after fixing the start proof in the diagnostic. Join.physical focused on dictionary only. Next test suffix and exact halt through dictionary emission, then freeze.",
+      "source_tree": "bd0dfc512c6a4db593f515f7d8619fea50851cbd",
+      "inputs": "4592a228e804d12894e11966428a53d3e7ba5ef94510d213691fa7395cdea120"
     }
   ],
   "max_gap_s": 771
