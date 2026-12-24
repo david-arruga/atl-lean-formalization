@@ -2,6 +2,8 @@
 
 24 December 2026 · Phase 1 · [Catalogue](../THEOREM_CATALOGUE.md) · [Block 1859 verification](../sessions/20261224T050912-7a424306.md) · [Frozen source](https://github.com/david-arruga/atl-lean-formalization/commit/e0d0fab99ef5f001a2b12d0410976fb15ad1610e)
 
+[Source and acceptance matrix](rep004-acceptance.md) · See the domain objections, uniformity tests and the distinction between the two translation clauses and the proof on page 20.
+
 **Partial.** The direct compiler now starts from a promised bare game and emits the entire compact model at a proved first halt. For the cubic comparison with an explicitly listed ATS, use the separate literal writer. The exponential comparison takes a valid reduced listing. Deciding what to count for a varying signature affects both directions.
 
 ## Read the measures first

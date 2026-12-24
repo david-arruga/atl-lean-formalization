@@ -14,7 +14,78 @@
       "note": "Started",
       "source_tree": "195a1a4e35f8a63ee26946950b8a76859a223f18",
       "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
+    },
+    {
+      "at": "2026-12-24T12:48:20+00:00",
+      "elapsed_s": 80,
+      "gap_s": 80,
+      "note": "13:48 Madrid | Literal ATS endpoint, readback e3478c3a, baseline e0d0fab9 differs only in prose and sessions passed",
+      "source_tree": "80bb577a58b21a8637a9af63a44fe96fe881860a",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ListedProjectExpandComparison"
+        ],
+        "seconds": 0.316,
+        "exit": 0,
+        "log_sha256": "5ed4423641ae5ad796ab19a9c4b9ddb5a0185282d054045fbc2b07e4bb1c0b52",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T12:48:21+00:00",
+      "elapsed_s": 81,
+      "gap_s": 1,
+      "note": "Reverse reduced ATS endpoint passed",
+      "source_tree": "80bb577a58b21a8637a9af63a44fe96fe881860a",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ListedProjectComparison"
+        ],
+        "seconds": 0.419,
+        "exit": 0,
+        "log_sha256": "eb90f1654018bb6bd4665efd33b01578e05dc8f8aabc519a26b4733a733a009e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T12:48:21+00:00",
+      "elapsed_s": 81,
+      "gap_s": 0,
+      "note": "Compact comparison passed",
+      "source_tree": "80bb577a58b21a8637a9af63a44fe96fe881860a",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixCompilerComparison"
+        ],
+        "seconds": 0.366,
+        "exit": 0,
+        "log_sha256": "4554264cb67b053566900fb8d95d936b330ba8877693b54874598b4ec9fcea2c",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T12:54:56+00:00",
+      "elapsed_s": 476,
+      "gap_s": 395,
+      "note": "13:54:56 Madrid | Writer on e3478c3a. Matrix drafted. Lean matched 1352 bare, 288 reduced and six repeated cases. Physical reverse 294 passed. Two conditional price derivations checked privately. Forward physical sample and diagnostics running. No change of convention or Lean inputs. First mark correctly refused unstaged docs, now committed. Next check source edge cases and verification.",
+      "source_tree": "103aeebd0a325df7f4cfc63db73355bb8a5bafac",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 395
 }
