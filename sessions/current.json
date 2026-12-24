@@ -22,7 +22,15 @@
       "note": "14:43:28 Madrid | ATL-R24-02 writer | d781889d verified on main. Readback f774e074 checks-passed. Begin cache-free build on independent exact checkout. No status change. Next compare source size and representation promises.",
       "source_tree": "1fdec58116fb00f697f99792579122ad5ecd258b",
       "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
+    },
+    {
+      "at": "2026-12-24T13:53:10+00:00",
+      "elapsed_s": 600,
+      "gap_s": 582,
+      "note": "14:53:10 Madrid | ATL-R24-02 sole writer on 71706ec2. 088c8fa1 preserved on recovery/rep004-r24-02-585dad4c. Five axiom queries and module replay passed. Test evidence includes equal-length reverse frames, renumbered forward inputs, source review. R24-01 already closed. Cold build in progress. No promotion.",
+      "source_tree": "c94ba18e1e94233ea7f2cee4514a269620ba1011",
+      "inputs": "2e1acc54389cda0a880e1527789d960300614a39de9235e63c2e591e81637f59"
     }
   ],
-  "max_gap_s": 18
+  "max_gap_s": 582
 }
