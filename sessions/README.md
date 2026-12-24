@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-23T23:46:24+00:00 | open | 45.0 | 7.6 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
+| 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
 | 2026-12-23T20:50:41+00:00 | checks-passed | 60.0 | 9.2 | REP-004 / implement the finite singleton search and prove exact head restoration and ticks on ordinary rows | [record](20261223T195043-25675dd0.json) |
 
@@ -67,3 +67,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-23T23:31:55+00:00 | 30.5 | dependencies passed (68.01 s) |
 | 2026-12-23T23:39:31+00:00 | 38.1 | audit passed (455.98 s) |
 | 2026-12-23T23:46:24+00:00 | 45.0 | replay passed (412.463 s) |
+| 2026-12-24T00:01:04+00:00 | 59.6 | 1856 verified at f6921222 and integrated at d595ce1b. Exact 2097-module set and 8890 reports. Last interval covered isolated source extraction, 48 games, 14 queries, 243 five-player cases, 27 physical rows and 15 dictionary tape checks. Next review Source.split_row, scan_eq, extract_eq and link in the three-file delta d595ce1b to 597fe84f on recovery/rep004-p3-1856-source-c058119d. Optional tests end at 19dbc92a. Full checks still needed for the isolated delta. |

@@ -61,3 +61,9 @@ The pinned distribution included Lean 4.33.1 and Lake 5.0.0. The private cache c
 The parent process measured 2,943,884 KiB maximum child RSS via getrusage. The separate process samples above were taken roughly every half second. Minimum sampled available memory was 6,529,804 KiB. No cgroup memory limit or event counters were exposed. Peak sampled replay CPU consumption was about three cores. No exit 137 occurred in this run. These observations cannot establish the cause of the earlier interruptions.
 
 All four input fingerprints were `cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e`. A separate comparison checked exact equality between the source module names and the replayed names, and all four logs matched their recorded digests. Source modules include the import root. The six diagnostic modules were replayed separately.
+
+## Timing and recovery
+
+Setup began at 22:59:26 UTC on 23 December. Remote readback confirmed ownership at 23:01:38 UTC, eleven seconds after the local opening record. The full run occupied 937.526 seconds including instrumentation. Sixty-five timed command groups occupied 1,822.063 seconds in total, including the full run, isolated follow-up and retries. This excludes short interactive elaboration probes. Time awaiting results overlaps command durations. Event gaps include these waits and do not measure continuous reasoning.
+
+The auxiliary source query file initially used an unsupported display option. Removing that option gave exit zero with all fourteen isolated reports and only permitted dependencies. This temporary file was outside both source trees. The [optional extended diagnostics](https://github.com/david-arruga/atl-lean-formalization/tree/19dbc92af91140f2ee23bce19a5c66d9d2a5b0f8/checks/extended/REP004) are separate from the three-file recovery delta ending at 597fe84f.

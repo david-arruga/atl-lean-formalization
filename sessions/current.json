@@ -1,7 +1,7 @@
 {
   "id": "20261223T230127-c058119d",
   "start": "2026-12-23T23:01:27+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "1212c6d8a43839df420273661b2f4bc839632050",
   "base_tree": "2676706329a3d32fd4180b493ec20389c50ce3dc",
   "goal": "REP004-P3-1856 | REP-004 | verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell",
@@ -1051,7 +1051,15 @@
         "modules": 2097
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-24T00:01:04+00:00",
+      "elapsed_s": 3577,
+      "gap_s": 880,
+      "note": "1856 verified at f6921222 and integrated at d595ce1b. Exact 2097-module set and 8890 reports. Last interval covered isolated source extraction, 48 games, 14 queries, 243 five-player cases, 27 physical rows and 15 dictionary tape checks. Next review Source.split_row, scan_eq, extract_eq and link in the three-file delta d595ce1b to 597fe84f on recovery/rep004-p3-1856-source-c058119d. Optional tests end at 19dbc92a. Full checks still needed for the isolated delta.",
+      "source_tree": "c618605129da7c730ebdcfc4adb634eec2258c5a",
+      "inputs": "cd74aa4fd3f6f64994bcb8acd8947df9c26916d4f2d32e435cb0cbcaf58d431e"
     }
   ],
-  "max_gap_s": 456
+  "max_gap_s": 880
 }
