@@ -11220,3 +11220,17 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.RadixRow.ledger
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.RadixRow.lower_row
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.RadixRow.row_difference
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.heads
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.cut
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.split_row
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.read_row
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.shared_eq
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.menu_eq
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.stream
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.compiled
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.at_head
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.scan_eq
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.whole
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.extract_eq
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.dictionary_eq
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Source.link
