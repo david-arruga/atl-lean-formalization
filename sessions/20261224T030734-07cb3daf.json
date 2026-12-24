@@ -14,7 +14,36 @@
       "note": "Started",
       "source_tree": "30b4a01f86bfa1511172fb0a97c0c7822e592386",
       "inputs": "4190356e3d12099b478a370483f78a0dfb3b963fea27f8a47830b543fe059ee7"
+    },
+    {
+      "at": "2026-12-24T03:08:13+00:00",
+      "elapsed_s": 39,
+      "gap_s": 39,
+      "note": "Recovered inline sweep and Lake cache validation passed",
+      "source_tree": "ba0f05b664fe92e3c45d983a13721e464713b73b",
+      "inputs": "9983a645ed0f139628bf77817628e4deb2a64c96bb15ecf07c8e4df15c39ca3c",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixMenus"
+        ],
+        "seconds": 9.93,
+        "exit": 0,
+        "log_sha256": "8d7f0cd0eaeb6f667525d8f7386afde9833af9dbba9628669184eb94545fd04f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T03:09:57+00:00",
+      "elapsed_s": 143,
+      "gap_s": 104,
+      "note": "1858 GREEN | recovery/rep004-1858-07cb3daf fa035e5d. Seven blobs checked, focus 634 jobs, both guards passed on 30 action and 8 inline games. Next query integrated imports and protect labels below unary scratch.",
+      "source_tree": "40a88949f145f28b18e15a17944e402784db9c88",
+      "inputs": "9e20180597411f5648c3536430960f00c6bb62bc6c56d6291c7dc6bbbe487a03"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 104
 }
