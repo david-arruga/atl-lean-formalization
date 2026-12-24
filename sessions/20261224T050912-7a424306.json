@@ -1,0 +1,20 @@
+{
+  "id": "20261224T050912-7a424306",
+  "start": "2026-12-24T05:09:12+00:00",
+  "state": "open",
+  "base": "0113d6248fac12b152b19a8f9569152f4377094f",
+  "base_tree": "3a40a6b20e1fe1d48c1d2006969f881f14121be0",
+  "goal": "ATL-N24-04 | REP-004 1859 recovery | Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures",
+  "owner_hash": "5e65795aeba278fccd20cc771ff83250d364cfa9d4d12fcea4c04501afb4b783",
+  "events": [
+    {
+      "at": "2026-12-24T05:09:12+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "3a40a6b20e1fe1d48c1d2006969f881f14121be0",
+      "inputs": "eb9546c298a5422fba1df7ba6abadf8ee5dc8f2b9c7758300cb637e9dd242c4d"
+    }
+  ],
+  "max_gap_s": 0
+}
