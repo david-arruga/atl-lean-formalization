@@ -314,7 +314,15 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T05:03:21+00:00",
+      "elapsed_s": 3284,
+      "gap_s": 805,
+      "note": "1859 | Interrupted during kernel replay. Recovered disk after host disconnect, 1206 complete module announcements out of 2154 and no exit status. First three log hashes checked. Separate two-thread leanchecker on exactly the 24 new modules passed in 15.023 s. No promotion. Recording recovery details for 7c512d5d.",
+      "source_tree": "3848e4e3a58ed801a7b1e34c5848beb493a21d31",
+      "inputs": "647e7c685b22cdc5c42b820dbbc07e908aa7f6ef6758b3cff62374aaf887e51f"
     }
   ],
-  "max_gap_s": 788
+  "max_gap_s": 805
 }
