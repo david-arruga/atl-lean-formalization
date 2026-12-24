@@ -11436,3 +11436,5 @@ end PrefixRegression
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.transfer
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.complete
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.physical
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.tapes
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.readback

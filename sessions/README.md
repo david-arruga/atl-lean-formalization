@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T03:36:56+00:00 | open | 29.4 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
+| 2026-12-24T03:39:08+00:00 | open | 31.6 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
 | 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
 | 2026-12-23T21:52:29+00:00 | checks-passed | 59.9 | 15.6 | REP-004 / review and verify the minimum compact length under renamed start menus, then lift the bound to physical readout | [record](20261223T205233-4caedbd1.json) |
@@ -30,3 +30,5 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T03:33:17+00:00 | 25.7 | 1858 GREEN / 9068 queries passed on the 72f0ca0c directory inputs. Extended directory tape regression still active after 760 s. 2380facd is a separate uncompiled raw-entry draft. No integral promotion yet. |
 | 2026-12-24T03:33:59+00:00 | 26.4 | Exact first halt on bare input plus suffix passed |
 | 2026-12-24T03:36:56+00:00 | 29.4 | Joined bare word to dictionary with suffix protected under width counter passed |
+| 2026-12-24T03:37:14+00:00 | 29.7 | 1858 GREEN / c314f076. 30 contiguous directories passed in 769.716 s, 10 bare games passed after fixing the start proof in the diagnostic. Join.physical focused on dictionary only. Next test suffix and exact halt through dictionary emission, then freeze. |
+| 2026-12-24T03:39:08+00:00 | 31.6 | Exact decoder boundary from the joined output tapes passed |

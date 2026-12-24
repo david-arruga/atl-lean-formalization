@@ -1,6 +1,6 @@
-import ATL.Encoding.ArrivalCommonRadixHandoff
+import ATL.Encoding.ArrivalCommonRadixReadback
 
-/-! Enter on one tape only. The table returns the next state cyclically.
+/-! Enter on one tape only. Include a table with action-dependent destinations.
 The suffix can itself start with more valid fields. -/
 namespace ATL.Checks.ArrivalCommonRadixHandoff
 open Encoding Encoding.Listed Encoding.Listed.Forward Common Restricted
@@ -40,6 +40,29 @@ set_option maxHeartbeats 0 in
 set_option maxHeartbeats 0 in
 #guard [0,1,3,4].all fun n => check (game 1 1 0 n) (Bare.bits (game 0 0 0 0))
 
+-- This start is internal. Each location has a different label mask.
+def varied : Bare.Game where
+  players := ⟨2,by decide⟩
+  atoms := ⟨3,by decide⟩
+  states := ⟨3,by decide⟩
+  start := ⟨1,by decide⟩
+  rows s := {
+    labels := Vector.ofFn fun a => a.val == s.val
+    menus := fun a => ⟨1 + ((s.val+a.val) % 2), by omega⟩
+    next := fun h => ⟨(s.val+(h ⟨0,by decide⟩).val+2*(h ⟨1,by decide⟩).val) % 3,
+      Nat.mod_lt _ (by decide)⟩
+  }
+
+set_option maxHeartbeats 0 in
+#guard check varied [false,true,true,false]
+
+set_option maxHeartbeats 0 in
+#guard check (game 2 1 0 13) [false,false,true]
+
+set_option maxHeartbeats 0 in
+#guard check (game 2 1 0 0) [true,false,true]
+
+#print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.readback
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.finite
 #print axioms ATL.Encoding.Listed.Forward.Common.Restricted.Join.physical
 end ATL.Checks.ArrivalCommonRadixHandoff
