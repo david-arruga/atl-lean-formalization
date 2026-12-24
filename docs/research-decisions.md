@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## The physical boundary of direct generation
+
+24 December 2026 · REP-004 · Block 1858
+
+The [physical radix driver](radix-driver.md) addresses an input assumption of RadixRow. Supplying a command stream would hide both repeated menu scans and the cost of each unary base. The restored profile census provides the last address width before the first row is compiled. A forward projection of its destination loop advances the base and head. Two delimiter invariants make this possible on the original bank. A third protects the suffix during dictionary emission. The observed tape determines the exact word accepted by the existing decoder when prefixed. The remaining fields depend on the starting point and the table values. Skipping those values cannot construct them. Keep the compact and extensional comparisons separate.
+
 ## Paying for the radix command stream
 
 24 December 2026 · REP-004 · Block 1857

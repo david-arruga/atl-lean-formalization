@@ -2,6 +2,12 @@
 
 24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## Physical radix driver
+
+24 December 2026 · REP-004 · Block 1858 · [cb591ece](https://github.com/david-arruga/atl-lean-formalization/commit/cb591ece98d1ff2b071ede7fa3da6ada861eac2a) · [Session](sessions/20261224T030734-07cb3daf.json) · [Resources](sessions/20261224T030734-07cb3daf.md) · [Technical note](docs/radix-driver.md)
+
+Lean 4.33.1 passed 2,132 build jobs. The dependency walk checked 62,500 roots and visited 68,784 declarations. Only propext, Classical.choice and Quot.sound appeared. All 9,108 audit reports matched with multiplicity. Kernel replay matched all 2,130 source modules exactly once. Stage durations were 4.843, 44.244, 392.535 and 467.776 seconds. The candidate includes 25 modules, 149 public theorem queries and six diagnostics. Five modules and two diagnostics were recovered from bc6e786f. The new controller reads bare bits and preserves the suffix through dictionary emission. The joined check covers nine games, including a noninitial start and action-dependent destinations. Decoder agreement is conditional on the preamble. REP-004 remains partial.
+
 ## Radix extraction
 
 24 December 2026 · REP-004 · Block 1857 · [b208f76f](https://github.com/david-arruga/atl-lean-formalization/commit/b208f76f8a26ab8299fb2b756e72cc2ffcdff190) · [session](sessions/20261224T020656-b8eaaecb.json) · [Technical note](docs/radix-extraction.md)
