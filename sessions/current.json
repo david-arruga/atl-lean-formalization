@@ -159,6 +159,119 @@
         "modules": 2155
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-24T14:10:44+00:00",
+      "elapsed_s": 1654,
+      "gap_s": 63,
+      "note": "15:10:44 Madrid | ATL-R24-02, writer at 28c0053b. First sequence and independent hashes passed on 3a72f34c. REP-004 Partial. Next check Moore step 3eab2c90, recovery/moore-r24-02-585dad4c, separate fingerprint. No new ID.",
+      "source_tree": "d6dc74115bc28251a2db5e258ca1f920b6586114",
+      "inputs": "3a72f34cbeccdc4a44a0078290b65974e5c4102b57972c637fb4c1f944de9706"
+    },
+    {
+      "at": "2026-12-24T14:10:46+00:00",
+      "elapsed_s": 1656,
+      "gap_s": 2,
+      "note": "15:10:45 Madrid | REP-006 first step at 3eab2c90. Check the product projection, own action and all-state truth transfer passed",
+      "source_tree": "1f0f442f9b610927e4f26c70d3605e2ab9b945a2",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Model.Moore"
+        ],
+        "seconds": 0.823,
+        "exit": 0,
+        "log_sha256": "dfa2531f829e3ce3ad8b9c2099fec7239fe1b0f9b637a3d8f4cc94aa8dc80c3a",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T14:10:46+00:00",
+      "elapsed_s": 1656,
+      "gap_s": 0,
+      "note": "Checking 15:10:46 Madrid | ATL-R24-02 writer | Final input set 3eab2c90 including the REP-004 checks and the independent Moore product, four additional queries. No promotion.",
+      "source_tree": "1f0f442f9b610927e4f26c70d3605e2ab9b945a2",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9",
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T14:10:49+00:00",
+      "elapsed_s": 1659,
+      "gap_s": 3,
+      "note": "build passed (3.028 s)",
+      "source_tree": "1f0f442f9b610927e4f26c70d3605e2ab9b945a2",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.028,
+        "exit": 0,
+        "log_sha256": "2232366bb126a11273b49d1736432c30ecf63d3c57721a59a42ec052dddeb5a6",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T14:11:34+00:00",
+      "elapsed_s": 1704,
+      "gap_s": 45,
+      "note": "dependencies passed (45.629 s)",
+      "source_tree": "1f0f442f9b610927e4f26c70d3605e2ab9b945a2",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 45.629,
+        "exit": 0,
+        "log_sha256": "c9993a1b493d589d24ccca722c2b4d745352f428a3f2d5bb639b0295eafee2ea",
+        "ok": true,
+        "roots": 63113,
+        "visited": 69397,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-24T14:19:38+00:00",
+      "elapsed_s": 2188,
+      "gap_s": 484,
+      "note": "audit passed (483.925 s)",
+      "source_tree": "1f0f442f9b610927e4f26c70d3605e2ab9b945a2",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 483.925,
+        "exit": 0,
+        "log_sha256": "4e0a0a4ce919392f0daa6e9d1344710578d2dcfc970a7574e59d3655e5928ec1",
+        "ok": true,
+        "reports": 9232,
+        "requested": 9232,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 582
