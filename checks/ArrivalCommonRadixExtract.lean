@@ -10,7 +10,7 @@ def game (k p q n : Nat) : Bare.Game where
   players := ⟨k+1,by omega⟩
   atoms := ⟨p+1,by omega⟩
   states := ⟨q+1,by omega⟩
-  start := ⟨q,by omega⟩
+  start := ⟨q,Nat.lt_succ_self q⟩
   rows s := {
     labels := Vector.ofFn fun a => (a.val+s.val+n) % 2 == 0
     menus := fun a => ⟨1 + (n / (3^a.val) + s.val) % 3,by omega⟩

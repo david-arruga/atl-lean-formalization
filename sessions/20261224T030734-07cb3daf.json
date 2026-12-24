@@ -222,6 +222,27 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-24T03:36:56+00:00",
+      "elapsed_s": 1762,
+      "gap_s": 177,
+      "note": "Joined bare word to dictionary with suffix protected under width counter passed",
+      "source_tree": "0fdf0686d875cba5137f786b05f58b625d26b81b",
+      "inputs": "4592a228e804d12894e11966428a53d3e7ba5ef94510d213691fa7395cdea120",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ArrivalCommonRadixHandoff"
+        ],
+        "seconds": 0.521,
+        "exit": 0,
+        "log_sha256": "ebe6370cfb70de288890abf3646952f437f8bec6a349d1201ae0784c8103e79a",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 771

@@ -1942,3 +1942,6 @@ import ATL.Encoding.ArrivalCommonRadixRaw
 import ATL.Encoding.ArrivalCommonRadixClean
 import ATL.Encoding.ArrivalCommonRadixOriginal
 import ATL.Encoding.ArrivalCommonRadixExtract
+import ATL.Encoding.ArrivalCommonRadixGuard
+import ATL.Encoding.ArrivalCommonRadixJoin
+import ATL.Encoding.ArrivalCommonRadixHandoff
