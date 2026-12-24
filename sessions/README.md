@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-24T04:14:47+00:00 | open | 6.2 | 5.8 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
+| 2026-12-24T04:21:23+00:00 | open | 12.8 | 5.8 | ATL-N24-03 / REP-004 1859 / Factor the pointed preamble and retain original destinations with a restoring physical scan | [record](20261224T040837-d8e653b4.json) |
 | 2026-12-24T04:07:16+00:00 | checks-passed | 59.7 | 12.8 | ATL-N24-02 / REP-004 1858 / Review the isolated inline generator and prove a paid single-machine row prefix from original labels through all menus | [record](20261224T030734-07cb3daf.json) |
 | 2026-12-24T03:06:03+00:00 | checks-passed | 59.1 | 18.4 | ATL-N24-01 / REP-004 1857 / Verify the three-file functional extraction and derive a timed physical menu-header pass for radix requests. Cold private Lake build first. | [record](20261224T020656-b8eaaecb.json) |
 | 2026-12-24T00:01:04+00:00 | checks-passed | 59.6 | 14.7 | REP004-P3-1856 / REP-004 / verify restricted generation and derive contiguous destination blocks from Direct.base to Restricted.cell | [record](20261223T230127-c058119d.json) |
@@ -20,3 +20,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-24T04:08:37+00:00 | 0.0 | Started |
 | 2026-12-24T04:08:59+00:00 | 0.4 | Validate private cache and Join interface passed |
 | 2026-12-24T04:14:47+00:00 | 6.2 | Exact finite bare compiler with retained start and original targets passed |
+| 2026-12-24T04:15:04+00:00 | 6.5 | 1859 GREEN / recovery/rep004-1859-d8e653b4 b16ce76f. Front.factor and Compiler.physical focused after snapshot guard. One exact halt with original targets and suffix, 30 tapes. Next run independent field and physical regressions, audit queries and bound the whole clock. Structural transfer YELLOW. |
+| 2026-12-24T04:16:11+00:00 | 7.6 | Build before axiom queries |
+| 2026-12-24T04:16:15+00:00 | 7.6 | Compiler, Capture and Front public dependencies passed (queries only) |
+| 2026-12-24T04:21:23+00:00 | 12.8 | Full direct clock in charged units, original bits and explicit signature allowance passed |
