@@ -259,6 +259,8 @@ import ATL.Encoding.Validity
 import ATL.Game.CoStrategy
 import ATL.Game.CoStrategyDuality
 import ATL.Model.ImageFinitePositional
+import ATL.Model.FiniteClock
+import ATL.Model.FiniteEvaluation
 import ATL.Satisfiability.General
 import ATL.Satisfiability.Support
 import ATL.Model.BundlePlayers
