@@ -1983,3 +1983,5 @@ import ATL.Satisfiability.TreeProgress
 import ATL.Satisfiability.TreeLanguage
 import ATL.Satisfiability.TreeMachine
 import ATL.Satisfiability.TreeAlphabet
+import ATL.Complexity.SerialMaps
+import ATL.Complexity.SerialGuard
