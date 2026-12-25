@@ -2,7 +2,7 @@
 
 25 December 2026 · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next independent task · SAT-025.** REP-006, FP-014, SAT-012 and SAT-029 have passed the [ATL25-01 verification](../sessions/20261225T183835-df352927.md). Seventeen IDs remain partial or open. The scope and the R24-02 conditions for reopening REP-004 are unchanged. Start with the semantic transfer for arbitrary finite serial AX/AG formulas on every positive player count. The [four conventions](reduction-sources.md#one-translation-for-four-signature-conventions) also require support padding and a polynomial writer.
+**Next independent task · SAT-025.** REP-006, FP-014, SAT-012 and SAT-029 have passed the [ATL25-01 verification](../sessions/20261225T183835-df352927.md). Seventeen IDs remain partial or open. The scope and the R24-02 conditions for reopening REP-004 are unchanged. **SAT-025 remains partial.** The isolated [candidate b28f8ed7](https://github.com/david-arruga/atl-lean-formalization/commit/b28f8ed7f74bb71bde5df0ada47274ab0059e107) proves the four word equivalences for every input and linear output lengths. It has focused checks only. The polynomial writer remains open. See the [integration sequence and first missing lemma](../ESTADO.md#next-block).
 
 ## Completed comparisons
 

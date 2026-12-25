@@ -10,6 +10,8 @@ REP-006 proves fixed and general satisfiability equivalence on Moore products. F
 
 Lean 4.33.1 · 63,695 roots and 69,981 visited declarations · 9,315 axiom reports with exact multiplicities · 2,167 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared. The 13 existing source warnings are unchanged. The five diagnostics were compiled and replayed separately. The [current inventory](ROADMAP.md#how-to-read-the-inventory) contains 118 unique IDs, five definitions, 96 proved, two partial (REP-004 and SAT-025) and 15 open. No scope or identifier changes.
 
+**SAT-025 remains partial.** The isolated [candidate b28f8ed7](https://github.com/david-arruga/atl-lean-formalization/commit/b28f8ed7f74bb71bde5df0ada47274ab0059e107) proves the four word equivalences for every input and linear output lengths. It has focused checks only. The polynomial writer remains open.
+
 ## Moore synchronous product
 
 24 December 2026 · Phase I · [Moore](ATL/Model/Moore.lean) · [3eab2c90](https://github.com/david-arruga/atl-lean-formalization/commit/3eab2c90c53abb158372eac67546984be1075a0a) · [Combined verification](sessions/20261224T134310-585dad4c.md#combined-verification)
