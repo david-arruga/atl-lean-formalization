@@ -1975,3 +1975,10 @@ import ATL.Encoding.ArrivalCommonRadixCompilerHalt
 import ATL.Encoding.ArrivalCommonRadixCompilerPhysical
 import ATL.Encoding.ArrivalCommonRadixCompilerSetup
 import ATL.Encoding.ArrivalCommonRadixPreamble
+import ATL.Satisfiability.AlternatingTree
+import ATL.Satisfiability.TreeTransition
+import ATL.Satisfiability.TreeRuns
+import ATL.Satisfiability.TreeProgress
+import ATL.Satisfiability.TreeLanguage
+import ATL.Satisfiability.TreeMachine
+import ATL.Satisfiability.TreeAlphabet
