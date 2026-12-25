@@ -1,6 +1,14 @@
 # Literature review and proof coverage
 
-24 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+25 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+
+## ATL25-01 · Four verified results
+
+25 December 2026 · [43a90afe](https://github.com/david-arruga/atl-lean-formalization/commit/43a90afeb230f753efb43ba5d048319024d6a97c) · [Proof notes](docs/atl25-01.md) · [Session evidence](sessions/20261225T183835-df352927.md) · [Verifier](sessions/20261225T183835-df352927.json)
+
+REP-006 proves fixed and general satisfiability equivalence on Moore products. FP-014 compares both roles of the finitely bounded evaluation game with positional truth on image-finite games. SAT-012 supplies the positive transition formulas, run semantics, both language inclusions and nonemptiness reduction. SAT-029 links the matching-call bound to a shared execution on arbitrary words.
+
+Lean 4.33.1 · 63,695 roots and 69,981 visited declarations · 9,315 axiom reports with exact multiplicities · 2,167 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared. The 13 existing source warnings are unchanged. The five diagnostics were compiled and replayed separately. The [current inventory](ROADMAP.md#how-to-read-the-inventory) contains 118 unique IDs, five definitions, 96 proved, two partial (REP-004 and SAT-025) and 15 open. No scope or identifier changes.
 
 ## Moore synchronous product
 

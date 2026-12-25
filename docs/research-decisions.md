@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## From the Moore comparison to shared elimination
+
+25 December 2026 · [Proof details](atl25-01.md) · [Status](phase-one-priorities.md)
+
+A uniform product witness does not by itself specify the Moore class. Keep dependent local carriers and state-dependent counts in the statement. The agreement lemma makes the quantifier order testable. For the finite evaluation game, keep strategy choices separate from regions and let negation exchange the players. This exposes the controller of G and yields a finite refutation rank for failed safety. In the tree proof, that rank and the until layers rule out perpetual postponement. Signed subformulas suffice because same-letter expansions are inlined. The finite DNF construction settles language equality and leaves its representation cost to SAT-030.
+
+The existing matching recurrence already had the advertised exponent. The missing link was an execution that projects both the next family and the charge from one shared collection of computations. The matching-call unit excludes the cost inside a match. Keep the REP-004 pricing decision unchanged.
+
 ## Where to resume after the cost comparison
 
 24 December 2026 · Phase I · [Cost criteria](rep004-cost-tests.md) · [Moore comparison](phase-one-priorities.md#moore-synchronous-frames)

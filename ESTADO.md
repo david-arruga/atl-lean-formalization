@@ -1,6 +1,21 @@
 # ATL Lean Formalization · Project checkpoint
 
-## Start here · 24 December 2026
+## Start here · 25 December 2026
+
+**Phase I · ATL25-01.** [Proof notes](docs/atl25-01.md) · [Session evidence](sessions/20261225T183835-df352927.md) · [Verifier](sessions/20261225T183835-df352927.json)
+
+**Verified inputs at [43a90afe](https://github.com/david-arruga/atl-lean-formalization/commit/43a90afeb230f753efb43ba5d048319024d6a97c).** Lean 4.33.1 · 63,695 roots and 69,981 visited declarations · 9,315 axiom reports with exact multiplicities · 2,167 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared. The three semantic comparisons also passed a clean build together. The [integration checks](checks/ATL25Comparisons.lean) keep the same tree, signature and valuation in the two game polarities and preserve faithful assignments in the general Moore comparison.
+
+| ID | Settled claim | Boundary |
+|---|---|---|
+| REP-006 | [Moore satisfiability](ATL/Model/MooreSatisfiability.lean) for fixed and existentially chosen signatures | Positive finite menus by state and player. Infinite local state spaces allowed. |
+| FP-014 | [Finitely bounded game](ATL/Model/FiniteEvaluation.lean) agrees with positional truth in both roles | Image-finite common fragment. G is false release. |
+| SAT-012 | [Tree language and nonemptiness](ATL/Satisfiability/TreeAlphabet.lean) | All positive menu sizes for language equality. Sufficient degree for satisfiability. |
+| SAT-029 | [Shared matching execution](ATL/Complexity/SATMatchingExecution.lean) | At most 2^(7B) candidate/profile calls. No bit-time claim for an individual test. |
+
+**Scope unchanged.** [118 entries](ROADMAP.md#core-checkpoint) with 5 definitions, 96 proved, 2 partial and 15 open. The [next block](#next-block) is SAT-025. REP-004 remains partial under the R24-02 pricing decision. AHKV98 remains deferred.
+
+### Previous baseline · 24 December 2026
 
 **Phase I · ATL-R24-02 after block 1859 · REP-004 remains partial.** The [presentation tests](docs/rep004-cost-tests.md) characterize when each existing literal clock meets its bound. The [first verification](sessions/20261224T134310-585dad4c.md#literal-translator-verification) passed on [088c8fa1](https://github.com/david-arruga/atl-lean-formalization/commit/088c8fa1a749c14072fc13be7636113168628248). The cost criteria reached main at [28c0053b](https://github.com/david-arruga/atl-lean-formalization/commit/28c0053b7c2b6d287c69f648813af1fcfd807380). The [Moore product](ATL/Model/Moore.lean) and both criteria were checked together on the inputs preserved at [3eab2c90](https://github.com/david-arruga/atl-lean-formalization/commit/3eab2c90c53abb158372eac67546984be1075a0a). [Combined verification](sessions/20261224T134310-585dad4c.md#combined-verification) · Lean 4.33.1 · 2,158 build jobs · 63,113 roots · 69,397 declarations · 9,232 audit reports · 2,156 distinct modules replayed. Only propext, Classical.choice and Quot.sound occurred. No promotion.
 
@@ -1245,11 +1260,11 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-Phase I · REP-006 · **Define the two classes over one nonempty finite player signature.** The [product step](ATL/Model/Moore.lean) has local control and a projection commuting with every joint action on the full product. The proof of truth transfer covers inconsistent tuples too. The [tested witness](sessions/20261224T134310-585dad4c.md#bridgeprobelean) applies the finite model theorem at the formula's base atom. The [five-state objection](sessions/20261224T134310-585dad4c.md#fivelean) rules out assuming that row injectivity alone yields an isomorphic product.
+Phase I · SAT-025 · **Prove the semantic transfer for arbitrary finite serial AX/AG inputs.** Define the AX/AG subgrammar or a predicate on [CTL formulas](ATL/CTL/Embedding.lean). Translate all modalities using the empty coalition on an arbitrary positive signature. Prove pointwise truth on the induced edge relation. Then realize any serial finite relation by giving player zero a successor choice, redirecting illegal choices and using singleton menus elsewhere. Keep a test with an unused agent. The existing [one-player theorem](ATL/Satisfiability/CTLReduction.lean) alone does not provide the other conventions.
 
 ### Handoff for the next session
 
-Compare the current main tip and [monitor](sessions/README.md) with the verified source at [3eab2c90](https://github.com/david-arruga/atl-lean-formalization/commit/3eab2c90c53abb158372eac67546984be1075a0a). Follow the [Moore acceptance test](docs/phase-one-priorities.md#construct-a-product-instead). Quantify over all legal product frames, allow state-dependent positive finite menus, retain the atom interpretation and all players, and use the finite uniform product only to exhibit a witness. In the other direction forget the local structure of the very same pointed model. Review the class definitions against GS09 before any status change.
+Compare the current main tip and [monitor](sessions/README.md) with the verified source at [43a90afe](https://github.com/david-arruga/atl-lean-formalization/commit/43a90afeb230f753efb43ba5d048319024d6a97c). Follow the [four conventions](docs/reduction-sources.md#one-translation-for-four-signature-conventions). After the semantic equivalence, prove the singleton support padding for tight SAT and the polynomial output time on encoded inputs. Keep SAT-030 separate. The [tree machine](ATL/Satisfiability/TreeMachine.lean) proves language equality without a nonemptiness clock.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
@@ -1258,7 +1273,7 @@ Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) f
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
-- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 needs a translation on arbitrary finite serial AX/AG instances. For SAT-029 inspect SATMatching.encoded before distinguishing a recurrence bound from counted execution. Neither follows just from the four SAT classifications.
+- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 needs a translation on arbitrary finite serial AX/AG instances. SAT-029 now matches the recurrence to a counted execution. SAT-030 needs an independent automaton nonemptiness procedure.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure
