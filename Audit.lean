@@ -198,6 +198,13 @@ import ATL.Examples.MatchingBits
 #print axioms ATL.Model.Moore.sectionLaw
 #print axioms ATL.Model.Moore.commute
 #print axioms ATL.Model.Moore.truth
+#print axioms ATL.Model.Moore.local_iff_agreement
+#print axioms ATL.Model.Moore.concurrent_of_moore
+#print axioms ATL.Model.Moore.moore_of_satisfies
+#print axioms ATL.Model.Moore.moore_of_concurrent
+#print axioms ATL.Model.Moore.concurrent_iff_moore
+#print axioms ATL.Model.Moore.general_iff_moore
+#print axioms ATL.Model.Moore.generallySatisfiable_iff_moore
 #print axioms ATL.FinalTree.Folded.transition_state
 #print axioms ATL.FinalTree.Folded.satisfies_state
 #print axioms ATL.FinalTree.Folded.finite_model_of_satisfies
