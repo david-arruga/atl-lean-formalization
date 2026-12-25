@@ -333,7 +333,91 @@
       "note": "SAT-025 | All four timed reductions verified on e741078a. Next GS09 Hintikka structures and tableau closure.",
       "source_tree": "3b3261c5374ae6016f57313e33dc677f8fa665b1",
       "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180"
+    },
+    {
+      "at": "2026-12-25T20:23:39+00:00",
+      "elapsed_s": 2335,
+      "gap_s": 457,
+      "note": "GS09 HintikkaMarking | Truth, construction and minimality checks passed",
+      "source_tree": "4b01319755bf20287848de7701703464b716ed83",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaMarking"
+        ],
+        "seconds": 9.484,
+        "exit": 0,
+        "log_sha256": "ae96b72e24db39202df3f8ec2cfe202f2d8bb1a072bcfebccfe8c1544e943d54",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:23:40+00:00",
+      "elapsed_s": 2336,
+      "gap_s": 1,
+      "note": "GS09 HintikkaBound | Truth, construction and minimality checks passed",
+      "source_tree": "f3e69edb917d9feec99363c0c0fc4238114fe770",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaBound"
+        ],
+        "seconds": 0.567,
+        "exit": 0,
+        "log_sha256": "888a965cac4f7dcf083db8387f8e38e456c326fa4c4b531a359a1ceb03c98d2b",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:23:41+00:00",
+      "elapsed_s": 2337,
+      "gap_s": 1,
+      "note": "GS09 HintikkaBoundary | Truth, construction and minimality checks passed",
+      "source_tree": "07f40847f3329e2ea6ae2d93d3a3cf0b106b85a7",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaBoundary"
+        ],
+        "seconds": 0.717,
+        "exit": 0,
+        "log_sha256": "50a77774fe22f9664ea7d288ff1d485359df09e4ace99a28a011eb7a58a4dabb",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:23:42+00:00",
+      "elapsed_s": 2338,
+      "gap_s": 1,
+      "note": "GS09 HintikkaChoice | Truth, construction and minimality checks passed",
+      "source_tree": "bd9fd999ac2505a3453598267309eab15b908364",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaChoice"
+        ],
+        "seconds": 0.522,
+        "exit": 0,
+        "log_sha256": "2cccfe54c6febe82026b2c420ff74200f0685a3be2a0434413fb727fc402f28e",
+        "ok": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 339
+  "max_gap_s": 457
 }

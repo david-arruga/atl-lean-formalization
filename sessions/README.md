@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-25T20:16:02+00:00 | open | 31.3 | 5.7 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
+| 2026-12-25T20:23:42+00:00 | open | 39.0 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
 | 2026-12-24T13:42:31+00:00 | checks-passed | 55.5 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
@@ -41,3 +41,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-25T20:12:19+00:00 | 27.6 | audit passed (331.862 s) |
 | 2026-12-25T20:15:30+00:00 | 30.8 | replay passed (191.349 s) |
 | 2026-12-25T20:16:02+00:00 | 31.3 | SAT-025 / All four timed reductions verified on e741078a. Next GS09 Hintikka structures and tableau closure. |
+| 2026-12-25T20:23:39+00:00 | 38.9 | GS09 HintikkaMarking / Truth, construction and minimality checks passed |
+| 2026-12-25T20:23:40+00:00 | 38.9 | GS09 HintikkaBound / Truth, construction and minimality checks passed |
+| 2026-12-25T20:23:41+00:00 | 39.0 | GS09 HintikkaBoundary / Truth, construction and minimality checks passed |
+| 2026-12-25T20:23:42+00:00 | 39.0 | GS09 HintikkaChoice / Truth, construction and minimality checks passed |
