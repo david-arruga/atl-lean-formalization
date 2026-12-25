@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-25T19:46:32+00:00 | open | 1.8 | 1.1 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
+| 2026-12-25T19:56:06+00:00 | open | 11.4 | 4.8 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
 | 2026-12-24T13:42:31+00:00 | checks-passed | 55.5 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
@@ -26,3 +26,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-25T19:45:01+00:00 | 0.3 | Recovered serial translations passed |
 | 2026-12-25T19:46:10+00:00 | 1.4 | Local instruction equivalence passed |
 | 2026-12-25T19:46:32+00:00 | 1.8 | SerialMaps and local guard passed focus and nine diagnostic queries with replays. Next full verification before integration. Then derive a costed translation. |
+| 2026-12-25T19:46:44+00:00 | 2.0 | Checking SAT-025 / Recovered maps plus local validation |
+| 2026-12-25T19:46:45+00:00 | 2.0 | build passed (1.318 s) |
+| 2026-12-25T19:47:21+00:00 | 2.6 | dependencies passed (35.421 s) |
+| 2026-12-25T19:52:08+00:00 | 7.4 | audit passed (286.774 s) |
+| 2026-12-25T19:55:04+00:00 | 10.3 | replay passed (176.802 s) |
+| 2026-12-25T19:56:06+00:00 | 11.4 | SerialMaps and SerialGuard verified. Developing a log-space transducer in isolation. Next assemble the binary field comparison and pending-operand counter into a validated scan. |

@@ -64,7 +64,123 @@
       "note": "SerialMaps and local guard passed focus and nine diagnostic queries with replays. Next full verification before integration. Then derive a costed translation.",
       "source_tree": "89be131d6c4cf7f8fe9f451d7c008e3efc6247b2",
       "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305"
+    },
+    {
+      "at": "2026-12-25T19:46:44+00:00",
+      "elapsed_s": 120,
+      "gap_s": 12,
+      "note": "Checking SAT-025 | Recovered maps plus local validation",
+      "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305",
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:46:45+00:00",
+      "elapsed_s": 121,
+      "gap_s": 1,
+      "note": "build passed (1.318 s)",
+      "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.318,
+        "exit": 0,
+        "log_sha256": "8bf85252718347129f78e659e53fde18ba9339bba4f996f5d5ca5bdf10af542f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:47:21+00:00",
+      "elapsed_s": 157,
+      "gap_s": 36,
+      "note": "dependencies passed (35.421 s)",
+      "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 35.421,
+        "exit": 0,
+        "log_sha256": "0dd1c74b9ebb5eed4eb99d461e979ae3b8434254dc0eeb1c2861acb8d45c838b",
+        "ok": true,
+        "roots": 63778,
+        "visited": 70064,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:52:08+00:00",
+      "elapsed_s": 444,
+      "gap_s": 287,
+      "note": "audit passed (286.774 s)",
+      "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 286.774,
+        "exit": 0,
+        "log_sha256": "8acaec4b44dba91e1e53f5d4815dc7fe930ad38a12f1a93739fedf1d63a45a71",
+        "ok": true,
+        "reports": 9335,
+        "requested": 9335,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:55:04+00:00",
+      "elapsed_s": 620,
+      "gap_s": 176,
+      "note": "replay passed (176.802 s)",
+      "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 176.802,
+        "exit": 0,
+        "log_sha256": "5ff060b56dd5e41a56718e9a2192f405eb06a221d755adee443cf23f1ddf3fe2",
+        "ok": true,
+        "modules": 2169
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-25T19:56:06+00:00",
+      "elapsed_s": 682,
+      "gap_s": 62,
+      "note": "SerialMaps and SerialGuard verified. Developing a log-space transducer in isolation. Next assemble the binary field comparison and pending-operand counter into a validated scan.",
+      "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305"
     }
   ],
-  "max_gap_s": 69
+  "max_gap_s": 287
 }
