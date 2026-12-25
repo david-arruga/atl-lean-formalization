@@ -1985,3 +1985,15 @@ import ATL.Satisfiability.TreeMachine
 import ATL.Satisfiability.TreeAlphabet
 import ATL.Complexity.SerialMaps
 import ATL.Complexity.SerialGuard
+import ATL.Complexity.SerialProgram
+import ATL.Complexity.SerialControl
+import ATL.Complexity.SerialTrace
+import ATL.Complexity.SerialCompiler
+import ATL.Complexity.SerialBits
+import ATL.Complexity.SerialDebt
+import ATL.Complexity.SerialField
+import ATL.Complexity.SerialCompare
+import ATL.Complexity.SerialForest
+import ATL.Complexity.SerialToken
+import ATL.Complexity.SerialScan
+import ATL.Complexity.SerialHeader
