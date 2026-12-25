@@ -1,0 +1,20 @@
+{
+  "id": "20261225T194444-a91fbe73",
+  "start": "2026-12-25T19:44:44+00:00",
+  "state": "open",
+  "base": "0fbfc90ec9bac8f654fd301669b7262e330a772a",
+  "base_tree": "053e1cb78e8dcc50c5061c36c660f9f8edcc00cf",
+  "goal": "ATL25-02 | SAT-025 | Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words.",
+  "owner_hash": "f25db98830565b0ff59ceb4223c04fb27ee60d026a2bae97c3a1c4d39f11510e",
+  "events": [
+    {
+      "at": "2026-12-25T19:44:44+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "053e1cb78e8dcc50c5061c36c660f9f8edcc00cf",
+      "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e"
+    }
+  ],
+  "max_gap_s": 0
+}
