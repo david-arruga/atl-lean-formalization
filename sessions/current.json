@@ -1,7 +1,7 @@
 {
   "id": "20261225T183835-df352927",
   "start": "2026-12-25T18:38:35+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "b360903deb5d318b73cc03a21e5b8eccada4dcca",
   "base_tree": "889d143d2010dcd500b571fdcf5c958214e74e60",
   "goal": "ATL25-01 | REP-006 | Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature.",
@@ -470,6 +470,14 @@
         "modules": 2167
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-25T19:35:31+00:00",
+      "elapsed_s": 3416,
+      "gap_s": 503,
+      "note": "ATL25-01 | Verified 43a90afe. REP-006, FP-014, SAT-012 and SAT-029 proved. Independent build, replay and dependency walk passed. SAT-025 remains partial. Integrate only the two files from b28f8ed7 after full checks. Prove the local instruction criterion for the re-encoding guard and HardWriter.Timed. Preserve R24-02 pricing and separate SAT-030.",
+      "source_tree": "b5d9233f45fd9c2fe7f9c33a147270c7219db720",
+      "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e"
     }
   ],
   "max_gap_s": 512
