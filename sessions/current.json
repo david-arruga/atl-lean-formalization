@@ -196,6 +196,44 @@
       "note": "ATL25-01 | Verified 29aa4b93, REP-006 and FP-014. Exact multiset checks, all 2159 replays and digests matched. Isolated SAT-012 finite machine, language, nonemptiness and alphabet projection pass focused tests. Next publish recovery candidate and verify combined sources.",
       "source_tree": "40b69c3df14e885b20dd39fd5b9a966f2ebb0d17",
       "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517"
+    },
+    {
+      "at": "2026-12-25T18:58:52+00:00",
+      "elapsed_s": 1217,
+      "gap_s": 18,
+      "note": "SAT-012 finite alphabet and language equivalence passed",
+      "source_tree": "ac60de2d9d4de63a704bba532e320995c93a22b6",
+      "inputs": "7dd34742ee85b0fefb20baf31fde5b0eb39f27af4ac9869b7902a0513fd37f9a",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.TreeAlphabet"
+        ],
+        "seconds": 3.331,
+        "exit": 0,
+        "log_sha256": "13a7235258920a2a1c3ba6a8be14b2a962a52de5fe88b0bfd0a24583ef397535",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T18:59:07+00:00",
+      "elapsed_s": 1232,
+      "gap_s": 15,
+      "note": "ATL25-01 | SAT-012 candidate 32a23d38 on recovery/atl25-01-tree-df352927. Focused Lake build passed. Start fresh default build and full suite on all ten new public modules, 72 new queries, three separate diagnostics. No changes to REP-004.",
+      "source_tree": "ac60de2d9d4de63a704bba532e320995c93a22b6",
+      "inputs": "7dd34742ee85b0fefb20baf31fde5b0eb39f27af4ac9869b7902a0513fd37f9a"
+    },
+    {
+      "at": "2026-12-25T18:59:07+00:00",
+      "elapsed_s": 1232,
+      "gap_s": 0,
+      "note": "Checking ATL25-01 | Clean build of 32a23d38 with REP-006, FP-014 and SAT-012. Verify dependencies, full Audit and all module replays.",
+      "source_tree": "3736fbd983fc806b874d6a6b3ae6c84638d95fb0",
+      "inputs": "7dd34742ee85b0fefb20baf31fde5b0eb39f27af4ac9869b7902a0513fd37f9a",
+      "verified": false
     }
   ],
   "max_gap_s": 280
