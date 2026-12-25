@@ -217,6 +217,122 @@
       "note": "SAT-025 | All four timed reductions compiled. The new diagnostics, including 98,811 symbolic executions, passed. Next complete build, dependency, audit and kernel checks before integration.",
       "source_tree": "2af8f6875017b4cf2ea6ae19af1546445695f260",
       "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180"
+    },
+    {
+      "at": "2026-12-25T20:06:10+00:00",
+      "elapsed_s": 1286,
+      "gap_s": 0,
+      "note": "Checking SAT-025 | All four timed reductions and compiler",
+      "source_tree": "78fbdb824f558bdc54f497f753cda89b043c5a2c",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180",
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:06:12+00:00",
+      "elapsed_s": 1288,
+      "gap_s": 2,
+      "note": "build passed (2.585 s)",
+      "source_tree": "78fbdb824f558bdc54f497f753cda89b043c5a2c",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.585,
+        "exit": 0,
+        "log_sha256": "d39a01b46af1a1fbafe738f48f2935b220c28a851f16c6c1062ecbec2ba7a60b",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:06:47+00:00",
+      "elapsed_s": 1323,
+      "gap_s": 35,
+      "note": "dependencies passed (34.56 s)",
+      "source_tree": "78fbdb824f558bdc54f497f753cda89b043c5a2c",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 34.56,
+        "exit": 0,
+        "log_sha256": "0681f116a8d6d0ef44b454eedfd82146aeef16d18c2b7ef433a953ae48e7c9b2",
+        "ok": true,
+        "roots": 64514,
+        "visited": 70808,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:12:19+00:00",
+      "elapsed_s": 1655,
+      "gap_s": 332,
+      "note": "audit passed (331.862 s)",
+      "source_tree": "78fbdb824f558bdc54f497f753cda89b043c5a2c",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 331.862,
+        "exit": 0,
+        "log_sha256": "2bda57f16a00b8a3eab51aec3cd232e458d95377c2d4f893af48dead16899fac",
+        "ok": true,
+        "reports": 9435,
+        "requested": 9435,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:15:30+00:00",
+      "elapsed_s": 1846,
+      "gap_s": 191,
+      "note": "replay passed (191.349 s)",
+      "source_tree": "78fbdb824f558bdc54f497f753cda89b043c5a2c",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 191.349,
+        "exit": 0,
+        "log_sha256": "48cf4a7755965473d5bd52e01103e6434657d1db7beef30f168bf15cabd68628",
+        "ok": true,
+        "modules": 2185
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-25T20:16:02+00:00",
+      "elapsed_s": 1878,
+      "gap_s": 32,
+      "note": "SAT-025 | All four timed reductions verified on e741078a. Next GS09 Hintikka structures and tableau closure.",
+      "source_tree": "3b3261c5374ae6016f57313e33dc677f8fa665b1",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180"
     }
   ],
   "max_gap_s": 339

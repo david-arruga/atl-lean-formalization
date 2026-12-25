@@ -1,6 +1,10 @@
 # ATL Lean Formalization · Project checkpoint
 
 ## Start here · 25 December 2026
+**ATL25-02 in progress.** [SAT-025](ATL/Complexity/SerialWriter.lean) passed the [second verification](sessions/20261225T194444-a91fbe73.md#second-full-verification). Next is SAT-019.
+
+### Earlier checkpoint · ATL25-01
+
 
 **Phase I · ATL25-01.** [Proof notes](docs/atl25-01.md) · [Session evidence](sessions/20261225T183835-df352927.md) · [Verifier](sessions/20261225T183835-df352927.json)
 
