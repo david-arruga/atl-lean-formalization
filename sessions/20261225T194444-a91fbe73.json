@@ -188,7 +188,36 @@
       "note": "SAT-025 isolated reader 7881fcd1 on recovery/atl25-02-reader-a91fbe73 passed 68 queries and 12 focused replays in 10.690 s. Next print accepted trees and prove the four clocks.",
       "source_tree": "058832b053e739905b4022f10e9c4bf2418b7b89",
       "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305"
+    },
+    {
+      "at": "2026-12-25T20:05:46+00:00",
+      "elapsed_s": 1262,
+      "gap_s": 339,
+      "note": "SAT-025 timed writers and four reductions passed",
+      "source_tree": "2af8f6875017b4cf2ea6ae19af1546445695f260",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SerialWriter"
+        ],
+        "seconds": 10.533,
+        "exit": 0,
+        "log_sha256": "4f9813c7f0005a5870d1134ae599134b1be94fad1df4d697d1a986800780c5cd",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:06:10+00:00",
+      "elapsed_s": 1286,
+      "gap_s": 24,
+      "note": "SAT-025 | All four timed reductions compiled. The new diagnostics, including 98,811 symbolic executions, passed. Next complete build, dependency, audit and kernel checks before integration.",
+      "source_tree": "2af8f6875017b4cf2ea6ae19af1546445695f260",
+      "inputs": "7ae7989e0773a7b5e42ac4ad9c600194a47413257b1746f08726388e43bb2180"
     }
   ],
-  "max_gap_s": 287
+  "max_gap_s": 339
 }
