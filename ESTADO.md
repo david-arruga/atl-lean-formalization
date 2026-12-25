@@ -12,7 +12,7 @@
 | SAT-019 · Proved | Both model and structure conversions on the same frame and point | Partial labels. Positive U and failed G use different witnesses. |
 | SAT-020 · Partial | SR, voting, a finite label bound and a satisfiable tight input lost by literal inclusion minimization | The state forced by θ already contains the continuation of u. Adding the true target breaks minimality. [Formal case](docs/atl25-02.md#minimality-and-eventuality-realization). |
 
-**Separate candidate.** [1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) contains the conditional positional extraction. Recover only the scientific delta described [below](#handoff-for-the-next-session). These files are outside the final monitored inputs.
+**Separate candidate.** [1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) contains the conditional positional extraction. Recover only the scientific delta described [below](#handoff-for-the-next-session). The [independent checks](sessions/20261225T194444-a91fbe73.md#independent-checks-of-the-extraction-branch) include all 9,556 reports and 2,208 module replays. These files are outside the final monitored inputs.
 
 **Scope unchanged.** [118 entries](ROADMAP.md#core-checkpoint) with 5 definitions, 98 proved, 2 partial and 13 open. REP-004 remains partial under R24-02. AHKV98 remains deferred.
 

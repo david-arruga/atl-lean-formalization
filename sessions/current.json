@@ -1,7 +1,7 @@
 {
   "id": "20261225T194444-a91fbe73",
   "start": "2026-12-25T19:44:44+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "0fbfc90ec9bac8f654fd301669b7262e330a772a",
   "base_tree": "053e1cb78e8dcc50c5061c36c660f9f8edcc00cf",
   "goal": "ATL25-02 | SAT-025 | Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words.",
@@ -533,6 +533,14 @@
         "modules": 2202
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-25T20:40:55+00:00",
+      "elapsed_s": 3371,
+      "gap_s": 409,
+      "note": "ATL25-02 | SAT-025 and SAT-019 verified. SAT-020 remains partial. Preserve the SR obstruction. Recover extraction 1a64f70a, verify the merged inputs and derive Board.Realized from terminal marks, including the grand negative case.",
+      "source_tree": "48eb864e73685ec091c4d752767be3751d1ac7fa",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a"
     }
   ],
   "max_gap_s": 457
