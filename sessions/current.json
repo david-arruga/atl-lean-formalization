@@ -30,6 +30,85 @@
       "note": "ATL25-01 | FP-014 both polarities and derived G passed focused replay with 18 public queries. Falling label, priority and infinite branching tests passed. Candidate ecf2ddfd on recovery/atl25-01-clock-df352927. Next combined checks after cold build, then SAT-012 signed transition review.",
       "source_tree": "d5b3d091e3010679d5cdb06dca9e2251a62525bd",
       "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517"
+    },
+    {
+      "at": "2026-12-25T18:50:17+00:00",
+      "elapsed_s": 702,
+      "gap_s": 198,
+      "note": "Cold preparation (492.560 s) reached ATL with a stale dependency graph after new imports. Missing FiniteClock.olean at root. Replan on committed inputs 29aa4b93 with focused Lake builds, then full checks. SAT-012 isolated transitions and dual-run disjointness compile separately.",
+      "source_tree": "4ef16934104b40b65eca0224762523008a68f448",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517"
+    },
+    {
+      "at": "2026-12-25T18:50:18+00:00",
+      "elapsed_s": 703,
+      "gap_s": 1,
+      "note": "FP-014 with both roles and clock proofs passed",
+      "source_tree": "4ef16934104b40b65eca0224762523008a68f448",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Model.FiniteEvaluation"
+        ],
+        "seconds": 1.275,
+        "exit": 0,
+        "log_sha256": "ed22f6fd781518a96b5ecebc137a5a8bccc797c5188a06a5c0c78bbe0ba6c704",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T18:50:19+00:00",
+      "elapsed_s": 704,
+      "gap_s": 1,
+      "note": "REP-006 and both signature conventions passed",
+      "source_tree": "4ef16934104b40b65eca0224762523008a68f448",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Model.MooreSatisfiability"
+        ],
+        "seconds": 0.47,
+        "exit": 0,
+        "log_sha256": "91c60d77ebeda7e4a438fee0aa56a515369110f1fb8b5fbb8d3827b5b54a3f50",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T18:50:19+00:00",
+      "elapsed_s": 704,
+      "gap_s": 0,
+      "note": "Checking ATL25-01 | 29aa4b93, REP-006 and FP-014. Both diagnostics checked separately.",
+      "source_tree": "4ef16934104b40b65eca0224762523008a68f448",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T18:50:20+00:00",
+      "elapsed_s": 705,
+      "gap_s": 1,
+      "note": "build passed (0.973 s)",
+      "source_tree": "4ef16934104b40b65eca0224762523008a68f448",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 0.973,
+        "exit": 0,
+        "log_sha256": "e1aaa9fcd324b7f6c797350e8903d71670be374fb6aa3ea856722329c2528f09",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 252

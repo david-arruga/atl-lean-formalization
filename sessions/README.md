@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-25T18:46:59+00:00 | open | 8.4 | 4.2 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
+| 2026-12-25T18:50:20+00:00 | open | 11.8 | 4.2 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
 | 2026-12-24T13:42:31+00:00 | checks-passed | 55.5 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
 | 2026-12-24T06:08:22+00:00 | checks-passed | 59.2 | 15.7 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
@@ -24,3 +24,8 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-25T18:38:35+00:00 | 0.0 | Started |
 | 2026-12-25T18:42:47+00:00 | 4.2 | ATL25-01 / REP-006 both readings, locality equivalence and finite-table bridge passed focused compilation, axiom inspection and kernel replay. Dependent-menu tests passed. Candidate 5957f814 on recovery/atl25-01-moore-df352927. Cold default build running. Next FP-014 clock strategies, then combined verification. No status promotion yet. |
 | 2026-12-25T18:46:59+00:00 | 8.4 | ATL25-01 / FP-014 both polarities and derived G passed focused replay with 18 public queries. Falling label, priority and infinite branching tests passed. Candidate ecf2ddfd on recovery/atl25-01-clock-df352927. Next combined checks after cold build, then SAT-012 signed transition review. |
+| 2026-12-25T18:50:17+00:00 | 11.7 | Cold preparation (492.560 s) reached ATL with a stale dependency graph after new imports. Missing FiniteClock.olean at root. Replan on committed inputs 29aa4b93 with focused Lake builds, then full checks. SAT-012 isolated transitions and dual-run disjointness compile separately. |
+| 2026-12-25T18:50:18+00:00 | 11.7 | FP-014 with both roles and clock proofs passed |
+| 2026-12-25T18:50:19+00:00 | 11.7 | REP-006 and both signature conventions passed |
+| 2026-12-25T18:50:19+00:00 | 11.7 | Checking ATL25-01 / 29aa4b93, REP-006 and FP-014. Both diagnostics checked separately. |
+| 2026-12-25T18:50:20+00:00 | 11.8 | build passed (0.973 s) |
