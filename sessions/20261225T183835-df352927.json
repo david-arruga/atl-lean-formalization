@@ -1,0 +1,20 @@
+{
+  "id": "20261225T183835-df352927",
+  "start": "2026-12-25T18:38:35+00:00",
+  "state": "open",
+  "base": "b360903deb5d318b73cc03a21e5b8eccada4dcca",
+  "base_tree": "889d143d2010dcd500b571fdcf5c958214e74e60",
+  "goal": "ATL25-01 | REP-006 | Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature.",
+  "owner_hash": "ae8e51551858c9f3f06e8d6e138cd45048a4e42e2fdc3eb0de895d273aa9e16c",
+  "events": [
+    {
+      "at": "2026-12-25T18:38:35+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "889d143d2010dcd500b571fdcf5c958214e74e60",
+      "inputs": "492ad59e6afb46ddab52ff7d7ca33167e0ff652464fa9cecbf6d1594a7a110a9"
+    }
+  ],
+  "max_gap_s": 0
+}

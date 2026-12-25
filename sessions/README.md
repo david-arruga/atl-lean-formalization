@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-25T18:38:35+00:00 | open | 0.0 | 0.0 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
 | 2026-12-24T13:42:31+00:00 | checks-passed | 55.5 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
 | 2026-12-24T06:08:22+00:00 | checks-passed | 59.2 | 15.7 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
@@ -20,20 +21,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-24T13:43:10+00:00 | 0.0 | Started |
-| 2026-12-24T13:43:28+00:00 | 0.3 | 14:43:28 Madrid / ATL-R24-02 writer / d781889d verified on main. Readback f774e074 checks-passed. Begin cache-free build on independent exact checkout. No status change. Next compare source size and representation promises. |
-| 2026-12-24T13:53:10+00:00 | 10.0 | 14:53:10 Madrid / ATL-R24-02 sole writer on 71706ec2. 088c8fa1 preserved on recovery/rep004-r24-02-585dad4c. Five axiom queries and module replay passed. Test evidence includes equal-length reverse frames, renumbered forward inputs, source review. R24-01 already closed. Cold build in progress. No promotion. |
-| 2026-12-24T13:56:45+00:00 | 13.6 | 14:56:43 Madrid / ATL-R24-02, candidate 088c8fa1 preserved. Independent cold build passed. Check literal costs. passed |
-| 2026-12-24T13:56:45+00:00 | 13.6 | Checking 14:56:45 Madrid / ATL-R24-02 on ce33ef49. Candidate 088c8fa1, two criteria, five new audit queries. Verify on fresh products. No catalogue change. |
-| 2026-12-24T13:56:47+00:00 | 13.6 | build passed (2.564 s) |
-| 2026-12-24T13:57:39+00:00 | 14.5 | dependencies passed (51.599 s) |
-| 2026-12-24T14:04:46+00:00 | 21.6 | audit passed (426.47 s) |
-| 2026-12-24T14:09:41+00:00 | 26.5 | replay passed (295.194 s) |
-| 2026-12-24T14:10:44+00:00 | 27.6 | 15:10:44 Madrid / ATL-R24-02, writer at 28c0053b. First sequence and independent hashes passed on 3a72f34c. REP-004 Partial. Next check Moore step 3eab2c90, recovery/moore-r24-02-585dad4c, separate fingerprint. No new ID. |
-| 2026-12-24T14:10:46+00:00 | 27.6 | 15:10:45 Madrid / REP-006 first step at 3eab2c90. Check the product projection, own action and all-state truth transfer passed |
-| 2026-12-24T14:10:46+00:00 | 27.6 | Checking 15:10:46 Madrid / ATL-R24-02 writer / Final input set 3eab2c90 including the REP-004 checks and the independent Moore product, four additional queries. No promotion. |
-| 2026-12-24T14:10:49+00:00 | 27.6 | build passed (3.028 s) |
-| 2026-12-24T14:11:34+00:00 | 28.4 | dependencies passed (45.629 s) |
-| 2026-12-24T14:19:38+00:00 | 36.5 | audit passed (483.925 s) |
-| 2026-12-24T14:29:09+00:00 | 46.0 | replay passed (570.601 s) |
-| 2026-12-24T14:41:49+00:00 | 58.6 | 15:41:49 Madrid / ATL-R24-02 sole writer. Verified 1d99acc6 including the Moore product and both REP-004 criteria. Fresh replay matched bytes. REP-004 remains Partial on source pricing. Next REP-006 class predicates over the same nonempty signature, local functions before joint moves, finite witness and forgetful inclusion. |
+| 2026-12-25T18:38:35+00:00 | 0.0 | Started |
