@@ -109,7 +109,94 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-25T18:50:48+00:00",
+      "elapsed_s": 733,
+      "gap_s": 28,
+      "note": "dependencies passed (28.43 s)",
+      "source_tree": "40b69c3df14e885b20dd39fd5b9a966f2ebb0d17",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 28.43,
+        "exit": 0,
+        "log_sha256": "e127c465307b84e03d222bc7da23e15f288ae62315beafe1c24d9fbca42e84ed",
+        "ok": true,
+        "roots": 63324,
+        "visited": 69610,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T18:55:28+00:00",
+      "elapsed_s": 1013,
+      "gap_s": 280,
+      "note": "audit passed (280.066 s)",
+      "source_tree": "40b69c3df14e885b20dd39fd5b9a966f2ebb0d17",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 280.066,
+        "exit": 0,
+        "log_sha256": "ab6d21ece8e0f3b0221463d7e860a61fb534d4ff120af73c70af75d1e11df18a",
+        "ok": true,
+        "reports": 9257,
+        "requested": 9257,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T18:58:18+00:00",
+      "elapsed_s": 1183,
+      "gap_s": 170,
+      "note": "replay passed (169.829 s)",
+      "source_tree": "40b69c3df14e885b20dd39fd5b9a966f2ebb0d17",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 169.829,
+        "exit": 0,
+        "log_sha256": "97d640a24718a87b4fe877196ae4e6719355006ccf9755974df8c8d2c61ffe28",
+        "ok": true,
+        "modules": 2159
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-25T18:58:34+00:00",
+      "elapsed_s": 1199,
+      "gap_s": 16,
+      "note": "ATL25-01 | Verified 29aa4b93, REP-006 and FP-014. Exact multiset checks, all 2159 replays and digests matched. Isolated SAT-012 finite machine, language, nonemptiness and alphabet projection pass focused tests. Next publish recovery candidate and verify combined sources.",
+      "source_tree": "40b69c3df14e885b20dd39fd5b9a966f2ebb0d17",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517"
     }
   ],
-  "max_gap_s": 252
+  "max_gap_s": 280
 }

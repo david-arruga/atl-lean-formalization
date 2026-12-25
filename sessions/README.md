@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-25T18:50:20+00:00 | open | 11.8 | 4.2 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
+| 2026-12-25T18:58:34+00:00 | open | 20.0 | 4.7 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
 | 2026-12-24T13:42:31+00:00 | checks-passed | 55.5 | 10.2 | ATL-R24-01 / REP-004 / Writer, LMO08 Theorem 4.2 (3–4) acceptance matrix and objection review at block 1859. Setup 13:45:32 Madrid. TLS transport failed, exact connector snapshot recovered. | [record](20261224T124700-ad1eb15d.json) |
 | 2026-12-24T06:08:22+00:00 | checks-passed | 59.2 | 15.7 | ATL-N24-04 / REP-004 1859 recovery / Restore the 29 frozen scientific paths, verify exact compiler and reconcile both LMO08 measures | [record](20261224T050912-7a424306.json) |
@@ -29,3 +29,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-25T18:50:19+00:00 | 11.7 | REP-006 and both signature conventions passed |
 | 2026-12-25T18:50:19+00:00 | 11.7 | Checking ATL25-01 / 29aa4b93, REP-006 and FP-014. Both diagnostics checked separately. |
 | 2026-12-25T18:50:20+00:00 | 11.8 | build passed (0.973 s) |
+| 2026-12-25T18:50:48+00:00 | 12.2 | dependencies passed (28.43 s) |
+| 2026-12-25T18:55:28+00:00 | 16.9 | audit passed (280.066 s) |
+| 2026-12-25T18:58:18+00:00 | 19.7 | replay passed (169.829 s) |
+| 2026-12-25T18:58:34+00:00 | 20.0 | ATL25-01 / Verified 29aa4b93, REP-006 and FP-014. Exact multiset checks, all 2159 replays and digests matched. Isolated SAT-012 finite machine, language, nonemptiness and alphabet projection pass focused tests. Next publish recovery candidate and verify combined sources. |
