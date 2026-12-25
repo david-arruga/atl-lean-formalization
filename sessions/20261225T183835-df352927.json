@@ -362,6 +362,64 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-25T19:16:29+00:00",
+      "elapsed_s": 2274,
+      "gap_s": 13,
+      "note": "Checking ATL25-01 | Final candidate 43a90afe. Add the executable matching count and cross-checks to the three verified comparisons.",
+      "source_tree": "85c46ea8cde881527a659ef5adda5813c5ea136a",
+      "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e",
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:16:31+00:00",
+      "elapsed_s": 2276,
+      "gap_s": 2,
+      "note": "build passed (2.186 s)",
+      "source_tree": "85c46ea8cde881527a659ef5adda5813c5ea136a",
+      "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.186,
+        "exit": 0,
+        "log_sha256": "63b9cc8e98d6446726bf8655ed034824ce37d8ffe6c6f42e83be28b8d67b5c62",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:17:21+00:00",
+      "elapsed_s": 2326,
+      "gap_s": 50,
+      "note": "dependencies passed (49.376 s)",
+      "source_tree": "85c46ea8cde881527a659ef5adda5813c5ea136a",
+      "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 49.376,
+        "exit": 0,
+        "log_sha256": "f7000c3e2ad6e3dd8994f0ba0aa7d8aff30eab762a8d17681c461460ed2f188c",
+        "ok": true,
+        "roots": 63695,
+        "visited": 69981,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 512
