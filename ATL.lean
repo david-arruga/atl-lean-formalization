@@ -2018,3 +2018,9 @@ import ATL.Satisfiability.HintikkaBound
 import ATL.Satisfiability.HintikkaRealization
 import ATL.Satisfiability.HintikkaMinimality
 import ATL.Satisfiability.HintikkaMarking
+import ATL.Satisfiability.HintikkaBoard
+import ATL.Satisfiability.HintikkaRanks
+import ATL.Satisfiability.HintikkaCycle
+import ATL.Satisfiability.HintikkaExtraction
+import ATL.Satisfiability.HintikkaOpen
+import ATL.Satisfiability.HintikkaBridge
