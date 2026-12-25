@@ -180,6 +180,14 @@
       "note": "SerialMaps and SerialGuard verified. Developing a log-space transducer in isolation. Next assemble the binary field comparison and pending-operand counter into a validated scan.",
       "source_tree": "d986eb9925c0538cf4e26d4b74282a732c55bd69",
       "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305"
+    },
+    {
+      "at": "2026-12-25T20:00:07+00:00",
+      "elapsed_s": 923,
+      "gap_s": 241,
+      "note": "SAT-025 isolated reader 7881fcd1 on recovery/atl25-02-reader-a91fbe73 passed 68 queries and 12 focused replays in 10.690 s. Next print accepted trees and prove the four clocks.",
+      "source_tree": "058832b053e739905b4022f10e9c4bf2418b7b89",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305"
     }
   ],
   "max_gap_s": 287
