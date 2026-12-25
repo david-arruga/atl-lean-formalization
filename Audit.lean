@@ -6746,6 +6746,17 @@ end PrefixRegression
 #print axioms ATL.Complexity.SATMatching.round_le
 #print axioms ATL.Complexity.SATMatching.cost_le
 #print axioms ATL.Complexity.SATMatching.encoded
+#print axioms ATL.Complexity.SATMatching.requests_nodup
+#print axioms ATL.Complexity.SATMatching.requested_iff
+#print axioms ATL.Complexity.SATMatching.cache_keys
+#print axioms ATL.Complexity.SATMatching.consult_spec
+#print axioms ATL.Complexity.SATMatching.sweep_eq
+#print axioms ATL.Complexity.SATMatching.stationary
+#print axioms ATL.Complexity.SATMatching.deletion
+#print axioms ATL.Complexity.SATMatching.execute_eq
+#print axioms ATL.Complexity.SATMatching.from_types
+#print axioms ATL.Complexity.SATMatching.run_cost
+#print axioms ATL.Complexity.SATMatching.run_spec
 #print axioms ATL.Complexity.SATHeaders.read_iff
 #print axioms ATL.Complexity.SATHeaders.word
 #print axioms ATL.Complexity.SATHeaders.reject

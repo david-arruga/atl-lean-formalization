@@ -283,6 +283,85 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-25T19:13:09+00:00",
+      "elapsed_s": 2074,
+      "gap_s": 295,
+      "note": "audit passed (294.867 s)",
+      "source_tree": "59156f25d7a93c3babadd858104ad8d553cabe9c",
+      "inputs": "7dd34742ee85b0fefb20baf31fde5b0eb39f27af4ac9869b7902a0513fd37f9a",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 294.867,
+        "exit": 0,
+        "log_sha256": "35e88625f69acff0fc1429ba583c4c8bcf3251750e08f375a3be848295cef376",
+        "ok": true,
+        "reports": 9304,
+        "requested": 9304,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:16:04+00:00",
+      "elapsed_s": 2249,
+      "gap_s": 175,
+      "note": "replay passed (175.443 s)",
+      "source_tree": "59156f25d7a93c3babadd858104ad8d553cabe9c",
+      "inputs": "7dd34742ee85b0fefb20baf31fde5b0eb39f27af4ac9869b7902a0513fd37f9a",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 175.443,
+        "exit": 0,
+        "log_sha256": "66ebf11042e5c36f67fe5c8f9850b37c790c7a32432f865fde33834527717fb1",
+        "ok": true,
+        "modules": 2166
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-25T19:16:15+00:00",
+      "elapsed_s": 2260,
+      "gap_s": 11,
+      "note": "ATL25-01 | Three requested comparisons fully verified at e39b5522. Exact clean replay of 2166 modules. Integrate the next priority review, SAT-029 counted execution e326c8d1, plus the four cross-comparison checks. Recheck all inputs.",
+      "source_tree": "59156f25d7a93c3babadd858104ad8d553cabe9c",
+      "inputs": "7dd34742ee85b0fefb20baf31fde5b0eb39f27af4ac9869b7902a0513fd37f9a"
+    },
+    {
+      "at": "2026-12-25T19:16:16+00:00",
+      "elapsed_s": 2261,
+      "gap_s": 1,
+      "note": "SAT-029 executable matching costs and supplied input correctness passed",
+      "source_tree": "5758191d22afba1f386c4154a1b6f64d5c0a9745",
+      "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SATMatchingExecution"
+        ],
+        "seconds": 0.817,
+        "exit": 0,
+        "log_sha256": "f74a017f174f4a0ab4c2768f14ad190942adfd7a785539f1de45fadb45ddc22e",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 512
