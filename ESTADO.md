@@ -1,10 +1,22 @@
 # ATL Lean Formalization · Project checkpoint
 
 ## Start here · 25 December 2026
-**ATL25-02 in progress.** [SAT-025](ATL/Complexity/SerialWriter.lean) and [SAT-019](ATL/Satisfiability/HintikkaTruth.lean) passed [full verification](sessions/20261225T194444-a91fbe73.md#third-full-verification). SAT-020 remains partial with a [minimality obstruction](ATL/Satisfiability/HintikkaMinimality.lean). Next is the open-to-model direction.
+
+**Phase I · ATL25-02.** [Scientific notes](docs/atl25-02.md) · [Run record](sessions/20261225T194444-a91fbe73.md) · [Monitored checks](sessions/20261225T194444-a91fbe73.json) · [Next block](#next-block)
+
+**Verified on main.** [7455d5f9](https://github.com/david-arruga/atl-lean-formalization/commit/7455d5f91e4427dece0f6c36443279d5e66b461b) integrates the [four polynomial transfers](ATL/Complexity/SerialWriter.lean). [9c4ee9a3](https://github.com/david-arruga/atl-lean-formalization/commit/9c4ee9a3af61f6ce5b6847e1a83321326077d8c0) adds the [Hintikka truth comparison](ATL/Satisfiability/HintikkaTruth.lean) and [tableau tests](ATL/Satisfiability/HintikkaMarking.lean). Lean 4.33.1 · 65,160 roots · 71,460 visited declarations · 9,525 reports with exact multiplicities · 2,202 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared.
+
+| ID | Settled | Boundary |
+|---|---|---|
+| SAT-025 · Proved | All words from finite serial AX/AG to fixed positive, supplied, tight and general targets | The compiled writers bound first halt and space, including malformed inputs. |
+| SAT-019 · Proved | Both model and structure conversions on the same frame and point | Partial labels. Positive U and failed G use different witnesses. |
+| SAT-020 · Partial | SR, voting, a finite label bound and a satisfiable tight input lost by literal inclusion minimization | The state forced by θ already contains the continuation of u. Adding the true target breaks minimality. [Formal case](docs/atl25-02.md#minimality-and-eventuality-realization). |
+
+**Separate candidate.** [1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) contains the conditional positional extraction. Recover only the scientific delta described [below](#handoff-for-the-next-session). These files are outside the final monitored inputs.
+
+**Scope unchanged.** [118 entries](ROADMAP.md#core-checkpoint) with 5 definitions, 98 proved, 2 partial and 13 open. REP-004 remains partial under R24-02. AHKV98 remains deferred.
 
 ### Earlier checkpoint · ATL25-01
-
 
 **Phase I · ATL25-01.** [Proof notes](docs/atl25-01.md) · [Session evidence](sessions/20261225T183835-df352927.md) · [Verifier](sessions/20261225T183835-df352927.json)
 
@@ -17,7 +29,7 @@
 | SAT-012 | [Tree language and nonemptiness](ATL/Satisfiability/TreeAlphabet.lean) | All positive menu sizes for language equality. Sufficient degree for satisfiability. |
 | SAT-029 | [Shared matching execution](ATL/Complexity/SATMatchingExecution.lean) | At most 2^(7B) candidate/profile calls. No bit-time claim for an individual test. |
 
-**Scope unchanged.** [118 entries](ROADMAP.md#core-checkpoint) with 5 definitions, 96 proved, 2 partial and 15 open. The [next block](#next-block) is SAT-025. REP-004 remains partial under the R24-02 pricing decision. AHKV98 remains deferred.
+**At the ATL25-01 handoff.** The inventory had 5 definitions, 96 proved, 2 partial and 15 open. SAT-025 was next. REP-004 remains partial under the R24-02 pricing decision. AHKV98 remains deferred.
 
 ### Previous baseline · 24 December 2026
 
@@ -1264,13 +1276,13 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-Phase I · **SAT-025 remains partial.** The isolated [candidate b28f8ed7](https://github.com/david-arruga/atl-lean-formalization/commit/b28f8ed7f74bb71bde5df0ada47274ab0059e107) proves the four word equivalences for every input and linear output lengths. It has focused checks only. The polynomial writer remains open. Recover just `ATL/Complexity/SerialMaps.lean` and `checks/SerialMaps.lean` from `recovery/atl25-01-serial-df352927`. Keep the current monitor. Add the public import and the 14 named queries to Audit.lean, run the six diagnostics separately and complete full verification before integrating. [Evidence and times](sessions/20261225T183835-df352927.md#sat-025--isolated-word-maps).
+Phase I · **SAT-020 remains partial.** Begin with the original open-to-model implication. Literal inclusion-minimal SR prevents the other direction in the [one-player test](docs/atl25-02.md#minimality-and-eventuality-realization). Do not remove the counterexample or silently substitute a different saturation rule. A separate signed vocabulary already bounds the label sets.
 
 ### Handoff for the next session
 
-Compare the current main tip and [monitor](sessions/README.md) with the verified source at [43a90afe](https://github.com/david-arruga/atl-lean-formalization/commit/43a90afeb230f753efb43ba5d048319024d6a97c). Reuse [FixedMask.transfer](ATL/Complexity/FixedMask.lean) and [TightPad.tight](ATL/Complexity/TightPad.lean). Both are already generic. The [four conventions](docs/reduction-sources.md#one-translation-for-four-signature-conventions) require a polynomial writer on arbitrary words.
+Compare the monitor and latest main with [9c4ee9a3](https://github.com/david-arruga/atl-lean-formalization/commit/9c4ee9a3af61f6ce5b6847e1a83321326077d8c0). Check the [candidate 1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) on `recovery/atl25-02-extraction-a91fbe73`. Its parent is the integration of the GS09 inputs. Recover the six modules `HintikkaBoard`, `HintikkaRanks`, `HintikkaCycle`, `HintikkaExtraction`, `HintikkaOpen`, `HintikkaBridge` under ATL/Satisfiability, their six imports, 31 new Audit.lean queries and checks/HintikkaExtraction.lean. Preserve later changes and all current session records. Run the separate diagnostic and its replay, then the full monitored suite before integration.
 
-**First missing lemma.** For a parsed one-player tree t, prove that `t = (SerialMaps.candidate t).toInput` iff every operator in [Instructions.code t](ATL/Encoding/Instructions.lean) passes a local test. Allow atoms, negation, disjunction and only X or G with a false bit. Reject U. Use [load_tree](ATL/Encoding/Instructions.lean) and [SATValidation](ATL/Complexity/SATValidation.lean) with the one-player header test to validate before emitting any bits. Then copy atoms and tags, widen masks or prepend the tight marker. Prove [HardWriter.Timed](ATL/Complexity/HardWriter.lean) including the failure path. Keep SAT-030 separate. The [tree machine](ATL/Satisfiability/TreeMachine.lean) proves language equality without a nonemptiness clock.
+**First missing bridge.** In [the candidate](https://github.com/david-arruga/atl-lean-formalization/blob/1a64f70a573f58a84725600f94e79a53f6710aa9/ATL/Satisfiability/HintikkaOpen.lean), `Live.extraction` starts with E1 and E2 satisfied, a single order per label, a retained root and finite realization witnesses for every pending request. Formalize the terminal E3 marking rounds for this fixed order. Prove by induction on a mark's first round that a retained occurrence has a `Board.Realized` derivation for U or negative G. Use every firing profile and a retained PR successor with an earlier mark. For the unnumbered grand negative X, compare the empty-coalition dual (all profiles) with the wording in GS09 Definitions 4.7–4.8 before attributing the result. Prove the final elimination invariant and termination separately. [Extraction details](docs/atl25-02.md#separate-extraction-candidate).
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
@@ -1279,7 +1291,7 @@ Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) f
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
-- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 needs a translation on arbitrary finite serial AX/AG instances. SAT-029 now matches the recurrence to a counted execution. SAT-030 needs an independent automaton nonemptiness procedure.
+- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 needs an independent automaton nonemptiness procedure.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure

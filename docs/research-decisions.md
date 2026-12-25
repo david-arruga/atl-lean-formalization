@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Keeping the source rules visible
+
+25 December 2026 · [Proofs and source tests](atl25-02.md)
+
+A map with linear output can still hide a costly validation step. The serial translation therefore recognizes the word before output. Two binary tracks suffice for the atom bound and the remaining operands. The finite control proof gives access to the existing space-to-time argument. This closes the arbitrary-input transfer independently of the direct reduction from machines.
+
+The GS09 comparison keeps implication primitive to let label membership express the actual expansion rules. Semantic Boolean equivalence would erase the distinction between choosing a disjunct and deriving membership by other rules. A signed vocabulary controls all expansions. It cannot make a requested true disjunct survive inclusion minimization. Keep the two issues separate and retain the original graph when working on positional extraction. Switching to all saturated sets would change the decision procedure.
+
 ## From the Moore comparison to shared elimination
 
 25 December 2026 · [Proof details](atl25-01.md) · [Status](phase-one-priorities.md)

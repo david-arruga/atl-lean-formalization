@@ -1,8 +1,8 @@
 # Phase I · Independent work after the REP-004 review
 
-25 December 2026 · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+25 December 2026 · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next independent task · SAT-025.** REP-006, FP-014, SAT-012 and SAT-029 have passed the [ATL25-01 verification](../sessions/20261225T183835-df352927.md). Seventeen IDs remain partial or open. The scope and the R24-02 conditions for reopening REP-004 are unchanged. **SAT-025 remains partial.** The isolated [candidate b28f8ed7](https://github.com/david-arruga/atl-lean-formalization/commit/b28f8ed7f74bb71bde5df0ada47274ab0059e107) proves the four word equivalences for every input and linear output lengths. It has focused checks only. The polynomial writer remains open. See the [integration sequence and first missing lemma](../ESTADO.md#next-block).
+**Next independent task · SAT-020.** SAT-025 and SAT-019 passed [verification](../sessions/20261225T194444-a91fbe73.md) after the four [ATL25-01 results](../sessions/20261225T183835-df352927.md). Fifteen IDs remain partial or open. Check the [literal SR obstruction](atl25-02.md#minimality-and-eventuality-realization) before attempting the satisfiable-to-open direction. Recover the [conditional extraction](atl25-02.md#separate-extraction-candidate) to advance the independent open-to-model direction. See the [handoff](../ESTADO.md#next-block). The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
@@ -12,6 +12,8 @@
 | FP-014 | [Two strategies and both polarities](../ATL/Model/FiniteEvaluation.lean) | Image-finiteness for comparison with ordinary positional truth. |
 | SAT-012 | [Finite machine](../ATL/Satisfiability/TreeMachine.lean) and [alphabet](../ATL/Satisfiability/TreeAlphabet.lean) | SAT-030 remains separate. |
 | SAT-029 | [Counted shared sweeps](../ATL/Complexity/SATMatchingExecution.lean) | Candidate/profile calls on explicit masks. |
+| SAT-025 | [Four timed writers](../ATL/Complexity/SerialWriter.lean) | All words over the project encoding, including malformed inputs. |
+| SAT-019 | [Truth on the original frame](../ATL/Satisfiability/HintikkaTruth.lean) | Partial labels and two perfect-recall eventuality witnesses. |
 
 ## Moore synchronous frames
 
@@ -52,9 +54,7 @@ The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites.
 | Priority | ID and current state | Depends on and why pursue it | Risk and minimum evidence |
 |---|---|---|---|
 | Review | REP-004 · Partial | Read the [translation tests](rep004-cost-tests.md). Both translators exist. | High attribution risk. Reopen for evidence on the representation or a concrete missing implication. |
-| First | SAT-025 · Partial | [CTL semantics](../ATL/Satisfiability/CTLReduction.lean), support and encoding. Reusable lower-bound transfer. | Medium. Arbitrary finite serial AX/AG inputs, four signature conventions and a paid polynomial writer. |
-| Then | SAT-019 · Open | Regions and support. Basis for the tableau. | Medium. Specify closure, positive and negative temporal fulfillment and both conversions. |
-| Then | SAT-020 · Open | SAT-019 and tableau rules. Independent decision route. | High. Termination, preservation of satisfiable branches and positional model extraction for tight inputs. |
+| First | SAT-020 · Partial | SAT-019 and tableau rules. Independent decision route. | High. SR conflicts with the true beta choice. Preserve the counterexample and prove the positional extraction separately. |
 | Then | SAT-030 · Open | SAT-012. Converts the language theorem into an algorithm. | High. Prove the accepting-run conversion and bound the alphabet, directions and finite game for fixed player count. |
 | Input comparisons | MC-009 · Open | Explicit CPre and encoded dimensions. Tests the source of the bit convention. | Medium. One state, fixed layout and uniformity. Include the equal-arity restriction of the circuit proof. |
 | Input comparisons | REP-005 · Open | Ordered Boolean guards, explicit table, ATS presentation. Reuses semantics. | High. State four independent clocks, ordering, guard default, intermediate costs and output. |

@@ -2,6 +2,14 @@
 
 25 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL25-02 · Serial writers and the GS09 comparison
+
+25 December 2026 · [7455d5f9](https://github.com/david-arruga/atl-lean-formalization/commit/7455d5f91e4427dece0f6c36443279d5e66b461b) · [9c4ee9a3](https://github.com/david-arruga/atl-lean-formalization/commit/9c4ee9a3af61f6ce5b6847e1a83321326077d8c0) · [Proof details](docs/atl25-02.md) · [Verification](sessions/20261225T194444-a91fbe73.md)
+
+**Proved.** SAT-025 supplies timed reductions from the whole finite serial AX/AG word language. SAT-019 gives both directions for partial Hintikka structures and a linear finite label vocabulary. Verified in three successive suites, ending with 65,160 roots, 71,460 visited declarations, 9,525 axiom reports and 2,202 modules replayed. The catalogue has 5 definitions, 98 proved, 2 partial and 13 open.
+
+**Partial.** SAT-020 includes a construction bound and local preservation. The [satisfiable one-state example](ATL/Satisfiability/HintikkaMinimality.lean) has a unique inclusion-minimal state. [Marking](ATL/Satisfiability/HintikkaMarking.lean) cannot realize its until. A [separate candidate](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) extracts a positional model under a terminal realization hypothesis. The [handoff](ESTADO.md#handoff-for-the-next-session) distinguishes this from the verified main inputs.
+
 ## ATL25-01 · Four verified results
 
 25 December 2026 · [43a90afe](https://github.com/david-arruga/atl-lean-formalization/commit/43a90afeb230f753efb43ba5d048319024d6a97c) · [Proof notes](docs/atl25-01.md) · [Session evidence](sessions/20261225T183835-df352927.md) · [Verifier](sessions/20261225T183835-df352927.json)
@@ -10,7 +18,7 @@ REP-006 proves fixed and general satisfiability equivalence on Moore products. F
 
 Lean 4.33.1 · 63,695 roots and 69,981 visited declarations · 9,315 axiom reports with exact multiplicities · 2,167 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared. The 13 existing source warnings are unchanged. The five diagnostics were compiled and replayed separately. The [current inventory](ROADMAP.md#how-to-read-the-inventory) contains 118 unique IDs, five definitions, 96 proved, two partial (REP-004 and SAT-025) and 15 open. No scope or identifier changes.
 
-**SAT-025 remains partial.** The isolated [candidate b28f8ed7](https://github.com/david-arruga/atl-lean-formalization/commit/b28f8ed7f74bb71bde5df0ada47274ab0059e107) proves the four word equivalences for every input and linear output lengths. It has focused checks only. The polynomial writer remains open.
+**SAT-025 at the ATL25-01 handoff.** The isolated [candidate b28f8ed7](https://github.com/david-arruga/atl-lean-formalization/commit/b28f8ed7f74bb71bde5df0ada47274ab0059e107) proves the four word equivalences for every input and linear output lengths. At this point only focused checks had run. ATL25-02 supplied the polynomial writer.
 
 ## Moore synchronous product
 
