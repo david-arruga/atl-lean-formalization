@@ -1,7 +1,7 @@
 # ATL Lean Formalization · Project checkpoint
 
 ## Start here · 25 December 2026
-**ATL25-02 in progress.** [SAT-025](ATL/Complexity/SerialWriter.lean) passed the [second verification](sessions/20261225T194444-a91fbe73.md#second-full-verification). Next is SAT-019.
+**ATL25-02 in progress.** [SAT-025](ATL/Complexity/SerialWriter.lean) and [SAT-019](ATL/Satisfiability/HintikkaTruth.lean) passed [full verification](sessions/20261225T194444-a91fbe73.md#third-full-verification). SAT-020 remains partial with a [minimality obstruction](ATL/Satisfiability/HintikkaMinimality.lean). Next is the open-to-model direction.
 
 ### Earlier checkpoint · ATL25-01
 

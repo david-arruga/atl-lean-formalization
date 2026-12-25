@@ -425,6 +425,114 @@
       "note": "SAT-019 and SAT-020 | Focused 0ce00c65 on recovery/atl25-02-hintikka-a91fbe73. Inclusion minimality excludes a true U target. Next full verification.",
       "source_tree": "a28b01c33ecc066c1e7a9de65b54638f12517e1d",
       "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a"
+    },
+    {
+      "at": "2026-12-25T20:24:24+00:00",
+      "elapsed_s": 2380,
+      "gap_s": 11,
+      "note": "Checking ATL25-02 | SAT-025 transfers, SAT-019 correspondence and SAT-020 construction and obstruction, 0ce00c65",
+      "source_tree": "34ece89a2b2c53fbbe434c63ec16d3fdc8bcc0e2",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:24:27+00:00",
+      "elapsed_s": 2383,
+      "gap_s": 3,
+      "note": "build passed (3.526 s)",
+      "source_tree": "34ece89a2b2c53fbbe434c63ec16d3fdc8bcc0e2",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.526,
+        "exit": 0,
+        "log_sha256": "f97036c9ed2eb098fe3366435fba1946fe620c11fcdae98e3284ddb0efeaf388",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:25:04+00:00",
+      "elapsed_s": 2420,
+      "gap_s": 37,
+      "note": "dependencies passed (36.836 s)",
+      "source_tree": "34ece89a2b2c53fbbe434c63ec16d3fdc8bcc0e2",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 36.836,
+        "exit": 0,
+        "log_sha256": "30babfaa2622ce4e778df0ed976f2cfec8cfc5d6a77938a2e652c5e31a8d4220",
+        "ok": true,
+        "roots": 65160,
+        "visited": 71460,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:30:42+00:00",
+      "elapsed_s": 2758,
+      "gap_s": 338,
+      "note": "audit passed (337.941 s)",
+      "source_tree": "34ece89a2b2c53fbbe434c63ec16d3fdc8bcc0e2",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 337.941,
+        "exit": 0,
+        "log_sha256": "4b28c0784077e811a24ea935b4ea412a854adbeba9c75f22f3f929c381781936",
+        "ok": true,
+        "reports": 9525,
+        "requested": 9525,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T20:34:06+00:00",
+      "elapsed_s": 2962,
+      "gap_s": 204,
+      "note": "replay passed (204.28 s)",
+      "source_tree": "34ece89a2b2c53fbbe434c63ec16d3fdc8bcc0e2",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 204.28,
+        "exit": 0,
+        "log_sha256": "7f77a2449a3a317b9ee8c55cf4ff709b5cd52cbeb47931bd98b6e4489ba05489",
+        "ok": true,
+        "modules": 2202
+      },
+      "verified": true
     }
   ],
   "max_gap_s": 457
