@@ -14,7 +14,57 @@
       "note": "Started",
       "source_tree": "053e1cb78e8dcc50c5061c36c660f9f8edcc00cf",
       "inputs": "6cba9dcc0f433da209be0c54c0385defa383e3a1cdf534bf17b15a2e8272b53e"
+    },
+    {
+      "at": "2026-12-25T19:45:01+00:00",
+      "elapsed_s": 17,
+      "gap_s": 17,
+      "note": "Recovered serial translations passed",
+      "source_tree": "45aa81bc2b8bff0b0c7d9939dbc3936daec3a920",
+      "inputs": "7eeb2dc34001f2c17a2cc1a2ec471586e016e5d18e15814140ba3a147edc97f2",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SerialMaps"
+        ],
+        "seconds": 3.031,
+        "exit": 0,
+        "log_sha256": "dcfe5b1a2121cdc88acf13a871cdc3692eeb145ec311d0584009329dfc0ae40b",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:46:10+00:00",
+      "elapsed_s": 86,
+      "gap_s": 69,
+      "note": "Local instruction equivalence passed",
+      "source_tree": "89be131d6c4cf7f8fe9f451d7c008e3efc6247b2",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SerialGuard"
+        ],
+        "seconds": 1.169,
+        "exit": 0,
+        "log_sha256": "2acd82b329d754185a88adcc19b021eb0bcbbd02ad614c1fc2626521f238eaac",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-25T19:46:32+00:00",
+      "elapsed_s": 108,
+      "gap_s": 22,
+      "note": "SerialMaps and local guard passed focus and nine diagnostic queries with replays. Next full verification before integration. Then derive a costed translation.",
+      "source_tree": "89be131d6c4cf7f8fe9f451d7c008e3efc6247b2",
+      "inputs": "fe98d2cb04366ec21798035ea39aa02ca2803dcc107d162e67f6ad5dc1190305"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 69
 }
