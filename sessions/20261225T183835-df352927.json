@@ -22,6 +22,14 @@
       "note": "ATL25-01 | REP-006 both readings, locality equivalence and finite-table bridge passed focused compilation, axiom inspection and kernel replay. Dependent-menu tests passed. Candidate 5957f814 on recovery/atl25-01-moore-df352927. Cold default build running. Next FP-014 clock strategies, then combined verification. No status promotion yet.",
       "source_tree": "1befc629bbbf59b6053535f1ab1f8417afc21e78",
       "inputs": "c14a8691c6b3d2ff5721270565cb0b027521467cde76518eaf5084241bf39eac"
+    },
+    {
+      "at": "2026-12-25T18:46:59+00:00",
+      "elapsed_s": 504,
+      "gap_s": 252,
+      "note": "ATL25-01 | FP-014 both polarities and derived G passed focused replay with 18 public queries. Falling label, priority and infinite branching tests passed. Candidate ecf2ddfd on recovery/atl25-01-clock-df352927. Next combined checks after cold build, then SAT-012 signed transition review.",
+      "source_tree": "d5b3d091e3010679d5cdb06dca9e2251a62525bd",
+      "inputs": "e7cdda73c59b235fbb89199f6aaea6c9b1a528adfc88a80a2a31f9d8cb1d0517"
     }
   ],
   "max_gap_s": 252
