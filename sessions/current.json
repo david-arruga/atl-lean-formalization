@@ -101,7 +101,36 @@
       "note": "Specialized triple lookup. No lean_nat_pow reference reachable in generated C from Run.clock. Added nonempty_time on original machine. Four diagnostics, 126 queries and 20 targeted replays passed. Next review MC-009 layout while full checks are pending.",
       "source_tree": "0ffe5a7ac54d59c0edb85d459aacc599ac806208",
       "inputs": "a0ead3ad1f482d21bcd2eb3884d1b826b978284114a6500b275be3daeba172d7"
+    },
+    {
+      "at": "2026-12-26T20:55:06+00:00",
+      "elapsed_s": 1336,
+      "gap_s": 432,
+      "note": "MC-009 | Length-indexed AC0 and external dimensions, exact game semantics, malformed inputs passed",
+      "source_tree": "3e905df8f7e5782cef38886932e13a3e6a14b8ce",
+      "inputs": "380d2468c63244ac584f30b575236ec920ee423210752a6ad38410e23bf0614c",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.CPreLanguage"
+        ],
+        "seconds": 0.32,
+        "exit": 0,
+        "log_sha256": "7daf424d39c253d4b76fbea511919f36951b9ba82776162724e180890d4e2212",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T20:55:06+00:00",
+      "elapsed_s": 1336,
+      "gap_s": 0,
+      "note": "MC-009 | All 76 new queries and 13 targeted replays passed. The same 10011000 has two valid raw parses with opposite answers. Next ordered guards of REP-005.",
+      "source_tree": "3e905df8f7e5782cef38886932e13a3e6a14b8ce",
+      "inputs": "380d2468c63244ac584f30b575236ec920ee423210752a6ad38410e23bf0614c"
     }
   ],
-  "max_gap_s": 288
+  "max_gap_s": 432
 }

@@ -2080,3 +2080,15 @@ import ATL.Satisfiability.TreeCache
 import ATL.Satisfiability.TreeClock
 import ATL.Satisfiability.TreeGrowth
 import ATL.Satisfiability.TreeTime
+import ATL.Complexity.CPreCircuit
+import ATL.Complexity.CPreProfiles
+import ATL.Complexity.CPreLayout
+import ATL.Complexity.CPreConflict
+import ATL.Complexity.CPreRead
+import ATL.Complexity.CPreRaw
+import ATL.Complexity.CPreSize
+import ATL.Complexity.CPreHeader
+import ATL.Complexity.CPreFamily
+import ATL.Complexity.CPreMembership
+import ATL.Complexity.CPreLanguage
+import ATL.Complexity.CPreAmbiguity
