@@ -64,6 +64,35 @@
       "note": "TreeGeneration diagnostics passed (empty lists and alphabet, duplicates, zero directions, exact bills). Next pass computed parameters through setup, compose with sweeps and bound the whole program.",
       "source_tree": "9c799ae2f437c60f760e44dd89be0743a9094639",
       "inputs": "fc6444357c9bfeb917fdd6b2d199984349f020921815c82b628f292a5ac33fcf"
+    },
+    {
+      "at": "2026-12-26T20:45:33+00:00",
+      "elapsed_s": 763,
+      "gap_s": 206,
+      "note": "Run.indexed_time on typed formulas via a single eager clock passed",
+      "source_tree": "0e65629ce86cf7569d6d93b51f60203abe8951be",
+      "inputs": "b0c8ec6c2574a3477d52bdbb38f3fafcc56e38c041bd4fccb16983511ba34175",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.TreeTime"
+        ],
+        "seconds": 9.842,
+        "exit": 0,
+        "log_sha256": "668ab9a62ba05bbc1f091db6a9c8c53f3a1288de199baf291501e6ff49eb39bd",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T20:45:38+00:00",
+      "elapsed_s": 768,
+      "gap_s": 5,
+      "note": "Run.indexed_time passed focus. Reviewing runtime correspondence before promotion. Emitted C passes k^n into generic triple lookup at hits and requests. Remove hidden dimension evaluation and test again.",
+      "source_tree": "0e65629ce86cf7569d6d93b51f60203abe8951be",
+      "inputs": "b0c8ec6c2574a3477d52bdbb38f3fafcc56e38c041bd4fccb16983511ba34175"
     }
   ],
   "max_gap_s": 288

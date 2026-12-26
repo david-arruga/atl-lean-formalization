@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T20:42:07+00:00 | open | 9.3 | 4.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
+| 2026-12-26T20:45:38+00:00 | open | 12.8 | 4.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
@@ -28,3 +28,5 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T20:37:38+00:00 | 4.8 | Exact selections and cell costs, action and domain bounds, code inclusion passed |
 | 2026-12-26T20:42:00+00:00 | 9.2 | Run.execute on shared cache agrees with nonemptyB, counted through all sweeps passed |
 | 2026-12-26T20:42:07+00:00 | 9.3 | TreeGeneration diagnostics passed (empty lists and alphabet, duplicates, zero directions, exact bills). Next pass computed parameters through setup, compose with sweeps and bound the whole program. |
+| 2026-12-26T20:45:33+00:00 | 12.7 | Run.indexed_time on typed formulas via a single eager clock passed |
+| 2026-12-26T20:45:38+00:00 | 12.8 | Run.indexed_time passed focus. Reviewing runtime correspondence before promotion. Emitted C passes k^n into generic triple lookup at hits and requests. Remove hidden dimension evaluation and test again. |
