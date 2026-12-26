@@ -1,7 +1,7 @@
 {
   "id": "20261226T203250-a838ebbe",
   "start": "2026-12-26T20:32:50+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "3247d17675a6baea597371751abbe766962c9583",
   "base_tree": "7c109a9421bd24d70e359b2b4aaa3434dfde088b",
   "goal": "ATL26-02 | SAT-030 | Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain.",
@@ -383,6 +383,14 @@
         "modules": 2303
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-26T21:30:53+00:00",
+      "elapsed_s": 3483,
+      "gap_s": 259,
+      "note": "ATL26-02 | SAT-030 and MC-009 proved. REP-005 partial with translation clocks and cube obstruction. Main replay exact, all seven regressions passed. Next integrate the five-path packed candidate 3b9f98f2 on recovery-atl26-02-packed-a838ebbe after full audit and replay, then price lookups for sparse names.",
+      "source_tree": "5296f87a4e2bc42ce9e84627b2ce471736a6ff05",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0"
     }
   ],
   "max_gap_s": 529

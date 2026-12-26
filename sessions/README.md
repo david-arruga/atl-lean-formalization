@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T21:26:34+00:00 | open | 53.7 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
+| 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
@@ -47,3 +47,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T21:17:00+00:00 | 44.2 | dependencies passed (40.095 s) |
 | 2026-12-26T21:22:08+00:00 | 49.3 | audit passed (307.662 s) |
 | 2026-12-26T21:26:34+00:00 | 53.7 | replay passed (266.067 s) |
+| 2026-12-26T21:30:53+00:00 | 58.0 | ATL26-02 / SAT-030 and MC-009 proved. REP-005 partial with translation clocks and cube obstruction. Main replay exact, all seven regressions passed. Next integrate the five-path packed candidate 3b9f98f2 on recovery-atl26-02-packed-a838ebbe after full audit and replay, then price lookups for sparse names. |
