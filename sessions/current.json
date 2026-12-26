@@ -130,6 +130,35 @@
       "note": "MC-009 | All 76 new queries and 13 targeted replays passed. The same 10011000 has two valid raw parses with opposite answers. Next ordered guards of REP-005.",
       "source_tree": "3e905df8f7e5782cef38886932e13a3e6a14b8ce",
       "inputs": "380d2468c63244ac584f30b575236ec920ee423210752a6ad38410e23bf0614c"
+    },
+    {
+      "at": "2026-12-26T21:01:23+00:00",
+      "elapsed_s": 1713,
+      "gap_s": 377,
+      "note": "REP-005 | Ordered guard expansion and materialized query-free ATS handoff with counted menus passed",
+      "source_tree": "0f4201a24dcf3f3093fdbcabe0a8cb2cc2b9a2c6",
+      "inputs": "c48ce462119cb28d8736e4182befd128e24d0a7e4294206a89d10e4bd4bead2b",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedToATS"
+        ],
+        "seconds": 7.807,
+        "exit": 0,
+        "log_sha256": "593b2e57e100054c278211bd3c90bd4b2788051d2270bbf5798dfe918ba4346c",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:01:33+00:00",
+      "elapsed_s": 1723,
+      "gap_s": 10,
+      "note": "REP-005 | Keyed linear, reduced ATS quadratic, explicit expansion and shared ATS output exponential in charged dimensions and menu mass. All focused builds passed. Next inspect guard-only measure.",
+      "source_tree": "0f4201a24dcf3f3093fdbcabe0a8cb2cc2b9a2c6",
+      "inputs": "c48ce462119cb28d8736e4182befd128e24d0a7e4294206a89d10e4bd4bead2b"
     }
   ],
   "max_gap_s": 432
