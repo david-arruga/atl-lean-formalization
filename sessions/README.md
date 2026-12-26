@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-26T20:32:50+00:00 | open | 0.0 | 0.0 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
@@ -23,32 +24,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-26T19:15:29+00:00 | 0.0 | Started |
-| 2026-12-26T19:16:43+00:00 | 1.2 | Recovered six-module extraction from 1a64f70a passed |
-| 2026-12-26T19:16:52+00:00 | 1.4 | SAT-020 / Exact scientific delta restored. Extraction diagnostic passed four queries (1.018 s) and replay (0.456 s) after correcting a search path. Cold build in progress. Next derive finite realization from marks on retained states. |
-| 2026-12-26T19:21:37+00:00 | 6.1 | Terminal E3 equivalence and open_model passed |
-| 2026-12-26T19:21:37+00:00 | 6.1 | SAT-020 / 06dae90b on recovery/atl26-01-sweep-fefa539d passed 68 focused queries. Open yields a positional model. Literal seed stays closed. Next compare individual deletions and passes, including empty agendas. |
-| 2026-12-26T19:27:26+00:00 | 11.9 | SAT-020 finite model and order independence passed |
-| 2026-12-26T19:27:34+00:00 | 12.1 | SAT-020 / 24773ed9 on recovery/atl26-01-finite-fefa539d passed 101 focused reports and 14 replays. Terminal regression passed 10 queries and replay. Includes grand loop and empty agenda. Next monitored full suite and separate truth-preserving preprocessing. |
-| 2026-12-26T19:28:16+00:00 | 12.8 | Checking SAT-020 / 24773ed9 with exact recovery, E3, E2, order invariance and finite positional extraction |
-| 2026-12-26T19:28:18+00:00 | 12.8 | build passed (1.422 s) |
-| 2026-12-26T19:28:56+00:00 | 13.4 | dependencies passed (38.468 s) |
-| 2026-12-26T19:34:19+00:00 | 18.8 | audit passed (322.921 s) |
-| 2026-12-26T19:37:43+00:00 | 22.2 | replay passed (203.716 s) |
-| 2026-12-26T19:38:07+00:00 | 22.6 | SAT-020 / Full suite passed on 24773ed9 inputs. Exact 2216 replays. Next verify prepared-input variant (37b551c0 plus compact bounds, tight interface and grand omission test). |
-| 2026-12-26T19:39:03+00:00 | 23.6 | Prepared input, two separations and exact-support comparison passed |
-| 2026-12-26T19:39:03+00:00 | 23.6 | Checking SAT-020 / 141a2edc first suite plus 69 prepared-input and boundary queries, 7 diagnostic checks separately. Next SAT-030 accepting runs to pairs. |
-| 2026-12-26T19:39:05+00:00 | 23.6 | build passed (2.175 s) |
-| 2026-12-26T19:39:45+00:00 | 24.3 | dependencies passed (40.21 s) |
-| 2026-12-26T19:45:06+00:00 | 29.6 | audit passed (321.094 s) |
-| 2026-12-26T19:48:35+00:00 | 33.1 | replay passed (208.713 s) |
-| 2026-12-26T19:48:56+00:00 | 33.5 | SAT-020 / 141a2edc passed all four stages, 9695 reports and 2226 exact replays. Original SR remains obstructed. SAT-030 pair game and Boolean solver compile in isolation. Next verify evaluator and search bounds. |
-| 2026-12-26T19:54:19+00:00 | 38.8 | SAT-030 / Pair solver and profile matrix clock passed |
-| 2026-12-26T19:54:19+00:00 | 38.8 | SAT-030 / 0c78dfe3 on recovery/atl26-01-polynomial-fefa539d passed 107 queries, 18 module replays, 24 guards and 6 diagnostic queries with replay. The eager probe count has a fixed-player exponential bound. Next check shared table sizes, integration and administrative costs. |
-| 2026-12-26T19:57:36+00:00 | 42.1 | SAT-030 / Complete pair solver and equality cost refinements passed |
-| 2026-12-26T19:57:55+00:00 | 42.4 | Checking ATL26-01 / Combined SAT-020 and SAT-030, 41a8ff81. Solver passed 142 focused queries, 22 local replays, 29 guards and 9 diagnostic reports with replay. |
-| 2026-12-26T19:57:59+00:00 | 42.5 | build passed (4.178 s) |
-| 2026-12-26T19:58:37+00:00 | 43.1 | dependencies passed (37.34 s) |
-| 2026-12-26T20:03:56+00:00 | 48.5 | audit passed (319.23 s) |
-| 2026-12-26T20:07:39+00:00 | 52.2 | replay passed (223.297 s) |
-| 2026-12-26T20:11:52+00:00 | 56.4 | ATL26-01 / Verified SAT-020 terminal realization, finite extraction and separate prepared input. Literal SR obstruction retained. SAT-030 solver and logical charges verified. Next count subsets with shared tail, append and map, then cross, codes and domain filtering. |
+| 2026-12-26T20:32:50+00:00 | 0.0 | Started |
