@@ -188,6 +188,64 @@
       "note": "REP-005 | Replayed 22 guarded modules plus Guarded and CPre regressions. All 201 targeted guarded queries passed. Freeze ATL26-02 for the full check.",
       "source_tree": "8357f5609c41460f76cfeca256b8649f7cdabcf0",
       "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40"
+    },
+    {
+      "at": "2026-12-26T21:10:52+00:00",
+      "elapsed_s": 2282,
+      "gap_s": 0,
+      "note": "Checking ATL26-02 | SAT-030 indexed nonemptiness, MC-009 CPre circuits and REP-005 guarded translations",
+      "source_tree": "434cce76e22a49dcd324c12ba57ca62281bc9264",
+      "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:10:57+00:00",
+      "elapsed_s": 2287,
+      "gap_s": 5,
+      "note": "build passed (4.62 s)",
+      "source_tree": "434cce76e22a49dcd324c12ba57ca62281bc9264",
+      "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.62,
+        "exit": 0,
+        "log_sha256": "3c09f4933ec036bdb6b01a366c2be1f0358b4bef2e063d0d96ad3f362044614f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:11:37+00:00",
+      "elapsed_s": 2327,
+      "gap_s": 40,
+      "note": "dependencies passed (39.655 s)",
+      "source_tree": "434cce76e22a49dcd324c12ba57ca62281bc9264",
+      "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 39.655,
+        "exit": 0,
+        "log_sha256": "aa91ab1fe1944fb2ae2c59c9186ccb275e21f4edbb9ca2452b312761e7849373",
+        "ok": true,
+        "roots": 68556,
+        "visited": 74935,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 529
