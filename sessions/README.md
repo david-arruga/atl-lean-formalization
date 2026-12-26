@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-26T21:55:14+00:00 | open | 0.0 | 0.0 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
@@ -24,27 +25,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-26T20:32:50+00:00 | 0.0 | Started |
-| 2026-12-26T20:37:38+00:00 | 4.8 | Exact selections and cell costs, action and domain bounds, code inclusion passed |
-| 2026-12-26T20:42:00+00:00 | 9.2 | Run.execute on shared cache agrees with nonemptyB, counted through all sweeps passed |
-| 2026-12-26T20:42:07+00:00 | 9.3 | TreeGeneration diagnostics passed (empty lists and alphabet, duplicates, zero directions, exact bills). Next pass computed parameters through setup, compose with sweeps and bound the whole program. |
-| 2026-12-26T20:45:33+00:00 | 12.7 | Run.indexed_time on typed formulas via a single eager clock passed |
-| 2026-12-26T20:45:38+00:00 | 12.8 | Run.indexed_time passed focus. Reviewing runtime correspondence before promotion. Emitted C passes k^n into generic triple lookup at hits and requests. Remove hidden dimension evaluation and test again. |
-| 2026-12-26T20:47:54+00:00 | 15.1 | Specialized triple lookup. No lean_nat_pow reference reachable in generated C from Run.clock. Added nonempty_time on original machine. Four diagnostics, 126 queries and 20 targeted replays passed. Next review MC-009 layout while full checks are pending. |
-| 2026-12-26T20:55:06+00:00 | 22.3 | MC-009 / Length-indexed AC0 and external dimensions, exact game semantics, malformed inputs passed |
-| 2026-12-26T20:55:06+00:00 | 22.3 | MC-009 / All 76 new queries and 13 targeted replays passed. The same 10011000 has two valid raw parses with opposite answers. Next ordered guards of REP-005. |
-| 2026-12-26T21:01:23+00:00 | 28.6 | REP-005 / Ordered guard expansion and materialized query-free ATS handoff with counted menus passed |
-| 2026-12-26T21:01:33+00:00 | 28.7 | REP-005 / Keyed linear, reduced ATS quadratic, explicit expansion and shared ATS output exponential in charged dimensions and menu mass. All focused builds passed. Next inspect guard-only measure. |
-| 2026-12-26T21:10:22+00:00 | 37.5 | REP-005 / Compressed explicit and ATS clocks, Eq bisimulation and variable-signature boundaries passed |
-| 2026-12-26T21:10:52+00:00 | 38.0 | REP-005 / Replayed 22 guarded modules plus Guarded and CPre regressions. All 201 targeted guarded queries passed. Freeze ATL26-02 for the full check. |
-| 2026-12-26T21:10:52+00:00 | 38.0 | Checking ATL26-02 / SAT-030 indexed nonemptiness, MC-009 CPre circuits and REP-005 guarded translations |
-| 2026-12-26T21:10:57+00:00 | 38.1 | build passed (4.62 s) |
-| 2026-12-26T21:11:37+00:00 | 38.8 | dependencies passed (39.655 s) |
-| 2026-12-26T21:15:51+00:00 | 43.0 | Initial audit voluntarily interrupted to include a stronger REP-005(1) result. Cube.no_uniform_linear proved in isolation. Rerun all four checks on the enlarged sources. |
-| 2026-12-26T21:16:17+00:00 | 43.5 | REP-005 / First-hit order charges every cube edge once. All targets require k*2^k/2 guard nodes under unit entry pricing. 11 regression checks and 28 axiom reports. passed |
-| 2026-12-26T21:16:17+00:00 | 43.5 | Checking ATL26-02 / Final input with guard lower bound, all four translations, CPre circuits and indexed Büchi nonemptiness |
-| 2026-12-26T21:16:20+00:00 | 43.5 | build passed (2.726 s) |
-| 2026-12-26T21:17:00+00:00 | 44.2 | dependencies passed (40.095 s) |
-| 2026-12-26T21:22:08+00:00 | 49.3 | audit passed (307.662 s) |
-| 2026-12-26T21:26:34+00:00 | 53.7 | replay passed (266.067 s) |
-| 2026-12-26T21:30:53+00:00 | 58.0 | ATL26-02 / SAT-030 and MC-009 proved. REP-005 partial with translation clocks and cube obstruction. Main replay exact, all seven regressions passed. Next integrate the five-path packed candidate 3b9f98f2 on recovery-atl26-02-packed-a838ebbe after full audit and replay, then price lookups for sparse names. |
+| 2026-12-26T21:55:14+00:00 | 0.0 | Started |

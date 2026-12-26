@@ -1,0 +1,20 @@
+{
+  "id": "20261226T215514-5ea62b46",
+  "start": "2026-12-26T21:55:14+00:00",
+  "state": "open",
+  "base": "fb1b01071f871531638b1e7f3aae3f9b6f8bf512",
+  "base_tree": "8c425e2c7eded0739d0f41b7f861499a07b93c87",
+  "goal": "ATL26-03 | REP-005 | Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists.",
+  "owner_hash": "a4f349a5b82fe22be25bf0b4d4613da293d67575d2fdd9df0f7be6231cee5e79",
+  "events": [
+    {
+      "at": "2026-12-26T21:55:14+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "8c425e2c7eded0739d0f41b7f861499a07b93c87",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0"
+    }
+  ],
+  "max_gap_s": 0
+}
