@@ -151,6 +151,35 @@
         "modules": 2305
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-26T22:08:09+00:00",
+      "elapsed_s": 775,
+      "gap_s": 123,
+      "note": "REP-005(2,5) | Count every name search, compile to explicit words and literal reduced ATSs with two-sided coverage passed",
+      "source_tree": "a3372279802865d9e0951f60a44640d23fbd24a8",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedSparseClock"
+        ],
+        "seconds": 30.621,
+        "exit": 0,
+        "log_sha256": "72388b4d0f99b660c69940edb4c1f6b3f39af5f9f8d08b9b5748b2d6d9350e81",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:08:09+00:00",
+      "elapsed_s": 775,
+      "gap_s": 0,
+      "note": "REP-005 | Packed replay matched 2305 tracked modules. Independent staging built 16 further modules in 28.081 s. Seven checks files passed (69 guards and 4 examples, 3.796 s), 90 named reports with only standard axioms (0.319 s), 16 exact replays (13.844 s). Includes sparse menu probe obstruction, arbitrary target names and ATS incidence product. Next verify together.",
+      "source_tree": "a3372279802865d9e0951f60a44640d23fbd24a8",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2"
     }
   ],
   "max_gap_s": 307
