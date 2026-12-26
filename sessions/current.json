@@ -180,7 +180,144 @@
       "note": "REP-005 | Packed replay matched 2305 tracked modules. Independent staging built 16 further modules in 28.081 s. Seven checks files passed (69 guards and 4 examples, 3.796 s), 90 named reports with only standard axioms (0.319 s), 16 exact replays (13.844 s). Includes sparse menu probe obstruction, arbitrary target names and ATS incidence product. Next verify together.",
       "source_tree": "a3372279802865d9e0951f60a44640d23fbd24a8",
       "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2"
+    },
+    {
+      "at": "2026-12-26T22:09:17+00:00",
+      "elapsed_s": 843,
+      "gap_s": 68,
+      "note": "Checking REP-005 | Arbitrary legal names, exact incidence costs, adaptive menu reads, sparse targets and literal writer",
+      "source_tree": "905bc48a22d6ba3daaa3ef125e296b9978f27846",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:09:21+00:00",
+      "elapsed_s": 847,
+      "gap_s": 4,
+      "note": "build passed (3.76 s)",
+      "source_tree": "905bc48a22d6ba3daaa3ef125e296b9978f27846",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.76,
+        "exit": 0,
+        "log_sha256": "c47aace40d1e4b59c2e33c403bff83c56d550a35beccfe5aa2f12db0c66a9654",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:10:01+00:00",
+      "elapsed_s": 887,
+      "gap_s": 40,
+      "note": "dependencies passed (40.743 s)",
+      "source_tree": "905bc48a22d6ba3daaa3ef125e296b9978f27846",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 40.743,
+        "exit": 0,
+        "log_sha256": "120e08537e4bbcba6cf1e13ce68d0073574d81330477b6f15bc84f6a87eca370",
+        "ok": true,
+        "roots": 69141,
+        "visited": 75526,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:15:13+00:00",
+      "elapsed_s": 1199,
+      "gap_s": 312,
+      "note": "audit passed (311.202 s)",
+      "source_tree": "905bc48a22d6ba3daaa3ef125e296b9978f27846",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 311.202,
+        "exit": 0,
+        "log_sha256": "eb64f071811dec9137f53cbb0d4a92e2e4f5887d78c99ba5a10e2c067e4bdbda",
+        "ok": true,
+        "reports": 10376,
+        "requested": 10376,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:19:03+00:00",
+      "elapsed_s": 1429,
+      "gap_s": 230,
+      "note": "replay passed (230.747 s)",
+      "source_tree": "905bc48a22d6ba3daaa3ef125e296b9978f27846",
+      "inputs": "773d7d94f236372972ddf58f336a16137fd6f3bb27c00f2338d63cd6f2b23fa2",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 230.747,
+        "exit": 0,
+        "log_sha256": "dc4f3dd1f70798fbb7415f060c25cd08e428c62e8e61bb2e104bd7f370bc3f0a",
+        "ok": true,
+        "modules": 2321
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T22:19:19+00:00",
+      "elapsed_s": 1445,
+      "gap_s": 16,
+      "note": "REP-005(2) | Prove the exact worst-case number of entries over all covering alternating-bisimilar targets, for both menu representations passed",
+      "source_tree": "b02861c7097e159e43cd9e5688485c00c52fe4c7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedNamedWorst"
+        ],
+        "seconds": 5.659,
+        "exit": 0,
+        "log_sha256": "0210261b49093b8abd299d0731c0669542fb6bfb225b943dc97b80fee2fc74b2",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:19:20+00:00",
+      "elapsed_s": 1446,
+      "gap_s": 1,
+      "note": "REP-005 | Verified 2321 modules, 10376 reports. Next 16 modules built in staging (3.178 s), 94 reports (0.400 s), 58 guards and five examples in five files (4.020 s), 16 replays (12.421 s). Includes fixed-player polynomial bounds and 33742 small ATS menus. Next verify globally.",
+      "source_tree": "b02861c7097e159e43cd9e5688485c00c52fe4c7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a"
     }
   ],
-  "max_gap_s": 307
+  "max_gap_s": 312
 }

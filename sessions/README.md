@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T22:08:09+00:00 | open | 12.9 | 5.1 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
+| 2026-12-26T22:19:20+00:00 | open | 24.1 | 5.2 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
@@ -35,3 +35,10 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T22:06:06+00:00 | 10.9 | replay passed (244.842 s) |
 | 2026-12-26T22:08:09+00:00 | 12.9 | REP-005(2,5) / Count every name search, compile to explicit words and literal reduced ATSs with two-sided coverage passed |
 | 2026-12-26T22:08:09+00:00 | 12.9 | REP-005 / Packed replay matched 2305 tracked modules. Independent staging built 16 further modules in 28.081 s. Seven checks files passed (69 guards and 4 examples, 3.796 s), 90 named reports with only standard axioms (0.319 s), 16 exact replays (13.844 s). Includes sparse menu probe obstruction, arbitrary target names and ATS incidence product. Next verify together. |
+| 2026-12-26T22:09:17+00:00 | 14.1 | Checking REP-005 / Arbitrary legal names, exact incidence costs, adaptive menu reads, sparse targets and literal writer |
+| 2026-12-26T22:09:21+00:00 | 14.1 | build passed (3.76 s) |
+| 2026-12-26T22:10:01+00:00 | 14.8 | dependencies passed (40.743 s) |
+| 2026-12-26T22:15:13+00:00 | 20.0 | audit passed (311.202 s) |
+| 2026-12-26T22:19:03+00:00 | 23.8 | replay passed (230.747 s) |
+| 2026-12-26T22:19:19+00:00 | 24.1 | REP-005(2) / Prove the exact worst-case number of entries over all covering alternating-bisimilar targets, for both menu representations passed |
+| 2026-12-26T22:19:20+00:00 | 24.1 | REP-005 / Verified 2321 modules, 10376 reports. Next 16 modules built in staging (3.178 s), 94 reports (0.400 s), 58 guards and five examples in five files (4.020 s), 16 replays (12.421 s). Includes fixed-player polynomial bounds and 33742 small ATS menus. Next verify globally. |
