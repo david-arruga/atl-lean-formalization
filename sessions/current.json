@@ -246,6 +246,35 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T21:15:51+00:00",
+      "elapsed_s": 2581,
+      "gap_s": 254,
+      "note": "Initial audit voluntarily interrupted to include a stronger REP-005(1) result. Cube.no_uniform_linear proved in isolation. Rerun all four checks on the enlarged sources.",
+      "source_tree": "b9f545013fe929c1cf7bad294eae8672df7b290c",
+      "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40"
+    },
+    {
+      "at": "2026-12-26T21:16:17+00:00",
+      "elapsed_s": 2607,
+      "gap_s": 26,
+      "note": "REP-005 | First-hit order charges every cube edge once. All targets require k*2^k/2 guard nodes under unit entry pricing. 11 regression checks and 28 axiom reports. passed",
+      "source_tree": "931bd0c913df5f64c6d6c3480c5e02a98ef7bc2f",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedSeparation"
+        ],
+        "seconds": 0.23,
+        "exit": 0,
+        "log_sha256": "e977454b820de29664288d2f43d69a8d3492352b97cce20b076c021df570256a",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 529

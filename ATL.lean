@@ -2114,3 +2114,8 @@ import ATL.Encoding.GuardedShrink
 import ATL.Encoding.GuardedToATS
 import ATL.Encoding.GuardedTranslation
 import ATL.Encoding.GuardedWire
+import ATL.Encoding.GuardedCube
+import ATL.Encoding.GuardedCharge
+import ATL.Encoding.GuardedEmbedding
+import ATL.Encoding.GuardedSupply
+import ATL.Encoding.GuardedSeparation
