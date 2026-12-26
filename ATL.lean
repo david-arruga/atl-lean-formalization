@@ -2032,3 +2032,13 @@ import ATL.Satisfiability.HintikkaDeletion
 import ATL.Satisfiability.HintikkaReorder
 import ATL.Satisfiability.HintikkaInvariant
 import ATL.Satisfiability.HintikkaFiniteRun
+import ATL.Satisfiability.HintikkaPrepare
+import ATL.Satisfiability.HintikkaCoverage
+import ATL.Satisfiability.HintikkaProgress
+import ATL.Satisfiability.HintikkaRegion
+import ATL.Satisfiability.HintikkaResponsive
+import ATL.Satisfiability.HintikkaPrepared
+import ATL.Satisfiability.HintikkaCompact
+import ATL.Satisfiability.HintikkaEconomy
+import ATL.Satisfiability.HintikkaGrand
+import ATL.Satisfiability.HintikkaTight

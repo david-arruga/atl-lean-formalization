@@ -6,6 +6,8 @@
 
 **SAT-020 remains partial.** [24773ed9](https://github.com/david-arruga/atl-lean-formalization/commit/24773ed939d43ed8cc5fdca37848ecd26a4fc745) includes the scientific delta of 1a64f70a. Lean 4.33.1 passed build, dependencies (65,555 roots, 71,867 visited), audit (9,626 exact reports) and replay (2,216 exact modules). [Terminal marking](ATL/Satisfiability/HintikkaFixed.lean) for an occurrence is equivalent to finite realization. [Elimination](ATL/Satisfiability/HintikkaSweep.lean) terminates and yields a [finite positional model](ATL/Satisfiability/HintikkaFiniteRun.lean) from an open tableau. Use the empty-coalition dual for the unindexed grand negative and run E2 even without events. The [literal obstruction](docs/atl25-02.md#minimality-and-eventuality-realization) survives. No inventory change.
 
+**Separate prepared input.** [141a2edc](https://github.com/david-arruga/atl-lean-formalization/commit/141a2edc13db71c2c9db9b827492a9b419d3ce1a) passed all four stages with 9,695 reports and 2,226 exact replays. [Correctness](ATL/Satisfiability/HintikkaPrepared.lean) for the transformed formula, [exact support](ATL/Satisfiability/HintikkaTight.lean), [linear exponent](ATL/Satisfiability/HintikkaEconomy.lean) and [failure on skipping the grand test](ATL/Satisfiability/HintikkaGrand.lean). Preprocessing changes the input, preserving truth and player support. The original seed remains closed. SAT-020 is partial.
+
 ### Previous baseline · 25 December 2026
 
 **Phase I · ATL25-02.** [Scientific notes](docs/atl25-02.md) · [Run record](sessions/20261225T194444-a91fbe73.md) · [Monitored checks](sessions/20261225T194444-a91fbe73.json) · [Next block](#next-block)
@@ -1282,11 +1284,11 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-SAT-020 · Preserve the original SR counterexample. Verify the separate prepared-input variant and the distinguishing tests. Do not attribute preprocessing or the missing-index convention to the published procedure.
+SAT-030 · Use the [pair construction](docs/satisfiability-upper-bounds.md#accounting-for-the-alphabet-and-nonemptiness) for alternating Büchi nonemptiness. SAT-020 keeps the literal counterexample and the separate prepared-input variant.
 
 ### Handoff for the next session
 
-[Focused recovery](https://github.com/david-arruga/atl-lean-formalization/commit/37b551c01cd5b0cd818abb95efc745a30753deac) adds six isolated modules after the literal extraction. Check later work before resuming. Require full integration checks with the compact vocabulary, exact support and grand-coalition omission example.
+Check the latest monitor and any later candidate. Establish both directions of the run conversion, prove a bounded Boolean solver correct, and account separately for the alphabet, relations, directions and transition work. A cardinality bound alone does not price the algorithm.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 

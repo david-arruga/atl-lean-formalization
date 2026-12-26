@@ -322,6 +322,38 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T19:48:35+00:00",
+      "elapsed_s": 1986,
+      "gap_s": 209,
+      "note": "replay passed (208.713 s)",
+      "source_tree": "a688de3fd06ad9265aa2cc9344a3cdd17504ffc9",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 208.713,
+        "exit": 0,
+        "log_sha256": "b4fa30ce425023e52b95ee8ec853ccace3dfbd048a5919f504c4b06bec378f16",
+        "ok": true,
+        "modules": 2226
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T19:48:56+00:00",
+      "elapsed_s": 2007,
+      "gap_s": 21,
+      "note": "SAT-020 | 141a2edc passed all four stages, 9695 reports and 2226 exact replays. Original SR remains obstructed. SAT-030 pair game and Boolean solver compile in isolation. Next verify evaluator and search bounds.",
+      "source_tree": "a688de3fd06ad9265aa2cc9344a3cdd17504ffc9",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca"
     }
   ],
   "max_gap_s": 349
