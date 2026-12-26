@@ -2119,3 +2119,5 @@ import ATL.Encoding.GuardedCharge
 import ATL.Encoding.GuardedEmbedding
 import ATL.Encoding.GuardedSupply
 import ATL.Encoding.GuardedSeparation
+import ATL.Encoding.GuardedPacked
+import ATL.Encoding.GuardedPackedGame
