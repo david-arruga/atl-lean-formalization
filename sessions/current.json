@@ -333,6 +333,32 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T21:22:08+00:00",
+      "elapsed_s": 2958,
+      "gap_s": 308,
+      "note": "audit passed (307.662 s)",
+      "source_tree": "c081e9cf16dbd685ea30d20359a8480db5e0dd8f",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 307.662,
+        "exit": 0,
+        "log_sha256": "b9ff7fd035c6632fc90302acbf9e59f03fb1c722f7a1f38f46c86064562c550b",
+        "ok": true,
+        "reports": 10268,
+        "requested": 10268,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 529
