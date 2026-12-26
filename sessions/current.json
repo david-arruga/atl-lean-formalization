@@ -267,6 +267,61 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T19:39:45+00:00",
+      "elapsed_s": 1456,
+      "gap_s": 40,
+      "note": "dependencies passed (40.21 s)",
+      "source_tree": "c64160b1865b5759dd19847b5ec3c0ca411586d3",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 40.21,
+        "exit": 0,
+        "log_sha256": "198e16fdc25e8ff3911aed0b7fc8728df2e8fcbf9026906000eb97e86225758b",
+        "ok": true,
+        "roots": 65783,
+        "visited": 72100,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:45:06+00:00",
+      "elapsed_s": 1777,
+      "gap_s": 321,
+      "note": "audit passed (321.094 s)",
+      "source_tree": "c64160b1865b5759dd19847b5ec3c0ca411586d3",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 321.094,
+        "exit": 0,
+        "log_sha256": "33c4ea38b5244a6651a7e3f0d1d0d6975c706e09d98a0b1daa6bb65a87c8af80",
+        "ok": true,
+        "reports": 9695,
+        "requested": 9695,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 349
