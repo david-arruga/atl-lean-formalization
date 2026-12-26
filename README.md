@@ -10,6 +10,8 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 A single [explicit predecessor query](ATL/Complexity/CPreLanguage.lean) admits nonuniform AC⁰ circuits for a supplied layout or an encoded header. The [comparison of game representations](docs/atl26-02.md#rep-005--ordered-guards) explains how the cost of a table entry affects translation to ordered Boolean guards.
 
+[Guarded game translations](docs/atl26-03.md) give exact worst-case entry counts and matching growth bounds in the reverse direction, with the representation costs stated explicitly. For [alternating transition systems](docs/ats-predecessors.md), the library characterizes which proposed successors can occur, verifies a bounded binary witness and formalizes the semantic reduction from three-literal satisfiability.
+
 ## Satisfiability and validity on finite CGSs
 
 An independent [Büchi tree-automaton decision procedure](ATL/Satisfiability/TreeTime.lean) has a [single-exponential indexed bound](docs/atl26-02.md#why-the-bound-holds) on typed formulas for each fixed positive player count. The binary results below have their own machine proofs.

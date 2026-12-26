@@ -2,6 +2,16 @@
 
 26 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL26-03 · Optimal translation sizes and ATS certificates
+
+[Guarded games](docs/atl26-03.md) · [One-step queries](docs/ats-predecessors.md) · [Verification](sessions/20261226T215514-5ea62b46.md) · [Next block](ESTADO.md#next-block)
+
+**REP-005 remains partial.** Two-sided bounds allow arbitrary bisimilar targets on the same signature. The optimal explicit entry count at implicit size $S\ge 4$ is $2^{S-4}+1$. With unit entry pricing and variable signatures, optimal unshared guard size has order $m\log m$. A separate adaptive lower bound rules out charging an arbitrary unsorted action list solely by state and guard count.
+
+**MC-011 advances to partial.** Raw proposal intersection can contain unreachable locations. The corrected test is exact and supports short binary certificates for valid reduced listed inputs. The three-literal construction preserves satisfiability and uses polynomial space in named units. Numbering has focused evidence on a separate branch. The word reduction and the full oracle comparison remain.
+
+Lean 4.33.1 · 70,150 roots · 76,544 declarations visited · 10,598 matched reports · 2,359 modules replayed. The catalogue has 5 definitions, 100 proved, 4 partial and 9 open.
+
 ## ATL26-02 · Automaton clock, predecessor circuits and guarded translations
 
 26 December 2026 · [Proof details](docs/atl26-02.md) · [Verification](sessions/20261226T203250-a838ebbe.md) · [bc79cbfb](https://github.com/david-arruga/atl-lean-formalization/commit/bc79cbfbb83c777a81e3fb505969952211122778)

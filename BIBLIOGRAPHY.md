@@ -78,7 +78,7 @@ M. Rybakov and D. Shkatov. *Complexity of finite-variable fragments of propositi
 
 ### LMO08
 
-F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** Defs. 2.2–2.3, §3.1–3.3, Def. 4.1, Thm. 4.2 (including the construction on pp. 19–20), Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Input conventions and translation costs](docs/atl26-02.md) compare Proposition 3.2 and Theorem 4.2(1,2,5,6) with typed Lean statements. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
+F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** Defs. 2.2–2.3, §3.1–3.3, Def. 4.1, Thm. 4.2 (including the construction on pp. 19–20), Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Input conventions and translation costs](docs/atl26-02.md) compare Proposition 3.2 and Theorem 4.2(1,2,5,6) with typed Lean statements. [Size bounds](docs/atl26-03.md) state the pricing conventions for Theorem 4.2. [ATS predecessor comparisons](docs/ats-predecessors.md) cover Definition 2.3 and Proposition 3.8, including Algorithm 2 in `3.3. Theorem 3.12 remains a separate target. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
 
 ### I81
 

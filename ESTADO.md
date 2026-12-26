@@ -2,6 +2,18 @@
 
 ## Start here · 26 December 2026
 
+**Phase I · ATL26-03.** [Guarded translations](docs/atl26-03.md) · [ATS predecessors](docs/ats-predecessors.md) · [Verification record](sessions/20261226T215514-5ea62b46.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
+
+**Verified inputs.** [c9a06f52](https://github.com/david-arruga/atl-lean-formalization/commit/c9a06f5246131b06515a4eebcc9a6835ec4d729d) · Lean 4.33.1 · 70,150 roots · 76,544 declarations visited · 10,598 matched axiom reports · 2,359 replayed modules. Only propext, Classical.choice and Quot.sound appeared. [Recorded commands](sessions/20261226T215514-5ea62b46.json). The original classical ATL scope is unchanged. The thesis repositories and the deferred AHKV98 question are outside this run.
+
+**REP-005 · Partial.** The packed input has passed the full checks. For implicit size $S$ counting states and guard nodes, the optimal worst-case number of explicit entries is one at $S=2,3$ and $2^{S-4}+1$ thereafter. In the reverse direction with variable player count, unit profile prices require order $m\log m$ for guard trees. Coordinate pricing permits a linear clock. [Sparse names and literal output](docs/atl26-03.md#how-the-legal-names-are-read) require their own input conventions. Reopen for a precise comparison with the source tariff.
+
+**MC-011 · Partial.** A valid two-state ATS distinguishes raw inclusion from actual successors. [Corrected test](docs/ats-predecessors.md#the-exact-repair), bounded binary certificates and cubic indexed verification on reduced valid inputs. The reduction from three-literal clauses preserves satisfiability at the root and has polynomial named storage. The next block carries it to the numbered representation.
+
+**Inventory.** [118 IDs](ROADMAP.md#core-checkpoint), 5 definitions, 100 proved, 4 partial and 9 open. MC-011 moves from open to partial. REP-004, REP-005 and SAT-020 retain their qualifications.
+
+### Previous baseline · ATL26-02
+
 **Phase I · ATL26-02.** [Scientific notes](docs/atl26-02.md) · [Verification record](sessions/20261226T203250-a838ebbe.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
 
 **Final verification.** [bc79cbfb](https://github.com/david-arruga/atl-lean-formalization/commit/bc79cbfbb83c777a81e3fb505969952211122778) · Lean 4.33.1 · 68,650 roots · 75,031 visited declarations · 10,268 axiom reports with exact multiplicities · 2,303 modules replayed. Only propext, Classical.choice and Quot.sound appeared. [Monitored evidence](sessions/20261226T203250-a838ebbe.json). The original classical ATL scope is unchanged. No thesis changes. AHKV98 remains deferred.
@@ -1302,13 +1314,13 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-REP-005(1) · Bring the packed-table extension through the full checks. The isolated candidate [3b9f98f2](https://github.com/david-arruga/atl-lean-formalization/commit/3b9f98f2db72cbd95c8241ace69976aaea8d38a7) on `recovery-atl26-02-packed-a838ebbe` passed focused builds, 14 guard checks, 18 named axiom queries and three targeted replays. It is outside the verified main inputs. See the [handoff](sessions/20261226T203250-a838ebbe.md#packed-table-candidate) before editing.
+MC-011 · Verify the [numbered candidate](sessions/20261226T215514-5ea62b46.md#numbered-candidate) globally, then bound the writer from a concrete three-literal input encoding. The candidate [88f7b749](https://github.com/david-arruga/atl-lean-formalization/commit/88f7b749bd4d00906ab6a91968fdc82458364f09) is on `recovery-atl26-03-clauses-5ea62b46`. It has focused checks only.
 
 ### Handoff for the next session
 
-Check the remote monitor and subsequent commits first. Verify candidate parent [5a5c4a4f](https://github.com/david-arruga/atl-lean-formalization/commit/5a5c4a4faf5e0ff1db54498a1404287b66baa2cc) and tree `d5b86ced75b308268c0870e6659bf011909109cf`. Compare its five paths. Take only the two GuardedPacked modules, checks/GuardedPacked.lean, the two public imports and the 18 audit additions after checking for conflicts. Preserve the current monitor and documentation. Run the new diagnostic, check the exact canonical list equality, both mismatch directions, and the factor `unitPrice K + 4` in [`Packed.fixed`](https://github.com/david-arruga/atl-lean-formalization/blob/3b9f98f2db72cbd95c8241ace69976aaea8d38a7/ATL/Encoding/GuardedPackedGame.lean#L64). Recheck the full suite before integrating as verified.
+Read the remote monitor and subsequent commits. Confirm the parent [c9a06f52](https://github.com/david-arruga/atl-lean-formalization/commit/c9a06f5246131b06515a4eebcc9a6835ec4d729d) and tree `cf46b77e41d459f333d71a7f5f29ff73a026f0dc`. Inspect the six paths. Take only the three ATSClauseIndex, ATSClauseRows and ATSClauseTransfer modules in ATL/Complexity, checks/ATSClauseTransfer.lean, the three ATL.lean imports and the 18 Audit.lean additions after checking for conflicts. Preserve the current monitor and documentation. Run the new diagnostic, check the two ordinal equivalences, proposal membership, validity, transfer of every predecessor query and truth at the root. Run the full suite before treating these proofs as integrated.
 
-Then address sparse moves for REP-005(2,5). Start with an injective list of natural names per local menu. Define a counted lookup returning an optional index. Prove successful lookup iff the returned index is in bounds and names the requested value, and absence iff the name is not listed. Replace a missing equality by false. Test holes, out-of-order names, an unavailable constant under negation and repeated tests. Include the price of reading the lists. Preserve the [cube separation](docs/atl26-02.md#why-the-cost-of-a-table-entry-matters). Keep literal ATS output and the source's pricing conventions separate from the shared dictionary.
+Then count the time and bit output for generating the numbered listed rows directly. Include repeated variables and unused variables in the input analysis. Avoid enumerating the product of joint moves. Use [possible successors](docs/ats-predecessors.md#the-exact-repair) when verifying the witness. State the ATS validity convention, prove the hardness transfer from a suitable 3SAT language and keep the deterministic oracle upper bound and adaptive lower bound for full ATL separate.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
@@ -1317,7 +1329,7 @@ Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) f
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
-- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 now includes the indexed clock. MC-009 uses a single row. The next comparison concerns REP-005.
+- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 now includes the indexed clock. MC-009 uses a single row. The next comparison continues MC-011.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure

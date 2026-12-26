@@ -483,6 +483,114 @@
       "note": "MC-011 | 12 new modules, cached build 0.196 s, 72 named reports (0.349 s), 63 guards and four examples across four files (1.836 s), 12 replays (10.292 s). Proved semantic 3SAT reduction and named storage bound. Numbered writer, reduction clock, hardness transfer and oracle checking remain. Next full verification.",
       "source_tree": "105e8e49e198e0255e94966d08bf15a668ae2be3",
       "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90"
+    },
+    {
+      "at": "2026-12-26T22:36:28+00:00",
+      "elapsed_s": 2474,
+      "gap_s": 12,
+      "note": "Checking ATL26-03 | Sharp REP-005 bounds, menu access, set reduction and MC-011 predecessor witnesses with clause semantics",
+      "source_tree": "04cea44c3598e2efd2d7ff2d3cb7b96f979da924",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:36:42+00:00",
+      "elapsed_s": 2488,
+      "gap_s": 14,
+      "note": "build passed (14.593 s)",
+      "source_tree": "04cea44c3598e2efd2d7ff2d3cb7b96f979da924",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 14.593,
+        "exit": 0,
+        "log_sha256": "5dc6db3252c4e9472c333b63f0975ba3748b719503cd98a77c6782d7808b3a2a",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:37:23+00:00",
+      "elapsed_s": 2529,
+      "gap_s": 41,
+      "note": "dependencies passed (40.888 s)",
+      "source_tree": "04cea44c3598e2efd2d7ff2d3cb7b96f979da924",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 40.888,
+        "exit": 0,
+        "log_sha256": "00ce8a6e2465611794f761f7e90089ae83139c34740616d85487ff084708245a",
+        "ok": true,
+        "roots": 70150,
+        "visited": 76544,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:43:13+00:00",
+      "elapsed_s": 2879,
+      "gap_s": 350,
+      "note": "audit passed (349.867 s)",
+      "source_tree": "04cea44c3598e2efd2d7ff2d3cb7b96f979da924",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 349.867,
+        "exit": 0,
+        "log_sha256": "2a64dfb25f2b73977db4e2e04ca480267460bf8ee8151a00d01d02e9fa85af95",
+        "ok": true,
+        "reports": 10598,
+        "requested": 10598,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:47:20+00:00",
+      "elapsed_s": 3126,
+      "gap_s": 247,
+      "note": "replay passed (246.455 s)",
+      "source_tree": "04cea44c3598e2efd2d7ff2d3cb7b96f979da924",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 246.455,
+        "exit": 0,
+        "log_sha256": "5bea42c90b2a94408996926086db76397a98a2c44bc2f826a96a29c415d4e74c",
+        "ok": true,
+        "modules": 2359
+      },
+      "verified": true
     }
   ],
   "max_gap_s": 376

@@ -1,8 +1,8 @@
 # Phase I · Independent work after the REP-004 review
 
-26 December 2026 · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+26 December 2026 · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next task · REP-005.** [ATL26-02](atl26-02.md) proves SAT-030 and MC-009. The four guarded translations now have explicit conditional bounds. Verify the [isolated packed-row candidate](../ESTADO.md#next-block) globally before tackling sparse names. Keep the [unit-entry obstruction](atl26-02.md#why-the-cost-of-a-table-entry-matters) and the [literal SR obstruction](atl25-02.md#minimality-and-eventuality-realization). Thirteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
+**Next task · MC-011.** Check the [numbered candidate](../ESTADO.md#next-block) globally. Then price the listed writer on an explicit three-literal source language. Keep the validity assumption visible. Thirteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
@@ -57,8 +57,8 @@ The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites.
 |---|---|---|---|
 | Review | REP-004 · Partial | Read the [translation tests](rep004-cost-tests.md). Both translators exist. | High attribution risk. Reopen for evidence on the representation or a concrete missing implication. |
 | Review | SAT-020 · Partial | SAT-019 and tableau rules. [Extraction and variant](atl26-01.md). | Preserve the counterexample. Revisit the converse on original inputs only with new evidence for a different source reading. |
-| First | REP-005 · Partial | [Four conditional translations](atl26-02.md#rep-005--ordered-guards) and [two barriers](atl26-02.md#why-the-cost-of-a-table-entry-matters). | High. Charge dense key generation for a bounded number of players, sparse move names and literal output. Distinguish sharing from occurrences. |
-| Input comparisons | MC-011 · Open | Listed intersections, witness verification and oracle access. | High. NP and second-level deterministic upper and hardness proofs with variable players. No detour through an exponential table. |
+| Review | REP-005 · Partial | [Conditional translations](atl26-02.md#rep-005--ordered-guards), [optimal size bounds and cost obstructions](atl26-03.md). | Reopen for evidence about pricing of profiles, sparse menus, labels or the required target representation. |
+| First | MC-011 · Partial | [Exact successor filter, certificates and three-literal construction](ats-predecessors.md). | High. Price the numbered writer, prove the hardness transfer and handle oracle access for the full logic without constructing the exponential product. |
 | Input comparisons | MC-010 · Open | Ordered guards, quantified profiles and oracle access. | High. Second-level existential predecessor and third-level deterministic checking, both lower bounds on the common grammar. |
 | Fragments | SAT-026 · Open | [Three blocks](fragment-reductions.md#flat-formulas-already-using-only-x), encoding and support. Reuse for the broader flat fragment. | High. Tight, variable agents. Verify X-only hardness and both upper bounds. |
 | Fragments | SAT-021 · Open | SAT-026 hardness and the paper's Boolean operands. | High. Account for R separately and prove membership and hardness for the exact flat grammar. |

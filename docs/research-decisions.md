@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL26-03 · Which quantities control the reduction?
+
+[REP-005](atl26-03.md) compares bisimilar targets with variable signatures. An entry containing a whole joint profile can cost one, or the representation can charge each coordinate. The verified upper and lower bounds show why this choice changes the linear comparison. Keep the source claim intact and attach the precise cost hypotheses to its evidence.
+
+[MC-011](ats-predecessors.md) uses the successor set determined by full profiles. The empty coalition tests whether every location really is reachable in one step. The two-state example distinguishes the two readings even for a nonempty coalition. Verify witnesses by scanning listed proposals and keep the generic compiled checker as an independent semantic comparison. Counting its complete profile enumeration would spoil the intended polynomial upper bound.
+
 ## Input size and the cost of a uniform claim
 
 26 December 2026 · [Tree clock, circuits and representation bounds](atl26-02.md)
