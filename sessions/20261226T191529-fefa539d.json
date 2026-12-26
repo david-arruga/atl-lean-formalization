@@ -43,7 +43,36 @@
       "note": "SAT-020 | Exact scientific delta restored. Extraction diagnostic passed four queries (1.018 s) and replay (0.456 s) after correcting a search path. Cold build in progress. Next derive finite realization from marks on retained states.",
       "source_tree": "97bdd62c011cfd0455025fd1810a69b272bcc256",
       "inputs": "824ebc962df9631df45156057d83780402d9b938094dfbd5e324e2a1a2dc8deb"
+    },
+    {
+      "at": "2026-12-26T19:21:37+00:00",
+      "elapsed_s": 368,
+      "gap_s": 285,
+      "note": "Terminal E3 equivalence and open_model passed",
+      "source_tree": "57f380f021bc6d81b655c6dca1e91326542744ae",
+      "inputs": "4df8d47add54da94945bc3b23605b17d0c30e831f258f325ae883bb8389351dc",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaSweep"
+        ],
+        "seconds": 0.171,
+        "exit": 0,
+        "log_sha256": "adf17e507983f601d09d4a95a0925646c76e89af65f7a62813ae352e4a27afca",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:21:37+00:00",
+      "elapsed_s": 368,
+      "gap_s": 0,
+      "note": "SAT-020 | 06dae90b on recovery/atl26-01-sweep-fefa539d passed 68 focused queries. Open yields a positional model. Literal seed stays closed. Next compare individual deletions and passes, including empty agendas.",
+      "source_tree": "57f380f021bc6d81b655c6dca1e91326542744ae",
+      "inputs": "4df8d47add54da94945bc3b23605b17d0c30e831f258f325ae883bb8389351dc"
     }
   ],
-  "max_gap_s": 74
+  "max_gap_s": 285
 }
