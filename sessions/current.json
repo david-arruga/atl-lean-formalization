@@ -72,7 +72,36 @@
       "note": "SAT-020 | 06dae90b on recovery/atl26-01-sweep-fefa539d passed 68 focused queries. Open yields a positional model. Literal seed stays closed. Next compare individual deletions and passes, including empty agendas.",
       "source_tree": "57f380f021bc6d81b655c6dca1e91326542744ae",
       "inputs": "4df8d47add54da94945bc3b23605b17d0c30e831f258f325ae883bb8389351dc"
+    },
+    {
+      "at": "2026-12-26T19:27:26+00:00",
+      "elapsed_s": 717,
+      "gap_s": 349,
+      "note": "SAT-020 finite model and order independence passed",
+      "source_tree": "a787e66652138372d6794b3b19d9b30c41e0f654",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaFiniteRun"
+        ],
+        "seconds": 0.165,
+        "exit": 0,
+        "log_sha256": "0fce8595cce7f5de4b7c1ffc220272f194f50d38835c53776fbb9924030357ec",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:27:34+00:00",
+      "elapsed_s": 725,
+      "gap_s": 8,
+      "note": "SAT-020 | 24773ed9 on recovery/atl26-01-finite-fefa539d passed 101 focused reports and 14 replays. Terminal regression passed 10 queries and replay. Includes grand loop and empty agenda. Next monitored full suite and separate truth-preserving preprocessing.",
+      "source_tree": "a787e66652138372d6794b3b19d9b30c41e0f654",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0"
     }
   ],
-  "max_gap_s": 285
+  "max_gap_s": 349
 }

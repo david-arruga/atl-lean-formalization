@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T19:21:37+00:00 | open | 6.1 | 4.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
+| 2026-12-26T19:27:34+00:00 | open | 12.1 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
@@ -28,3 +28,5 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T19:16:52+00:00 | 1.4 | SAT-020 / Exact scientific delta restored. Extraction diagnostic passed four queries (1.018 s) and replay (0.456 s) after correcting a search path. Cold build in progress. Next derive finite realization from marks on retained states. |
 | 2026-12-26T19:21:37+00:00 | 6.1 | Terminal E3 equivalence and open_model passed |
 | 2026-12-26T19:21:37+00:00 | 6.1 | SAT-020 / 06dae90b on recovery/atl26-01-sweep-fefa539d passed 68 focused queries. Open yields a positional model. Literal seed stays closed. Next compare individual deletions and passes, including empty agendas. |
+| 2026-12-26T19:27:26+00:00 | 11.9 | SAT-020 finite model and order independence passed |
+| 2026-12-26T19:27:34+00:00 | 12.1 | SAT-020 / 24773ed9 on recovery/atl26-01-finite-fefa539d passed 101 focused reports and 14 replays. Terminal regression passed 10 queries and replay. Includes grand loop and empty agenda. Next monitored full suite and separate truth-preserving preprocessing. |
