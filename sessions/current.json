@@ -14,7 +14,144 @@
       "note": "Started",
       "source_tree": "d4b871f4ff36ac9c653f25cbf941275056957718",
       "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90"
+    },
+    {
+      "at": "2026-12-26T23:15:52+00:00",
+      "elapsed_s": 34,
+      "gap_s": 34,
+      "note": "MC-011 | Integrated both commits. Check the compact numbered output, semantic transfer and the complete output length. passed",
+      "source_tree": "4e35e8eb7f922b78661c78494222554b3c8f9a94",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.ATSClauseBits"
+        ],
+        "seconds": 0.215,
+        "exit": 0,
+        "log_sha256": "0d1be1197de4d52f14d5d51900cfb42a514d027044b7bc95ccdb1228f919777e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:16:03+00:00",
+      "elapsed_s": 45,
+      "gap_s": 11,
+      "note": "MC-011 | Exact nine-path delta c9a06f52..afd5f82c after readback of both parents. Five public modules and 28 reports. Transfer and Bits diagnostics passed (3.034 s and 0.638 s), including the repeated-variable contradiction and the billion-variable header. Next run the complete verification.",
+      "source_tree": "4e35e8eb7f922b78661c78494222554b3c8f9a94",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6"
+    },
+    {
+      "at": "2026-12-26T23:16:03+00:00",
+      "elapsed_s": 45,
+      "gap_s": 0,
+      "note": "Checking MC-011 | Numbered clause reduction, compact variable assignment, valid decoding and bit length",
+      "source_tree": "608d93ffe00b80f4d8851031189af193e27395d3",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:16:04+00:00",
+      "elapsed_s": 46,
+      "gap_s": 1,
+      "note": "build passed (0.516 s)",
+      "source_tree": "608d93ffe00b80f4d8851031189af193e27395d3",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 0.516,
+        "exit": 0,
+        "log_sha256": "a04353cd0aa634789107505beb8c45935901cc63f6efffbd231fed209e2a763f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:16:42+00:00",
+      "elapsed_s": 84,
+      "gap_s": 38,
+      "note": "dependencies passed (38.64 s)",
+      "source_tree": "608d93ffe00b80f4d8851031189af193e27395d3",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 38.64,
+        "exit": 0,
+        "log_sha256": "533df952b51c71f6c256b39748e54fbca59c693d90a3abc0b5a68b460b35f1c1",
+        "ok": true,
+        "roots": 70231,
+        "visited": 76628,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:21:40+00:00",
+      "elapsed_s": 382,
+      "gap_s": 298,
+      "note": "audit passed (297.855 s)",
+      "source_tree": "608d93ffe00b80f4d8851031189af193e27395d3",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 297.855,
+        "exit": 0,
+        "log_sha256": "7c90905c05d95a071b6a6bbc51446769f85d2ec702a86f7c8d95c844273bf7d0",
+        "ok": true,
+        "reports": 10626,
+        "requested": 10626,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:25:38+00:00",
+      "elapsed_s": 620,
+      "gap_s": 238,
+      "note": "replay passed (238.101 s)",
+      "source_tree": "608d93ffe00b80f4d8851031189af193e27395d3",
+      "inputs": "cd6a557cca5445db866f710d270b61451723654966ba4be20f1332d6910b36c6",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 238.101,
+        "exit": 0,
+        "log_sha256": "96b435a985df80362b11a98d3c4167ab27b3dfdb7ed80711a8027158d9b11017",
+        "ok": true,
+        "modules": 2364
+      },
+      "verified": true
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 298
 }

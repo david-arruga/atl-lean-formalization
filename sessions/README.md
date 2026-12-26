@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T23:15:18+00:00 | open | 0.0 | 0.0 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
+| 2026-12-26T23:25:38+00:00 | open | 10.3 | 5.0 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
@@ -27,3 +27,10 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
 | 2026-12-26T23:15:18+00:00 | 0.0 | Started |
+| 2026-12-26T23:15:52+00:00 | 0.6 | MC-011 / Integrated both commits. Check the compact numbered output, semantic transfer and the complete output length. passed |
+| 2026-12-26T23:16:03+00:00 | 0.8 | MC-011 / Exact nine-path delta c9a06f52..afd5f82c after readback of both parents. Five public modules and 28 reports. Transfer and Bits diagnostics passed (3.034 s and 0.638 s), including the repeated-variable contradiction and the billion-variable header. Next run the complete verification. |
+| 2026-12-26T23:16:03+00:00 | 0.8 | Checking MC-011 / Numbered clause reduction, compact variable assignment, valid decoding and bit length |
+| 2026-12-26T23:16:04+00:00 | 0.8 | build passed (0.516 s) |
+| 2026-12-26T23:16:42+00:00 | 1.4 | dependencies passed (38.64 s) |
+| 2026-12-26T23:21:40+00:00 | 6.4 | audit passed (297.855 s) |
+| 2026-12-26T23:25:38+00:00 | 10.3 | replay passed (238.101 s) |

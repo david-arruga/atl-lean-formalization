@@ -2175,3 +2175,8 @@ import ATL.Encoding.ListedCertWord
 import ATL.Encoding.ListedCertificate
 import ATL.Encoding.ListedRaw
 import ATL.Model.ATSPredecessor
+import ATL.Complexity.ATSClauseIndex
+import ATL.Complexity.ATSClauseRows
+import ATL.Complexity.ATSClauseTransfer
+import ATL.Complexity.ATSClauseSupport
+import ATL.Complexity.ATSClauseBits
