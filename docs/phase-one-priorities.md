@@ -1,8 +1,8 @@
 # Phase I · Independent work after the REP-004 review
 
-25 December 2026 · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+26 December 2026 · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next independent task · SAT-020.** SAT-025 and SAT-019 passed [verification](../sessions/20261225T194444-a91fbe73.md) after the four [ATL25-01 results](../sessions/20261225T183835-df352927.md). Fifteen IDs remain partial or open. Check the [literal SR obstruction](atl25-02.md#minimality-and-eventuality-realization) before attempting the satisfiable-to-open direction. Recover the [conditional extraction](atl25-02.md#separate-extraction-candidate) to advance the independent open-to-model direction. See the [handoff](../ESTADO.md#next-block). The R24-02 conditions for reopening REP-004 are unchanged.
+**Next independent task · SAT-030.** [ATL26-01](atl26-01.md) establishes the open-to-model direction and a separate prepared-input equivalence. Preserve the [literal SR obstruction](atl25-02.md#minimality-and-eventuality-realization). The Büchi pair algorithm now has a correctness proof and a logical charge. Start with [enumeration costs](../ESTADO.md#next-block). Fifteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
@@ -54,8 +54,8 @@ The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites.
 | Priority | ID and current state | Depends on and why pursue it | Risk and minimum evidence |
 |---|---|---|---|
 | Review | REP-004 · Partial | Read the [translation tests](rep004-cost-tests.md). Both translators exist. | High attribution risk. Reopen for evidence on the representation or a concrete missing implication. |
-| First | SAT-020 · Partial | SAT-019 and tableau rules. Independent decision route. | High. SR conflicts with the true beta choice. Preserve the counterexample and prove the positional extraction separately. |
-| Then | SAT-030 · Open | SAT-012. Converts the language theorem into an algorithm. | High. Prove the accepting-run conversion and bound the alphabet, directions and finite game for fixed player count. |
+| Review | SAT-020 · Partial | SAT-019 and tableau rules. [Extraction and variant](atl26-01.md). | Preserve the counterexample. Revisit the converse on original inputs only with new evidence for a different source reading. |
+| First | SAT-030 · Partial | SAT-012 and the [pair solver](../ATL/Satisfiability/TreeSolver.lean). | High. Integrate actual list production and access costs with the logical probe count for fixed players. |
 | Input comparisons | MC-009 · Open | Explicit CPre and encoded dimensions. Tests the source of the bit convention. | Medium. One state, fixed layout and uniformity. Include the equal-arity restriction of the circuit proof. |
 | Input comparisons | REP-005 · Open | Ordered Boolean guards, explicit table, ATS presentation. Reuses semantics. | High. State four independent clocks, ordering, guard default, intermediate costs and output. |
 | Input comparisons | MC-011 · Open | Listed intersections, witness verification and oracle access. | High. NP and second-level deterministic upper and hardness proofs with variable players. No detour through an exponential table. |

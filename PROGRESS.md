@@ -1,6 +1,12 @@
 # Literature review and proof coverage
 
-25 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+26 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+
+## ATL26-01 · Terminal marking and tree nonemptiness
+
+26 December 2026 · [Proof details](docs/atl26-01.md) · [Verification](sessions/20261226T191529-fefa539d.md)
+
+SAT-020 gives a finite positional model from an open root under the explicit grand dual and empty-agenda conventions. Literal SR still loses a satisfiable input. Guarded preparation is a separate procedure with an exact tight comparison. SAT-030 advances to partial with an executable solver, nonemptiness equivalence and a single-exponential logical charge at fixed player count. The implementation clock remains incomplete. The 118 entries now include 5 definitions, 98 proved, 3 partial and 12 open.
 
 ## ATL25-02 · Serial writers and the GS09 comparison
 

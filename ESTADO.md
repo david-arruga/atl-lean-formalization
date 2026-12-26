@@ -2,11 +2,15 @@
 
 ## Start here · 26 December 2026
 
-**Phase I · ATL26-01 in progress.** [Monitor](sessions/README.md) · [Verification](sessions/20261226T191529-fefa539d.json) · [Next block](#next-block)
+**Phase I · ATL26-01.** [Scientific notes](docs/atl26-01.md) · [Verification record](sessions/20261226T191529-fefa539d.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
 
-**SAT-020 remains partial.** [24773ed9](https://github.com/david-arruga/atl-lean-formalization/commit/24773ed939d43ed8cc5fdca37848ecd26a4fc745) includes the scientific delta of 1a64f70a. Lean 4.33.1 passed build, dependencies (65,555 roots, 71,867 visited), audit (9,626 exact reports) and replay (2,216 exact modules). [Terminal marking](ATL/Satisfiability/HintikkaFixed.lean) for an occurrence is equivalent to finite realization. [Elimination](ATL/Satisfiability/HintikkaSweep.lean) terminates and yields a [finite positional model](ATL/Satisfiability/HintikkaFiniteRun.lean) from an open tableau. Use the empty-coalition dual for the unindexed grand negative and run E2 even without events. The [literal obstruction](docs/atl25-02.md#minimality-and-eventuality-realization) survives. No inventory change.
+**Final verification.** [41a8ff81](https://github.com/david-arruga/atl-lean-formalization/commit/41a8ff814b7fa5ac1033ead41921f9494f46de8b) · Lean 4.33.1 · 66,562 roots · 72,892 visited declarations · 9,837 axiom reports with exact multiplicities · 2,248 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared. [Monitored evidence](sessions/20261226T191529-fefa539d.json).
 
-**Separate prepared input.** [141a2edc](https://github.com/david-arruga/atl-lean-formalization/commit/141a2edc13db71c2c9db9b827492a9b419d3ce1a) passed all four stages with 9,695 reports and 2,226 exact replays. [Correctness](ATL/Satisfiability/HintikkaPrepared.lean) for the transformed formula, [exact support](ATL/Satisfiability/HintikkaTight.lean), [linear exponent](ATL/Satisfiability/HintikkaEconomy.lean) and [failure on skipping the grand test](ATL/Satisfiability/HintikkaGrand.lean). Preprocessing changes the input, preserving truth and player support. The original seed remains closed. SAT-020 is partial.
+**SAT-020 · Partial.** Recovered the scientific delta of 1a64f70a. [Terminal marking](ATL/Satisfiability/HintikkaFixed.lean) for an occurrence is equivalent to finite realization. [Elimination](ATL/Satisfiability/HintikkaSweep.lean) terminates and yields a [finite positional model](ATL/Satisfiability/HintikkaFiniteRun.lean) from an open tableau. Use the empty-coalition dual for the unindexed grand negative and run E2 even without events. [Omission of the grand test](ATL/Satisfiability/HintikkaGrand.lean) admits a false positive. Keep this explicit convention distinct from the printed indexing rule.
+
+**Literal SR still loses a satisfiable seed.** [The obstruction](docs/atl25-02.md#minimality-and-eventuality-realization) survives the complete sweeps. [Prepared inputs](ATL/Satisfiability/HintikkaPrepared.lean) give a separate equivalence, [exact support](ATL/Satisfiability/HintikkaTight.lean) and a [linear exponent](ATL/Satisfiability/HintikkaEconomy.lean). Preprocessing changes the input, preserving truth and player support.
+
+**SAT-030 · Partial.** [Pair game](ATL/Satisfiability/TreePlan.lean) · [Boolean search](ATL/Satisfiability/TreeProjection.lean) · [Logical charge](ATL/Satisfiability/TreeCharges.lean). The implementation clock remains incomplete. [Inventory](ROADMAP.md#core-checkpoint) with 118 IDs, 5 definitions, 98 proved, 3 partial and 12 open. REP-004 stays under R24-02. AHKV98 remains deferred.
 
 ### Previous baseline · 25 December 2026
 
@@ -20,9 +24,9 @@
 | SAT-019 · Proved | Both model and structure conversions on the same frame and point | Partial labels. Positive U and failed G use different witnesses. |
 | SAT-020 · Partial | SR, voting, a finite label bound and a satisfiable tight input lost by literal inclusion minimization | The state forced by θ already contains the continuation of u. Adding the true target breaks minimality. [Formal case](docs/atl25-02.md#minimality-and-eventuality-realization). |
 
-**Separate candidate.** [1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) contains the conditional positional extraction. Recover only the scientific delta described [below](#handoff-for-the-next-session). The [independent checks](sessions/20261225T194444-a91fbe73.md#independent-checks-of-the-extraction-branch) include all 9,556 reports and 2,208 module replays. These files are outside the final monitored inputs.
+**Candidate at that handoff, integrated in ATL26-01.** [1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) contains the conditional positional extraction. [Recovery details](sessions/20261226T191529-fefa539d.md). The [independent checks](sessions/20261225T194444-a91fbe73.md#independent-checks-of-the-extraction-branch) include all 9,556 reports and 2,208 module replays. These files were outside the ATL25-02 monitored inputs.
 
-**Scope unchanged.** [118 entries](ROADMAP.md#core-checkpoint) with 5 definitions, 98 proved, 2 partial and 13 open. REP-004 remains partial under R24-02. AHKV98 remains deferred.
+**At the ATL25-02 handoff.** [118 entries](ROADMAP.md#core-checkpoint) with 5 definitions, 98 proved, 2 partial and 13 open. REP-004 remains partial under R24-02. AHKV98 remains deferred.
 
 ### Earlier checkpoint · ATL25-01
 
@@ -1284,11 +1288,13 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-SAT-030 · Use the [pair construction](docs/satisfiability-upper-bounds.md#accounting-for-the-alphabet-and-nonemptiness) for alternating Büchi nonemptiness. SAT-020 keeps the literal counterexample and the separate prepared-input variant.
+SAT-030 · Account for list generation in the [pair solver](docs/atl26-01.md#what-the-clock-counts). The run conversion, solver correctness and fixed-player logical charge are proved. SAT-020 keeps the literal counterexample and the separate prepared-input variant.
 
 ### Handoff for the next session
 
-Check the latest monitor and any later candidate. Establish both directions of the run conversion, prove a bounded Boolean solver correct, and account separately for the alphabet, relations, directions and transition work. A cardinality bound alone does not price the algorithm.
+Check the remote monitor and any later revision first. Start with a counted counterpart of [subsets](ATL/Util/List.lean) which shares the recursive tail. Prove exact list equality, including order and duplicates, and bound traversal and construction costs for the append and map. Then lift to [cross, triples, choices and Cell.codes](ATL/Satisfiability/TreeCodes.lean) and the [domain filter](ATL/Satisfiability/TreeBoolean.lean). Test empty lists and repeated states. Charge each actual use or prove that the enumerations are shared across sweeps.
+
+Tie this clock to the measured output. Include projection, structural equality, profile decoding and relation requests before claiming a complete time bound. Keep the current fixed-player assumption and do not infer a bit cost from cardinality alone.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
@@ -1297,7 +1303,7 @@ Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) f
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
-- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 needs an independent automaton nonemptiness procedure.
+- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 needs the remaining costs of its independent nonemptiness procedure.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure

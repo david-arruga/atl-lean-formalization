@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Tests that preserve the distinction between procedures
+
+26 December 2026 · [Terminal marking and tree nonemptiness](atl26-01.md)
+
+A missing negative index and an omitted true target require different arguments. Saturation supplies the empty-coalition dual on the original labels. The guard forces additional choices by changing the input. Record both conventions and keep the original closed seed as a test against silently substituting the prepared procedure. In the independent automata route, the letter must be shared at an address. The outstanding set allows copies of a state to share a representative while retaining a decreasing bound. Record logical probes separately from the work needed to enumerate and access their arguments.
+
 ## Keeping the source rules visible
 
 25 December 2026 · [Proofs and source tests](atl25-02.md)
