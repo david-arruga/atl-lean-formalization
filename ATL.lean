@@ -2018,3 +2018,17 @@ import ATL.Satisfiability.HintikkaBound
 import ATL.Satisfiability.HintikkaRealization
 import ATL.Satisfiability.HintikkaMinimality
 import ATL.Satisfiability.HintikkaMarking
+import ATL.Satisfiability.HintikkaBoard
+import ATL.Satisfiability.HintikkaRanks
+import ATL.Satisfiability.HintikkaCycle
+import ATL.Satisfiability.HintikkaExtraction
+import ATL.Satisfiability.HintikkaOpen
+import ATL.Satisfiability.HintikkaBridge
+import ATL.Satisfiability.HintikkaRounds
+import ATL.Satisfiability.HintikkaStability
+import ATL.Satisfiability.HintikkaFixed
+import ATL.Satisfiability.HintikkaSweep
+import ATL.Satisfiability.HintikkaDeletion
+import ATL.Satisfiability.HintikkaReorder
+import ATL.Satisfiability.HintikkaInvariant
+import ATL.Satisfiability.HintikkaFiniteRun
