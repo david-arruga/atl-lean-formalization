@@ -1,7 +1,7 @@
 {
   "id": "20261226T215514-5ea62b46",
   "start": "2026-12-26T21:55:14+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "fb1b01071f871531638b1e7f3aae3f9b6f8bf512",
   "base_tree": "8c425e2c7eded0739d0f41b7f861499a07b93c87",
   "goal": "ATL26-03 | REP-005 | Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists.",
@@ -591,7 +591,15 @@
         "modules": 2359
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-26T22:53:52+00:00",
+      "elapsed_s": 3518,
+      "gap_s": 392,
+      "note": "MC-011 | Verify and integrate the nine paths of afd5f82c on recovery-atl26-03-clauses-5ea62b46. Then count first-occurrence lookup per variable in bits and prove agreement with slot before timing reductionWord.",
+      "source_tree": "92e0322e5565374088af7c0ff2481fd90a55ca1f",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90"
     }
   ],
-  "max_gap_s": 376
+  "max_gap_s": 392
 }
