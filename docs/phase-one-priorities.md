@@ -1,8 +1,8 @@
 # Phase I · Independent work after the REP-004 review
 
-26 December 2026 · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+26 December 2026 · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next independent task · SAT-030.** [ATL26-01](atl26-01.md) establishes the open-to-model direction and a separate prepared-input equivalence. Preserve the [literal SR obstruction](atl25-02.md#minimality-and-eventuality-realization). The Büchi pair algorithm now has a correctness proof and a logical charge. Start with [enumeration costs](../ESTADO.md#next-block). Fifteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
+**Next task · REP-005.** [ATL26-02](atl26-02.md) proves SAT-030 and MC-009. The four guarded translations now have explicit conditional bounds. Verify the [isolated packed-row candidate](../ESTADO.md#next-block) globally before tackling sparse names. Keep the [unit-entry obstruction](atl26-02.md#why-the-cost-of-a-table-entry-matters) and the [literal SR obstruction](atl25-02.md#minimality-and-eventuality-realization). Thirteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
@@ -10,7 +10,9 @@
 |---|---|---|
 | REP-006 | [Same-signature and general comparison](../ATL/Model/MooreSatisfiability.lean) | The uniform witness is a special case of the full class. |
 | FP-014 | [Two strategies and both polarities](../ATL/Model/FiniteEvaluation.lean) | Image-finiteness for comparison with ordinary positional truth. |
-| SAT-012 | [Finite machine](../ATL/Satisfiability/TreeMachine.lean) and [alphabet](../ATL/Satisfiability/TreeAlphabet.lean) | SAT-030 remains separate. |
+| SAT-012 | [Finite machine](../ATL/Satisfiability/TreeMachine.lean) and [alphabet](../ATL/Satisfiability/TreeAlphabet.lean) | Positive common menu size. |
+| SAT-030 | [Indexed nonemptiness](../ATL/Satisfiability/TreeTime.lean) on the original machine | Fixed positive player count, typed input. |
+| MC-009 | [Two predecessor families](../ATL/Complexity/CPreLanguage.lean) | Nonuniform AC⁰ for one row, common local arity at least two, dimensions specified. |
 | SAT-029 | [Counted shared sweeps](../ATL/Complexity/SATMatchingExecution.lean) | Candidate/profile calls on explicit masks. |
 | SAT-025 | [Four timed writers](../ATL/Complexity/SerialWriter.lean) | All words over the project encoding, including malformed inputs. |
 | SAT-019 | [Truth on the original frame](../ATL/Satisfiability/HintikkaTruth.lean) | Partial labels and two perfect-recall eventuality witnesses. |
@@ -43,7 +45,7 @@ Place the local functions **before** the universal joint move. Equivalently, tes
 
 ## Automata
 
-[GvD06, Def. 48 and Thms. 50–51](../BIBLIOGRAPHY.md#gvd06) require language equality before reducing to nonemptiness. The [signed construction](atl25-01.md#sat-012--from-local-obligations-to-infinite-branches) proves both inclusions at every positive common menu size. Use the existing [sufficient branching degree](../ATL/Completeness/Branching.lean) in the reduction. The next automata question is the separate SAT-030 clock.
+[GvD06, Def. 48 and Thms. 50–51](../BIBLIOGRAPHY.md#gvd06) require language equality before reducing to nonemptiness. The [signed construction](atl25-01.md#sat-012--from-local-obligations-to-infinite-branches) proves both inclusions at every positive common menu size. Use the existing [sufficient branching degree](../ATL/Completeness/Branching.lean) in the reduction. The [SAT-030 clock](atl26-02.md#why-the-bound-holds) includes the projected alphabet, directions, relations and both sweeps.
 
 ## Inventory by next decision
 
@@ -55,9 +57,7 @@ The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites.
 |---|---|---|---|
 | Review | REP-004 · Partial | Read the [translation tests](rep004-cost-tests.md). Both translators exist. | High attribution risk. Reopen for evidence on the representation or a concrete missing implication. |
 | Review | SAT-020 · Partial | SAT-019 and tableau rules. [Extraction and variant](atl26-01.md). | Preserve the counterexample. Revisit the converse on original inputs only with new evidence for a different source reading. |
-| First | SAT-030 · Partial | SAT-012 and the [pair solver](../ATL/Satisfiability/TreeSolver.lean). | High. Integrate actual list production and access costs with the logical probe count for fixed players. |
-| Input comparisons | MC-009 · Open | Explicit CPre and encoded dimensions. Tests the source of the bit convention. | Medium. One state, fixed layout and uniformity. Include the equal-arity restriction of the circuit proof. |
-| Input comparisons | REP-005 · Open | Ordered Boolean guards, explicit table, ATS presentation. Reuses semantics. | High. State four independent clocks, ordering, guard default, intermediate costs and output. |
+| First | REP-005 · Partial | [Four conditional translations](atl26-02.md#rep-005--ordered-guards) and [two barriers](atl26-02.md#why-the-cost-of-a-table-entry-matters). | High. Charge dense key generation for a bounded number of players, sparse move names and literal output. Distinguish sharing from occurrences. |
 | Input comparisons | MC-011 · Open | Listed intersections, witness verification and oracle access. | High. NP and second-level deterministic upper and hardness proofs with variable players. No detour through an exponential table. |
 | Input comparisons | MC-010 · Open | Ordered guards, quantified profiles and oracle access. | High. Second-level existential predecessor and third-level deterministic checking, both lower bounds on the common grammar. |
 | Fragments | SAT-026 · Open | [Three blocks](fragment-reductions.md#flat-formulas-already-using-only-x), encoding and support. Reuse for the broader flat fragment. | High. Tight, variable agents. Verify X-only hardness and both upper bounds. |

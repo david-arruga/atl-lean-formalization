@@ -4,6 +4,16 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## Input size and the cost of a uniform claim
+
+26 December 2026 · [Tree clock, circuits and representation bounds](atl26-02.md)
+
+A count of the legal relations does not explain the cost of producing or comparing them. The solver caches the lists and passes the same cache to all sweeps. Its correctness statement concerns acceptance before alphabet projection. This couples the indexed estimate to the intended problem.
+
+For a predecessor row the coalition mask can select disagreements directly. The short ambiguous input shows why varying dimensions require either an external layout or an encoding. Keep circuit generation complexity separate from evaluating a fixed circuit.
+
+For the guarded translations, the one-entry dummy game only tests a particular implementation. To test all target games, use the [independent bit choices](satisfiability-upper-bounds.md#sharp-bounds-for-independent-choices) at a root. Bisimulation transports each singleton guarantee. Combining choices forces an entire cube of distinct successors. Counting the edges by the earlier successful guard supplies the missing player factor. This is a lower bound for occurrence-counted guard trees with unit source entries. A keyed description already pays for the coordinates. Preserve both statements when pricing packed input and action renaming.
+
 ## Tests that preserve the distinction between procedures
 
 26 December 2026 · [Terminal marking and tree nonemptiness](atl26-01.md)

@@ -2,6 +2,16 @@
 
 26 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL26-02 · Automaton clock, predecessor circuits and guarded translations
+
+26 December 2026 · [Proof details](docs/atl26-02.md) · [Verification](sessions/20261226T203250-a838ebbe.md) · [bc79cbfb](https://github.com/david-arruga/atl-lean-formalization/commit/bc79cbfbb83c777a81e3fb505969952211122778)
+
+**Proved.** SAT-030 supplies the indexed time bound for the original Büchi nonemptiness question and concurrent satisfiability, starting from typed formulas with fixed positive player count. MC-009 supplies nonuniform AC⁰ circuits for a single explicit predecessor row with either an externally scheduled layout or a checked header.
+
+**Partial.** REP-005 has linear and quadratic guard producers on keyed games and reduced listed ATSs. A compressed model with at most $2^S$ entries for state-plus-guard size $S$ preserves every coalition. Explicit and shared ATS output have single-exponential bounds with explicit signature prices. Counting cube edges rules out a uniform linear guard-tree bound at unit price per profile with variable signatures. The [packed candidate](https://github.com/david-arruga/atl-lean-formalization/commit/3b9f98f2db72cbd95c8241ace69976aaea8d38a7) has focused evidence for bounded players. [Full integration](ESTADO.md#next-block) remains pending.
+
+Lean 4.33.1 · 68,650 roots · 75,031 visited declarations · 10,268 matched reports · 2,303 modules replayed. The catalogue has 5 definitions, 100 proved, 3 partial and 10 open.
+
 ## ATL26-01 · Terminal marking and tree nonemptiness
 
 26 December 2026 · [Proof details](docs/atl26-01.md) · [Verification](sessions/20261226T191529-fefa539d.md)

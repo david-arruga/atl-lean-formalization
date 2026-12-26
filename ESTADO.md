@@ -2,6 +2,20 @@
 
 ## Start here · 26 December 2026
 
+**Phase I · ATL26-02.** [Scientific notes](docs/atl26-02.md) · [Verification record](sessions/20261226T203250-a838ebbe.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
+
+**Final verification.** [bc79cbfb](https://github.com/david-arruga/atl-lean-formalization/commit/bc79cbfbb83c777a81e3fb505969952211122778) · Lean 4.33.1 · 68,650 roots · 75,031 visited declarations · 10,268 axiom reports with exact multiplicities · 2,303 modules replayed. Only propext, Classical.choice and Quot.sound appeared. [Monitored evidence](sessions/20261226T203250-a838ebbe.json). The original classical ATL scope is unchanged. No thesis changes. AHKV98 remains deferred.
+
+**SAT-030 · Proved.** [Indexed clock](ATL/Satisfiability/TreeTime.lean) for the original Büchi machine and the same concurrent satisfiability answer. The exponent is polynomial in formula size for each fixed positive player count. The typed input and word-operation convention are essential.
+
+**MC-009 · Proved.** [Nonuniform AC⁰](ATL/Complexity/CPreLanguage.lean) for one explicit predecessor row with common local arity at least two. The dimensions are supplied per length or tagged. [Two valid readings](ATL/Complexity/CPreAmbiguity.lean) of `10011000` have opposite answers.
+
+**REP-005 · Partial.** [Keyed explicit input](ATL/Encoding/GuardedKeyGame.lean) gives linear time. [Reduced listed ATS input](ATL/Encoding/GuardedChoicesGame.lean) gives quadratic time. [Normalized guarded input](ATL/Encoding/GuardedTranslation.lean) gives single-exponential explicit and shared ATS output with charged dimensions. [Cube.no_uniform_linear](ATL/Encoding/GuardedSeparation.lean) rules out a uniform linear guard-tree bound with variable signatures and unit pricing of full entries, even if the target game changes. [Literal ATS output](ATL/Encoding/GuardedBoundary.lean) also needs a signature qualification.
+
+**Inventory.** [118 IDs](ROADMAP.md#core-checkpoint), 5 definitions, 100 proved, 3 partial and 10 open. REP-004 remains partial under R24-02. SAT-020 keeps the literal counterexample and separate prepared-input variant.
+
+### Previous baseline · ATL26-01
+
 **Phase I · ATL26-01.** [Scientific notes](docs/atl26-01.md) · [Verification record](sessions/20261226T191529-fefa539d.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
 
 **Final verification.** [41a8ff81](https://github.com/david-arruga/atl-lean-formalization/commit/41a8ff814b7fa5ac1033ead41921f9494f46de8b) · Lean 4.33.1 · 66,562 roots · 72,892 visited declarations · 9,837 axiom reports with exact multiplicities · 2,248 modules replayed exactly once. Only propext, Classical.choice and Quot.sound appeared. [Monitored evidence](sessions/20261226T191529-fefa539d.json).
@@ -1288,13 +1302,13 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-SAT-030 · Account for list generation in the [pair solver](docs/atl26-01.md#what-the-clock-counts). The run conversion, solver correctness and fixed-player logical charge are proved. SAT-020 keeps the literal counterexample and the separate prepared-input variant.
+REP-005(1) · Bring the packed-table extension through the full checks. The isolated candidate [3b9f98f2](https://github.com/david-arruga/atl-lean-formalization/commit/3b9f98f2db72cbd95c8241ace69976aaea8d38a7) on `recovery-atl26-02-packed-a838ebbe` passed focused builds, 14 guard checks, 18 named axiom queries and three targeted replays. It is outside the verified main inputs. See the [handoff](sessions/20261226T203250-a838ebbe.md#packed-table-candidate) before editing.
 
 ### Handoff for the next session
 
-Check the remote monitor and any later revision first. Start with a counted counterpart of [subsets](ATL/Util/List.lean) which shares the recursive tail. Prove exact list equality, including order and duplicates, and bound traversal and construction costs for the append and map. Then lift to [cross, triples, choices and Cell.codes](ATL/Satisfiability/TreeCodes.lean) and the [domain filter](ATL/Satisfiability/TreeBoolean.lean). Test empty lists and repeated states. Charge each actual use or prove that the enumerations are shared across sweeps.
+Check the remote monitor and subsequent commits first. Verify candidate parent [5a5c4a4f](https://github.com/david-arruga/atl-lean-formalization/commit/5a5c4a4faf5e0ff1db54498a1404287b66baa2cc) and tree `d5b86ced75b308268c0870e6659bf011909109cf`. Compare its five paths. Take only the two GuardedPacked modules, checks/GuardedPacked.lean, the two public imports and the 18 audit additions after checking for conflicts. Preserve the current monitor and documentation. Run the new diagnostic, check the exact canonical list equality, both mismatch directions, and the factor `unitPrice K + 4` in [`Packed.fixed`](https://github.com/david-arruga/atl-lean-formalization/blob/3b9f98f2db72cbd95c8241ace69976aaea8d38a7/ATL/Encoding/GuardedPackedGame.lean#L64). Recheck the full suite before integrating as verified.
 
-Tie this clock to the measured output. Include projection, structural equality, profile decoding and relation requests before claiming a complete time bound. Keep the current fixed-player assumption and do not infer a bit cost from cardinality alone.
+Then address sparse moves for REP-005(2,5). Start with an injective list of natural names per local menu. Define a counted lookup returning an optional index. Prove successful lookup iff the returned index is in bounds and names the requested value, and absence iff the name is not listed. Replace a missing equality by false. Test holes, out-of-order names, an unavailable constant under negation and repeated tests. Include the price of reading the lists. Preserve the [cube separation](docs/atl26-02.md#why-the-cost-of-a-table-entry-matters). Keep literal ATS output and the source's pricing conventions separate from the shared dictionary.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
@@ -1303,7 +1317,7 @@ Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) f
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
-- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 needs the remaining costs of its independent nonemptiness procedure.
+- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 now includes the indexed clock. MC-009 uses a single row. The next comparison concerns REP-005.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure

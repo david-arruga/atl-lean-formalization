@@ -8,7 +8,11 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 [**ATL model checking in O(mℓ) indexed time**](docs/ahk52.md) · [Lean theorem](ATL/Complexity/AHK52.lean) · [Executable evaluator](ATL/Complexity/ActiveAnswer.lean). Here m counts joint transitions with multiplicity and ℓ counts formula occurrences. The evaluator computes the full truth region using indexed word and handle operations. One constant covers arbitrary signatures with active menus and addressable masks. Starting from dense rows and syntax trees includes preparation for fixed signature bounds, with [explicit extra terms](ATL/Complexity/ModelCheckingDense.lean) for varying signatures.
 
+A single [explicit predecessor query](ATL/Complexity/CPreLanguage.lean) admits nonuniform AC⁰ circuits for a supplied layout or an encoded header. The [comparison of game representations](docs/atl26-02.md#rep-005--ordered-guards) explains how the cost of a table entry affects translation to ordered Boolean guards.
+
 ## Satisfiability and validity on finite CGSs
+
+An independent [Büchi tree-automaton decision procedure](ATL/Satisfiability/TreeTime.lean) has a [single-exponential indexed bound](docs/atl26-02.md#why-the-bound-holds) on typed formulas for each fixed positive player count. The binary results below have their own machine proofs.
 
 All five binary languages below are EXPTIME-complete under polynomial-time many-one reductions. Each proof includes a logarithmic-space reduction and a deterministic time bound on arbitrary binary words. Malformed inputs are rejected.
 

@@ -52,7 +52,7 @@ V. Goranko and G. van Drimmelen. *Complete axiomatization and decidability of Al
 
 ### MS95
 
-D. E. Muller and P. E. Schupp. *Simulating alternating tree automata by nondeterministic automata. New results and new proofs of the theorems of Rabin, McNaughton and Safra*. Theoretical Computer Science 141, 69–107, 1995. **Text.** §1, Thm. 1.2. Simulation and the Büchi acceptance clause cited by GvD06. The [pair construction](docs/satisfiability-upper-bounds.md#accounting-for-the-alphabet-and-nonemptiness) is a separate proposed proof with an explicit transition count. [Article](https://doi.org/10.1016/0304-3975(94)00214-4) · [Text](https://www.sciencedirect.com/science/article/pii/0304397594002144/pdf)
+D. E. Muller and P. E. Schupp. *Simulating alternating tree automata by nondeterministic automata. New results and new proofs of the theorems of Rabin, McNaughton and Safra*. Theoretical Computer Science 141, 69–107, 1995. **Text.** §1, Thm. 1.2. Simulation and the Büchi acceptance clause cited by GvD06. The [pair construction](docs/satisfiability-upper-bounds.md#accounting-for-the-alphabet-and-nonemptiness) gives an independent [indexed bound](docs/atl26-02.md#why-the-bound-holds) for the ATL machines. [Article](https://doi.org/10.1016/0304-3975(94)00214-4) · [Text](https://www.sciencedirect.com/science/article/pii/0304397594002144/pdf)
 
 ### WLWW06
 
@@ -78,7 +78,7 @@ M. Rybakov and D. Shkatov. *Complexity of finite-variable fragments of propositi
 
 ### LMO08
 
-F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** Defs. 2.2–2.3, §3.1–3.3, Def. 4.1, Thm. 4.2 (including the construction on pp. 19–20), Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
+F. Laroussinie, N. Markey and G. Oreiby. *On the Expressiveness and Complexity of ATL*. Logical Methods in Computer Science 4(2:7), 2008. **Text.** Defs. 2.2–2.3, §3.1–3.3, Def. 4.1, Thm. 4.2 (including the construction on pp. 19–20), Thm. 4.3, Lemmas 4.4–4.5, Remarks 4.6–4.7. Their ATLorig denotes the AHK fragment. Their fuller ATL syntax includes strategic release. [Input conventions and translation costs](docs/atl26-02.md) compare Proposition 3.2 and Theorem 4.2(1,2,5,6) with typed Lean statements. [Journal](https://lmcs.episciences.org/826) · [PDF](https://arxiv.org/pdf/0804.2435)
 
 ### I81
 
