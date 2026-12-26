@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T22:19:20+00:00 | open | 24.1 | 5.2 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
+| 2026-12-26T22:30:00+00:00 | open | 34.8 | 5.4 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
@@ -42,3 +42,10 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T22:19:03+00:00 | 23.8 | replay passed (230.747 s) |
 | 2026-12-26T22:19:19+00:00 | 24.1 | REP-005(2) / Prove the exact worst-case number of entries over all covering alternating-bisimilar targets, for both menu representations passed |
 | 2026-12-26T22:19:20+00:00 | 24.1 | REP-005 / Verified 2321 modules, 10376 reports. Next 16 modules built in staging (3.178 s), 94 reports (0.400 s), 58 guards and five examples in five files (4.020 s), 16 replays (12.421 s). Includes fixed-player polynomial bounds and 33742 small ATS menus. Next verify globally. |
+| 2026-12-26T22:19:27+00:00 | 24.2 | Checking REP-005 / Optimal worst-case tables, fixed-player polynomial writers and charged ATS set reduction |
+| 2026-12-26T22:19:31+00:00 | 24.3 | build passed (4.467 s) |
+| 2026-12-26T22:20:08+00:00 | 24.9 | dependencies passed (37.12 s) |
+| 2026-12-26T22:25:34+00:00 | 30.3 | audit passed (325.583 s) |
+| 2026-12-26T22:29:46+00:00 | 34.5 | replay passed (251.84 s) |
+| 2026-12-26T22:30:00+00:00 | 34.8 | REP-005(1) / Uniform growth in both directions. Check new active generator and matching lower bound at every mass passed |
+| 2026-12-26T22:30:00+00:00 | 34.8 | REP-005 / Verified 2337 modules and 10470 reports. Staging added 10 modules (14.037 s), 56 reports (0.384 s), 42 guards and two examples (1.522 s), 10 replays (9.276 s). Conditional translations established with unpriced input obstructions. Leave original ID partial for source alignment. Next MC-011 on listed ATSs. |

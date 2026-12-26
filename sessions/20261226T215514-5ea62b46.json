@@ -317,7 +317,144 @@
       "note": "REP-005 | Verified 2321 modules, 10376 reports. Next 16 modules built in staging (3.178 s), 94 reports (0.400 s), 58 guards and five examples in five files (4.020 s), 16 replays (12.421 s). Includes fixed-player polynomial bounds and 33742 small ATS menus. Next verify globally.",
       "source_tree": "b02861c7097e159e43cd9e5688485c00c52fe4c7",
       "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a"
+    },
+    {
+      "at": "2026-12-26T22:19:27+00:00",
+      "elapsed_s": 1453,
+      "gap_s": 7,
+      "note": "Checking REP-005 | Optimal worst-case tables, fixed-player polynomial writers and charged ATS set reduction",
+      "source_tree": "fb73fe2617f60296410068e99e8590839b2303a7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:19:31+00:00",
+      "elapsed_s": 1457,
+      "gap_s": 4,
+      "note": "build passed (4.467 s)",
+      "source_tree": "fb73fe2617f60296410068e99e8590839b2303a7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.467,
+        "exit": 0,
+        "log_sha256": "c432171db32539ef93aebb488a1101ab6aafe201d585349a5359bfac93fd66de",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:20:08+00:00",
+      "elapsed_s": 1494,
+      "gap_s": 37,
+      "note": "dependencies passed (37.12 s)",
+      "source_tree": "fb73fe2617f60296410068e99e8590839b2303a7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 37.12,
+        "exit": 0,
+        "log_sha256": "28273b5097fdfdef84f240f209f7fd8bcfa928a6cd904ccb6a9f6fe8ba222693",
+        "ok": true,
+        "roots": 69519,
+        "visited": 75908,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:25:34+00:00",
+      "elapsed_s": 1820,
+      "gap_s": 326,
+      "note": "audit passed (325.583 s)",
+      "source_tree": "fb73fe2617f60296410068e99e8590839b2303a7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 325.583,
+        "exit": 0,
+        "log_sha256": "d3407f46198708543b7271dbab8783828dedd16c1bc321b1f19eaf21a0c3aba2",
+        "ok": true,
+        "reports": 10470,
+        "requested": 10470,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:29:46+00:00",
+      "elapsed_s": 2072,
+      "gap_s": 252,
+      "note": "replay passed (251.84 s)",
+      "source_tree": "fb73fe2617f60296410068e99e8590839b2303a7",
+      "inputs": "13747868bf1d20932f6b6496fd7be5b9727a4e36be4bbe8df1020b3ba26e346a",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 251.84,
+        "exit": 0,
+        "log_sha256": "1eecc7996e7bf99089da881c37a442d8673505598ae92d53f8a65cebc92bb343",
+        "ok": true,
+        "modules": 2337
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T22:30:00+00:00",
+      "elapsed_s": 2086,
+      "gap_s": 14,
+      "note": "REP-005(1) | Uniform growth in both directions. Check new active generator and matching lower bound at every mass passed",
+      "source_tree": "1fe767181cee14aa8bfc325804aa466e660ddbe8",
+      "inputs": "a5442e2661d5bcbb363096da577bddc32700ec21aa822b7e939694a5086ed10e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedReverse"
+        ],
+        "seconds": 5.485,
+        "exit": 0,
+        "log_sha256": "27316b3fc87ea3a0823ead8c5b1438f454c0654678dfba6212519a51b4ec30fd",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:30:00+00:00",
+      "elapsed_s": 2086,
+      "gap_s": 0,
+      "note": "REP-005 | Verified 2337 modules and 10470 reports. Staging added 10 modules (14.037 s), 56 reports (0.384 s), 42 guards and two examples (1.522 s), 10 replays (9.276 s). Conditional translations established with unpriced input obstructions. Leave original ID partial for source alignment. Next MC-011 on listed ATSs.",
+      "source_tree": "1fe767181cee14aa8bfc325804aa466e660ddbe8",
+      "inputs": "a5442e2661d5bcbb363096da577bddc32700ec21aa822b7e939694a5086ed10e"
     }
   ],
-  "max_gap_s": 312
+  "max_gap_s": 326
 }

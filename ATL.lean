@@ -2153,3 +2153,13 @@ import ATL.Encoding.GuardedSharp
 import ATL.Encoding.GuardedSparseFixed
 import ATL.Encoding.GuardedVeto
 import ATL.Encoding.GuardedWorst
+import ATL.Encoding.GuardedActive
+import ATL.Encoding.GuardedActiveGame
+import ATL.Encoding.GuardedActiveRow
+import ATL.Encoding.GuardedCubeGrowth
+import ATL.Encoding.GuardedGenerate
+import ATL.Encoding.GuardedIndex
+import ATL.Encoding.GuardedIndexGame
+import ATL.Encoding.GuardedLayers
+import ATL.Encoding.GuardedReverse
+import ATL.Encoding.GuardedTreeCopy
