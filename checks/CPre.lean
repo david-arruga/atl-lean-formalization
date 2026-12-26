@@ -16,6 +16,8 @@ open Ambiguity
 #guard !(family (length 1 3 2 + 1)).eval (encode mask goal left)
 #guard !(family (length 1 3 2 - 1)).eval (encode mask goal left)
 #guard !(family 0).eval (fun _ => false)
+#guard (family (length 1 1 2)).eval (encode mask (fun _ : Fin 1 => true)
+  (fun _ : Fin (2^1) => 0))
 #guard !(family (length 1 1 1)).eval (encode mask (fun _ : Fin 1 => true)
   (fun _ : Fin (1^1) => 0))
 

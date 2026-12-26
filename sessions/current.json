@@ -159,7 +159,36 @@
       "note": "REP-005 | Keyed linear, reduced ATS quadratic, explicit expansion and shared ATS output exponential in charged dimensions and menu mass. All focused builds passed. Next inspect guard-only measure.",
       "source_tree": "0f4201a24dcf3f3093fdbcabe0a8cb2cc2b9a2c6",
       "inputs": "c48ce462119cb28d8736e4182befd128e24d0a7e4294206a89d10e4bd4bead2b"
+    },
+    {
+      "at": "2026-12-26T21:10:22+00:00",
+      "elapsed_s": 2252,
+      "gap_s": 529,
+      "note": "REP-005 | Compressed explicit and ATS clocks, Eq bisimulation and variable-signature boundaries passed",
+      "source_tree": "80d5e593316908d0155315269f29beb3f2f837c0",
+      "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedTranslation"
+        ],
+        "seconds": 0.315,
+        "exit": 0,
+        "log_sha256": "6ea3eed5a4065b7caa776641e5b76d7634659fc7d7aef23f7772be1174660608",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:10:52+00:00",
+      "elapsed_s": 2282,
+      "gap_s": 30,
+      "note": "REP-005 | Replayed 22 guarded modules plus Guarded and CPre regressions. All 201 targeted guarded queries passed. Freeze ATL26-02 for the full check.",
+      "source_tree": "8357f5609c41460f76cfeca256b8649f7cdabcf0",
+      "inputs": "0ed1888105406c4953d2ce581687eb2a6af854634e13dcf2d86fcb050c406b40"
     }
   ],
-  "max_gap_s": 432
+  "max_gap_s": 529
 }

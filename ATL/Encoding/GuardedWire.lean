@@ -29,11 +29,11 @@ def prefixBits :=
     (index x.states.val).bits x.start))
 
 def packRow (r : Row k p q) (ts : List (Fin q)) : Word :=
-  r.labels.toList ++ (positive.seq k).bits r.menus ++ ts.flatMap (fun t => putIndex t [])
+  r.labels.toList ++ ((List.finRange k).flatMap fun i => positive.bits (r.menus i)) ++ ts.flatMap (fun t => putIndex t [])
 
 theorem packRow_eq (r : Row k p q) :
     packRow r (materialize r).out = r.expand.bits := by
-  rw [packRow,materialize_out,GameRow.bits,tableBlock_order,List.flatMap_map]
+  rw [packRow,materialize_out,GameRow.bits,Block.seq_bits,tableBlock_order,List.flatMap_map]
   rfl
 
 /-- Price a serialized bit at 16(q+1) units. This allows bounded
