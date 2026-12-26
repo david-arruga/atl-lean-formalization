@@ -101,6 +101,64 @@
       "note": "SAT-020 | 24773ed9 on recovery/atl26-01-finite-fefa539d passed 101 focused reports and 14 replays. Terminal regression passed 10 queries and replay. Includes grand loop and empty agenda. Next monitored full suite and separate truth-preserving preprocessing.",
       "source_tree": "a787e66652138372d6794b3b19d9b30c41e0f654",
       "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0"
+    },
+    {
+      "at": "2026-12-26T19:28:16+00:00",
+      "elapsed_s": 767,
+      "gap_s": 42,
+      "note": "Checking SAT-020 | 24773ed9 with exact recovery, E3, E2, order invariance and finite positional extraction",
+      "source_tree": "70a0370dd5d17fa274c73460ec42f273e9cc7693",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:28:18+00:00",
+      "elapsed_s": 769,
+      "gap_s": 2,
+      "note": "build passed (1.422 s)",
+      "source_tree": "70a0370dd5d17fa274c73460ec42f273e9cc7693",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.422,
+        "exit": 0,
+        "log_sha256": "30a2265241dfeccfae385d20f18f97df2f80f8d426f127a42ff96db8e1ac591b",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:28:56+00:00",
+      "elapsed_s": 807,
+      "gap_s": 38,
+      "note": "dependencies passed (38.468 s)",
+      "source_tree": "70a0370dd5d17fa274c73460ec42f273e9cc7693",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 38.468,
+        "exit": 0,
+        "log_sha256": "5695e92c88f31ea3596779c5fbdb4af6839b53f273892f5486753bb59409ea51",
+        "ok": true,
+        "roots": 65555,
+        "visited": 71867,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 349
