@@ -14,7 +14,36 @@
       "note": "Started",
       "source_tree": "ad486d7d7c19bde75fbaa6bda3c65be9f5cac474",
       "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a"
+    },
+    {
+      "at": "2026-12-26T19:16:43+00:00",
+      "elapsed_s": 74,
+      "gap_s": 74,
+      "note": "Recovered six-module extraction from 1a64f70a passed",
+      "source_tree": "97bdd62c011cfd0455025fd1810a69b272bcc256",
+      "inputs": "824ebc962df9631df45156057d83780402d9b938094dfbd5e324e2a1a2dc8deb",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaBridge"
+        ],
+        "seconds": 0.165,
+        "exit": 0,
+        "log_sha256": "c31e94e9c8c6c794755def03a847255e3c3c272660e374f92420e10d9ee891e4",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:16:52+00:00",
+      "elapsed_s": 83,
+      "gap_s": 9,
+      "note": "SAT-020 | Exact scientific delta restored. Extraction diagnostic passed four queries (1.018 s) and replay (0.456 s) after correcting a search path. Cold build in progress. Next derive finite realization from marks on retained states.",
+      "source_tree": "97bdd62c011cfd0455025fd1810a69b272bcc256",
+      "inputs": "824ebc962df9631df45156057d83780402d9b938094dfbd5e324e2a1a2dc8deb"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 74
 }
