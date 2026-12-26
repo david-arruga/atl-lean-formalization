@@ -288,7 +288,144 @@
         "modules": 2395
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-26T23:38:45+00:00",
+      "elapsed_s": 1407,
+      "gap_s": 63,
+      "note": "MC-011 | Verify sequential SAT games, indexed binary output, ATS validation and adaptive SAT queries passed",
+      "source_tree": "3d13cdf648cce8ebc28ab83498149d3218c042ed",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.ATSSNSATReduction"
+        ],
+        "seconds": 5.234,
+        "exit": 0,
+        "log_sha256": "a0048a2b50caf8b00636798fb95ec475472972c87ecc36c4bffe4393280691c0",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:38:56+00:00",
+      "elapsed_s": 1418,
+      "gap_s": 11,
+      "note": "MC-011 | Exact 2395-module replay confirmed. Added 47 modules, 251 named reports, eight diagnostics (136 guards, 19 proofs) and 55 independent replays. Sequential clauses to a valid listed game, one SAT word per predecessor request, singleton validation before decisions. Next: total source readers and the all-word decision theorem.",
+      "source_tree": "3d13cdf648cce8ebc28ab83498149d3218c042ed",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742"
+    },
+    {
+      "at": "2026-12-26T23:38:56+00:00",
+      "elapsed_s": 1418,
+      "gap_s": 0,
+      "note": "Checking MC-011 | Sequential games, legality and adaptive queries",
+      "source_tree": "1e40b7e86b29cbd59f7986de8aa3adecb9208b05",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:39:04+00:00",
+      "elapsed_s": 1426,
+      "gap_s": 8,
+      "note": "build passed (7.742 s)",
+      "source_tree": "1e40b7e86b29cbd59f7986de8aa3adecb9208b05",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 7.742,
+        "exit": 0,
+        "log_sha256": "fc018482a6198907b34797de5753a78a73fb8a1f69e3a83204900f9084ebb9fd",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:39:43+00:00",
+      "elapsed_s": 1465,
+      "gap_s": 39,
+      "note": "dependencies passed (39.491 s)",
+      "source_tree": "1e40b7e86b29cbd59f7986de8aa3adecb9208b05",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 39.491,
+        "exit": 0,
+        "log_sha256": "e5561a97ddd7bb24b1b81a9cdf1a60e64b27c1f4215ed628c174b029ef9a0a73",
+        "ok": true,
+        "roots": 72331,
+        "visited": 78741,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:45:02+00:00",
+      "elapsed_s": 1784,
+      "gap_s": 319,
+      "note": "audit passed (319.124 s)",
+      "source_tree": "1e40b7e86b29cbd59f7986de8aa3adecb9208b05",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 319.124,
+        "exit": 0,
+        "log_sha256": "9f43e3aa095f5dc94818249445c32ab371c1c1d7fd1a61a5074fadb0b3178992",
+        "ok": true,
+        "reports": 11049,
+        "requested": 11049,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:49:25+00:00",
+      "elapsed_s": 2047,
+      "gap_s": 263,
+      "note": "replay passed (262.913 s)",
+      "source_tree": "1e40b7e86b29cbd59f7986de8aa3adecb9208b05",
+      "inputs": "82d8583087235a18fc3821fe1aae11b32bfa7f4c5775c411aeb3e0a447c32742",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 262.913,
+        "exit": 0,
+        "log_sha256": "686a85d8d3905a0cc7a329d45a5279ced3d33889911caf6434f6677deafb9ebb",
+        "ok": true,
+        "modules": 2442
+      },
+      "verified": true
     }
   ],
-  "max_gap_s": 317
+  "max_gap_s": 319
 }

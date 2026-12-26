@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T23:37:42+00:00 | open | 22.4 | 5.3 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
+| 2026-12-26T23:49:25+00:00 | open | 34.1 | 5.3 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
@@ -41,3 +41,10 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T23:28:18+00:00 | 13.0 | dependencies passed (41.901 s) |
 | 2026-12-26T23:33:35+00:00 | 18.3 | audit passed (316.524 s) |
 | 2026-12-26T23:37:42+00:00 | 22.4 | replay passed (247.598 s) |
+| 2026-12-26T23:38:45+00:00 | 23.4 | MC-011 / Verify sequential SAT games, indexed binary output, ATS validation and adaptive SAT queries passed |
+| 2026-12-26T23:38:56+00:00 | 23.6 | MC-011 / Exact 2395-module replay confirmed. Added 47 modules, 251 named reports, eight diagnostics (136 guards, 19 proofs) and 55 independent replays. Sequential clauses to a valid listed game, one SAT word per predecessor request, singleton validation before decisions. Next: total source readers and the all-word decision theorem. |
+| 2026-12-26T23:38:56+00:00 | 23.6 | Checking MC-011 / Sequential games, legality and adaptive queries |
+| 2026-12-26T23:39:04+00:00 | 23.8 | build passed (7.742 s) |
+| 2026-12-26T23:39:43+00:00 | 24.4 | dependencies passed (39.491 s) |
+| 2026-12-26T23:45:02+00:00 | 29.7 | audit passed (319.124 s) |
+| 2026-12-26T23:49:25+00:00 | 34.1 | replay passed (262.913 s) |
