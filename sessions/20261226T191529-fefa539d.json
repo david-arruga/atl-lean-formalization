@@ -1,0 +1,20 @@
+{
+  "id": "20261226T191529-fefa539d",
+  "start": "2026-12-26T19:15:29+00:00",
+  "state": "open",
+  "base": "5d372649f21cbd9381bd7690dfddcc394de4aba6",
+  "base_tree": "ad486d7d7c19bde75fbaa6bda3c65be9f5cac474",
+  "goal": "ATL26-01 | SAT-020 | Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case.",
+  "owner_hash": "0530aa03a544c2460aee801894a0f2c70ecc808a1d83e13392381ebdffeec10f",
+  "events": [
+    {
+      "at": "2026-12-26T19:15:29+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "ad486d7d7c19bde75fbaa6bda3c65be9f5cac474",
+      "inputs": "08221d86ab62cda0346c01528f03b0029d2d81d99e7d9e6d70aaa7e02a77b86a"
+    }
+  ],
+  "max_gap_s": 0
+}

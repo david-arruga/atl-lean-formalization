@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-26T19:15:29+00:00 | open | 0.0 | 0.0 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
@@ -22,33 +23,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-25T19:44:44+00:00 | 0.0 | Started |
-| 2026-12-25T19:45:01+00:00 | 0.3 | Recovered serial translations passed |
-| 2026-12-25T19:46:10+00:00 | 1.4 | Local instruction equivalence passed |
-| 2026-12-25T19:46:32+00:00 | 1.8 | SerialMaps and local guard passed focus and nine diagnostic queries with replays. Next full verification before integration. Then derive a costed translation. |
-| 2026-12-25T19:46:44+00:00 | 2.0 | Checking SAT-025 / Recovered maps plus local validation |
-| 2026-12-25T19:46:45+00:00 | 2.0 | build passed (1.318 s) |
-| 2026-12-25T19:47:21+00:00 | 2.6 | dependencies passed (35.421 s) |
-| 2026-12-25T19:52:08+00:00 | 7.4 | audit passed (286.774 s) |
-| 2026-12-25T19:55:04+00:00 | 10.3 | replay passed (176.802 s) |
-| 2026-12-25T19:56:06+00:00 | 11.4 | SerialMaps and SerialGuard verified. Developing a log-space transducer in isolation. Next assemble the binary field comparison and pending-operand counter into a validated scan. |
-| 2026-12-25T20:00:07+00:00 | 15.4 | SAT-025 isolated reader 7881fcd1 on recovery/atl25-02-reader-a91fbe73 passed 68 queries and 12 focused replays in 10.690 s. Next print accepted trees and prove the four clocks. |
-| 2026-12-25T20:05:46+00:00 | 21.0 | SAT-025 timed writers and four reductions passed |
-| 2026-12-25T20:06:10+00:00 | 21.4 | SAT-025 / All four timed reductions compiled. The new diagnostics, including 98,811 symbolic executions, passed. Next complete build, dependency, audit and kernel checks before integration. |
-| 2026-12-25T20:06:10+00:00 | 21.4 | Checking SAT-025 / All four timed reductions and compiler |
-| 2026-12-25T20:06:12+00:00 | 21.5 | build passed (2.585 s) |
-| 2026-12-25T20:06:47+00:00 | 22.1 | dependencies passed (34.56 s) |
-| 2026-12-25T20:12:19+00:00 | 27.6 | audit passed (331.862 s) |
-| 2026-12-25T20:15:30+00:00 | 30.8 | replay passed (191.349 s) |
-| 2026-12-25T20:16:02+00:00 | 31.3 | SAT-025 / All four timed reductions verified on e741078a. Next GS09 Hintikka structures and tableau closure. |
-| 2026-12-25T20:23:39+00:00 | 38.9 | GS09 HintikkaMarking / Truth, construction and minimality checks passed |
-| 2026-12-25T20:23:40+00:00 | 38.9 | GS09 HintikkaBound / Truth, construction and minimality checks passed |
-| 2026-12-25T20:23:41+00:00 | 39.0 | GS09 HintikkaBoundary / Truth, construction and minimality checks passed |
-| 2026-12-25T20:23:42+00:00 | 39.0 | GS09 HintikkaChoice / Truth, construction and minimality checks passed |
-| 2026-12-25T20:24:13+00:00 | 39.5 | SAT-019 and SAT-020 / Focused 0ce00c65 on recovery/atl25-02-hintikka-a91fbe73. Inclusion minimality excludes a true U target. Next full verification. |
-| 2026-12-25T20:24:24+00:00 | 39.7 | Checking ATL25-02 / SAT-025 transfers, SAT-019 correspondence and SAT-020 construction and obstruction, 0ce00c65 |
-| 2026-12-25T20:24:27+00:00 | 39.7 | build passed (3.526 s) |
-| 2026-12-25T20:25:04+00:00 | 40.3 | dependencies passed (36.836 s) |
-| 2026-12-25T20:30:42+00:00 | 46.0 | audit passed (337.941 s) |
-| 2026-12-25T20:34:06+00:00 | 49.4 | replay passed (204.28 s) |
-| 2026-12-25T20:40:55+00:00 | 56.2 | ATL25-02 / SAT-025 and SAT-019 verified. SAT-020 remains partial. Preserve the SR obstruction. Recover extraction 1a64f70a, verify the merged inputs and derive Board.Realized from terminal marks, including the grand negative case. |
+| 2026-12-26T19:15:29+00:00 | 0.0 | Started |
