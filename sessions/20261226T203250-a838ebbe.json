@@ -275,6 +275,64 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T21:16:17+00:00",
+      "elapsed_s": 2607,
+      "gap_s": 0,
+      "note": "Checking ATL26-02 | Final input with guard lower bound, all four translations, CPre circuits and indexed Büchi nonemptiness",
+      "source_tree": "399692790fc216cab16c66c0c03d5f5afad7aac7",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:16:20+00:00",
+      "elapsed_s": 2610,
+      "gap_s": 3,
+      "note": "build passed (2.726 s)",
+      "source_tree": "399692790fc216cab16c66c0c03d5f5afad7aac7",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.726,
+        "exit": 0,
+        "log_sha256": "ec9ebbecf9ffbed6a62e4a430b98367f73bf627f2d53f64d3b22b0b344a520d2",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:17:00+00:00",
+      "elapsed_s": 2650,
+      "gap_s": 40,
+      "note": "dependencies passed (40.095 s)",
+      "source_tree": "399692790fc216cab16c66c0c03d5f5afad7aac7",
+      "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 40.095,
+        "exit": 0,
+        "log_sha256": "7c20ff9b4d3c2f1903408899f1b89db29ea40632ab515bcbce25ea585805e6ff",
+        "ok": true,
+        "roots": 68650,
+        "visited": 75031,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 529
