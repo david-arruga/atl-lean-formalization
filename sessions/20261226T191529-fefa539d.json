@@ -354,6 +354,35 @@
       "note": "SAT-020 | 141a2edc passed all four stages, 9695 reports and 2226 exact replays. Original SR remains obstructed. SAT-030 pair game and Boolean solver compile in isolation. Next verify evaluator and search bounds.",
       "source_tree": "a688de3fd06ad9265aa2cc9344a3cdd17504ffc9",
       "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca"
+    },
+    {
+      "at": "2026-12-26T19:54:19+00:00",
+      "elapsed_s": 2330,
+      "gap_s": 323,
+      "note": "SAT-030 | Pair solver and profile matrix clock passed",
+      "source_tree": "26a6366c797e2aa60fdc131a996659da7574d2f2",
+      "inputs": "9ce7f18a9cec349e0da958f568fbcacc301d77590c3d780a24ecb36f7b7834f0",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.TreePolynomial"
+        ],
+        "seconds": 0.219,
+        "exit": 0,
+        "log_sha256": "e7e6c31e853a59d7d91b1238ea1b770ada45c70a5b18082ebc2f8f91f52593ae",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:54:19+00:00",
+      "elapsed_s": 2330,
+      "gap_s": 0,
+      "note": "SAT-030 | 0c78dfe3 on recovery/atl26-01-polynomial-fefa539d passed 107 queries, 18 module replays, 24 guards and 6 diagnostic queries with replay. The eager probe count has a fixed-player exponential bound. Next check shared table sizes, integration and administrative costs.",
+      "source_tree": "26a6366c797e2aa60fdc131a996659da7574d2f2",
+      "inputs": "9ce7f18a9cec349e0da958f568fbcacc301d77590c3d780a24ecb36f7b7834f0"
     }
   ],
   "max_gap_s": 349
