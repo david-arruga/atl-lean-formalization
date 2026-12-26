@@ -12948,3 +12948,13 @@ end PrefixRegression
 #print axioms ATL.Complexity.ATSClauses.transfer
 #print axioms ATL.Complexity.ATSClauses.numbered_next
 #print axioms ATL.Complexity.ATSClauses.compiled
+#print axioms ATL.Complexity.ATSClauses.ids_length
+#print axioms ATL.Complexity.ATSClauses.id_mem
+#print axioms ATL.Complexity.ATSClauses.restore_slot
+#print axioms ATL.Complexity.ATSClauses.compact_sat
+#print axioms ATL.Complexity.ATSClauses.compact_next
+#print axioms ATL.Complexity.ATSClauses.numbered_weight
+#print axioms ATL.Complexity.ATSClauses.numbered_memberships
+#print axioms ATL.Complexity.ATSClauses.numbered_bits
+#print axioms ATL.Complexity.ATSClauses.reduction_length
+#print axioms ATL.Complexity.ATSClauses.reduction_correct
