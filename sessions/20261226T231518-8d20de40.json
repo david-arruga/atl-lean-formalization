@@ -1,0 +1,20 @@
+{
+  "id": "20261226T231518-8d20de40",
+  "start": "2026-12-26T23:15:18+00:00",
+  "state": "open",
+  "base": "c11384585dda56afc6a7749631f66c8a88d3c9fc",
+  "base_tree": "d4b871f4ff36ac9c653f25cbf941275056957718",
+  "goal": "ATL27-01 | MC-011 | Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer.",
+  "owner_hash": "2bb8b67c9a44bcc40a1ac383679fe527908282910f89880d02319a3c4438c0a6",
+  "events": [
+    {
+      "at": "2026-12-26T23:15:18+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "d4b871f4ff36ac9c653f25cbf941275056957718",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90"
+    }
+  ],
+  "max_gap_s": 0
+}

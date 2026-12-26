@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-26T23:15:18+00:00 | open | 0.0 | 0.0 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
@@ -25,35 +26,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-26T21:55:14+00:00 | 0.0 | Started |
-| 2026-12-26T21:55:45+00:00 | 0.5 | Recovered 3b9f98f2. Check exact destination order, both mismatch directions and bounded-player factor. passed |
-| 2026-12-26T21:56:14+00:00 | 1.0 | Packed / Checked the five paths, exact recovery, two failure directions and factor unitPrice K + 4. All 14 guards compiled in 0.420 s. Both modules and diagnostic replayed in 1.976 s. Starting full verification. |
-| 2026-12-26T21:56:14+00:00 | 1.0 | Checking REP-005(1) / Recovered 3b9f98f2, bounded-player input without stored keys |
-| 2026-12-26T21:56:15+00:00 | 1.0 | build passed (1.424 s) |
-| 2026-12-26T21:56:54+00:00 | 1.7 | dependencies passed (38.181 s) |
-| 2026-12-26T22:02:01+00:00 | 6.8 | audit passed (307.66 s) |
-| 2026-12-26T22:06:06+00:00 | 10.9 | replay passed (244.842 s) |
-| 2026-12-26T22:08:09+00:00 | 12.9 | REP-005(2,5) / Count every name search, compile to explicit words and literal reduced ATSs with two-sided coverage passed |
-| 2026-12-26T22:08:09+00:00 | 12.9 | REP-005 / Packed replay matched 2305 tracked modules. Independent staging built 16 further modules in 28.081 s. Seven checks files passed (69 guards and 4 examples, 3.796 s), 90 named reports with only standard axioms (0.319 s), 16 exact replays (13.844 s). Includes sparse menu probe obstruction, arbitrary target names and ATS incidence product. Next verify together. |
-| 2026-12-26T22:09:17+00:00 | 14.1 | Checking REP-005 / Arbitrary legal names, exact incidence costs, adaptive menu reads, sparse targets and literal writer |
-| 2026-12-26T22:09:21+00:00 | 14.1 | build passed (3.76 s) |
-| 2026-12-26T22:10:01+00:00 | 14.8 | dependencies passed (40.743 s) |
-| 2026-12-26T22:15:13+00:00 | 20.0 | audit passed (311.202 s) |
-| 2026-12-26T22:19:03+00:00 | 23.8 | replay passed (230.747 s) |
-| 2026-12-26T22:19:19+00:00 | 24.1 | REP-005(2) / Prove the exact worst-case number of entries over all covering alternating-bisimilar targets, for both menu representations passed |
-| 2026-12-26T22:19:20+00:00 | 24.1 | REP-005 / Verified 2321 modules, 10376 reports. Next 16 modules built in staging (3.178 s), 94 reports (0.400 s), 58 guards and five examples in five files (4.020 s), 16 replays (12.421 s). Includes fixed-player polynomial bounds and 33742 small ATS menus. Next verify globally. |
-| 2026-12-26T22:19:27+00:00 | 24.2 | Checking REP-005 / Optimal worst-case tables, fixed-player polynomial writers and charged ATS set reduction |
-| 2026-12-26T22:19:31+00:00 | 24.3 | build passed (4.467 s) |
-| 2026-12-26T22:20:08+00:00 | 24.9 | dependencies passed (37.12 s) |
-| 2026-12-26T22:25:34+00:00 | 30.3 | audit passed (325.583 s) |
-| 2026-12-26T22:29:46+00:00 | 34.5 | replay passed (251.84 s) |
-| 2026-12-26T22:30:00+00:00 | 34.8 | REP-005(1) / Uniform growth in both directions. Check new active generator and matching lower bound at every mass passed |
-| 2026-12-26T22:30:00+00:00 | 34.8 | REP-005 / Verified 2337 modules and 10470 reports. Staging added 10 modules (14.037 s), 56 reports (0.384 s), 42 guards and two examples (1.522 s), 10 replays (9.276 s). Conditional translations established with unpriced input obstructions. Leave original ID partial for source alignment. Next MC-011 on listed ATSs. |
-| 2026-12-26T22:36:16+00:00 | 41.0 | MC-011 / Verify a binary witness in cubic indexed work on valid reduced ATSs and exhibit the failure of unfiltered intersection passed |
-| 2026-12-26T22:36:16+00:00 | 41.0 | MC-011 / 12 new modules, cached build 0.196 s, 72 named reports (0.349 s), 63 guards and four examples across four files (1.836 s), 12 replays (10.292 s). Proved semantic 3SAT reduction and named storage bound. Numbered writer, reduction clock, hardness transfer and oracle checking remain. Next full verification. |
-| 2026-12-26T22:36:28+00:00 | 41.2 | Checking ATL26-03 / Sharp REP-005 bounds, menu access, set reduction and MC-011 predecessor witnesses with clause semantics |
-| 2026-12-26T22:36:42+00:00 | 41.5 | build passed (14.593 s) |
-| 2026-12-26T22:37:23+00:00 | 42.1 | dependencies passed (40.888 s) |
-| 2026-12-26T22:43:13+00:00 | 48.0 | audit passed (349.867 s) |
-| 2026-12-26T22:47:20+00:00 | 52.1 | replay passed (246.455 s) |
-| 2026-12-26T22:53:52+00:00 | 58.6 | MC-011 / Verify and integrate the nine paths of afd5f82c on recovery-atl26-03-clauses-5ea62b46. Then count first-occurrence lookup per variable in bits and prove agreement with slot before timing reductionWord. |
+| 2026-12-26T23:15:18+00:00 | 0.0 | Started |
