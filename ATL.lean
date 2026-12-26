@@ -2163,3 +2163,15 @@ import ATL.Encoding.GuardedIndexGame
 import ATL.Encoding.GuardedLayers
 import ATL.Encoding.GuardedReverse
 import ATL.Encoding.GuardedTreeCopy
+import ATL.Complexity.ATSClauseLists
+import ATL.Complexity.ATSClauseSize
+import ATL.Complexity.ATSClauses
+import ATL.Encoding.ListedCertBinary
+import ATL.Encoding.ListedCertCorrect
+import ATL.Encoding.ListedCertCost
+import ATL.Encoding.ListedCertSize
+import ATL.Encoding.ListedCertTest
+import ATL.Encoding.ListedCertWord
+import ATL.Encoding.ListedCertificate
+import ATL.Encoding.ListedRaw
+import ATL.Model.ATSPredecessor

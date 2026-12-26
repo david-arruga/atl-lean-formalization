@@ -454,7 +454,36 @@
       "note": "REP-005 | Verified 2337 modules and 10470 reports. Staging added 10 modules (14.037 s), 56 reports (0.384 s), 42 guards and two examples (1.522 s), 10 replays (9.276 s). Conditional translations established with unpriced input obstructions. Leave original ID partial for source alignment. Next MC-011 on listed ATSs.",
       "source_tree": "1fe767181cee14aa8bfc325804aa466e660ddbe8",
       "inputs": "a5442e2661d5bcbb363096da577bddc32700ec21aa822b7e939694a5086ed10e"
+    },
+    {
+      "at": "2026-12-26T22:36:16+00:00",
+      "elapsed_s": 2462,
+      "gap_s": 376,
+      "note": "MC-011 | Verify a binary witness in cubic indexed work on valid reduced ATSs and exhibit the failure of unfiltered intersection passed",
+      "source_tree": "105e8e49e198e0255e94966d08bf15a668ae2be3",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.ListedCertSize"
+        ],
+        "seconds": 3.452,
+        "exit": 0,
+        "log_sha256": "961d561e0bf3d4b7a62116177ce7be652c156eb7240e0a5d3db1199bbc2a7969",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:36:16+00:00",
+      "elapsed_s": 2462,
+      "gap_s": 0,
+      "note": "MC-011 | 12 new modules, cached build 0.196 s, 72 named reports (0.349 s), 63 guards and four examples across four files (1.836 s), 12 replays (10.292 s). Proved semantic 3SAT reduction and named storage bound. Numbered writer, reduction clock, hardness transfer and oracle checking remain. Next full verification.",
+      "source_tree": "105e8e49e198e0255e94966d08bf15a668ae2be3",
+      "inputs": "661291765b04de5b7b8dbd7a0ad7314190e3d74634d4c56809b12e6c7c405e90"
     }
   ],
-  "max_gap_s": 326
+  "max_gap_s": 376
 }
