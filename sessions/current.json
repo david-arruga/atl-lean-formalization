@@ -14,7 +14,144 @@
       "note": "Started",
       "source_tree": "8c425e2c7eded0739d0f41b7f861499a07b93c87",
       "inputs": "5d4f18d4f581cb57de0c45a65b949f951ec6fd089598345cf3017e695f19deb0"
+    },
+    {
+      "at": "2026-12-26T21:55:45+00:00",
+      "elapsed_s": 31,
+      "gap_s": 31,
+      "note": "Recovered 3b9f98f2. Check exact destination order, both mismatch directions and bounded-player factor. passed",
+      "source_tree": "85f43e06c684b2c22e222cc9cb7ced8fffff0a3c",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Encoding.GuardedPackedGame"
+        ],
+        "seconds": 2.925,
+        "exit": 0,
+        "log_sha256": "5f670c2087330ee2b417a976ac04a09da07fd4065044a9b27c2237aa6d327aca",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:56:14+00:00",
+      "elapsed_s": 60,
+      "gap_s": 29,
+      "note": "Packed | Checked the five paths, exact recovery, two failure directions and factor unitPrice K + 4. All 14 guards compiled in 0.420 s. Both modules and diagnostic replayed in 1.976 s. Starting full verification.",
+      "source_tree": "85f43e06c684b2c22e222cc9cb7ced8fffff0a3c",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973"
+    },
+    {
+      "at": "2026-12-26T21:56:14+00:00",
+      "elapsed_s": 60,
+      "gap_s": 0,
+      "note": "Checking REP-005(1) | Recovered 3b9f98f2, bounded-player input without stored keys",
+      "source_tree": "9a6ba37f9b54ac6bf636c186953abbcb9cd40776",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:56:15+00:00",
+      "elapsed_s": 61,
+      "gap_s": 1,
+      "note": "build passed (1.424 s)",
+      "source_tree": "9a6ba37f9b54ac6bf636c186953abbcb9cd40776",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.424,
+        "exit": 0,
+        "log_sha256": "26761817923fa9ad327bb2fdede78dd7b290a68e9f904e01e86d1b9edfd69e6e",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T21:56:54+00:00",
+      "elapsed_s": 100,
+      "gap_s": 39,
+      "note": "dependencies passed (38.181 s)",
+      "source_tree": "9a6ba37f9b54ac6bf636c186953abbcb9cd40776",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 38.181,
+        "exit": 0,
+        "log_sha256": "1dda2d66dfb43d6aecddcec256990dc72d2a03a5ed98804fda4a1af07e40053b",
+        "ok": true,
+        "roots": 68726,
+        "visited": 75111,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:02:01+00:00",
+      "elapsed_s": 407,
+      "gap_s": 307,
+      "note": "audit passed (307.66 s)",
+      "source_tree": "9a6ba37f9b54ac6bf636c186953abbcb9cd40776",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 307.66,
+        "exit": 0,
+        "log_sha256": "4c0bc3f111a49d5edc1eaad13635e8b5978a111e073ec15b934f2a42b3c22c7a",
+        "ok": true,
+        "reports": 10286,
+        "requested": 10286,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T22:06:06+00:00",
+      "elapsed_s": 652,
+      "gap_s": 245,
+      "note": "replay passed (244.842 s)",
+      "source_tree": "9a6ba37f9b54ac6bf636c186953abbcb9cd40776",
+      "inputs": "4ab1af38831effddb43d6ba512a85ef36083fb10babd27134b6cbbced40e3973",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 244.842,
+        "exit": 0,
+        "log_sha256": "4ebcd997ba5994ca26490d69cb08a40efce8adf007d92620b71d0d14bfa853de",
+        "ok": true,
+        "modules": 2305
+      },
+      "verified": true
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 307
 }

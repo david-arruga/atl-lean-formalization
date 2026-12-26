@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T21:55:14+00:00 | open | 0.0 | 0.0 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
+| 2026-12-26T22:06:06+00:00 | open | 10.9 | 5.1 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
@@ -26,3 +26,10 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
 | 2026-12-26T21:55:14+00:00 | 0.0 | Started |
+| 2026-12-26T21:55:45+00:00 | 0.5 | Recovered 3b9f98f2. Check exact destination order, both mismatch directions and bounded-player factor. passed |
+| 2026-12-26T21:56:14+00:00 | 1.0 | Packed / Checked the five paths, exact recovery, two failure directions and factor unitPrice K + 4. All 14 guards compiled in 0.420 s. Both modules and diagnostic replayed in 1.976 s. Starting full verification. |
+| 2026-12-26T21:56:14+00:00 | 1.0 | Checking REP-005(1) / Recovered 3b9f98f2, bounded-player input without stored keys |
+| 2026-12-26T21:56:15+00:00 | 1.0 | build passed (1.424 s) |
+| 2026-12-26T21:56:54+00:00 | 1.7 | dependencies passed (38.181 s) |
+| 2026-12-26T22:02:01+00:00 | 6.8 | audit passed (307.66 s) |
+| 2026-12-26T22:06:06+00:00 | 10.9 | replay passed (244.842 s) |
