@@ -425,7 +425,57 @@
         "modules": 2442
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-26T23:51:04+00:00",
+      "elapsed_s": 2146,
+      "gap_s": 99,
+      "note": "MC-011 | Verify the binary ATS decision with access to SAT on its actual query sequence passed",
+      "source_tree": "9acf3ffd2d7855e591b3ac0f3a2926895c491166",
+      "inputs": "4c7636d1cafa70b2852be2843a7a326f4110ccba30fd8d95ab65441eb28e5f1e",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.ATSDecisionReplay"
+        ],
+        "seconds": 4.111,
+        "exit": 0,
+        "log_sha256": "7b2f1a7f0673b58119baacd7cc42090256e1bfcb3029ab902a8b9067d92eb15f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:57:08+00:00",
+      "elapsed_s": 2510,
+      "gap_s": 364,
+      "note": "MC-011 | Compile sequential verifier histories, preserve compiler outcomes and prove exact numbered output passed",
+      "source_tree": "58f4c064e194da65754956c7720e7b2c6051775b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.ATSDialogueTransfer"
+        ],
+        "seconds": 9.502,
+        "exit": 0,
+        "log_sha256": "6d97d0fbf2477b77fa9e3c4d25dc82599dcceab440df9954db4eb1f6231732ba",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:57:15+00:00",
+      "elapsed_s": 2517,
+      "gap_s": 7,
+      "note": "MC-011 | Exact 2442-module replay confirmed. New 64 modules and 309 reports. All 17 diagnostics (232 guards and 48 proof examples) and 81 independent replays passed. Binary ATS decision, sequential verifier and adaptive controller transfer under prefix checks, exact numbered bits. Next verify globally, identify required machine bridges.",
+      "source_tree": "58f4c064e194da65754956c7720e7b2c6051775b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67"
     }
   ],
-  "max_gap_s": 319
+  "max_gap_s": 364
 }
