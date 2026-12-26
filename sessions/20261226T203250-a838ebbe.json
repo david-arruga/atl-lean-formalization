@@ -35,6 +35,35 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T20:42:00+00:00",
+      "elapsed_s": 550,
+      "gap_s": 262,
+      "note": "Run.execute on shared cache agrees with nonemptyB, counted through all sweeps passed",
+      "source_tree": "9c799ae2f437c60f760e44dd89be0743a9094639",
+      "inputs": "fc6444357c9bfeb917fdd6b2d199984349f020921815c82b628f292a5ac33fcf",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.TreeSweeps"
+        ],
+        "seconds": 3.501,
+        "exit": 0,
+        "log_sha256": "e1460c5a73a264626a3596e7bc5e58a6439200f275a2ab8f0ccdb2e33e361ea8",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T20:42:07+00:00",
+      "elapsed_s": 557,
+      "gap_s": 7,
+      "note": "TreeGeneration diagnostics passed (empty lists and alphabet, duplicates, zero directions, exact bills). Next pass computed parameters through setup, compose with sweeps and bound the whole program.",
+      "source_tree": "9c799ae2f437c60f760e44dd89be0743a9094639",
+      "inputs": "fc6444357c9bfeb917fdd6b2d199984349f020921815c82b628f292a5ac33fcf"
     }
   ],
   "max_gap_s": 288
