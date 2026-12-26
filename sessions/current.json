@@ -185,6 +185,38 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-26T19:37:43+00:00",
+      "elapsed_s": 1334,
+      "gap_s": 204,
+      "note": "replay passed (203.716 s)",
+      "source_tree": "b904be88535ee00bede5a6350e71830a81eba089",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 203.716,
+        "exit": 0,
+        "log_sha256": "feab721ec14b274a666ae32680c091dd288da470c5a41800bdc6148375d6d77a",
+        "ok": true,
+        "modules": 2216
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-26T19:38:07+00:00",
+      "elapsed_s": 1358,
+      "gap_s": 24,
+      "note": "SAT-020 | Full suite passed on 24773ed9 inputs. Exact 2216 replays. Next verify prepared-input variant (37b551c0 plus compact bounds, tight interface and grand omission test).",
+      "source_tree": "b904be88535ee00bede5a6350e71830a81eba089",
+      "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0"
     }
   ],
   "max_gap_s": 349

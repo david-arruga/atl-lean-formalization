@@ -1,6 +1,12 @@
 # ATL Lean Formalization · Project checkpoint
 
-## Start here · 25 December 2026
+## Start here · 26 December 2026
+
+**Phase I · ATL26-01 in progress.** [Monitor](sessions/README.md) · [Verification](sessions/20261226T191529-fefa539d.json) · [Next block](#next-block)
+
+**SAT-020 remains partial.** [24773ed9](https://github.com/david-arruga/atl-lean-formalization/commit/24773ed939d43ed8cc5fdca37848ecd26a4fc745) includes the scientific delta of 1a64f70a. Lean 4.33.1 passed build, dependencies (65,555 roots, 71,867 visited), audit (9,626 exact reports) and replay (2,216 exact modules). [Terminal marking](ATL/Satisfiability/HintikkaFixed.lean) for an occurrence is equivalent to finite realization. [Elimination](ATL/Satisfiability/HintikkaSweep.lean) terminates and yields a [finite positional model](ATL/Satisfiability/HintikkaFiniteRun.lean) from an open tableau. Use the empty-coalition dual for the unindexed grand negative and run E2 even without events. The [literal obstruction](docs/atl25-02.md#minimality-and-eventuality-realization) survives. No inventory change.
+
+### Previous baseline · 25 December 2026
 
 **Phase I · ATL25-02.** [Scientific notes](docs/atl25-02.md) · [Run record](sessions/20261225T194444-a91fbe73.md) · [Monitored checks](sessions/20261225T194444-a91fbe73.json) · [Next block](#next-block)
 
@@ -1276,13 +1282,11 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-Phase I · **SAT-020 remains partial.** Begin with the original open-to-model implication. Literal inclusion-minimal SR prevents the other direction in the [one-player test](docs/atl25-02.md#minimality-and-eventuality-realization). Do not remove the counterexample or silently substitute a different saturation rule. A separate signed vocabulary already bounds the label sets.
+SAT-020 · Preserve the original SR counterexample. Verify the separate prepared-input variant and the distinguishing tests. Do not attribute preprocessing or the missing-index convention to the published procedure.
 
 ### Handoff for the next session
 
-Compare the monitor and latest main with [9c4ee9a3](https://github.com/david-arruga/atl-lean-formalization/commit/9c4ee9a3af61f6ce5b6847e1a83321326077d8c0). Check the [candidate 1a64f70a](https://github.com/david-arruga/atl-lean-formalization/commit/1a64f70a573f58a84725600f94e79a53f6710aa9) on `recovery/atl25-02-extraction-a91fbe73`. Its parent is the integration of the GS09 inputs. Recover the six modules `HintikkaBoard`, `HintikkaRanks`, `HintikkaCycle`, `HintikkaExtraction`, `HintikkaOpen`, `HintikkaBridge` under ATL/Satisfiability, their six imports, 31 new Audit.lean queries and checks/HintikkaExtraction.lean. Preserve later changes and all current session records. Run the separate diagnostic and its replay, then the full monitored suite before integration.
-
-**First missing bridge.** In [the candidate](https://github.com/david-arruga/atl-lean-formalization/blob/1a64f70a573f58a84725600f94e79a53f6710aa9/ATL/Satisfiability/HintikkaOpen.lean), `Live.extraction` starts with E1 and E2 satisfied, a single order per label, a retained root and finite realization witnesses for every pending request. Formalize the terminal E3 marking rounds for this fixed order. Prove by induction on a mark's first round that a retained occurrence has a `Board.Realized` derivation for U or negative G. Use every firing profile and a retained PR successor with an earlier mark. For the unnumbered grand negative X, compare the empty-coalition dual (all profiles) with the wording in GS09 Definitions 4.7–4.8 before attributing the result. Prove the final elimination invariant and termination separately. [Extraction details](docs/atl25-02.md#separate-extraction-candidate).
+[Focused recovery](https://github.com/david-arruga/atl-lean-formalization/commit/37b551c01cd5b0cd818abb95efc745a30753deac) adds six isolated modules after the literal extraction. Check later work before resuming. Require full integration checks with the compact vocabulary, exact support and grand-coalition omission example.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
