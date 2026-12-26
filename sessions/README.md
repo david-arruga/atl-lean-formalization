@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T19:54:19+00:00 | open | 38.8 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
+| 2026-12-26T19:58:37+00:00 | open | 43.1 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
@@ -45,3 +45,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T19:48:56+00:00 | 33.5 | SAT-020 / 141a2edc passed all four stages, 9695 reports and 2226 exact replays. Original SR remains obstructed. SAT-030 pair game and Boolean solver compile in isolation. Next verify evaluator and search bounds. |
 | 2026-12-26T19:54:19+00:00 | 38.8 | SAT-030 / Pair solver and profile matrix clock passed |
 | 2026-12-26T19:54:19+00:00 | 38.8 | SAT-030 / 0c78dfe3 on recovery/atl26-01-polynomial-fefa539d passed 107 queries, 18 module replays, 24 guards and 6 diagnostic queries with replay. The eager probe count has a fixed-player exponential bound. Next check shared table sizes, integration and administrative costs. |
+| 2026-12-26T19:57:36+00:00 | 42.1 | SAT-030 / Complete pair solver and equality cost refinements passed |
+| 2026-12-26T19:57:55+00:00 | 42.4 | Checking ATL26-01 / Combined SAT-020 and SAT-030, 41a8ff81. Solver passed 142 focused queries, 22 local replays, 29 guards and 9 diagnostic reports with replay. |
+| 2026-12-26T19:57:59+00:00 | 42.5 | build passed (4.178 s) |
+| 2026-12-26T19:58:37+00:00 | 43.1 | dependencies passed (37.34 s) |
