@@ -111,7 +111,7 @@ theorem table_states {Q L : Type} {qs : List Q} {ls : List L} {a : L} {t : Table
 
 /-- An eager membership loop. Charge one list inspection for each
 cell and the end marker in addition to the comparator bill. -/
-def findWith {X : Type} (eq : X → X → Bill Bool) (y : X) : List X → Bill Bool
+@[specialize] def findWith {X : Type} (eq : X → X → Bill Bool) (y : X) : List X → Bill Bool
   | [] => ⟨false,1⟩
   | x :: l =>
     let a := eq x y

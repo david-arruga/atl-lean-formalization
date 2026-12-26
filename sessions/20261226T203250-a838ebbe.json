@@ -93,6 +93,14 @@
       "note": "Run.indexed_time passed focus. Reviewing runtime correspondence before promotion. Emitted C passes k^n into generic triple lookup at hits and requests. Remove hidden dimension evaluation and test again.",
       "source_tree": "0e65629ce86cf7569d6d93b51f60203abe8951be",
       "inputs": "b0c8ec6c2574a3477d52bdbb38f3fafcc56e38c041bd4fccb16983511ba34175"
+    },
+    {
+      "at": "2026-12-26T20:47:54+00:00",
+      "elapsed_s": 904,
+      "gap_s": 136,
+      "note": "Specialized triple lookup. No lean_nat_pow reference reachable in generated C from Run.clock. Added nonempty_time on original machine. Four diagnostics, 126 queries and 20 targeted replays passed. Next review MC-009 layout while full checks are pending.",
+      "source_tree": "0ffe5a7ac54d59c0edb85d459aacc599ac806208",
+      "inputs": "a0ead3ad1f482d21bcd2eb3884d1b826b978284114a6500b275be3daeba172d7"
     }
   ],
   "max_gap_s": 288

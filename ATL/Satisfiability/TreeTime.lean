@@ -60,4 +60,12 @@ theorem indexed_time {n p : Nat} (players : 0 < n) (f : InputFormula n p) :
     (Nat.le_trans (total_le _ _ _ (ids_bound f))
       (Nat.pow_le_pow_right (by decide) (exponent_le n _)))⟩
 
+/-- The nonemptiness target is the original machine, before projection.
+The state and alphabet enumeration takes place on the projected input. -/
+theorem nonempty_time {n p : Nat} (players : 0 < n) (f : InputFormula n p) :
+    ((clock f).out = true ↔
+      ∃ V, (machine (FinalTree.uniformMoves n f.decode.nodeCount) false f.decode).Accepts V) ∧
+    (clock f).probes ≤ 2 ^ (coefficient n * (f.decode.nodeCount+2)^(n+2)) :=
+  ⟨(indexed_time players f).1.trans (satisfiable players f.decode),(indexed_time players f).2⟩
+
 end ATL.TreeAutomaton.Eval.Run
