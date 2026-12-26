@@ -1,7 +1,7 @@
 {
   "id": "20261226T191529-fefa539d",
   "start": "2026-12-26T19:15:29+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "5d372649f21cbd9381bd7690dfddcc394de4aba6",
   "base_tree": "ad486d7d7c19bde75fbaa6bda3c65be9f5cac474",
   "goal": "ATL26-01 | SAT-020 | Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case.",
@@ -512,6 +512,14 @@
         "modules": 2248
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-26T20:11:52+00:00",
+      "elapsed_s": 3383,
+      "gap_s": 253,
+      "note": "ATL26-01 | Verified SAT-020 terminal realization, finite extraction and separate prepared input. Literal SR obstruction retained. SAT-030 solver and logical charges verified. Next count subsets with shared tail, append and map, then cross, codes and domain filtering.",
+      "source_tree": "43078ca2f1d1c7605fc9a1620ed2be1823a14abb",
+      "inputs": "a4a137c01b81d3104f2601a8b7999c68629a9aee3823eb1a27cafc888daf00af"
     }
   ],
   "max_gap_s": 349
