@@ -217,6 +217,56 @@
       "note": "SAT-020 | Full suite passed on 24773ed9 inputs. Exact 2216 replays. Next verify prepared-input variant (37b551c0 plus compact bounds, tight interface and grand omission test).",
       "source_tree": "b904be88535ee00bede5a6350e71830a81eba089",
       "inputs": "eccb7b5f68ef60ccf2a3a7d5b8c61f12d6706c7a3ae7db5d59d0c3a029d604a0"
+    },
+    {
+      "at": "2026-12-26T19:39:03+00:00",
+      "elapsed_s": 1414,
+      "gap_s": 56,
+      "note": "Prepared input, two separations and exact-support comparison passed",
+      "source_tree": "fce8e8a662fe828a77922567c32888ea3aedd495",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Satisfiability.HintikkaTight"
+        ],
+        "seconds": 0.216,
+        "exit": 0,
+        "log_sha256": "c8946f7ca77bfa8b175417a688b19c577b973bf3f5d021727975bf85656cbfa3",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:39:03+00:00",
+      "elapsed_s": 1414,
+      "gap_s": 0,
+      "note": "Checking SAT-020 | 141a2edc first suite plus 69 prepared-input and boundary queries, 7 diagnostic checks separately. Next SAT-030 accepting runs to pairs.",
+      "source_tree": "fce8e8a662fe828a77922567c32888ea3aedd495",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T19:39:05+00:00",
+      "elapsed_s": 1416,
+      "gap_s": 2,
+      "note": "build passed (2.175 s)",
+      "source_tree": "fce8e8a662fe828a77922567c32888ea3aedd495",
+      "inputs": "452cfe0bde05c019f960072b7ae11121fdbb0a3a6eebef483580b95c1df695ca",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.175,
+        "exit": 0,
+        "log_sha256": "b5271500bbc45a195f8bac095c2cde0a6d41ca428632d2126c6ecc926ba77249",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 349

@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T19:38:07+00:00 | open | 22.6 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
+| 2026-12-26T19:39:05+00:00 | open | 23.6 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
 | 2026-12-25T20:40:55+00:00 | checks-passed | 56.2 | 7.6 | ATL25-02 / SAT-025 / Setup observed 19:43:38 UTC. Exact connector snapshot. Recover b28f8ed7, prove local recognition and advance the timed writer on arbitrary words. | [record](20261225T194444-a91fbe73.json) |
 | 2026-12-25T19:35:31+00:00 | checks-passed | 56.9 | 8.5 | ATL25-01 / REP-006 / Setup observed 18:37:08 UTC. Exact connector snapshot after TLS failure. Prove the two GS09 Thm. 6.4 implications over all dependent Moore products at fixed positive signature. | [record](20261225T183835-df352927.json) |
 | 2026-12-24T14:41:49+00:00 | checks-passed | 58.6 | 12.7 | ATL-R24-02 / REP-004 / Writer after f774e074. Independent review of the two LMO08 translations, dependency ranking and first Lean obligation. Read-only overlap from 14:40:51 Madrid, isolated setup 14:43:03. | [record](20261224T134310-585dad4c.json) |
@@ -36,3 +36,6 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T19:34:19+00:00 | 18.8 | audit passed (322.921 s) |
 | 2026-12-26T19:37:43+00:00 | 22.2 | replay passed (203.716 s) |
 | 2026-12-26T19:38:07+00:00 | 22.6 | SAT-020 / Full suite passed on 24773ed9 inputs. Exact 2216 replays. Next verify prepared-input variant (37b551c0 plus compact bounds, tight interface and grand omission test). |
+| 2026-12-26T19:39:03+00:00 | 23.6 | Prepared input, two separations and exact-support comparison passed |
+| 2026-12-26T19:39:03+00:00 | 23.6 | Checking SAT-020 / 141a2edc first suite plus 69 prepared-input and boundary queries, 7 diagnostic checks separately. Next SAT-030 accepting runs to pairs. |
+| 2026-12-26T19:39:05+00:00 | 23.6 | build passed (2.175 s) |
