@@ -246,6 +246,15 @@
       "note": "Physical replay verifier quartic, 2573 modules and 11621 reports passed. Next integrate the machine equivalence between InDelta2P and ATSSequential.Verifiable, the physical oracle compiler and the address writer after separate focused checks.",
       "source_tree": "e1ac1541ca9dfc8c76b7b88e26384f74bbf9e7fb",
       "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22"
+    },
+    {
+      "at": "2026-12-27T01:11:07+00:00",
+      "elapsed_s": 1909,
+      "gap_s": 10,
+      "note": "Checking Adaptive machine class in both directions. 64 modules and eight diagnostics passed separate checks before integration.",
+      "source_tree": "39f0015652f62bd5a9cea5d69489809659c508ed",
+      "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739",
+      "verified": false
     }
   ],
   "max_gap_s": 498
