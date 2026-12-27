@@ -2509,3 +2509,13 @@ import ATL.Complexity.ATSFlagReverse
 import ATL.Complexity.ATSFlagTargets
 import ATL.Complexity.ATSFlagBound
 import ATL.Complexity.ATSFlagTransfer
+import ATL.Complexity.ATSChallenger
+import ATL.Complexity.ATSChallengerMachine
+import ATL.Complexity.ATSChallengerPath
+import ATL.Complexity.ATSChallengerAction
+import ATL.Complexity.ATSChallengerMenu
+import ATL.Complexity.ATSFlagAlgebra
+import ATL.Complexity.ATSFlagRepeat
+import ATL.Complexity.ATSFlagProduct
+import ATL.Complexity.ATSFlagCounts
+import ATL.Complexity.ATSChallengerSource
