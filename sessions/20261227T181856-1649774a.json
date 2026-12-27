@@ -246,6 +246,14 @@
       "note": "Dependency diagnostic passed. The core hardness path reaches the live stack step without Block.equivalent. Reader.reduction reaches recover and the finite model theorem. finite_plans is separate. All 14 diagnostics clean. Next freeze inputs and run the complete suite.",
       "source_tree": "b103e4a7bd61e21dfd7dc08c33d65803ee0f2523",
       "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a"
+    },
+    {
+      "at": "2026-12-27T19:02:01+00:00",
+      "elapsed_s": 2585,
+      "gap_s": 246,
+      "note": "Final inputs 1eb723fa. Exact recursive main manifest matched the isolated checkout. 42 modules and 222 new audit requests. Fourteen separate checks passed. Next run the final build, dependency walk, Audit.lean and complete replay, then finish without further proof changes.",
+      "source_tree": "588734b01c4275a779cfbd72b28df9a0b6a79d4a",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a"
     }
   ],
   "max_gap_s": 555
