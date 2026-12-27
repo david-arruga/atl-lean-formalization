@@ -14798,3 +14798,12 @@ end PrefixRegression
 #print axioms ATL.Complexity.ATSPromise.shape
 #print axioms ATL.Complexity.ATSPromise.checkedBit
 #print axioms ATL.Complexity.ATSPromise.predecessorComplete
+#print axioms ATL.Complexity.ATSPromise.Invalid.meet_iff
+#print axioms ATL.Complexity.ATSPromise.Invalid.unsoundRow
+#print axioms ATL.Complexity.ATSPromise.Invalid.witness
+#print axioms ATL.Complexity.ATSPromise.Invalid.incidence
+#print axioms ATL.Complexity.ATSPromise.Invalid.uniqueAt
+#print axioms ATL.Complexity.ATSPromise.Invalid.oneRow
+#print axioms ATL.Complexity.ATSPromise.Invalid.anyRow
+#print axioms ATL.Complexity.ATSPromise.Invalid.parsed
+#print axioms ATL.Complexity.ATSPromise.Invalid.invalidExtension

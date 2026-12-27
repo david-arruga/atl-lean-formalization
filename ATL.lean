@@ -2582,3 +2582,5 @@ import ATL.Complexity.ATSPromiseMask
 import ATL.Complexity.ATSPromiseProbe
 import ATL.Complexity.ATSPromiseVerify
 import ATL.Complexity.ATSPromiseNP
+import ATL.Complexity.ATSPromiseInvalid
+import ATL.Complexity.ATSPromiseValidation
