@@ -2646,3 +2646,10 @@ import ATL.Complexity.ImplicitField
 import ATL.Complexity.ImplicitWire
 import ATL.Complexity.ImplicitLanguage
 import ATL.Complexity.ImplicitLength
+import ATL.Complexity.ImplicitProjection
+import ATL.Complexity.ImplicitPinned
+import ATL.Complexity.ImplicitMap
+import ATL.Complexity.ImplicitPrint
+import ATL.Complexity.ImplicitEmit
+import ATL.Complexity.ImplicitTimed
+import ATL.Complexity.ImplicitClass
