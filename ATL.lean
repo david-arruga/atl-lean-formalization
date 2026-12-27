@@ -2843,3 +2843,6 @@ import ATL.Complexity.PortCursor
 import ATL.Complexity.PortWork
 import ATL.Complexity.PortStep
 import ATL.Complexity.PortPrefix
+import ATL.Complexity.PortOutput
+import ATL.Complexity.PortTarget
+import ATL.Complexity.MarkerComplete

@@ -15688,3 +15688,10 @@ end PrefixRegression
 #print axioms ATL.Complexity.StackPort.seed
 #print axioms ATL.Complexity.StackPort.simulate
 #print axioms ATL.Complexity.StackPort.finish
+#print axioms ATL.Complexity.StackPort.output
+#print axioms ATL.Complexity.StackPort.target
+#print axioms ATL.Complexity.Marker.Single.sourcePort
+#print axioms ATL.Complexity.Marker.Single.joined
+#print axioms ATL.Complexity.Marker.Single.timedPipeline
+#print axioms ATL.Complexity.Marker.Single.singleRun
+#print axioms ATL.Complexity.Marker.Single.complete

@@ -22,7 +22,57 @@
       "note": "PortPrefix builds in 2.268 s. PortChecks passes in 0.556 s. One live tick costs one stack instruction, including the two input clamps and a stored blank at the work boundary. FirstHalt exposes the exact reversed stream. Next charge reversal and compose with the marker writer. Cold build in progress.",
       "source_tree": "f09f1ba230d187334d8cc235ea6c857a8a5d4daf",
       "inputs": "27619e245bb7abd973512a4f3baae1eacd672b25eb0edb5301c6bf9d74d69bf4"
+    },
+    {
+      "at": "2026-12-27T17:28:25+00:00",
+      "elapsed_s": 527,
+      "gap_s": 268,
+      "note": "StackPort.target | forward stack output for all machines and exponents passed",
+      "source_tree": "4a9ab6d253a18d88ae0df4657d4651fc7b02ed0f",
+      "inputs": "47550a3a92fc74c42e82b5baa63471319b79cc7ff1178aa9755aac4ebc9981fc",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.PortTarget"
+        ],
+        "seconds": 1.737,
+        "exit": 0,
+        "log_sha256": "9dfe4c8c915e34f11968c60511ec4f55b3409c826e28e52e7702ed110d2b67f4",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:29:44+00:00",
+      "elapsed_s": 606,
+      "gap_s": 79,
+      "note": "SAT-022 | sourcePort, joined, singleRun and complete passed",
+      "source_tree": "b3587068dfc73765c85ea081f6be181fa408ffb7",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.MarkerComplete"
+        ],
+        "seconds": 2.649,
+        "exit": 0,
+        "log_sha256": "304fd08fa0711fb68a1a00eeb7b5a4a563b665a9d446bdde2e48da8fc1cf4f48",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:29:52+00:00",
+      "elapsed_s": 614,
+      "gap_s": 8,
+      "note": "PortTravel and PortEndpoint pass. All 19 new axiom queries elaborated in isolation. Single.singleRun and Single.complete compile under the original reduction definition. Next run the full suite after the private cold build. Develop SAT-023 separately.",
+      "source_tree": "b3587068dfc73765c85ea081f6be181fa408ffb7",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2"
     }
   ],
-  "max_gap_s": 259
+  "max_gap_s": 268
 }
