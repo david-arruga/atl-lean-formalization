@@ -1,0 +1,20 @@
+{
+  "id": "20261227T132340-48b82c50",
+  "start": "2026-12-27T13:23:40+00:00",
+  "state": "open",
+  "base": "828eea2972ff4381175610f441a852cfab8311b7",
+  "base_tree": "ac3e3988eafcb91803ff8b4d49176745250cbc79",
+  "goal": "ATL27-06 | SAT-026 | Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership.",
+  "owner_hash": "6f5d10e01f7df2e0d2a6f28f0ea91eefb9e89d584a20dea67b09dd07d4c19e31",
+  "events": [
+    {
+      "at": "2026-12-27T13:23:40+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "ac3e3988eafcb91803ff8b4d49176745250cbc79",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6"
+    }
+  ],
+  "max_gap_s": 0
+}

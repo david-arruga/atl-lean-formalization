@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-27T13:23:40+00:00 | open | 0.0 | 0.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
@@ -30,32 +31,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-27T12:21:58+00:00 | 0.0 | Started |
-| 2026-12-27T12:22:34+00:00 | 0.6 | 19 recovery paths disjoint from all later edits at 03a45872. Projection.physical supplies one common timed map from exact two-block languages. Integrate both histories and start cold build, then check diagnostics and the full suite. |
-| 2026-12-27T12:33:03+00:00 | 11.1 | Integrated build and all three recovered diagnostics passed. Focused Lean checks on guard, rules, rows and syntaxTest passed, including 14 guard checks and two examples. Verify combined inputs including the recovery line. Next construct the value bit. |
-| 2026-12-27T12:33:33+00:00 | 11.6 | Checking f5fffad5 / Integrated two-block reduction and physical syntax including all rows and atomic end |
-| 2026-12-27T12:33:35+00:00 | 11.6 | build passed (1.372 s) |
-| 2026-12-27T12:34:05+00:00 | 12.1 | dependencies passed (30.482 s) |
-| 2026-12-27T12:38:39+00:00 | 16.7 | audit passed (273.942 s) |
-| 2026-12-27T12:38:56+00:00 | 17.0 | replay failed (16.914 s) |
-| 2026-12-27T12:40:05+00:00 | 18.1 | f5fffad5 passed build, dependencies and 12838 audit reports. Replay exited 137 after 103 logged modules. Moved Lean off tmpfs, freed 3.4 GiB and will limit parallelism. Focused answerBit, verifier and Upper.complete passed. Repeat all checks on combined inputs. |
-| 2026-12-27T12:40:30+00:00 | 18.5 | Checking 0ea56f34 / Integrated projection, guard reader, total validity and two-block completeness, five threads |
-| 2026-12-27T12:40:32+00:00 | 18.6 | build passed (2.324 s) |
-| 2026-12-27T12:41:03+00:00 | 19.1 | dependencies passed (30.978 s) |
-| 2026-12-27T12:45:38+00:00 | 23.7 | audit passed (274.541 s) |
-| 2026-12-27T12:50:20+00:00 | 28.4 | replay passed (282.213 s) |
-| 2026-12-27T12:50:30+00:00 | 28.5 | Integrated Pre completeness and recovery line passed all checks with five threads. Both adaptive upper bounds compile in development. Check the two physical controllers globally. Next replay arbitrary Sigma2P oracles against hypothetical histories. |
-| 2026-12-27T12:50:59+00:00 | 29.0 | Checking 218d55eb / Both adaptive upper bounds, full guarded language with and without Release |
-| 2026-12-27T12:51:00+00:00 | 29.0 | build passed (1.73 s) |
-| 2026-12-27T12:51:36+00:00 | 29.6 | dependencies passed (36.148 s) |
-| 2026-12-27T12:56:10+00:00 | 34.2 | audit passed (273.439 s) |
-| 2026-12-27T13:01:11+00:00 | 39.2 | replay passed (300.576 s) |
-| 2026-12-27T13:01:28+00:00 | 39.5 | 218d55eb complete verification passed. Next checkpoint covers arbitrary adaptive two-block histories, signed challenge reduction for both readings and physical emission through programs. Remaining task is a physical whole-word writer. |
-| 2026-12-27T13:03:28+00:00 | 41.5 | Whole-word writer and both adaptive completeness statements compile in development. Next check the endpoints and begin SAT-026 on tight flat X. |
-| 2026-12-27T13:07:19+00:00 | 45.4 | Final inputs ceea2eee. MC-010 whole timed reductions, both adaptive upper bounds and SAT-026 Flat.package compiled with regressions. Run all four checks now. Next ATL27-06 starts the physical three-block source and flat X printer. |
-| 2026-12-27T13:07:42+00:00 | 45.7 | Checking 188bf9b7 / Complete recovery, MC-010 and the SAT-026 semantic reduction through Flat.package |
-| 2026-12-27T13:07:46+00:00 | 45.8 | build passed (4.129 s) |
-| 2026-12-27T13:08:28+00:00 | 46.5 | dependencies passed (41.731 s) |
-| 2026-12-27T13:13:02+00:00 | 51.1 | audit passed (273.97 s) |
-| 2026-12-27T13:18:18+00:00 | 56.3 | replay passed (316.417 s) |
-| 2026-12-27T13:18:19+00:00 | 56.4 | ATL27-05 verified. ATL27-06 / SAT-026. Define uniform InSigma3P, print a three-block tableau with positive inner support and a flat X word preserving Flat.package. Then prove membership. |
+| 2026-12-27T13:23:40+00:00 | 0.0 | Started |
