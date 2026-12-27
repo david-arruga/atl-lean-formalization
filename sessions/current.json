@@ -1,7 +1,7 @@
 {
   "id": "20261227T003918-6fd76fbe",
   "start": "2026-12-27T00:39:18+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "fcdd6ee7d4b3238ff9452c47309b063657411eaf",
   "base_tree": "f03805ba03fef753c32322c7b7f39e23abecb870",
   "goal": "ATL27-02 | MC-011 | Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories.",
@@ -470,6 +470,14 @@
         "modules": 2678
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-27T01:37:38+00:00",
+      "elapsed_s": 3500,
+      "gap_s": 264,
+      "note": "MC-011 partial | Physical replay, both oracle-class directions and both conditional printers verified. Integrate c791daa7 on recovery-atl27-02-flags-6fd76fbe, reverify, then emit the 16n+3 tagged bits of the bounded root challenger by a charged stack path.",
+      "source_tree": "e363c30e21dd29a9bafa2697a14d8e2d6ac85992",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89"
     }
   ],
   "max_gap_s": 498
