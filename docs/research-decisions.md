@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-03 · What the promise buys
+
+The [two ordinary writers](atl27-03.md) land inside their promises for every input, so any extension agreeing there inherits hardness. In the other direction, a [clock](../ATL/Complexity/ATSPromiseDeadline.lean) can force termination outside a promised family without checking that the instance belongs to it. This supplies one extension. It does not prescribe the answer of the total language. Full listed model checking must handle malformed syntax and failure of the singleton law separately.
+
+An output-length estimate leaves the computation of each bit uncharged. [Independent indexed calls](../ATL/Complexity/ATSFlagRange.lean) instead pay for copies, the body computation, scratch erasure and concatenation. This lets the same tableau and clause routines serve both physical reductions.
+
 ## ATL27-02 · Why check an invented history?
 
 A sequential verifier can receive earlier replies which no real run would produce. It must still be a polynomial-time predicate on its entire domain. [Replay](../ATL/Complexity/ATSAdaptiveHistory.lean) follows those replies without demanding certificates for them. The current question has its own witness limit. This gives a local equivalence at every position. Consistency then identifies the actual transcript. [The converse](../ATL/Complexity/ATSAdaptiveEquivalence.lean) commits the questions through the physical oracle buffer, with one verifier-dependent oracle fixed for all inputs.

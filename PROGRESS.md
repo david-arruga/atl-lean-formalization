@@ -2,6 +2,12 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-03 · Physical reductions to listed games
+
+[Results](docs/atl27-03.md) · [Verification](sessions/20261227T025737-18a05482.md) · [Handoff](ESTADO.md#next-block)
+
+**MC-011 remains partial.** The previous flag candidate is integrated. The bounded and sequential producers generate the complete tables on finite stacks, removing both assumptions from the hardness results. The global checks include the physical deadline and prefix readers. The [separate candidate](docs/atl27-03.md#separate-recovery-branch) covers promised one-step membership and semantic invalidity of parsed words. The total listed decision still needs a physical implementation.
+
 ## ATL27-02 · Adaptive oracle computation and physical output
 
 [Results](docs/atl27-02.md) · [Verification](sessions/20261227T003918-6fd76fbe.md) · [Handoff](ESTADO.md#next-block)
