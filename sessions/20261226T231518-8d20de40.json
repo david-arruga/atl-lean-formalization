@@ -1,7 +1,7 @@
 {
   "id": "20261226T231518-8d20de40",
   "start": "2026-12-26T23:15:18+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "c11384585dda56afc6a7749631f66c8a88d3c9fc",
   "base_tree": "d4b871f4ff36ac9c653f25cbf941275056957718",
   "goal": "ATL27-01 | MC-011 | Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer.",
@@ -583,7 +583,15 @@
         "modules": 2506
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-27T00:13:36+00:00",
+      "elapsed_s": 3498,
+      "gap_s": 398,
+      "note": "MC-011 | Verify both oracle tape commits through 9143d944d65b5a4760e20efa858f830705c58383 on recovery-atl27-01-oracle-8d20de40. Next prove InP for ATSOracleTape.language by finite tape simulation. Indexed polynomial transducer implementations remain open.",
+      "source_tree": "8fbf26f6742dfd537fa7742a02a49d005479bfbd",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67"
     }
   ],
-  "max_gap_s": 364
+  "max_gap_s": 398
 }
