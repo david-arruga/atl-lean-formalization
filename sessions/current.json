@@ -1,7 +1,7 @@
 {
   "id": "20261227T122158-2838efa6",
   "start": "2026-12-27T12:21:58+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "20b730ebd6919d83391fbb70cbf701086504a5d5",
   "base_tree": "9ea2e0af1b9068119bdbb9a058a20050b62626f1",
   "goal": "ATL27-05 | MC-010 | Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test.",
@@ -393,6 +393,122 @@
       "gap_s": 231,
       "note": "Final inputs ceea2eee. MC-010 whole timed reductions, both adaptive upper bounds and SAT-026 Flat.package compiled with regressions. Run all four checks now. Next ATL27-06 starts the physical three-block source and flat X printer.",
       "source_tree": "1ab521a031750c51f00fdc1776185f28bc476365",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6"
+    },
+    {
+      "at": "2026-12-27T13:07:42+00:00",
+      "elapsed_s": 2744,
+      "gap_s": 23,
+      "note": "Checking 188bf9b7 | Complete recovery, MC-010 and the SAT-026 semantic reduction through Flat.package",
+      "source_tree": "4333744610bc96ed492a26a3caf66186e82e44c9",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:07:46+00:00",
+      "elapsed_s": 2748,
+      "gap_s": 4,
+      "note": "build passed (4.129 s)",
+      "source_tree": "4333744610bc96ed492a26a3caf66186e82e44c9",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.129,
+        "exit": 0,
+        "log_sha256": "e662b1c9302607c9e8b18232cbbe214d2917ec45fa700ab644847727541127ed",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:08:28+00:00",
+      "elapsed_s": 2790,
+      "gap_s": 42,
+      "note": "dependencies passed (41.731 s)",
+      "source_tree": "4333744610bc96ed492a26a3caf66186e82e44c9",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 41.731,
+        "exit": 0,
+        "log_sha256": "7455c72e23d450c6dd5c5867babf6de8a3567bc1b937efc7823b52dca5162b91",
+        "ok": true,
+        "roots": 84286,
+        "visited": 90796,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:13:02+00:00",
+      "elapsed_s": 3064,
+      "gap_s": 274,
+      "note": "audit passed (273.97 s)",
+      "source_tree": "4333744610bc96ed492a26a3caf66186e82e44c9",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 273.97,
+        "exit": 0,
+        "log_sha256": "4da5ac458e452e7e1363f8363e4978c161663d5dc5aca975bb2a0ea5f318e8ea",
+        "ok": true,
+        "reports": 13039,
+        "requested": 13039,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:18:18+00:00",
+      "elapsed_s": 3380,
+      "gap_s": 316,
+      "note": "replay passed (316.417 s)",
+      "source_tree": "4333744610bc96ed492a26a3caf66186e82e44c9",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 316.417,
+        "exit": 0,
+        "log_sha256": "49e4fa97964c43b71b0647f195f817e6336a3ac521bc48889fa6880e46747997",
+        "ok": true,
+        "modules": 2922
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T13:18:19+00:00",
+      "elapsed_s": 3381,
+      "gap_s": 1,
+      "note": "ATL27-05 verified. ATL27-06 | SAT-026. Define uniform InSigma3P, print a three-block tableau with positive inner support and a flat X word preserving Flat.package. Then prove membership.",
+      "source_tree": "4333744610bc96ed492a26a3caf66186e82e44c9",
       "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6"
     }
   ],

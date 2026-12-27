@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-05 · What can one challenge verify?
+
+The [guard reader](atl27-05.md#from-arbitrary-bits-to-a-destination) separates bounded movement from validation. A synthetic bit can keep a total stack run moving. Requiring a real token at every live boundary makes it impossible to complete a truncated field that way. Once there are no pending operands, the rest belongs to the caller. This is why a guard reader can be used inside a row and still preserve arbitrary suffixes.
+
+For [adaptive hardness](atl27-05.md#why-earlier-negative-answers-cost-one-level), an adversary can challenge a single signed answer or a computation. A wrong earlier answer must be exposed whichever value is correct. Positive claims recurse at the same depth through strong until. Negative claims use the only occurrence of the previous formula. This keeps printing polynomial and lets a single word serve both readings of the binary strategic node.
+
+The next [flat X reduction](atl27-05.md#sat-026-on-tight-flat-x) has a different dependency. The last existential assignment may depend on the universally chosen bits. The tableau should witness acceptance. Retain the positive inner signature requirement when instantiating the typed theorem and price each membership mask on the tape.
+
 ## ATL27-04 · Which information may a gate read?
 
 A top-down simulation would have to reconstruct a variable return stack at every hypothetical oracle history. [Residual lengths](atl27-04.md#physical-adaptive-evaluation) supply a strict order on both children, including the left child when its suffix contains the right child. Begin with a single negative legality query. This avoids treating a successful parse as proof of the singleton law. The local rule is now a parameter with a physical implementation proof. The same scheduler handles R after an explicitly charged change in the interpretation of binary nodes. A [separating example](../checks/ATSWideComplete.lean) prevents conflating the two languages.

@@ -2,6 +2,16 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-05 · Ordered guards and tight flat X
+
+27 December 2026 · [Results](docs/atl27-05.md) · [Verification](sessions/20261227T122158-2838efa6.md) · 118 IDs, 5 definitions, 102 proved, 4 partial and 7 open. [Handoff](ESTADO.md#next-block)
+
+**MC-010 proved within the stated scope.** Full verification covers the recovered reduction and the new physical reader, validity and value proofs, adaptive controllers and timed challenge writer. The total predecessor language is Σ₂ᴾ-complete. Both guarded model-checking conventions are Δ₃ᴾ-complete. [Endpoints](ATL/Complexity/ImplicitChallengeComplete.lean)
+
+**SAT-026 advances to partial.** [The three-block reduction](ATL/Satisfiability/FlatBoundary.lean) proves both semantic directions, support and exact syntax-tree cost. Binary reductions and upper bounds are pending.
+
+**Verification.** [188bf9b7](https://github.com/david-arruga/atl-lean-formalization/commit/188bf9b75c5f521c2884240087959f2b92fdc273) · Lean 4.33.1 · 84,286 roots · 90,796 declarations visited · 13,039 matched axiom reports · 2,922 replayed modules. The first replay attempt on an earlier checkpoint exited 137. Three subsequent complete suites passed, including the final one.
+
 ## ATL27-04 · Physical ATS decisions and implicit games
 
 27 December 2026 · [Results](docs/atl27-04.md) · [Verification](sessions/20261227T040133-40c48f2b.md) · 118 IDs, 5 definitions, 101 proved, 4 partial and 8 open. [Handoff](ESTADO.md#next-block)

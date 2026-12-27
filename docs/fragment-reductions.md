@@ -2,11 +2,13 @@
 
 [Catalogue SAT-021–027](../THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) · [Signature conventions](../SCOPE.md#agent-conventions-for-satisfiability)
 
-**Status.** These are paper arguments awaiting verification. A flat formula restricts strategic nesting. A single-variable formula restricts the propositional alphabet. The following complexity results concern different inputs.
+**Status.** [ATL27-05](atl27-05.md#sat-026-on-tight-flat-x) proves the semantic reduction for flat X, exact player support and a node count. The binary complexity bounds and the later reductions in this note remain paper arguments. A flat formula restricts strategic nesting. A single-variable formula restricts the propositional alphabet.
 
 ## Flat formulas already using only X
 
 [GV14](../BIBLIOGRAPHY.md#gv14) takes tight signatures, X, U and R, and treats G as derived. In its flat fragment, the temporal operands are propositional. Proposition 5.4 and the note following the proof use X alone. Theorem 5.7(iv) gives the matching upper bound in the larger flat grammar.
+
+[Flat.package](../ATL/Satisfiability/FlatBoundary.lean) gives an explicit boundary for the construction below. Write n, r and t for the block lengths, with k=r+t. On a propositional matrix B the translation has B.nodeCount + 10n + 13k + 19 nodes, and tight satisfiability is equivalent to truth of the sentence together with k>0. The [examples](../checks/FlatBlocks.lean) include a true sentence with k=0. Padding or positive source widths are necessary before applying an unrestricted hardness claim.
 
 Here is the lower-bound argument with the quantifier dependencies exposed. Start with a Boolean sentence $\exists x\,\forall y\,\exists z\, B(x,y,z)$ over three disjoint blocks. Use a distinct atom for each variable. Give each variable v of y and z a player $a_v$. Write Y for the y players, $X_C$ for strategic next and AX for $X_\emptyset$. Require the conjunction of
 
