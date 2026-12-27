@@ -14,7 +14,15 @@
       "note": "Started",
       "source_tree": "9ea2e0af1b9068119bdbb9a058a20050b62626f1",
       "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d"
+    },
+    {
+      "at": "2026-12-27T12:22:34+00:00",
+      "elapsed_s": 36,
+      "gap_s": 36,
+      "note": "19 recovery paths disjoint from all later edits at 03a45872. Projection.physical supplies one common timed map from exact two-block languages. Integrate both histories and start cold build, then check diagnostics and the full suite.",
+      "source_tree": "71f64253f636e54d4e34cb407007b07f10898d32",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 36
 }
