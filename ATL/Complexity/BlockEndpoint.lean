@@ -56,4 +56,29 @@ theorem embedding :
     exact (and_iff_right ⟨rfl,rfl⟩).trans
       ((Input.correct f).trans (Block.finite pos f.decode).symm)
 
+theorem wideSupport (g : HardLogic.F p) (i : Fin k) :
+    ¬ (FixedMask.widen k g).decode.support i := by
+  induction g <;> simp_all [FixedMask.widen, InputFormula.decode, Formula.support, InputFormula.members]
+
+/-- The reduction image consists of valid trees even on no-instances.
+The coalition fields have full width but no player belongs to any of
+them. The semantic test here has no finiteness bound on the state type. -/
+theorem decodedRun (pos : 0 < k) {L : Language} (h : InEXPTIME L) :
+    ∃ n a, ∃ T : Transducer n a, ∃ j : Nat, ∀ w,
+      ∃ t ≤ (w.length+2)^j, T.FirstHalt w t ∧
+        ∃ f : InputFormula k 1,
+          T.output w t = encodeFormula ⟨k,1,f⟩ ∧
+          decodeFormula (T.output w t) = some ⟨k,1,f⟩ ∧
+          (∀ i, ¬ f.decode.support i) ∧ (ConcurrentSat pos f.decode ↔ L w) := by
+  obtain ⟨_,_,M,d,n,a,T,j,run⟩ := Marker.Single.singleRun pos h
+  refine ⟨n,a,T,j,fun w => ?_⟩
+  obtain ⟨t,le,stop,out,heads,ok⟩ := run w
+  let v := Marker.reduce (HardReduction.encode M w ((w.length+2)^d))
+  have e : T.output w t = encodeFormula ⟨k,1,FixedMask.widen k v⟩ :=
+    out.trans (Marker.Single.pipeline_eq k M d w)
+  refine ⟨t,le,stop,_,e,(decodeFormula_iff ..).mpr e,?_,?_⟩
+  · exact wideSupport v
+  · rw [Marker.Single.language,and_iff_right heads,e,canonical] at ok
+    exact (Block.finite pos _).trans ok
+
 end ATL.Complexity.BlockWriter

@@ -367,6 +367,27 @@
       "note": "ed002cee passed all four stages, including an exact match of 3045 replayed modules. Added the primitive syntax, arbitrary names and explicit bit bounds. All seven diagnostics pass, 45 examples, 18 guards and ten named regression theorems. Next check the final 3057-module set.",
       "source_tree": "bb4c3f00c7ef1c64643710f4d23ce7ff80d5a1f6",
       "inputs": "0554be2728e7f79f8cf10789d885b17e7b0ae734ddd08e85e8701d434dcabfff"
+    },
+    {
+      "at": "2026-12-27T18:01:04+00:00",
+      "elapsed_s": 2486,
+      "gap_s": 182,
+      "note": "SAT-022 | strengthen the image theorem for all words, with exact decoding and empty support even on rejected inputs passed",
+      "source_tree": "4cb1a0a5dfcc6c608f4633aad40466e4b8ae423a",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.BlockEndpoint"
+        ],
+        "seconds": 1.625,
+        "exit": 0,
+        "log_sha256": "8116b32a7713196869254b18a1baf70a4fa60fd12ce491a5b5a1e4a0fb20f13e",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 341

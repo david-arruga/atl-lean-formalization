@@ -15835,3 +15835,5 @@ end PrefixRegression
 #print axioms ATL.Complexity.BlockWriter.complete
 #print axioms ATL.Complexity.BlockWriter.arbitrary
 #print axioms ATL.Complexity.BlockWriter.embedding
+#print axioms ATL.Complexity.BlockWriter.wideSupport
+#print axioms ATL.Complexity.BlockWriter.decodedRun
