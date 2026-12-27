@@ -1,7 +1,7 @@
 {
   "id": "20261227T040133-40c48f2b",
   "start": "2026-12-27T04:01:33+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "b6eb06deab1c556b4a6acd640cfbe924ab395560",
   "base_tree": "7c0f3f5d7d1d92865f5c84a0e370397e759aa950",
   "goal": "ATL27-04 | MC-011 | Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words.",
@@ -478,6 +478,14 @@
         "modules": 2830
       },
       "verified": true
+    },
+    {
+      "at": "2026-12-27T05:00:43+00:00",
+      "elapsed_s": 3550,
+      "gap_s": 389,
+      "note": "ATL27-04 closed | MC-011 on its stated inputs passed full checks. MC-010 partial. Review and integrate 8007cf67 preserving later records, repeat all checks, then prove a physical guard boundary with an exact suffix and a total success bit.",
+      "source_tree": "343db38cbd46c0d5feade18c7bd9ae97fa82fd81",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d"
     }
   ],
   "max_gap_s": 426
