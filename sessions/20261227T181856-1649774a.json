@@ -1,0 +1,20 @@
+{
+  "id": "20261227T181856-1649774a",
+  "start": "2026-12-27T18:18:56+00:00",
+  "state": "open",
+  "base": "eee46f6f1c81013cfd8a22f8c5465c7cdbf78dae",
+  "base_tree": "bc04dd9f30b592af770051b8469a0ad1d7da4597",
+  "goal": "ATL27-08 | Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages.",
+  "owner_hash": "a4f2b2e1359865a47d3dd4833a664fdf5a6c735c0a3d9c88cd9a8b915b75dccb",
+  "events": [
+    {
+      "at": "2026-12-27T18:18:56+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "bc04dd9f30b592af770051b8469a0ad1d7da4597",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c"
+    }
+  ],
+  "max_gap_s": 0
+}
