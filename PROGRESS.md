@@ -2,6 +2,14 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-02 · Adaptive oracle computation and physical output
+
+[Results](docs/atl27-02.md) · [Verification](sessions/20261227T003918-6fd76fbe.md) · [Handoff](ESTADO.md#next-block)
+
+**MC-011 remains partial.** The previous oracle tape candidate is integrated. Ordinary SAT replay halts within $7565(N+1)^4$ on all packets. A finite ordinary verifier handles arbitrary hypothetical prefixes for any fixed NP oracle. Conversely a physical controller realizes each sequential verification problem with one such oracle. The indexed hardness argument therefore covers all languages satisfying `InDelta2P`. For physical hardness each reduction still requires its own stream producer. The physical upper bounds on listed inputs remain open.
+
+[06b8a2e9](https://github.com/david-arruga/atl-lean-formalization/commit/06b8a2e970eda4ab3d2ec3a992656b1eb00d0a05) · Lean 4.33.1 · 79,533 roots · 85,974 declarations visited · 12,062 matched axiom reports · 2,678 replayed modules. The separate flag candidate [c791daa7](https://github.com/david-arruga/atl-lean-formalization/commit/c791daa7bc0af32d5adcd94aad40681ecfa863c5) reduces the remaining output to ordered membership bits. 118 IDs, 5 definitions, 100 proved, 4 partial and 9 open.
+
 ## ATL27-01 · Listed ATS model checking on words
 
 [Results and bounds](docs/atl27-01.md) · [Verification](sessions/20261226T231518-8d20de40.md) · [Handoff](ESTADO.md#next-block)

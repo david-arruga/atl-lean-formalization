@@ -1,8 +1,8 @@
 # Phase I · Independent work after the REP-004 review
 
-27 December 2026 · [ATL27-01](atl27-01.md) · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+27 December 2026 · [ATL27-02](atl27-02.md) · [ATL27-01](atl27-01.md) · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next task · MC-011.** The binary constructions passed the global checks. Continue at the [machine interface](../ESTADO.md#next-block). Thirteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
+**Next task · MC-011.** The two oracle-class directions passed the global checks. Continue with the [flag producer](../ESTADO.md#next-block). Thirteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
@@ -58,7 +58,7 @@ The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites.
 | Review | REP-004 · Partial | Read the [translation tests](rep004-cost-tests.md). Both translators exist. | High attribution risk. Reopen for evidence on the representation or a concrete missing implication. |
 | Review | SAT-020 · Partial | SAT-019 and tableau rules. [Extraction and variant](atl26-01.md). | Preserve the counterexample. Revisit the converse on original inputs only with new evidence for a different source reading. |
 | Review | REP-005 · Partial | [Conditional translations](atl26-02.md#rep-005--ordered-guards), [optimal size bounds and cost obstructions](atl26-03.md). | Reopen for evidence about pricing of profiles, sparse menus, labels or the required target representation. |
-| First | MC-011 · Partial | [Binary decisions, certificates and adaptive reductions](atl27-01.md). | Implement the verifier, writers and SAT access in explicit machine models. Keep promise and total languages separate. |
+| First | MC-011 · Partial | [Binary decisions](atl27-01.md), [adaptive machines and physical printing](atl27-02.md). | Produce the two table streams and implement physical membership. Keep promise and total languages separate. |
 | Input comparisons | MC-010 · Open | Ordered guards, quantified profiles and oracle access. | High. Second-level existential predecessor and third-level deterministic checking, both lower bounds on the common grammar. |
 | Fragments | SAT-026 · Open | [Three blocks](fragment-reductions.md#flat-formulas-already-using-only-x), encoding and support. Reuse for the broader flat fragment. | High. Tight, variable agents. Verify X-only hardness and both upper bounds. |
 | Fragments | SAT-021 · Open | SAT-026 hardness and the paper's Boolean operands. | High. Account for R separately and prove membership and hardness for the exact flat grammar. |

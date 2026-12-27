@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-02 · Why check an invented history?
+
+A sequential verifier can receive earlier replies which no real run would produce. It must still be a polynomial-time predicate on its entire domain. [Replay](../ATL/Complexity/ATSAdaptiveHistory.lean) follows those replies without demanding certificates for them. The current question has its own witness limit. This gives a local equivalence at every position. Consistency then identifies the actual transcript. [The converse](../ATL/Complexity/ATSAdaptiveEquivalence.lean) commits the questions through the physical oracle buffer, with one verifier-dependent oracle fixed for all inputs.
+
+A separate issue is the cost of emitting the reduction. Counting indexed accesses cannot establish a tape clock. The [retained stream interface](../ATL/Complexity/ATSRetainedTargets.lean) lets the output machine recover its dimensions from the rows. The remaining program must still produce those rows from the verifier and the word. [Scope and bounds](atl27-02.md).
+
 ## ATL27-01 · Where is the promise used?
 
 On a valid ATS, a predecessor question needs a single witness. On an arbitrary binary input, rejecting every violation of singleton intersections introduces a global check. The [binary algorithm](atl27-01.md#which-queries-are-made) first rules out an empty intersection with SAT and detects pairs of common states separately. Its first batch precedes every formula-dependent query. The [one-step theorem](../ATL/Complexity/ATSPreEquivalence.lean) retains its validity premise.
