@@ -14,7 +14,15 @@
       "note": "Started",
       "source_tree": "0a1f7192eedef9c62f7120656bef60970bf2fd12",
       "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89"
+    },
+    {
+      "at": "2026-12-27T02:58:11+00:00",
+      "elapsed_s": 34,
+      "gap_s": 34,
+      "note": "Transfer c791daa7 from 06b8a2e9. All 21 paths disjoint from subsequent main changes. Verify integrated inputs including full replay.",
+      "source_tree": "1b290262bd4a7c8543caf3093d143d7813f67cdf",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 34
 }
