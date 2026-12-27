@@ -32,14 +32,17 @@ def Before (s : Source) (h u w : Word) (j : Nat) (i : Fin s.states.val) :=
 theorem location (i : Fin s.states.val) : i.val < rad s :=
   Nat.lt_trans i.isLt (width_lt s)
 
-theorem atCell (a : Stable (wire s) h) (ok : s.Valid) (g : Within s w)
+namespace Rule
+variable (R : Rule)
+
+theorem atCell (a : Stable R (wire s) h) (ok : s.Valid) (g : Within s w)
     (l : j ≤ width s) (i : Fin s.states.val) :
     ∃ u, Before s h u w j i ∧ (bit h (addr s w j i) = true ↔
-      ∃ z : Word, z.length = base (wire s) ∧ gateAt s u w z i j) := by
+      ∃ z : Word, z.length = base (wire s) ∧ R.run s u w z i j) := by
   have f := Nat.lt_of_le_of_lt l (width_lt s)
   have b : addr s w j i < span (wire s)-1 :=
     space (w:=wire s) g.length f (location i)
-  obtain ⟨u,t,e⟩ := question a ok (r:=addr s w j i) (by unfold addr slot; omega) (by omega)
+  obtain ⟨u,t,e⟩ := question R a ok (r:=addr s w j i) (by unfold addr slot; omega) (by omega)
   obtain ⟨m,n,d⟩ := unpack w.length f (location i)
   refine ⟨u,t,?_⟩
   rw [e]
@@ -51,6 +54,14 @@ theorem atCell (a : Stable (wire s) h) (ok : s.Valid) (g : Within s w)
   simp only [body,Nat.ne_of_lt b,false_and,false_or,not_false_eq_true,true_and,
     dispatch,addr,m,n,d,g.window_eq]
   exact ⟨by rintro ⟨x,e,t⟩; cases Fin.ext e; exact t,fun h => ⟨_,rfl,h⟩⟩
+
+end Rule
+
+theorem atCell (a : Stable (wire s) h) (ok : s.Valid) (g : Within s w)
+    (l : j ≤ width s) (i : Fin s.states.val) :
+    ∃ u, Before s h u w j i ∧ (bit h (addr s w j i) = true ↔
+      ∃ z : Word, z.length = base (wire s) ∧ gateAt s u w z i j) :=
+  Rule.atCell standard a ok g l i
 
 def Stored (s : Source) (h w : Word) (j : Nat) (t : ATSOracle.Region s) :=
   ∀ i, bit h (addr s w j i) = t[i.val]

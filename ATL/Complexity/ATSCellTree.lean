@@ -1,4 +1,4 @@
-import ATL.Complexity.ATSCellRounds
+import ATL.Complexity.ATSCellShared
 
 /-! Each actual formula occurrence obtains the same region as the
 indexed evaluator. No equations for unused addresses are needed. -/
@@ -21,46 +21,14 @@ theorem computed (a : Stable (wire s) h) (e : ATSOracle.Exact s ok ask)
     Stored s h (putTree f r) (width s) (ATSOracle.evaluate s ask f).out := by
   induction f generalizing r with
   | atom x =>
-    intro i
-    obtain ⟨u,_,v⟩ := atCell a ok d (Nat.le_refl _) i
-    apply Bool.eq_iff_iff.mpr
-    rw [v]
-    simp only [atom,ATSOracle.evaluate,ATSOracle.node,ATSOracle.plain,Vector.getElem_ofFn,Fin.eta]
-    exact fixed s _
+    exact standard.label a ok x (fun _ _ _ _ => Iff.rfl) d
   | neg f ih =>
-    have l : (putTree f r).length < (putTree (.neg f) r).length := by simp [putTree]; omega
-    have x := ih r d.cons.cons.cons
-    intro i
-    obtain ⟨u,b,v⟩ := atCell a ok d (Nat.le_refl _) i
-    apply Bool.eq_iff_iff.mpr
-    rw [v]
-    simp only [neg,b.read l x,ATSOracle.evaluate,ATSOracle.node,ATSOracle.plain,
-      ATSOracle.sequence,Vector.getElem_ofFn]
-    exact (fixed s _).trans (by simp)
+    exact standard.complement a ok (fun _ _ _ _ => Iff.rfl) d (ih _ d.cons.cons.cons)
   | disj f g ih jh =>
     have u : Within s (putTree f (putTree g r)) := d.cons.cons.cons
-    have x := ih _ u
-    have y := jh _ u.right
-    have l : (putTree f (putTree g r)).length < (putTree (.disj f g) r).length := by simp [putTree]; omega
-    have m : (putTree g r).length < (putTree (.disj f g) r).length := by
-      rw [putTree_length f] at l; omega
-    intro i
-    obtain ⟨t,b,v⟩ := atCell a ok d (Nat.le_refl _) i
-    apply Bool.eq_iff_iff.mpr
-    rw [v]
-    simp only [disj,b.read l x,b.read m y,ATSOracle.evaluate,ATSOracle.node,ATSOracle.plain,
-      ATSOracle.sequence,Vector.getElem_ofFn,Bool.or_eq_true]
-    exact fixed s _
+    exact standard.union a ok (fun _ _ _ _ => Iff.rfl) d (ih _ u) (jh _ u.right)
   | next c f ih =>
-    have l : (putTree f r).length < (putTree (.next c f) r).length := by simp [putTree]; omega
-    have x := ih r (Within.drop (u:=c.toList) d.cons.cons.cons)
-    intro i
-    obtain ⟨u,b,v⟩ := atCell a ok d (Nat.le_refl _) i
-    apply Bool.eq_iff_iff.mpr
-    rw [v]
-    simp only [next,ATSOracle.evaluate,ATSOracle.node,ATSOracle.sequence,ATSOracle.rounds,
-      ATSOracle.combine,ATSOracle.batch,ATSOracle.copy_eq,Vector.getElem_ofFn,Fin.eta]
-    exact answer e c (putTree f r) i (before b l x)
+    exact standard.step a e (fun _ _ _ _ => Iff.rfl) d (ih r (Within.drop (u:=c.toList) d.cons.cons.cons))
   | always c f ih =>
     exact alwaysLayers a e d (ih _ (Within.drop (u:=c.toList) d.cons.cons.cons)) _ (Nat.le_refl _)
   | «until» c f g ih jh =>

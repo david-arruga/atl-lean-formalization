@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T04:26:42+00:00 | open | 25.1 | 6.4 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
+| 2026-12-27T04:41:13+00:00 | open | 39.7 | 6.6 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
@@ -43,3 +43,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T04:20:05+00:00 | 18.5 | audit passed (274.709 s) |
 | 2026-12-27T04:26:28+00:00 | 24.9 | replay passed (383.52 s) |
 | 2026-12-27T04:26:42+00:00 | 25.1 | 21efb059 passed global checks, 81929 roots, 88379 dependencies visited, 12556 reports, 2790 replayed modules. All 15 cell modules and the diagnostic passed focused replay with 73 new reports checked. Six-tag total listed completeness awaits global verification. The separate Release comparison is in development. |
+| 2026-12-27T04:26:57+00:00 | 25.4 | Checking Prove physical adaptive completeness for the six-tag total listed language |
+| 2026-12-27T04:27:08+00:00 | 25.6 | build passed (10.842 s) |
+| 2026-12-27T04:27:45+00:00 | 26.2 | dependencies passed (36.652 s) |
+| 2026-12-27T04:32:21+00:00 | 30.8 | audit passed (275.982 s) |
+| 2026-12-27T04:38:59+00:00 | 37.4 | replay passed (398.792 s) |
+| 2026-12-27T04:41:13+00:00 | 39.7 | c139d236 global checks passed with 82113 roots, 88577 visited, 12629 matched reports and 2805 modules. Shared scheduler, total Release variant and MC-010 two-block guarded comparison including the binary mapping passed focused verification with 106 new reports and 38 replayed modules including four diagnostics. Next run the global suite and reconcile the scope. |

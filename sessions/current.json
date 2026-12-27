@@ -254,7 +254,123 @@
       "note": "21efb059 passed global checks, 81929 roots, 88379 dependencies visited, 12556 reports, 2790 replayed modules. All 15 cell modules and the diagnostic passed focused replay with 73 new reports checked. Six-tag total listed completeness awaits global verification. The separate Release comparison is in development.",
       "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
       "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f"
+    },
+    {
+      "at": "2026-12-27T04:26:57+00:00",
+      "elapsed_s": 1524,
+      "gap_s": 15,
+      "note": "Checking Prove physical adaptive completeness for the six-tag total listed language",
+      "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
+      "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:27:08+00:00",
+      "elapsed_s": 1535,
+      "gap_s": 11,
+      "note": "build passed (10.842 s)",
+      "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
+      "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 10.842,
+        "exit": 0,
+        "log_sha256": "d676dc6330ac1b592775e23821f2d3cc3941e8cd43d1c185080772120fa906e0",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:27:45+00:00",
+      "elapsed_s": 1572,
+      "gap_s": 37,
+      "note": "dependencies passed (36.652 s)",
+      "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
+      "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 36.652,
+        "exit": 0,
+        "log_sha256": "b85755c7546516b66c05220504861b13f676db97b34307ce131147230188700e",
+        "ok": true,
+        "roots": 82113,
+        "visited": 88577,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:32:21+00:00",
+      "elapsed_s": 1848,
+      "gap_s": 276,
+      "note": "audit passed (275.982 s)",
+      "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
+      "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 275.982,
+        "exit": 0,
+        "log_sha256": "de5e87d350a5fecd85bab35004ffd689db178c9757d1fbb2fa554c6b0bbbdd9d",
+        "ok": true,
+        "reports": 12629,
+        "requested": 12629,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:38:59+00:00",
+      "elapsed_s": 2246,
+      "gap_s": 398,
+      "note": "replay passed (398.792 s)",
+      "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
+      "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 398.792,
+        "exit": 0,
+        "log_sha256": "8a4d405ca9862454acd4ad109d1debac4ecd46256b6f3af4b0ee262f1e0ffcf4",
+        "ok": true,
+        "modules": 2805
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T04:41:13+00:00",
+      "elapsed_s": 2380,
+      "gap_s": 134,
+      "note": "c139d236 global checks passed with 82113 roots, 88577 visited, 12629 matched reports and 2805 modules. Shared scheduler, total Release variant and MC-010 two-block guarded comparison including the binary mapping passed focused verification with 106 new reports and 38 replayed modules including four diagnostics. Next run the global suite and reconcile the scope.",
+      "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
+      "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1"
     }
   ],
-  "max_gap_s": 383
+  "max_gap_s": 398
 }
