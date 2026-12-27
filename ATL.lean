@@ -2738,3 +2738,13 @@ import ATL.Satisfiability.FlatExtract
 import ATL.Satisfiability.FlatSize
 import ATL.Satisfiability.FlatThree
 import ATL.Satisfiability.FlatBoundary
+import ATL.Complexity.FlatSource
+import ATL.Complexity.FlatExtend
+import ATL.Complexity.FlatMatrix
+import ATL.Complexity.FlatQuery
+import ATL.Complexity.FlatLanguage
+import ATL.Complexity.FlatPrintTree
+import ATL.Complexity.FlatPrintMatrix
+import ATL.Complexity.FlatPrintMasks
+import ATL.Complexity.FlatPrintOutput
+import ATL.Complexity.FlatHardness
