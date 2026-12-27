@@ -22,7 +22,15 @@
       "note": "19 recovery paths disjoint from all later edits at 03a45872. Projection.physical supplies one common timed map from exact two-block languages. Integrate both histories and start cold build, then check diagnostics and the full suite.",
       "source_tree": "71f64253f636e54d4e34cb407007b07f10898d32",
       "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d"
+    },
+    {
+      "at": "2026-12-27T12:33:03+00:00",
+      "elapsed_s": 665,
+      "gap_s": 629,
+      "note": "Integrated build and all three recovered diagnostics passed. Focused Lean checks on guard, rules, rows and syntaxTest passed, including 14 guard checks and two examples. Verify combined inputs including the recovery line. Next construct the value bit.",
+      "source_tree": "208c3977df2cc7a48bbf21d6541b1a92b3b33d8c",
+      "inputs": "ee21b92f3007ea382bd9e2a8db9d46bcfff9b2c240920cb8e3495b9dc730edab"
     }
   ],
-  "max_gap_s": 36
+  "max_gap_s": 629
 }
