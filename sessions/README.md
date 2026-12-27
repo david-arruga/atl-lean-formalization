@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T14:03:45+00:00 | open | 40.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
+| 2026-12-27T14:09:25+00:00 | open | 45.8 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
@@ -51,3 +51,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T13:58:21+00:00 | 34.7 | audit passed (277.495 s) |
 | 2026-12-27T14:03:37+00:00 | 40.0 | replay passed (315.429 s) |
 | 2026-12-27T14:03:45+00:00 | 40.1 | 6e6c8dff verified. Temporal.originalComplete, paperComplete, canonical, translate_eq and finiteWitness compile. SAT-027 serial marker equisatisfiability and chunkEmit also compile in isolation. Next connect validation to the physical writer. |
+| 2026-12-27T14:09:25+00:00 | 45.8 | Final proof inputs / c27a90ee read back. SAT-026 and SAT-021 complete, SAT-027 timed marker reduction, SAT-022 membership and three timed stages. Marker.Single.SourcePort remains open. Next verify all inputs and close directly on success. |

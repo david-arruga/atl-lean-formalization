@@ -370,6 +370,14 @@
       "note": "6e6c8dff verified. Temporal.originalComplete, paperComplete, canonical, translate_eq and finiteWitness compile. SAT-027 serial marker equisatisfiability and chunkEmit also compile in isolation. Next connect validation to the physical writer.",
       "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
       "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8"
+    },
+    {
+      "at": "2026-12-27T14:09:25+00:00",
+      "elapsed_s": 2745,
+      "gap_s": 340,
+      "note": "Final proof inputs | c27a90ee read back. SAT-026 and SAT-021 complete, SAT-027 timed marker reduction, SAT-022 membership and three timed stages. Marker.Single.SourcePort remains open. Next verify all inputs and close directly on success.",
+      "source_tree": "86efc15bf2d87c9f5e879d680d5a3af3237d000a",
+      "inputs": "4603c29b667c478528c462e9873b5827ecd6c5e7e89e8fc3bf0c67ec2b33e116"
     }
   ],
   "max_gap_s": 361
