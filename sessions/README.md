@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-27T04:01:33+00:00 | open | 0.0 | 0.0 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
@@ -28,32 +29,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-27T02:57:37+00:00 | 0.0 | Started |
-| 2026-12-27T02:58:11+00:00 | 0.6 | Transfer c791daa7 from 06b8a2e9. All 21 paths disjoint from subsequent main changes. Verify integrated inputs including full replay. |
-| 2026-12-27T02:58:29+00:00 | 0.9 | Checking Integrated c791daa7 with subsequent main records, entire project |
-| 2026-12-27T02:58:30+00:00 | 0.9 | build passed (0.723 s) |
-| 2026-12-27T02:59:07+00:00 | 1.5 | dependencies passed (37.615 s) |
-| 2026-12-27T03:03:48+00:00 | 6.2 | audit passed (280.724 s) |
-| 2026-12-27T03:05:15+00:00 | 7.6 | replay failed (87.351 s) |
-| 2026-12-27T03:05:33+00:00 | 7.9 | Integrated build, dependencies and 12149 reports passed. Replay exited 137 after 880 modules during overlapping focused replay. Retry with reduced concurrency. In isolation, challenger source menu and exact dimensions passed 38 reports, 12 guards and 11 module replays. |
-| 2026-12-27T03:06:01+00:00 | 8.4 | Checking Complete integration including c791daa7, exact bounded dimensions and challenger menu, two Lean threads |
-| 2026-12-27T03:06:09+00:00 | 8.5 | build passed (8.463 s) |
-| 2026-12-27T03:06:50+00:00 | 9.2 | dependencies passed (41.03 s) |
-| 2026-12-27T03:11:32+00:00 | 13.9 | audit passed (281.204 s) |
-| 2026-12-27T03:19:38+00:00 | 22.0 | replay passed (486.647 s) |
-| 2026-12-27T03:19:57+00:00 | 22.3 | e052cd6d passed full integration. 80362 roots, 86804 visited, 12187 reports and 2703 modules replayed with two Lean threads. A separate development checkout now derives all bounded flags from an array of signed triples. Next construct the array through CNF chains and the verifier tableau. |
-| 2026-12-27T03:20:30+00:00 | 22.9 | Checking Indexed loops, framed arrays, sink and variable menus and full transfer from triples. Focused replay and 16 execution guards passed. |
-| 2026-12-27T03:20:43+00:00 | 23.1 | build passed (12.647 s) |
-| 2026-12-27T03:21:22+00:00 | 23.8 | dependencies passed (39.258 s) |
-| 2026-12-27T03:26:13+00:00 | 28.6 | audit passed (290.565 s) |
-| 2026-12-27T03:33:07+00:00 | 35.5 | replay passed (414.047 s) |
-| 2026-12-27T03:33:31+00:00 | 35.9 | e49de380 passed 80934 roots, 12284 reports and 2722 replays. Both producer proofs now pass 90 focused reports and 23 replays in isolation, including controls for unavailable history and repeated names. Next full verification with the physical deadline bridge for the promised upper bound. |
-| 2026-12-27T03:37:38+00:00 | 40.0 | c8c87976 in main. Physical promise deadline, pair extension and header fields passed 27 reports and nine focused replays. Next verify both unconditional hardness results and the first upper-bound routines. |
-| 2026-12-27T03:37:52+00:00 | 40.2 | Checking Both physical hardness reductions, deadline bridge and listed prefix. All focused checks passed. |
-| 2026-12-27T03:38:14+00:00 | 40.6 | build passed (22.193 s) |
-| 2026-12-27T03:38:57+00:00 | 41.3 | dependencies passed (42.835 s) |
-| 2026-12-27T03:43:41+00:00 | 46.1 | audit passed (284.09 s) |
-| 2026-12-27T03:50:36+00:00 | 53.0 | replay passed (414.946 s) |
-| 2026-12-27T03:50:43+00:00 | 53.1 | e05caed8 passed 81277 roots, 87722 visited, 12401 reports, 2751 replays. Both physical hardness results confirmed. Separate recovery-atl27-03-promise-18a05482 at 364955da has promised predecessor and invalidity tests. 74 focused reports passed. Next check candidate modules separately. |
-| 2026-12-27T03:55:51+00:00 | 58.2 | Full replay at 03:50:36 passed on identical inputs. A later progress mark prevents finish. Recheck both hardness directions for conservative closure passed |
-| 2026-12-27T03:55:59+00:00 | 58.4 | ATL27-03 closed. Full suite passed on e05caed8, events 23-26. Post-replay mark precluded finish. Conservative checkpoint. ATL27-04 should inspect 88db8995 on recovery-atl27-03-promise-18a05482, preserve newer records, integrate and verify, then check arbitrary proposal fields. MC-011 stays partial. |
+| 2026-12-27T04:01:33+00:00 | 0.0 | Started |

@@ -1,0 +1,20 @@
+{
+  "id": "20261227T040133-40c48f2b",
+  "start": "2026-12-27T04:01:33+00:00",
+  "state": "open",
+  "base": "b6eb06deab1c556b4a6acd640cfbe924ab395560",
+  "base_tree": "7c0f3f5d7d1d92865f5c84a0e370397e759aa950",
+  "goal": "ATL27-04 | MC-011 | Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words.",
+  "owner_hash": "a4569fec75247d1d0f228cea5e4e6e8fdcff44859abc5dd90861b4a8c398759d",
+  "events": [
+    {
+      "at": "2026-12-27T04:01:33+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "7c0f3f5d7d1d92865f5c84a0e370397e759aa950",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46"
+    }
+  ],
+  "max_gap_s": 0
+}
