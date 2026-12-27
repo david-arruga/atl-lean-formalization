@@ -1,0 +1,20 @@
+{
+  "id": "20261227T122158-2838efa6",
+  "start": "2026-12-27T12:21:58+00:00",
+  "state": "open",
+  "base": "20b730ebd6919d83391fbb70cbf701086504a5d5",
+  "base_tree": "9ea2e0af1b9068119bdbb9a058a20050b62626f1",
+  "goal": "ATL27-05 | MC-010 | Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test.",
+  "owner_hash": "9c931b21cd64b754dfd637ed0dc9b82260492769e3a7f44ed8d170c2e0b4bb6c",
+  "events": [
+    {
+      "at": "2026-12-27T12:21:58+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "9ea2e0af1b9068119bdbb9a058a20050b62626f1",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d"
+    }
+  ],
+  "max_gap_s": 0
+}
