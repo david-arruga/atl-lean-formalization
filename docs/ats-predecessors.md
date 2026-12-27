@@ -1,6 +1,6 @@
 # ATS predecessor certificates and the three-literal construction
 
-26 December 2026 · [MC-011 in the catalogue](../THEOREM_CATALOGUE.md) · [Verification](../sessions/20261226T215514-5ea62b46.md) · [Translations](atl26-03.md) · [Handoff](../ESTADO.md#next-block)
+27 December 2026 · [Binary ATS decisions](atl27-01.md) · [MC-011 in the catalogue](../THEOREM_CATALOGUE.md) · [Verification](../sessions/20261226T215514-5ea62b46.md) · [Translations](atl26-03.md) · [Handoff](../ESTADO.md#next-block)
 
 ## Which states really are possible?
 
@@ -64,11 +64,11 @@ $$
 
 This bound includes repeated indices for self-loops. It bounds a list representation in which a state name occupies one unit. It gives no running time for a binary writer.
 
-## Next step
+## Numbered and binary results
 
-A [focused candidate](../sessions/20261226T215514-5ea62b46.md#numbered-candidate) supplies the ordinal equivalences, numbered proposals, transfer of all predecessor queries and truth at the root. Check that candidate against the current main tree and run the complete verification before relying on it.
+The [numbered candidate](../sessions/20261226T215514-5ea62b46.md#numbered-candidate) passed the [complete checks](../sessions/20261226T231518-8d20de40.md). It supplies ordinal equivalences, numbered proposals, transfer of every predecessor query and truth at the root.
 
-The candidate also handles a binary variable count with arbitrarily many unused names. Each occurrence uses its variable's first position in a list of $3n$ occurrences. The assignment extends over unused names, and repeated occurrences at either sign refer to the same position. The compact game uses $3n+1$ players. For $q=8n+1$ and $t=q(2+(3n+1)(1+(n+2)(8n+2)))$, the verified candidate bound for the complete target word is
+The construction handles a binary variable count with arbitrarily many unused names. Each occurrence uses its variable's first position in a list of $3n$ occurrences. The assignment extends over unused names, and repeated occurrences at either sign refer to the same position. The compact game uses $3n+1$ players. For $q=8n+1$ and $t=q(2+(3n+1)(1+(n+2)(8n+2)))$, the verified bound for the complete target word is
 
 $$
 q+2+t(5+q)+(2+q)+(q+3+(3n+1)+4).
@@ -76,4 +76,4 @@ $$
 
 It includes the label and query, both repeated and unique proposals and all headers. Decoding gives the promised valid system, which can retain duplicate proposals. The reduction does not need to validate an arbitrary input by inspecting every complete profile.
 
-Then count construction time from an explicit instance encoding. Resolve the 3SAT hardness dependency and the ATS validity promise before making a full NP-completeness claim. The deterministic oracle upper bound and the adaptive hardness construction for ATL model checking in Theorem 3.12 remain separate obligations.
+[Binary.canonical_clock](../ATL/Complexity/ATSClauseExact.lean) connects this exact word to an input consisting of triples with binary variable names. [One step in both directions](atl27-01.md#one-step-in-both-directions) records the costs, validity convention and the quadratic bound for full listed representations. [The next comparison](../ESTADO.md#next-block) concerns machine implementations.

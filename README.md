@@ -10,7 +10,7 @@ Explicit ATL model checking is [P-complete](ATL/Complexity/ExplicitComplete.lean
 
 A single [explicit predecessor query](ATL/Complexity/CPreLanguage.lean) admits nonuniform AC⁰ circuits for a supplied layout or an encoded header. The [comparison of game representations](docs/atl26-02.md#rep-005--ordered-guards) explains how the cost of a table entry affects translation to ordered Boolean guards.
 
-[Guarded game translations](docs/atl26-03.md) give exact worst-case entry counts and matching growth bounds in the reverse direction, with the representation costs stated explicitly. For [alternating transition systems](docs/ats-predecessors.md), the library characterizes which proposed successors can occur, verifies a bounded binary witness and formalizes the semantic reduction from three-literal satisfiability.
+[Guarded game translations](docs/atl26-03.md) give exact worst-case entry counts and matching growth bounds in the reverse direction, with the representation costs stated explicitly. For [alternating transition systems](docs/ats-predecessors.md), the library characterizes attainable successors and verifies short binary witnesses. [Listed ATS model checking](docs/atl27-01.md) gives reductions in both directions for one step and a SAT-based algorithm for full formulas. It preserves the outcomes of the expanding compiler. Machine-level complexity classifications remain in progress.
 
 ## Satisfiability and validity on finite CGSs
 

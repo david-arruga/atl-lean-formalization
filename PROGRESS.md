@@ -1,6 +1,14 @@
 # Literature review and proof coverage
 
-26 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
+
+## ATL27-01 · Listed ATS model checking on words
+
+[Results and bounds](docs/atl27-01.md) · [Verification](sessions/20261226T231518-8d20de40.md) · [Handoff](ESTADO.md#next-block)
+
+**MC-011 remains partial.** The numbered candidate is integrated. The arbitrary-name compiler agrees bit for bit with its canonical instances. On valid one-step queries the binary certificate check takes quadratic indexed work, including parsing. The verifier reductions cover exact and bounded lengths. The SAT-relative decision on arbitrary listed words preserves malformed syntax, invalid intersections and both truth values in quartic indexed work. Sequential SAT and bounded controllers with a polynomial-time prefix verifier reduce to valid games. A machine implementation and an identification with the oracle class are pending.
+
+The 118 catalogue entries comprise 5 definitions, 100 proved statements, 4 partial statements and 9 open statements. The cited claims and their scope are unchanged.
 
 ## ATL26-03 · Optimal translation sizes and ATS certificates
 

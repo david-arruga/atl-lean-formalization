@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-01 · Where is the promise used?
+
+On a valid ATS, a predecessor question needs a single witness. On an arbitrary binary input, rejecting every violation of singleton intersections introduces a global check. The [binary algorithm](atl27-01.md#which-queries-are-made) first rules out an empty intersection with SAT and detects pairs of common states separately. Its first batch precedes every formula-dependent query. The [one-step theorem](../ATL/Complexity/ATSPreEquivalence.lean) retains its validity premise.
+
+A single successful computation of a deterministic verifier supplies the local tableau for a positive SAT answer. An adaptive sequence also needs exact earlier answers. The [prefix construction](atl27-01.md#from-machine-verifiers-to-questions) keeps presence and value separate. This prevents a local assignment from replacing a negative earlier answer by an invented one. The polynomial indexed reductions remain distinct from the physical transducers used by the machine library.
+
 ## ATL26-03 · Which quantities control the reduction?
 
 [REP-005](atl26-03.md) compares bisimilar targets with variable signatures. An entry containing a whole joint profile can cost one, or the representation can charge each coordinate. The verified upper and lower bounds show why this choice changes the linear comparison. Keep the source claim intact and attach the precise cost hypotheses to its evidence.
