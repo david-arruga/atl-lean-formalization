@@ -462,6 +462,38 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-27T03:50:36+00:00",
+      "elapsed_s": 3179,
+      "gap_s": 415,
+      "note": "replay passed (414.946 s)",
+      "source_tree": "18be672acf27f54360390c00324d4674d59db062",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 414.946,
+        "exit": 0,
+        "log_sha256": "f41e280417a4cebafa60c0daf6eb9bbbea30d0f5f98feddf8d9421e688aab705",
+        "ok": true,
+        "modules": 2751
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T03:50:43+00:00",
+      "elapsed_s": 3186,
+      "gap_s": 7,
+      "note": "e05caed8 passed 81277 roots, 87722 visited, 12401 reports, 2751 replays. Both physical hardness results confirmed. Separate recovery-atl27-03-promise-18a05482 at 364955da has promised predecessor and invalidity tests. 74 focused reports passed. Next check candidate modules separately.",
+      "source_tree": "18be672acf27f54360390c00324d4674d59db062",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46"
     }
   ],
   "max_gap_s": 486
