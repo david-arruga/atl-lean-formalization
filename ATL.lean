@@ -2559,3 +2559,11 @@ import ATL.Complexity.ATSSeqFlagMenus
 import ATL.Complexity.ATSSeqFlagTable
 import ATL.Complexity.ATSSeqFlagProducer
 import ATL.Complexity.ATSFlagHardness
+import ATL.Complexity.ATSPromiseDeadline
+import ATL.Complexity.ATSPromisePair
+import ATL.Complexity.ATSPromiseExtension
+import ATL.Complexity.ATSPromisePre
+import ATL.Complexity.ATSPromiseHeader
+import ATL.Complexity.ATSPromiseCompare
+import ATL.Complexity.ATSPromiseIndex
+import ATL.Complexity.ATSPromiseFrame

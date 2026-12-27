@@ -370,6 +370,14 @@
       "note": "e49de380 passed 80934 roots, 12284 reports and 2722 replays. Both producer proofs now pass 90 focused reports and 23 replays in isolation, including controls for unavailable history and repeated names. Next full verification with the physical deadline bridge for the promised upper bound.",
       "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
       "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317"
+    },
+    {
+      "at": "2026-12-27T03:37:38+00:00",
+      "elapsed_s": 2401,
+      "gap_s": 247,
+      "note": "c8c87976 in main. Physical promise deadline, pair extension and header fields passed 27 reports and nine focused replays. Next verify both unconditional hardness results and the first upper-bound routines.",
+      "source_tree": "42962eac2fa622d94c19132bf0d8e55f7dbab6ad",
+      "inputs": "421f591be0592d44d5d36e837d40e71f7230f8e9b473249f9038d05011db961c"
     }
   ],
   "max_gap_s": 486
