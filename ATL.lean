@@ -2584,3 +2584,5 @@ import ATL.Complexity.ATSPromiseVerify
 import ATL.Complexity.ATSPromiseNP
 import ATL.Complexity.ATSPromiseInvalid
 import ATL.Complexity.ATSPromiseValidation
+import ATL.Complexity.ATSPromiseDestination
+import ATL.Complexity.ATSPromiseCount

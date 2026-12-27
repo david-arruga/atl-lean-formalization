@@ -14807,3 +14807,11 @@ end PrefixRegression
 #print axioms ATL.Complexity.ATSPromise.Invalid.anyRow
 #print axioms ATL.Complexity.ATSPromise.Invalid.parsed
 #print axioms ATL.Complexity.ATSPromise.Invalid.invalidExtension
+#print axioms ATL.Complexity.ATSPromise.Destination.exactMatch
+#print axioms ATL.Complexity.ATSPromise.Destination.recover
+#print axioms ATL.Complexity.ATSPromise.Destination.remaining
+#print axioms ATL.Complexity.ATSPromise.Destination.read
+#print axioms ATL.Complexity.ATSPromise.Count.split
+#print axioms ATL.Complexity.ATSPromise.Count.fields
+#print axioms ATL.Complexity.ATSPromise.Count.complete
+#print axioms ATL.Complexity.ATSPromise.Count.read
