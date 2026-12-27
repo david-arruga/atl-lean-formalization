@@ -1,7 +1,7 @@
 {
   "id": "20261227T025737-18a05482",
   "start": "2026-12-27T02:57:37+00:00",
-  "state": "open",
+  "state": "focused-only",
   "base": "682669fb74faf96e053c793b858206410edb29dc",
   "base_tree": "0a1f7192eedef9c62f7120656bef60970bf2fd12",
   "goal": "ATL27-03 | MC-011 | Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions.",
@@ -494,6 +494,51 @@
       "note": "e05caed8 passed 81277 roots, 87722 visited, 12401 reports, 2751 replays. Both physical hardness results confirmed. Separate recovery-atl27-03-promise-18a05482 at 364955da has promised predecessor and invalidity tests. 74 focused reports passed. Next check candidate modules separately.",
       "source_tree": "18be672acf27f54360390c00324d4674d59db062",
       "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46"
+    },
+    {
+      "at": "2026-12-27T03:55:51+00:00",
+      "elapsed_s": 3494,
+      "gap_s": 308,
+      "note": "Full replay at 03:50:36 passed on identical inputs. A later progress mark prevents finish. Recheck both hardness directions for conservative closure passed",
+      "source_tree": "756d7a748d0dc6d1f676e4eb023a4f43a64789f5",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.ATSFlagHardness"
+        ],
+        "seconds": 0.917,
+        "exit": 0,
+        "log_sha256": "131b96deda5625b6fe7fe96716122b9bf36b10ad2ed1caa4733bcab19818730f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:55:59+00:00",
+      "elapsed_s": 3502,
+      "gap_s": 8,
+      "note": "ATL27-03 closed. Full suite passed on e05caed8, events 23-26. Post-replay mark precluded finish. Conservative checkpoint. ATL27-04 should inspect 88db8995 on recovery-atl27-03-promise-18a05482, preserve newer records, integrate and verify, then check arbitrary proposal fields. MC-011 stays partial.",
+      "source_tree": "756d7a748d0dc6d1f676e4eb023a4f43a64789f5",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "result": {
+        "check": "module-replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL.Complexity.ATSFlagHardness"
+        ],
+        "seconds": 0.766,
+        "exit": 0,
+        "log_sha256": "8f4fd4aba7b74520c011b00d20cb269aba23a218fe2b9dfdcf84b67e8a1be8f5",
+        "ok": true,
+        "modules": 1
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 486
