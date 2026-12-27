@@ -14,7 +14,36 @@
       "note": "Started",
       "source_tree": "bc04dd9f30b592af770051b8469a0ad1d7da4597",
       "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c"
+    },
+    {
+      "at": "2026-12-27T18:27:00+00:00",
+      "elapsed_s": 484,
+      "gap_s": 484,
+      "note": "RS19 | SingleArena.finiteMenus, SingleLanguage.agrees and SingleLiteral.membership with both occurrence policies passed",
+      "source_tree": "78a932b18ee1bd673e881e99b1fc9791dacc2444",
+      "inputs": "64924463417d14d351a51decaff7d658ad201240b68b75c65c4c474744111c07",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SingleReading"
+        ],
+        "seconds": 0.769,
+        "exit": 0,
+        "log_sha256": "08963f54fb27eef193ac556d453d1259394ce2b8b5b82a373f3b6a5845d3a0c7",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:27:00+00:00",
+      "elapsed_s": 484,
+      "gap_s": 0,
+      "note": "Both common-action and finite-menu satisfiability agree. SingleMenus and SingleReading passed. 39 queries elaborated. Remaining interface is a timed literal output with implication and falsity. A prefix substitution cannot place falsity after an arbitrary child. Use a pending stack and charge each pop.",
+      "source_tree": "78a932b18ee1bd673e881e99b1fc9791dacc2444",
+      "inputs": "64924463417d14d351a51decaff7d658ad201240b68b75c65c4c474744111c07"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 484
 }

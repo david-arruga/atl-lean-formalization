@@ -2873,3 +2873,12 @@ import ATL.Complexity.BlockPrimitiveMap
 import ATL.Complexity.BlockPrimitiveSyntax
 import ATL.Complexity.BlockPrimitiveReduction
 import ATL.Complexity.BlockEndpoint
+import ATL.Satisfiability.SingleArena
+import ATL.Satisfiability.SingleMenus
+import ATL.Satisfiability.SingleVocabulary
+import ATL.Complexity.SingleLanguage
+import ATL.Complexity.PortReader
+import ATL.Complexity.PortPreimage
+import ATL.Complexity.SingleOccurrence
+import ATL.Complexity.SingleMembership
+import ATL.Complexity.SingleReading

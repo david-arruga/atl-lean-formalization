@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T18:18:56+00:00 | open | 0.0 | 0.0 | ATL27-08 / Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages. | [record](20261227T181856-1649774a.json) |
+| 2026-12-27T18:27:00+00:00 | open | 8.1 | 8.1 | ATL27-08 / Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages. | [record](20261227T181856-1649774a.json) |
 | 2026-12-27T18:15:55+00:00 | checks-passed | 56.3 | 5.9 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
 | 2026-12-27T14:20:49+00:00 | checks-passed | 57.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
@@ -34,3 +34,5 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
 | 2026-12-27T18:18:56+00:00 | 0.0 | Started |
+| 2026-12-27T18:27:00+00:00 | 8.1 | RS19 / SingleArena.finiteMenus, SingleLanguage.agrees and SingleLiteral.membership with both occurrence policies passed |
+| 2026-12-27T18:27:00+00:00 | 8.1 | Both common-action and finite-menu satisfiability agree. SingleMenus and SingleReading passed. 39 queries elaborated. Remaining interface is a timed literal output with implication and falsity. A prefix substitution cannot place falsity after an arbitrary child. Use a pending stack and charge each pop. |
