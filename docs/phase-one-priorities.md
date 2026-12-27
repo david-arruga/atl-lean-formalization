@@ -1,13 +1,14 @@
 # Phase I · Independent work after the REP-004 review
 
-27 December 2026 · [ATL27-03](atl27-03.md) · [ATL27-02](atl27-02.md) · [ATL27-01](atl27-01.md) · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+27 December 2026 · [ATL27-04](atl27-04.md) · [ATL27-03](atl27-03.md) · [ATL27-02](atl27-02.md) · [ATL27-01](atl27-01.md) · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next task · MC-011.** Both physical hardness reductions passed the global checks. [ATL27-04](../ESTADO.md#next-block) starts with the promised verifier candidate, then total syntax recognition. Thirteen IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
+**Next task · MC-010.** Check [the separate timed reduction](../ESTADO.md#next-block) and continue the total two-block verifier. Twelve IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
 | Target | Main result | Boundary |
 |---|---|---|
+| MC-011 | [Promise-preserving predecessor completeness and total adaptive checking](atl27-04.md) | Positive dimensions. One-step promise, separate original and Release conventions for total checking. |
 | REP-006 | [Same-signature and general comparison](../ATL/Model/MooreSatisfiability.lean) | The uniform witness is a special case of the full class. |
 | FP-014 | [Two strategies and both polarities](../ATL/Model/FiniteEvaluation.lean) | Image-finiteness for comparison with ordinary positional truth. |
 | SAT-012 | [Finite machine](../ATL/Satisfiability/TreeMachine.lean) and [alphabet](../ATL/Satisfiability/TreeAlphabet.lean) | Positive common menu size. |
@@ -58,8 +59,7 @@ The [roadmap groups](../ROADMAP.md#dependency-map) give the broad prerequisites.
 | Review | REP-004 · Partial | Read the [translation tests](rep004-cost-tests.md). Both translators exist. | High attribution risk. Reopen for evidence on the representation or a concrete missing implication. |
 | Review | SAT-020 · Partial | SAT-019 and tableau rules. [Extraction and variant](atl26-01.md). | Preserve the counterexample. Revisit the converse on original inputs only with new evidence for a different source reading. |
 | Review | REP-005 · Partial | [Conditional translations](atl26-02.md#rep-005--ordered-guards), [optimal size bounds and cost obstructions](atl26-03.md). | Reopen for evidence about pricing of profiles, sparse menus, labels or the required target representation. |
-| First | MC-011 · Partial | [Binary decisions](atl27-01.md), [adaptive machines and physical printing](atl27-02.md). | [Physical hardness](atl27-03.md) proved. Verify the candidate and implement the physical adaptive decision. Keep promise and total languages separate. |
-| Input comparisons | MC-010 · Open | Ordered guards, quantified profiles and oracle access. | High. Second-level existential predecessor and third-level deterministic checking, both lower bounds on the common grammar. |
+| First | MC-010 · Partial | [Two quantified blocks and a two-state mapping](atl27-04.md#mc-010-on-ordered-guards). | High. Verify the physical hardness candidate and build a physical verifier of the ordered program on raw words. The adaptive upper and lower bounds remain open. |
 | Fragments | SAT-026 · Open | [Three blocks](fragment-reductions.md#flat-formulas-already-using-only-x), encoding and support. Reuse for the broader flat fragment. | High. Tight, variable agents. Verify X-only hardness and both upper bounds. |
 | Fragments | SAT-021 · Open | SAT-026 hardness and the paper's Boolean operands. | High. Account for R separately and prove membership and hardness for the exact flat grammar. |
 | Fragments | SAT-022 · Open | Fixed-signature membership, CTL transfer and a verified one-letter hardness source, possibly SAT-027. | High. Retain one atom, fixed positive players and a polynomial reduction. |

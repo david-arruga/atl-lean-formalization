@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-04 · Which information may a gate read?
+
+A top-down simulation would have to reconstruct a variable return stack at every hypothetical oracle history. [Residual lengths](atl27-04.md#physical-adaptive-evaluation) supply a strict order on both children, including the left child when its suffix contains the right child. Begin with a single negative legality query. This avoids treating a successful parse as proof of the singleton law. The local rule is now a parameter with a physical implementation proof. The same scheduler handles R after an explicitly charged change in the interpretation of binary nodes. A [separating example](../checks/ATSWideComplete.lean) prevents conflating the two languages.
+
+For [implicit games](atl27-04.md#mc-010-on-ordered-guards), choose complete position vectors independently and project by coalition membership. Every assignment maps to a legal profile even when the universal string is malformed. A first-match program can be folded from the end without expanding the tail twice. A local interpreter run assumes prepared inputs, so the raw word implementation needs a separate proof.
+
 ## ATL27-03 · What the promise buys
 
 The [two ordinary writers](atl27-03.md) land inside their promises for every input, so any extension agreeing there inherits hardness. In the other direction, a [clock](../ATL/Complexity/ATSPromiseDeadline.lean) can force termination outside a promised family without checking that the instance belongs to it. This supplies one extension. It does not prescribe the answer of the total language. Full listed model checking must handle malformed syntax and failure of the singleton law separately.

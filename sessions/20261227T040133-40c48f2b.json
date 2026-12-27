@@ -370,7 +370,115 @@
       "note": "c139d236 global checks passed with 82113 roots, 88577 visited, 12629 matched reports and 2805 modules. Shared scheduler, total Release variant and MC-010 two-block guarded comparison including the binary mapping passed focused verification with 106 new reports and 38 replayed modules including four diagnostics. Next run the global suite and reconcile the scope.",
       "source_tree": "7a9e8734aec441d06213a57e99163915491bbf7b",
       "inputs": "f36f0949e4fc3bc6155cc529765258eeeed743393ee2ad2d598b06bb8df00bb1"
+    },
+    {
+      "at": "2026-12-27T04:41:35+00:00",
+      "elapsed_s": 2402,
+      "gap_s": 22,
+      "note": "Checking Share the physical scheduler and prove Release completeness | MC-010 binary guard codec and two-block comparison",
+      "source_tree": "912fdaf9d28e68f3c70401eeca19dd955737ca0f",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:41:47+00:00",
+      "elapsed_s": 2414,
+      "gap_s": 12,
+      "note": "build passed (12.476 s)",
+      "source_tree": "912fdaf9d28e68f3c70401eeca19dd955737ca0f",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 12.476,
+        "exit": 0,
+        "log_sha256": "024310d7c48a3de4c4da1087f2e645084fb1cb253e78cb880e86d6d19634c943",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:42:25+00:00",
+      "elapsed_s": 2452,
+      "gap_s": 38,
+      "note": "dependencies passed (37.362 s)",
+      "source_tree": "912fdaf9d28e68f3c70401eeca19dd955737ca0f",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 37.362,
+        "exit": 0,
+        "log_sha256": "b5a183a4ec82166ea992c9ee971f31c402d275cf61e81d3a0c8b4c8d8485ca3e",
+        "ok": true,
+        "roots": 82849,
+        "visited": 89317,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:47:08+00:00",
+      "elapsed_s": 2735,
+      "gap_s": 283,
+      "note": "audit passed (283.455 s)",
+      "source_tree": "912fdaf9d28e68f3c70401eeca19dd955737ca0f",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 283.455,
+        "exit": 0,
+        "log_sha256": "64aab9663c7c34c996a514d1a81885c6d2635be2e80a7cf084c4300c04d35e59",
+        "ok": true,
+        "reports": 12735,
+        "requested": 12735,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:54:14+00:00",
+      "elapsed_s": 3161,
+      "gap_s": 426,
+      "note": "replay passed (425.747 s)",
+      "source_tree": "912fdaf9d28e68f3c70401eeca19dd955737ca0f",
+      "inputs": "87b8be2d076607fdd192288373631d15623ba9adf1f4fe4dffe0a1cb367e066d",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 425.747,
+        "exit": 0,
+        "log_sha256": "7819143754a2022c76216dc8f04782e06b790c8893e7f2ec57b2f22ed20217c8",
+        "ok": true,
+        "modules": 2830
+      },
+      "verified": true
     }
   ],
-  "max_gap_s": 398
+  "max_gap_s": 426
 }

@@ -2,6 +2,14 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-04 · Physical ATS decisions and implicit games
+
+27 December 2026 · [Results](docs/atl27-04.md) · [Verification](sessions/20261227T040133-40c48f2b.md) · 118 IDs, 5 definitions, 101 proved, 4 partial and 8 open. [Handoff](ESTADO.md#next-block)
+
+**MC-011 proved for its stated scope.** The previous verifier is integrated. The total syntax and illegality tests allow one fixed sequential verifier to reject bad frames, recover both children by their suffixes and compute the semantic fixed points. There is a separate binary comparison for strategic Release. Only the valid one-step domain receives the NP membership claim.
+
+**MC-010 advances to partial.** Two quantified blocks suffice for typed CPre. The guarded binary reduction has two states and an exact length. A [recovery candidate](sessions/20261227T040133-40c48f2b.md#recovery-branch) adds a timed hardness map and isolates the deterministic task left in the physical upper bound.
+
 ## ATL27-03 · Physical reductions to listed games
 
 [Results](docs/atl27-03.md) · [Verification](sessions/20261227T025737-18a05482.md) · [Handoff](ESTADO.md#next-block)
