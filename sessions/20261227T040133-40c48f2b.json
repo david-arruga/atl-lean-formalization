@@ -14,7 +14,15 @@
       "note": "Started",
       "source_tree": "7c0f3f5d7d1d92865f5c84a0e370397e759aa950",
       "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46"
+    },
+    {
+      "at": "2026-12-27T04:02:01+00:00",
+      "elapsed_s": 28,
+      "gap_s": 28,
+      "note": "88db8995 descends from e05caed8. All 25 paths disjoint from subsequent records. Integrate with two parents and run full checks.",
+      "source_tree": "ba1dbca43832fe366ee0747e81f095a138d44207",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 28
 }

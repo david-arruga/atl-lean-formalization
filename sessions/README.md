@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T04:01:33+00:00 | open | 0.0 | 0.0 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
+| 2026-12-27T04:02:01+00:00 | open | 0.5 | 0.5 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
@@ -30,3 +30,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
 | 2026-12-27T04:01:33+00:00 | 0.0 | Started |
+| 2026-12-27T04:02:01+00:00 | 0.5 | 88db8995 descends from e05caed8. All 25 paths disjoint from subsequent records. Integrate with two parents and run full checks. |
