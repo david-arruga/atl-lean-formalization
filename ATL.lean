@@ -2727,3 +2727,7 @@ import ATL.Complexity.ImplicitChallengeReduction
 import ATL.Complexity.ImplicitChallengePrint
 import ATL.Complexity.ImplicitChallengeBits
 import ATL.Complexity.ImplicitChallengeProgram
+import ATL.Complexity.ImplicitChallengeRows
+import ATL.Complexity.ImplicitChallengeFormula
+import ATL.Complexity.ImplicitChallengeWriter
+import ATL.Complexity.ImplicitChallengeComplete

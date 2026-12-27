@@ -15337,3 +15337,12 @@ end PrefixRegression
 #print axioms ATL.Complexity.Implicit.Hard.groupsLength
 #print axioms ATL.Complexity.Implicit.Hard.emitProgram
 #print axioms ATL.Complexity.Implicit.Hard.emitMenus
+#print axioms ATL.Complexity.Implicit.Hard.rowBits
+#print axioms ATL.Complexity.Implicit.Hard.emitRows
+#print axioms ATL.Complexity.Implicit.Hard.printQuery
+#print axioms ATL.Complexity.Implicit.Hard.emitQuery
+#print axioms ATL.Complexity.Implicit.Hard.emitAll
+#print axioms ATL.Complexity.Implicit.Hard.timed
+#print axioms ATL.Complexity.Implicit.Hard.common
+#print axioms ATL.Complexity.Implicit.Hard.complete
+#print axioms ATL.Complexity.Implicit.Hard.wideComplete
