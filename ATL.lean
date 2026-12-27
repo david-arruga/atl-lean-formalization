@@ -2882,3 +2882,11 @@ import ATL.Complexity.PortPreimage
 import ATL.Complexity.SingleOccurrence
 import ATL.Complexity.SingleMembership
 import ATL.Complexity.SingleReading
+import ATL.Complexity.LiteralMachine
+import ATL.Complexity.LiteralTrace
+import ATL.Complexity.LiteralLayout
+import ATL.Complexity.LiteralScan
+import ATL.Complexity.LiteralWriter
+import ATL.Complexity.LiteralReduction
+import ATL.Complexity.LiteralImage
+import ATL.Complexity.LiteralComplete

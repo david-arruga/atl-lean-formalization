@@ -43,6 +43,35 @@
       "note": "Both common-action and finite-menu satisfiability agree. SingleMenus and SingleReading passed. 39 queries elaborated. Remaining interface is a timed literal output with implication and falsity. A prefix substitution cannot place falsity after an arbitrary child. Use a pending stack and charge each pop.",
       "source_tree": "78a932b18ee1bd673e881e99b1fc9791dacc2444",
       "inputs": "64924463417d14d351a51decaff7d658ad201240b68b75c65c4c474744111c07"
+    },
+    {
+      "at": "2026-12-27T18:32:43+00:00",
+      "elapsed_s": 827,
+      "gap_s": 343,
+      "note": "SAT-022 and SAT-023 | SingleLiteral.complete, singleRun, allWords and embedding. Literal output includes even the trailing falsity tokens passed",
+      "source_tree": "b0667446c4c25d32fb0192f5c951d209602b05e7",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.LiteralComplete"
+        ],
+        "seconds": 0.964,
+        "exit": 0,
+        "log_sha256": "30551916157b69e6fc02d127d990a6a5e30df6adfc2d679e2527ebfa2e11a86a",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:32:43+00:00",
+      "elapsed_s": 827,
+      "gap_s": 0,
+      "note": "LiteralWriter passed, including nested negations, disjunction and intermediate masks. Verify the numbered endpoints now. Then check whether input naming needs dense renumbering for a bound in the length of sparse identifiers.",
+      "source_tree": "b0667446c4c25d32fb0192f5c951d209602b05e7",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82"
     }
   ],
   "max_gap_s": 484
