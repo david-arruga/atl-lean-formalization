@@ -2839,3 +2839,7 @@ import ATL.Complexity.MarkerJoin
 import ATL.Complexity.MarkerWide
 import ATL.Complexity.MarkerWideScan
 import ATL.Complexity.MarkerSourcePort
+import ATL.Complexity.PortCursor
+import ATL.Complexity.PortWork
+import ATL.Complexity.PortStep
+import ATL.Complexity.PortPrefix

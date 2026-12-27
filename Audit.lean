@@ -15674,3 +15674,17 @@ end PrefixRegression
 #print axioms ATL.Complexity.Marker.Single.directEmit
 #print axioms ATL.Complexity.Marker.Single.direct_eq
 #print axioms ATL.Complexity.Marker.Single.join_of_port
+
+-- SAT-022. A marked read-only input, a one-sided work tape and output.
+#print axioms ATL.Complexity.StackPort.Cursor.scanned
+#print axioms ATL.Complexity.StackPort.Cursor.advance
+#print axioms ATL.Complexity.StackPort.Work.initial
+#print axioms ATL.Complexity.StackPort.Work.current
+#print axioms ATL.Complexity.StackPort.Work.advance
+#print axioms ATL.Complexity.StackPort.write
+#print axioms ATL.Complexity.StackPort.stripes
+#print axioms ATL.Complexity.StackPort.effect
+#print axioms ATL.Complexity.StackPort.step
+#print axioms ATL.Complexity.StackPort.seed
+#print axioms ATL.Complexity.StackPort.simulate
+#print axioms ATL.Complexity.StackPort.finish

@@ -14,7 +14,15 @@
       "note": "Started",
       "source_tree": "f429f989b840b5f263a1385dbaaa6046ffa004e8",
       "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e"
+    },
+    {
+      "at": "2026-12-27T17:23:57+00:00",
+      "elapsed_s": 259,
+      "gap_s": 259,
+      "note": "PortPrefix builds in 2.268 s. PortChecks passes in 0.556 s. One live tick costs one stack instruction, including the two input clamps and a stored blank at the work boundary. FirstHalt exposes the exact reversed stream. Next charge reversal and compose with the marker writer. Cold build in progress.",
+      "source_tree": "f09f1ba230d187334d8cc235ea6c857a8a5d4daf",
+      "inputs": "27619e245bb7abd973512a4f3baae1eacd672b25eb0edb5301c6bf9d74d69bf4"
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 259
 }
