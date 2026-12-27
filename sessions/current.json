@@ -130,6 +130,35 @@
       "note": "Integrated 9143d944. 2515 modules, 11391 reports and both diagnostics passed. Physical quartic prefix verifier, stack compiler, printer and setup passed 230 focused reports and 65 replays separately. Next run full verification on these additions.",
       "source_tree": "a75435da4b92fa4b25bd7365de2bafdd23398322",
       "inputs": "26c3be7b7a4158d1f51b94821defe6d2731080081376c6ba9714bbaa5230b247"
+    },
+    {
+      "at": "2026-12-27T00:59:35+00:00",
+      "elapsed_s": 1217,
+      "gap_s": 32,
+      "note": "Checking Physical SAT replay verifier, stack-to-tape compiler, stack output compiler and exact common setup. Independent tests passed on 58 modules and 7 checks.",
+      "source_tree": "a7f065d5f9aef47025c02c6f556279cae63bd1a5",
+      "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T00:59:51+00:00",
+      "elapsed_s": 1233,
+      "gap_s": 16,
+      "note": "build passed (15.392 s)",
+      "source_tree": "a7f065d5f9aef47025c02c6f556279cae63bd1a5",
+      "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 15.392,
+        "exit": 0,
+        "log_sha256": "3975a3bb42162cd02f25be9dbfa37654e624819d80f2211fb92b58c5d089d830",
+        "ok": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 498
