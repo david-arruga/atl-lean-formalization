@@ -138,7 +138,123 @@
       "note": "75c9c8a3 full verification passed with 12483 reports and 2770 replays. Exact physical syntax and total illegality passed 73 focused reports and 22 replays. Verify all before moving to sequential cells.",
       "source_tree": "25c4ea1a27d6076d2fad87e8ba7698d200a5af9b",
       "inputs": "e79ffd331452589765a82195f996f39bcac8554fba79aae864692af056914c16"
+    },
+    {
+      "at": "2026-12-27T04:14:36+00:00",
+      "elapsed_s": 783,
+      "gap_s": 17,
+      "note": "Checking Recognize all six syntax tags and listed frames in P and prove total illegality in NP",
+      "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
+      "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:14:52+00:00",
+      "elapsed_s": 799,
+      "gap_s": 16,
+      "note": "build passed (15.753 s)",
+      "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
+      "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 15.753,
+        "exit": 0,
+        "log_sha256": "48d50730a3d1f5d28b979efebebab1baeb6320810eb18438a94383a164dc3376",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:15:30+00:00",
+      "elapsed_s": 837,
+      "gap_s": 38,
+      "note": "dependencies passed (37.78 s)",
+      "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
+      "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 37.78,
+        "exit": 0,
+        "log_sha256": "3de0e652be21581367a202c0659e23628290df713752e6e3c079914afafa823f",
+        "ok": true,
+        "roots": 81929,
+        "visited": 88379,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:20:05+00:00",
+      "elapsed_s": 1112,
+      "gap_s": 275,
+      "note": "audit passed (274.709 s)",
+      "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
+      "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 274.709,
+        "exit": 0,
+        "log_sha256": "7cc101325b7ee9598c496bc4cd645e1891a46dddbe3dfb05ab0c2f8a1bcb330b",
+        "ok": true,
+        "reports": 12556,
+        "requested": 12556,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T04:26:28+00:00",
+      "elapsed_s": 1495,
+      "gap_s": 383,
+      "note": "replay passed (383.52 s)",
+      "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
+      "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 383.52,
+        "exit": 0,
+        "log_sha256": "3133b7f8e0c25438bf7329582af110b1f418f1c20808389c4a339fe0ba3c301a",
+        "ok": true,
+        "modules": 2790
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T04:26:42+00:00",
+      "elapsed_s": 1509,
+      "gap_s": 14,
+      "note": "21efb059 passed global checks, 81929 roots, 88379 dependencies visited, 12556 reports, 2790 replayed modules. All 15 cell modules and the diagnostic passed focused replay with 73 new reports checked. Six-tag total listed completeness awaits global verification. The separate Release comparison is in development.",
+      "source_tree": "32f96ffa30e472eacbe72460f2b0987c6b1283d7",
+      "inputs": "015862b3526080063ae6f45402401dc623441b178632d3ceebb479484ee8625f"
     }
   ],
-  "max_gap_s": 377
+  "max_gap_s": 383
 }

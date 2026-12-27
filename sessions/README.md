@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T04:14:19+00:00 | open | 12.8 | 6.3 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
+| 2026-12-27T04:26:42+00:00 | open | 25.1 | 6.4 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
@@ -37,3 +37,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T04:07:44+00:00 | 6.2 | audit passed (284.151 s) |
 | 2026-12-27T04:14:01+00:00 | 12.5 | replay passed (376.755 s) |
 | 2026-12-27T04:14:19+00:00 | 12.8 | 75c9c8a3 full verification passed with 12483 reports and 2770 replays. Exact physical syntax and total illegality passed 73 focused reports and 22 replays. Verify all before moving to sequential cells. |
+| 2026-12-27T04:14:36+00:00 | 13.1 | Checking Recognize all six syntax tags and listed frames in P and prove total illegality in NP |
+| 2026-12-27T04:14:52+00:00 | 13.3 | build passed (15.753 s) |
+| 2026-12-27T04:15:30+00:00 | 13.9 | dependencies passed (37.78 s) |
+| 2026-12-27T04:20:05+00:00 | 18.5 | audit passed (274.709 s) |
+| 2026-12-27T04:26:28+00:00 | 24.9 | replay passed (383.52 s) |
+| 2026-12-27T04:26:42+00:00 | 25.1 | 21efb059 passed global checks, 81929 roots, 88379 dependencies visited, 12556 reports, 2790 replayed modules. All 15 cell modules and the diagnostic passed focused replay with 73 new reports checked. Six-tag total listed completeness awaits global verification. The separate Release comparison is in development. |
