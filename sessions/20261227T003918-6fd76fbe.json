@@ -371,6 +371,81 @@
       "source_tree": "404f5c599df695458999f9253c54a3965b92aa8d",
       "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89",
       "verified": false
+    },
+    {
+      "at": "2026-12-27T01:22:04+00:00",
+      "elapsed_s": 2566,
+      "gap_s": 15,
+      "note": "build passed (15.037 s)",
+      "source_tree": "4e30a922aa1f1bbc6840e612dbc7be9d14c60cf5",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 15.037,
+        "exit": 0,
+        "log_sha256": "635e58f9afca3275df27aeb849358c9a481154a7f598dfa583a5248e751da6e0",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:22:43+00:00",
+      "elapsed_s": 2605,
+      "gap_s": 39,
+      "note": "dependencies passed (39.323 s)",
+      "source_tree": "4e30a922aa1f1bbc6840e612dbc7be9d14c60cf5",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 39.323,
+        "exit": 0,
+        "log_sha256": "96876daf17bae39df71c3af5ba30c1f7b3acbd6b469cf593e120705115ecc801",
+        "ok": true,
+        "roots": 79533,
+        "visited": 85974,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:27:33+00:00",
+      "elapsed_s": 2895,
+      "gap_s": 290,
+      "note": "audit passed (289.379 s)",
+      "source_tree": "4e30a922aa1f1bbc6840e612dbc7be9d14c60cf5",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 289.379,
+        "exit": 0,
+        "log_sha256": "10acd0d2138c85c2b454242a3a3b2abaa49e0be9cb04d1979efa8ff0c51d380c",
+        "ok": true,
+        "reports": 12062,
+        "requested": 12062,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 498
