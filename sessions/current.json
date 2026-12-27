@@ -138,6 +138,122 @@
       "note": "600fe0c8 passed the full suite. FlatSAT.every_eq, checked_eq, named_eq, acceptTest and respond compile in development. Next realize the bounded universal challenge by a finite table and prove the converse.",
       "source_tree": "69b29011759463bb4ece62c0ae7cb4fed6ba45ab",
       "inputs": "35ca9d88f9780485f02b153f399c79f25606a647be28f38cfa75d05eba3ff522"
+    },
+    {
+      "at": "2026-12-27T13:41:29+00:00",
+      "elapsed_s": 1069,
+      "gap_s": 38,
+      "note": "Checking 43d650b9 | SAT-026 physical tests and one-step responses",
+      "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
+      "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:41:31+00:00",
+      "elapsed_s": 1071,
+      "gap_s": 2,
+      "note": "build passed (1.521 s)",
+      "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
+      "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.521,
+        "exit": 0,
+        "log_sha256": "36c8c9f53dc75384a2d56bf1a288963004acd322d319c69754c4866da50ddc53",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:42:11+00:00",
+      "elapsed_s": 1111,
+      "gap_s": 40,
+      "note": "dependencies passed (39.876 s)",
+      "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
+      "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 39.876,
+        "exit": 0,
+        "log_sha256": "900dda86948d3d3c32b4db573e5e0c6d65b3e190d0362d12bfe3a9a4ee0fb3da",
+        "ok": true,
+        "roots": 84562,
+        "visited": 91075,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:46:53+00:00",
+      "elapsed_s": 1393,
+      "gap_s": 282,
+      "note": "audit passed (282.2 s)",
+      "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
+      "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 282.2,
+        "exit": 0,
+        "log_sha256": "de3e0bd3a384fba885b0ab98b732723a65f392792cb6a9e4ed36b0ca4c73ede8",
+        "ok": true,
+        "reports": 13141,
+        "requested": 13141,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:52:12+00:00",
+      "elapsed_s": 1712,
+      "gap_s": 319,
+      "note": "replay passed (319.308 s)",
+      "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
+      "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 319.308,
+        "exit": 0,
+        "log_sha256": "4bcb49b644904eb7cc27be6abb7896e16ab39aca7eba4378801a1dc5721ce6fc",
+        "ok": true,
+        "modules": 2949
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T13:52:16+00:00",
+      "elapsed_s": 1716,
+      "gap_s": 4,
+      "note": "43d650b9 passed all four checks. FlatSAT.complete for tight X and Temporal.forward for both temporal grammars compile. Next prove the chain truth lemma, compile physical path tests and transfer hardness on exact words.",
+      "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
+      "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4"
     }
   ],
   "max_gap_s": 361
