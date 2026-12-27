@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T18:46:22+00:00 | open | 27.4 | 8.1 | ATL27-08 / Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages. | [record](20261227T181856-1649774a.json) |
+| 2026-12-27T18:55:47+00:00 | open | 36.9 | 9.2 | ATL27-08 / Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages. | [record](20261227T181856-1649774a.json) |
 | 2026-12-27T18:15:55+00:00 | checks-passed | 56.3 | 5.9 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
 | 2026-12-27T14:20:49+00:00 | checks-passed | 57.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
@@ -45,3 +45,5 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T18:45:57+00:00 | 27.0 | replay passed (370.715 s) |
 | 2026-12-27T18:46:19+00:00 | 27.4 | Sparse all-word translation, input injectivity and bit cost passed |
 | 2026-12-27T18:46:22+00:00 | 27.4 | 6483fca7 passed the four checks. Sparse.embedding, reduction and length now focused. Rank full name packets and regenerate the sparse input to reject malformed data. Next close the one-name language in the same binary representation. |
+| 2026-12-27T18:55:37+00:00 | 36.7 | Sparse single-language completeness and all-word decoder commuting with one translation table passed |
+| 2026-12-27T18:55:47+00:00 | 36.9 | Sparse.singleComplete and selfEmbedding focused. Reader.reduction and hardness verify the exact printed trees independently. Masks.exact preserves intermediate groups. Guard.contrast excludes an always-marked adaptation. Next run the final diagnostics and full suite. |

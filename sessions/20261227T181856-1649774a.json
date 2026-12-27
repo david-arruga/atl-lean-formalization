@@ -209,7 +209,36 @@
       "note": "6483fca7 passed the four checks. Sparse.embedding, reduction and length now focused. Rank full name packets and regenerate the sparse input to reject malformed data. Next close the one-name language in the same binary representation.",
       "source_tree": "5a9ba883489e88c7d8546cc28358e43b7265e3d5",
       "inputs": "eedaeb98ffb9d6587cad2ad7883c28ab7d1f23cd6bc67aea40159cb98c9aed89"
+    },
+    {
+      "at": "2026-12-27T18:55:37+00:00",
+      "elapsed_s": 2201,
+      "gap_s": 555,
+      "note": "Sparse single-language completeness and all-word decoder commuting with one translation table passed",
+      "source_tree": "04398e7ce43e8af2690d78f911a0c128a038b4f7",
+      "inputs": "6a39eaf9b2f1b7862bf73387740bb22e3b2b124b551314bcc9a26f66efe570e1",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SparseRuns"
+        ],
+        "seconds": 18.476,
+        "exit": 0,
+        "log_sha256": "bf07968464140a1f35a1d8b4adfe0580e10f71e78891a7ff002afb96edcce1be",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:55:47+00:00",
+      "elapsed_s": 2211,
+      "gap_s": 10,
+      "note": "Sparse.singleComplete and selfEmbedding focused. Reader.reduction and hardness verify the exact printed trees independently. Masks.exact preserves intermediate groups. Guard.contrast excludes an always-marked adaptation. Next run the final diagnostics and full suite.",
+      "source_tree": "04398e7ce43e8af2690d78f911a0c128a038b4f7",
+      "inputs": "6a39eaf9b2f1b7862bf73387740bb22e3b2b124b551314bcc9a26f66efe570e1"
     }
   ],
-  "max_gap_s": 484
+  "max_gap_s": 555
 }
