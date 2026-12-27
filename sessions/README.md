@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T03:05:33+00:00 | open | 7.9 | 4.7 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
+| 2026-12-27T03:19:57+00:00 | open | 22.3 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
@@ -36,3 +36,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T03:03:48+00:00 | 6.2 | audit passed (280.724 s) |
 | 2026-12-27T03:05:15+00:00 | 7.6 | replay failed (87.351 s) |
 | 2026-12-27T03:05:33+00:00 | 7.9 | Integrated build, dependencies and 12149 reports passed. Replay exited 137 after 880 modules during overlapping focused replay. Retry with reduced concurrency. In isolation, challenger source menu and exact dimensions passed 38 reports, 12 guards and 11 module replays. |
+| 2026-12-27T03:06:01+00:00 | 8.4 | Checking Complete integration including c791daa7, exact bounded dimensions and challenger menu, two Lean threads |
+| 2026-12-27T03:06:09+00:00 | 8.5 | build passed (8.463 s) |
+| 2026-12-27T03:06:50+00:00 | 9.2 | dependencies passed (41.03 s) |
+| 2026-12-27T03:11:32+00:00 | 13.9 | audit passed (281.204 s) |
+| 2026-12-27T03:19:38+00:00 | 22.0 | replay passed (486.647 s) |
+| 2026-12-27T03:19:57+00:00 | 22.3 | e052cd6d passed full integration. 80362 roots, 86804 visited, 12187 reports and 2703 modules replayed with two Lean threads. A separate development checkout now derives all bounded flags from an array of signed triples. Next construct the array through CNF chains and the verifier tableau. |

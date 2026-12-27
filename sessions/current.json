@@ -138,7 +138,123 @@
       "note": "Integrated build, dependencies and 12149 reports passed. Replay exited 137 after 880 modules during overlapping focused replay. Retry with reduced concurrency. In isolation, challenger source menu and exact dimensions passed 38 reports, 12 guards and 11 module replays.",
       "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
       "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e"
+    },
+    {
+      "at": "2026-12-27T03:06:01+00:00",
+      "elapsed_s": 504,
+      "gap_s": 28,
+      "note": "Checking Complete integration including c791daa7, exact bounded dimensions and challenger menu, two Lean threads",
+      "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
+      "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:06:09+00:00",
+      "elapsed_s": 512,
+      "gap_s": 8,
+      "note": "build passed (8.463 s)",
+      "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
+      "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 8.463,
+        "exit": 0,
+        "log_sha256": "82de8f1bea5038ac251305794a1330b87e25e1a099c5aa8352dbdd437bb1a063",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:06:50+00:00",
+      "elapsed_s": 553,
+      "gap_s": 41,
+      "note": "dependencies passed (41.03 s)",
+      "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
+      "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 41.03,
+        "exit": 0,
+        "log_sha256": "3a9706c48a8f7098edd4e1f642b6b7fed6e9c7ed5390fa097dd5c141a91f46ea",
+        "ok": true,
+        "roots": 80362,
+        "visited": 86804,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:11:32+00:00",
+      "elapsed_s": 835,
+      "gap_s": 282,
+      "note": "audit passed (281.204 s)",
+      "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
+      "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 281.204,
+        "exit": 0,
+        "log_sha256": "3c90a14d45bec8ad9f17bc75aebad6f5730fbddb6a6b4a27417a616a1f958260",
+        "ok": true,
+        "reports": 12187,
+        "requested": 12187,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:19:38+00:00",
+      "elapsed_s": 1321,
+      "gap_s": 486,
+      "note": "replay passed (486.647 s)",
+      "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
+      "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 486.647,
+        "exit": 0,
+        "log_sha256": "4de288c331c8cc28c74fc2f44804e21f6a2bd3e77ba1150670e19eabea939f3e",
+        "ok": true,
+        "modules": 2703
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T03:19:57+00:00",
+      "elapsed_s": 1340,
+      "gap_s": 19,
+      "note": "e052cd6d passed full integration. 80362 roots, 86804 visited, 12187 reports and 2703 modules replayed with two Lean threads. A separate development checkout now derives all bounded flags from an array of signed triples. Next construct the array through CNF chains and the verifier tableau.",
+      "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
+      "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4"
     }
   ],
-  "max_gap_s": 281
+  "max_gap_s": 486
 }
