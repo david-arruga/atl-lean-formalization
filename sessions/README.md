@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T03:19:57+00:00 | open | 22.3 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
+| 2026-12-27T03:33:31+00:00 | open | 35.9 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
@@ -42,3 +42,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T03:11:32+00:00 | 13.9 | audit passed (281.204 s) |
 | 2026-12-27T03:19:38+00:00 | 22.0 | replay passed (486.647 s) |
 | 2026-12-27T03:19:57+00:00 | 22.3 | e052cd6d passed full integration. 80362 roots, 86804 visited, 12187 reports and 2703 modules replayed with two Lean threads. A separate development checkout now derives all bounded flags from an array of signed triples. Next construct the array through CNF chains and the verifier tableau. |
+| 2026-12-27T03:20:30+00:00 | 22.9 | Checking Indexed loops, framed arrays, sink and variable menus and full transfer from triples. Focused replay and 16 execution guards passed. |
+| 2026-12-27T03:20:43+00:00 | 23.1 | build passed (12.647 s) |
+| 2026-12-27T03:21:22+00:00 | 23.8 | dependencies passed (39.258 s) |
+| 2026-12-27T03:26:13+00:00 | 28.6 | audit passed (290.565 s) |
+| 2026-12-27T03:33:07+00:00 | 35.5 | replay passed (414.047 s) |
+| 2026-12-27T03:33:31+00:00 | 35.9 | e49de380 passed 80934 roots, 12284 reports and 2722 replays. Both producer proofs now pass 90 focused reports and 23 replays in isolation, including controls for unavailable history and repeated names. Next full verification with the physical deadline bridge for the promised upper bound. |

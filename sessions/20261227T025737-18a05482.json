@@ -254,6 +254,122 @@
       "note": "e052cd6d passed full integration. 80362 roots, 86804 visited, 12187 reports and 2703 modules replayed with two Lean threads. A separate development checkout now derives all bounded flags from an array of signed triples. Next construct the array through CNF chains and the verifier tableau.",
       "source_tree": "9c1b77b3fcae43f190a11bcfcfc8b705644ccdc1",
       "inputs": "468c48ad7c73cd53807138c1e0002dae9a7a2e60e6e257a67f01a7bee738dbf4"
+    },
+    {
+      "at": "2026-12-27T03:20:30+00:00",
+      "elapsed_s": 1373,
+      "gap_s": 33,
+      "note": "Checking Indexed loops, framed arrays, sink and variable menus and full transfer from triples. Focused replay and 16 execution guards passed.",
+      "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
+      "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:20:43+00:00",
+      "elapsed_s": 1386,
+      "gap_s": 13,
+      "note": "build passed (12.647 s)",
+      "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
+      "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 12.647,
+        "exit": 0,
+        "log_sha256": "2491bb0b1eeb3d00ad1365f70b8ec7850ff0dd9f794c2c392709c1e385f01d26",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:21:22+00:00",
+      "elapsed_s": 1425,
+      "gap_s": 39,
+      "note": "dependencies passed (39.258 s)",
+      "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
+      "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 39.258,
+        "exit": 0,
+        "log_sha256": "ce3952b10e88ee758907b32b8f4e4c0e50fa4a5adf90eda1157747439096f6b4",
+        "ok": true,
+        "roots": 80934,
+        "visited": 87379,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:26:13+00:00",
+      "elapsed_s": 1716,
+      "gap_s": 291,
+      "note": "audit passed (290.565 s)",
+      "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
+      "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 290.565,
+        "exit": 0,
+        "log_sha256": "5cb73768eb99c8ad253097964980bb840d456882d706b7b4a35748ee94372dbd",
+        "ok": true,
+        "reports": 12284,
+        "requested": 12284,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:33:07+00:00",
+      "elapsed_s": 2130,
+      "gap_s": 414,
+      "note": "replay passed (414.047 s)",
+      "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
+      "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 414.047,
+        "exit": 0,
+        "log_sha256": "53a699f99821eb1a9370d1792b8d11735b305cfed7b25870b0f947f954af4546",
+        "ok": true,
+        "modules": 2722
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T03:33:31+00:00",
+      "elapsed_s": 2154,
+      "gap_s": 24,
+      "note": "e49de380 passed 80934 roots, 12284 reports and 2722 replays. Both producer proofs now pass 90 focused reports and 23 replays in isolation, including controls for unavailable history and repeated names. Next full verification with the physical deadline bridge for the promised upper bound.",
+      "source_tree": "5a7d57c59f2c1ed0ba3fc94dc3ebb85466036a68",
+      "inputs": "74b9bd58d13346a2fca5b15b0b1ab0f5a8dd17814e29a3d36bd8b32e26fc4317"
     }
   ],
   "max_gap_s": 486
