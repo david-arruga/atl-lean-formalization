@@ -2731,3 +2731,10 @@ import ATL.Complexity.ImplicitChallengeRows
 import ATL.Complexity.ImplicitChallengeFormula
 import ATL.Complexity.ImplicitChallengeWriter
 import ATL.Complexity.ImplicitChallengeComplete
+import ATL.Satisfiability.FlatBlocks
+import ATL.Satisfiability.FlatConditions
+import ATL.Satisfiability.FlatRealize
+import ATL.Satisfiability.FlatExtract
+import ATL.Satisfiability.FlatSize
+import ATL.Satisfiability.FlatThree
+import ATL.Satisfiability.FlatBoundary
