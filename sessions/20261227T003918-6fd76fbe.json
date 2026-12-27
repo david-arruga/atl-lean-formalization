@@ -255,6 +255,113 @@
       "source_tree": "39f0015652f62bd5a9cea5d69489809659c508ed",
       "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739",
       "verified": false
+    },
+    {
+      "at": "2026-12-27T01:11:20+00:00",
+      "elapsed_s": 1922,
+      "gap_s": 13,
+      "note": "build passed (12.986 s)",
+      "source_tree": "9320584a18e34ce8b893ba0848a39a9687e8a67a",
+      "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 12.986,
+        "exit": 0,
+        "log_sha256": "00fc19c5149c31f3c6bc3c5f1bc52aaffb5b8123437990ba2f95f65d903a8f73",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:12:04+00:00",
+      "elapsed_s": 1966,
+      "gap_s": 44,
+      "note": "dependencies passed (43.404 s)",
+      "source_tree": "9320584a18e34ce8b893ba0848a39a9687e8a67a",
+      "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 43.404,
+        "exit": 0,
+        "log_sha256": "4eb13f1ce54e70409f1c83ace2e1f70bc794f90d458e886aaa461ebbe87e66fa",
+        "ok": true,
+        "roots": 78065,
+        "visited": 84496,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:17:04+00:00",
+      "elapsed_s": 2266,
+      "gap_s": 300,
+      "note": "audit passed (300.47 s)",
+      "source_tree": "9320584a18e34ce8b893ba0848a39a9687e8a67a",
+      "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 300.47,
+        "exit": 0,
+        "log_sha256": "8676e4ab57d46a1e011f9a3e7aec96ab69e12305874bc71d0e1664710ef6271f",
+        "ok": true,
+        "reports": 11873,
+        "requested": 11873,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:21:40+00:00",
+      "elapsed_s": 2542,
+      "gap_s": 276,
+      "note": "replay passed (276.018 s)",
+      "source_tree": "9320584a18e34ce8b893ba0848a39a9687e8a67a",
+      "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 276.018,
+        "exit": 0,
+        "log_sha256": "ecaaac1eb2673fa724337b3703eac9a6a00cdba84bc3f1d0b0dfcec7b38d3bd3",
+        "ok": true,
+        "modules": 2637
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T01:21:41+00:00",
+      "elapsed_s": 2543,
+      "gap_s": 1,
+      "note": "Verified the physical characterization InDelta2P.iff_sequential, 2637 modules and 11873 reports. Next integrate the retained stream printer with physical dimension recovery and the comparison diagnostics.",
+      "source_tree": "9320584a18e34ce8b893ba0848a39a9687e8a67a",
+      "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739"
     }
   ],
   "max_gap_s": 498
