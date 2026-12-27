@@ -159,6 +159,93 @@
         "ok": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-27T01:00:35+00:00",
+      "elapsed_s": 1277,
+      "gap_s": 44,
+      "note": "dependencies passed (43.938 s)",
+      "source_tree": "e1ac1541ca9dfc8c76b7b88e26384f74bbf9e7fb",
+      "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 43.938,
+        "exit": 0,
+        "log_sha256": "2ddf7c1b446cf57ffe1da3cc2aeee18b9d48ff243ba22cbd215744a0cbed3fb0",
+        "ok": true,
+        "roots": 76147,
+        "visited": 82578,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:05:31+00:00",
+      "elapsed_s": 1573,
+      "gap_s": 296,
+      "note": "audit passed (295.869 s)",
+      "source_tree": "e1ac1541ca9dfc8c76b7b88e26384f74bbf9e7fb",
+      "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 295.869,
+        "exit": 0,
+        "log_sha256": "e5be43cd83b9a68511328a253e93c3cb733ae8ffba6809f2ef8a47678f9e0d90",
+        "ok": true,
+        "reports": 11621,
+        "requested": 11621,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T01:10:11+00:00",
+      "elapsed_s": 1853,
+      "gap_s": 280,
+      "note": "replay passed (280.928 s)",
+      "source_tree": "e1ac1541ca9dfc8c76b7b88e26384f74bbf9e7fb",
+      "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 280.928,
+        "exit": 0,
+        "log_sha256": "809ab88452fc6958cee83a0208814e6425ca3e4d563278e713f052d950f6e92d",
+        "ok": true,
+        "modules": 2573
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T01:10:57+00:00",
+      "elapsed_s": 1899,
+      "gap_s": 46,
+      "note": "Physical replay verifier quartic, 2573 modules and 11621 reports passed. Next integrate the machine equivalence between InDelta2P and ATSSequential.Verifiable, the physical oracle compiler and the address writer after separate focused checks.",
+      "source_tree": "e1ac1541ca9dfc8c76b7b88e26384f74bbf9e7fb",
+      "inputs": "3803be30c04838c236b637d0ae280af1d9527686d8a36cf27ae65c3331381a22"
     }
   ],
   "max_gap_s": 498
