@@ -146,6 +146,122 @@
       "note": "f5fffad5 passed build, dependencies and 12838 audit reports. Replay exited 137 after 103 logged modules. Moved Lean off tmpfs, freed 3.4 GiB and will limit parallelism. Focused answerBit, verifier and Upper.complete passed. Repeat all checks on combined inputs.",
       "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
       "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9"
+    },
+    {
+      "at": "2026-12-27T12:40:30+00:00",
+      "elapsed_s": 1112,
+      "gap_s": 25,
+      "note": "Checking 0ea56f34 | Integrated projection, guard reader, total validity and two-block completeness, five threads",
+      "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
+      "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:40:32+00:00",
+      "elapsed_s": 1114,
+      "gap_s": 2,
+      "note": "build passed (2.324 s)",
+      "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
+      "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.324,
+        "exit": 0,
+        "log_sha256": "b189a6413512f3ab84dce40cbee9fb90f89c0da48ad333e157c7548ce5760b27",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:41:03+00:00",
+      "elapsed_s": 1145,
+      "gap_s": 31,
+      "note": "dependencies passed (30.978 s)",
+      "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
+      "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 30.978,
+        "exit": 0,
+        "log_sha256": "14355b1c1f462327ec0a40af877723664965c8a546b08fe2772b612e26aad9fb",
+        "ok": true,
+        "roots": 83615,
+        "visited": 90095,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:45:38+00:00",
+      "elapsed_s": 1420,
+      "gap_s": 275,
+      "note": "audit passed (274.541 s)",
+      "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
+      "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 274.541,
+        "exit": 0,
+        "log_sha256": "fb55679dc88d1267445c54ff8609df9602f82045ee1b24d31a9aa7b51fd20ffd",
+        "ok": true,
+        "reports": 12878,
+        "requested": 12878,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:50:20+00:00",
+      "elapsed_s": 1702,
+      "gap_s": 282,
+      "note": "replay passed (282.213 s)",
+      "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
+      "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 282.213,
+        "exit": 0,
+        "log_sha256": "de1df8bd844b919339c7296f4f7a6a0db327ec9597a7a0567b6d4b85c091308c",
+        "ok": true,
+        "modules": 2875
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T12:50:30+00:00",
+      "elapsed_s": 1712,
+      "gap_s": 10,
+      "note": "Integrated Pre completeness and recovery line passed all checks with five threads. Both adaptive upper bounds compile in development. Check the two physical controllers globally. Next replay arbitrary Sigma2P oracles against hypothetical histories.",
+      "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
+      "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7"
     }
   ],
   "max_gap_s": 629
