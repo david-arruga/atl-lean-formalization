@@ -22,7 +22,123 @@
       "note": "Transfer c791daa7 from 06b8a2e9. All 21 paths disjoint from subsequent main changes. Verify integrated inputs including full replay.",
       "source_tree": "1b290262bd4a7c8543caf3093d143d7813f67cdf",
       "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89"
+    },
+    {
+      "at": "2026-12-27T02:58:29+00:00",
+      "elapsed_s": 52,
+      "gap_s": 18,
+      "note": "Checking Integrated c791daa7 with subsequent main records, entire project",
+      "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
+      "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T02:58:30+00:00",
+      "elapsed_s": 53,
+      "gap_s": 1,
+      "note": "build passed (0.723 s)",
+      "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
+      "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 0.723,
+        "exit": 0,
+        "log_sha256": "9a63c1586bd2994ef5ba1b2bbfae24f5fffb840679385716f06356c0955a90a4",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T02:59:07+00:00",
+      "elapsed_s": 90,
+      "gap_s": 37,
+      "note": "dependencies passed (37.615 s)",
+      "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
+      "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 37.615,
+        "exit": 0,
+        "log_sha256": "d2f2d21994de3cfbe99790aa281b953187a3ff92e424c80aa02ecc71d7b1ad3d",
+        "ok": true,
+        "roots": 80040,
+        "visited": 86481,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:03:48+00:00",
+      "elapsed_s": 371,
+      "gap_s": 281,
+      "note": "audit passed (280.724 s)",
+      "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
+      "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 280.724,
+        "exit": 0,
+        "log_sha256": "217f3a500b2b5dc0a0b3e5768e7a241eed7223cb305e3a3f4c81d79196dd8ada",
+        "ok": true,
+        "reports": 12149,
+        "requested": 12149,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:05:15+00:00",
+      "elapsed_s": 458,
+      "gap_s": 87,
+      "note": "replay failed (87.351 s)",
+      "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
+      "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 87.351,
+        "exit": 137,
+        "log_sha256": "2d4a1b16e42772bc15afcbcb09a170c747233c9ae5a87966ded802822e07abe6",
+        "ok": false,
+        "modules": 880
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:05:33+00:00",
+      "elapsed_s": 476,
+      "gap_s": 18,
+      "note": "Integrated build, dependencies and 12149 reports passed. Replay exited 137 after 880 modules during overlapping focused replay. Retry with reduced concurrency. In isolation, challenger source menu and exact dimensions passed 38 reports, 12 guards and 11 module replays.",
+      "source_tree": "9bdcb36415009746a62f9871d50a88f87476d192",
+      "inputs": "57c82ff437fe0c5ac7be3905bd0111b0bfa634b43b544d3d50719672c89b211e"
     }
   ],
-  "max_gap_s": 34
+  "max_gap_s": 281
 }
