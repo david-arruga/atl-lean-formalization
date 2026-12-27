@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T00:48:49+00:00 | open | 9.5 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
+| 2026-12-27T00:59:03+00:00 | open | 19.8 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
@@ -31,3 +31,6 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T00:39:53+00:00 | 0.6 | Checking Two oracle tape commits through 9143d944. Nine modules, 33 queries. Cold build on 4.33.1. |
 | 2026-12-27T00:48:11+00:00 | 8.9 | build passed (498.246 s) |
 | 2026-12-27T00:48:49+00:00 | 9.5 | dependencies passed (37.484 s) |
+| 2026-12-27T00:54:18+00:00 | 15.0 | audit passed (328.916 s) |
+| 2026-12-27T00:58:43+00:00 | 19.4 | replay passed (265.679 s) |
+| 2026-12-27T00:59:03+00:00 | 19.8 | Integrated 9143d944. 2515 modules, 11391 reports and both diagnostics passed. Physical quartic prefix verifier, stack compiler, printer and setup passed 230 focused reports and 65 replays separately. Next run full verification on these additions. |

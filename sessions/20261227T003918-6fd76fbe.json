@@ -72,6 +72,64 @@
         ]
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-27T00:54:18+00:00",
+      "elapsed_s": 900,
+      "gap_s": 329,
+      "note": "audit passed (328.916 s)",
+      "source_tree": "a75435da4b92fa4b25bd7365de2bafdd23398322",
+      "inputs": "26c3be7b7a4158d1f51b94821defe6d2731080081376c6ba9714bbaa5230b247",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 328.916,
+        "exit": 0,
+        "log_sha256": "3764a0b1852f1f775f4eb8ead6d9d97f2d24eb7a7d7cfb6061440b21df2e6edc",
+        "ok": true,
+        "reports": 11391,
+        "requested": 11391,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T00:58:43+00:00",
+      "elapsed_s": 1165,
+      "gap_s": 265,
+      "note": "replay passed (265.679 s)",
+      "source_tree": "a75435da4b92fa4b25bd7365de2bafdd23398322",
+      "inputs": "26c3be7b7a4158d1f51b94821defe6d2731080081376c6ba9714bbaa5230b247",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 265.679,
+        "exit": 0,
+        "log_sha256": "279dda717ff75ad8aca8117f527d92d7b7609ad4f730b9d71ef703853df4e107",
+        "ok": true,
+        "modules": 2515
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T00:59:03+00:00",
+      "elapsed_s": 1185,
+      "gap_s": 20,
+      "note": "Integrated 9143d944. 2515 modules, 11391 reports and both diagnostics passed. Physical quartic prefix verifier, stack compiler, printer and setup passed 230 focused reports and 65 replays separately. Next run full verification on these additions.",
+      "source_tree": "a75435da4b92fa4b25bd7365de2bafdd23398322",
+      "inputs": "26c3be7b7a4158d1f51b94821defe6d2731080081376c6ba9714bbaa5230b247"
     }
   ],
   "max_gap_s": 498
