@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T13:52:16+00:00 | open | 28.6 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
+| 2026-12-27T14:03:45+00:00 | open | 40.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
@@ -45,3 +45,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T13:46:53+00:00 | 23.2 | audit passed (282.2 s) |
 | 2026-12-27T13:52:12+00:00 | 28.5 | replay passed (319.308 s) |
 | 2026-12-27T13:52:16+00:00 | 28.6 | 43d650b9 passed all four checks. FlatSAT.complete for tight X and Temporal.forward for both temporal grammars compile. Next prove the chain truth lemma, compile physical path tests and transfer hardness on exact words. |
+| 2026-12-27T13:53:04+00:00 | 29.4 | Checking 6e6c8dff / SAT-026 tight X completeness and the two bounded-path implications |
+| 2026-12-27T13:53:05+00:00 | 29.4 | build passed (1.522 s) |
+| 2026-12-27T13:53:44+00:00 | 30.1 | dependencies passed (38.052 s) |
+| 2026-12-27T13:58:21+00:00 | 34.7 | audit passed (277.495 s) |
+| 2026-12-27T14:03:37+00:00 | 40.0 | replay passed (315.429 s) |
+| 2026-12-27T14:03:45+00:00 | 40.1 | 6e6c8dff verified. Temporal.originalComplete, paperComplete, canonical, translate_eq and finiteWitness compile. SAT-027 serial marker equisatisfiability and chunkEmit also compile in isolation. Next connect validation to the physical writer. |

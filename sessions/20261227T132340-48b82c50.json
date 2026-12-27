@@ -254,6 +254,122 @@
       "note": "43d650b9 passed all four checks. FlatSAT.complete for tight X and Temporal.forward for both temporal grammars compile. Next prove the chain truth lemma, compile physical path tests and transfer hardness on exact words.",
       "source_tree": "b5ae5ef09d3b877d61e9d25911a1c0e713a0bd46",
       "inputs": "33e6a8059fa28f30daefc0910f9a43986b439566d9b0c10752b81c985aebb9c4"
+    },
+    {
+      "at": "2026-12-27T13:53:04+00:00",
+      "elapsed_s": 1764,
+      "gap_s": 48,
+      "note": "Checking 6e6c8dff | SAT-026 tight X completeness and the two bounded-path implications",
+      "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
+      "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:53:05+00:00",
+      "elapsed_s": 1765,
+      "gap_s": 1,
+      "note": "build passed (1.522 s)",
+      "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
+      "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.522,
+        "exit": 0,
+        "log_sha256": "8e07e435b36e1347f745d395ab05f58051b141f4321c85cfe6355894ed42df0d",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:53:44+00:00",
+      "elapsed_s": 1804,
+      "gap_s": 39,
+      "note": "dependencies passed (38.052 s)",
+      "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
+      "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 38.052,
+        "exit": 0,
+        "log_sha256": "4871ba34b0e73637de4517469875736fef1c096962da1d923157164f1baae3fa",
+        "ok": true,
+        "roots": 84853,
+        "visited": 91463,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:58:21+00:00",
+      "elapsed_s": 2081,
+      "gap_s": 277,
+      "note": "audit passed (277.495 s)",
+      "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
+      "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 277.495,
+        "exit": 0,
+        "log_sha256": "147af08c726bbaeaba4f538c3cdad594d9e5f1cbee50472685d6f316d82a6c6c",
+        "ok": true,
+        "reports": 13204,
+        "requested": 13204,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T14:03:37+00:00",
+      "elapsed_s": 2397,
+      "gap_s": 316,
+      "note": "replay passed (315.429 s)",
+      "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
+      "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 315.429,
+        "exit": 0,
+        "log_sha256": "512f022b70c9d2d33352d0700a0d01e8cf5fd3d5d65ae862bfd34351add9d0cd",
+        "ok": true,
+        "modules": 2978
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T14:03:45+00:00",
+      "elapsed_s": 2405,
+      "gap_s": 8,
+      "note": "6e6c8dff verified. Temporal.originalComplete, paperComplete, canonical, translate_eq and finiteWitness compile. SAT-027 serial marker equisatisfiability and chunkEmit also compile in isolation. Next connect validation to the physical writer.",
+      "source_tree": "ee37198fe5823129096fb246c8c9ac6c968b7ab6",
+      "inputs": "2728ca3b9650c5debc39635bf38c0a6865e41f3d1aed518aac231cdd78c929e8"
     }
   ],
   "max_gap_s": 361
