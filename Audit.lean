@@ -15098,3 +15098,13 @@ end PrefixRegression
 #print axioms ATL.Complexity.Implicit.Upper.ports
 #print axioms ATL.Complexity.Implicit.Upper.sufficient
 #print axioms ATL.Complexity.Implicit.Upper.complete_of_matrix
+#print axioms ATL.Complexity.Implicit.Upper.first
+#print axioms ATL.Complexity.Implicit.Upper.resolve
+#print axioms ATL.Complexity.Implicit.Upper.position
+#print axioms ATL.Complexity.Implicit.Upper.compare
+#print axioms ATL.Complexity.Implicit.Upper.agreed
+#print axioms ATL.Complexity.Implicit.Upper.shaped
+#print axioms ATL.Complexity.Implicit.Upper.split
+#print axioms ATL.Complexity.Implicit.Upper.match_iff
+#print axioms ATL.Complexity.Implicit.Upper.atomic_test
+#print axioms ATL.Complexity.Implicit.Upper.frame_iff

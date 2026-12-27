@@ -2656,3 +2656,7 @@ import ATL.Complexity.ImplicitClass
 import ATL.Complexity.ImplicitPadding
 import ATL.Complexity.ImplicitCriterion
 import ATL.Complexity.ImplicitPorts
+import ATL.Complexity.ImplicitMatches
+import ATL.Complexity.ImplicitAction
+import ATL.Complexity.ImplicitSplit
+import ATL.Complexity.ImplicitAtomic
