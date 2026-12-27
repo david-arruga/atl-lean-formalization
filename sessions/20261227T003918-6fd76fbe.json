@@ -14,7 +14,16 @@
       "note": "Started",
       "source_tree": "f03805ba03fef753c32322c7b7f39e23abecb870",
       "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67"
+    },
+    {
+      "at": "2026-12-27T00:39:53+00:00",
+      "elapsed_s": 35,
+      "gap_s": 35,
+      "note": "Checking Two oracle tape commits through 9143d944. Nine modules, 33 queries. Cold build on 4.33.1.",
+      "source_tree": "c815bf36f6c2ea526920557e1863ab4fbfe251e3",
+      "inputs": "26c3be7b7a4158d1f51b94821defe6d2731080081376c6ba9714bbaa5230b247",
+      "verified": false
     }
   ],
-  "max_gap_s": 0
+  "max_gap_s": 35
 }

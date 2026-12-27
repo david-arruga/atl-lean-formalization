@@ -2322,3 +2322,12 @@ import ATL.Complexity.ATSDialogueTransfer
 import ATL.Complexity.ATSDecisionResult
 import ATL.Complexity.ATSDecisionDomain
 import ATL.Complexity.ATSClauseExact
+import ATL.Complexity.ATSMachineTransfer
+import ATL.Complexity.ATSOracleTape
+import ATL.Complexity.ATSOracleBoundary
+import ATL.Complexity.ATSOracleDialogue
+import ATL.Complexity.ATSOraclePrefix
+import ATL.Complexity.ATSOracleBalance
+import ATL.Complexity.ATSOraclePadding
+import ATL.Complexity.ATSOracleHistory
+import ATL.Complexity.ATSOracleReply
