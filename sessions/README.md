@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T13:03:28+00:00 | open | 41.5 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
+| 2026-12-27T13:07:19+00:00 | open | 45.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
 | 2026-12-27T03:55:59+00:00 | focused-only | 58.4 | 8.1 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
@@ -52,3 +52,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T13:01:11+00:00 | 39.2 | replay passed (300.576 s) |
 | 2026-12-27T13:01:28+00:00 | 39.5 | 218d55eb complete verification passed. Next checkpoint covers arbitrary adaptive two-block histories, signed challenge reduction for both readings and physical emission through programs. Remaining task is a physical whole-word writer. |
 | 2026-12-27T13:03:28+00:00 | 41.5 | Whole-word writer and both adaptive completeness statements compile in development. Next check the endpoints and begin SAT-026 on tight flat X. |
+| 2026-12-27T13:07:19+00:00 | 45.4 | Final inputs ceea2eee. MC-010 whole timed reductions, both adaptive upper bounds and SAT-026 Flat.package compiled with regressions. Run all four checks now. Next ATL27-06 starts the physical three-block source and flat X printer. |

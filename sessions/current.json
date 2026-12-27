@@ -386,6 +386,14 @@
       "note": "Whole-word writer and both adaptive completeness statements compile in development. Next check the endpoints and begin SAT-026 on tight flat X.",
       "source_tree": "b18689c29c07b640dd3fb0fd3ca3907caccdf951",
       "inputs": "dd1d3f7afae5308e77f78f39fd8a014447ef08783557825bd1e17aab787ea9c6"
+    },
+    {
+      "at": "2026-12-27T13:07:19+00:00",
+      "elapsed_s": 2721,
+      "gap_s": 231,
+      "note": "Final inputs ceea2eee. MC-010 whole timed reductions, both adaptive upper bounds and SAT-026 Flat.package compiled with regressions. Run all four checks now. Next ATL27-06 starts the physical three-block source and flat X printer.",
+      "source_tree": "1ab521a031750c51f00fdc1776185f28bc476365",
+      "inputs": "07735ce156df4e06f2c03d8dbdf147d45c1f20140bf575a21b18e13503e83ec6"
     }
   ],
   "max_gap_s": 629
