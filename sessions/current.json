@@ -72,7 +72,91 @@
       "note": "PortTravel and PortEndpoint pass. All 19 new axiom queries elaborated in isolation. Single.singleRun and Single.complete compile under the original reduction definition. Next run the full suite after the private cold build. Develop SAT-023 separately.",
       "source_tree": "b3587068dfc73765c85ea081f6be181fa408ffb7",
       "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2"
+    },
+    {
+      "at": "2026-12-27T17:34:12+00:00",
+      "elapsed_s": 874,
+      "gap_s": 260,
+      "note": "Checking dc328b6b | SAT-022 single transducer on the inherited core",
+      "source_tree": "332f0f995d269a866faefe4241f8cd421f32632e",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:34:14+00:00",
+      "elapsed_s": 876,
+      "gap_s": 2,
+      "note": "build passed (1.885 s)",
+      "source_tree": "332f0f995d269a866faefe4241f8cd421f32632e",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.885,
+        "exit": 0,
+        "log_sha256": "a4d14a9edd5ced4fad9307e7b849daef39930aa0a26d9df7b0478daa5ef58781",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:34:55+00:00",
+      "elapsed_s": 917,
+      "gap_s": 41,
+      "note": "dependencies passed (40.927 s)",
+      "source_tree": "332f0f995d269a866faefe4241f8cd421f32632e",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 40.927,
+        "exit": 0,
+        "log_sha256": "feaf41099af3b5cfaa882fb66905e93910c36ed310a6914484074e4efb9d1d6d",
+        "ok": true,
+        "roots": 85491,
+        "visited": 92104,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:40:25+00:00",
+      "elapsed_s": 1247,
+      "gap_s": 330,
+      "note": "audit passed (330.042 s)",
+      "source_tree": "332f0f995d269a866faefe4241f8cd421f32632e",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 330.042,
+        "exit": 0,
+        "log_sha256": "5dd1adfa8d6b8f075bbaec9f16e5725fd52fa5fe28bedec72c34f089f9faee3c",
+        "ok": true,
+        "reports": 13361,
+        "requested": 13361,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
-  "max_gap_s": 268
+  "max_gap_s": 330
 }

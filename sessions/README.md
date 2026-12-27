@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T17:29:52+00:00 | open | 10.2 | 4.5 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
+| 2026-12-27T17:40:25+00:00 | open | 20.8 | 5.5 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
 | 2026-12-27T14:20:49+00:00 | checks-passed | 57.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
@@ -37,3 +37,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T17:28:25+00:00 | 8.8 | StackPort.target / forward stack output for all machines and exponents passed |
 | 2026-12-27T17:29:44+00:00 | 10.1 | SAT-022 / sourcePort, joined, singleRun and complete passed |
 | 2026-12-27T17:29:52+00:00 | 10.2 | PortTravel and PortEndpoint pass. All 19 new axiom queries elaborated in isolation. Single.singleRun and Single.complete compile under the original reduction definition. Next run the full suite after the private cold build. Develop SAT-023 separately. |
+| 2026-12-27T17:34:12+00:00 | 14.6 | Checking dc328b6b / SAT-022 single transducer on the inherited core |
+| 2026-12-27T17:34:14+00:00 | 14.6 | build passed (1.885 s) |
+| 2026-12-27T17:34:55+00:00 | 15.3 | dependencies passed (40.927 s) |
+| 2026-12-27T17:40:25+00:00 | 20.8 | audit passed (330.042 s) |
