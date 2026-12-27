@@ -1,6 +1,16 @@
 # ATL Lean Formalization · Project checkpoint
 
-## Start here · 26 December 2026
+## Start here · 27 December 2026
+
+**Phase I · ATL27-01.** [Binary ATS decisions](docs/atl27-01.md) · [Verification record](sessions/20261226T231518-8d20de40.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
+
+**Verified inputs.** [75cecff2](https://github.com/david-arruga/atl-lean-formalization/commit/75cecff27ffed1b8823a8e0f3aec65b824e8923a) · Lean 4.33.1 · 73,722 roots · 80,138 declarations visited · 11,358 matched axiom reports · 2,506 replayed modules. Only propext, Classical.choice and Quot.sound appeared. [Recorded commands](sessions/20261226T231518-8d20de40.json). These figures exclude the new [oracle tape candidate](sessions/20261226T231518-8d20de40.md#oracle-tape-candidate). The earlier numbered candidate is integrated.
+
+**MC-011 · Partial.** For valid one-step inputs the certificate is at most the length of the binary input and verification has quadratic indexed work. The direct 3SAT writer has a cubic clock and emits the exact numbered word. The full decision algorithm agrees with the existing compiler, including both failure modes. It uses at most $N+N^3$ adaptive SAT queries and $768(N+1)^4$ indexed work outside the oracle. Lower bounds cover bounded verifier projections, sequential SAT and a controller with a uniform prefix verifier. Physical machine implementations remain open.
+
+**Inventory.** [118 IDs](ROADMAP.md#core-checkpoint), 5 definitions, 100 proved, 4 partial and 9 open. The scope remains classical ATL. Continue MC-011 first. REP-004, REP-005 and SAT-020 retain their qualifications. No thesis work or deferred EQ-006 investigation is part of this block.
+
+### Previous baseline · ATL26-03
 
 **Phase I · ATL26-03.** [Guarded translations](docs/atl26-03.md) · [ATS predecessors](docs/ats-predecessors.md) · [Verification record](sessions/20261226T215514-5ea62b46.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
 
@@ -1314,13 +1324,20 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-MC-011 · Verify the [numbered candidate](sessions/20261226T215514-5ea62b46.md#numbered-candidate) globally, then bound the writer from a concrete three-literal input encoding. The candidate [afd5f82c](https://github.com/david-arruga/atl-lean-formalization/commit/afd5f82c7b195be45a152c78dc0504287328139b) is on `recovery-atl26-03-clauses-5ea62b46`. It has focused checks only.
+MC-011 · Integrate and verify the [two oracle tape commits](sessions/20261226T231518-8d20de40.md#oracle-tape-candidate) against the current remote tree. The first new mathematical obligation is to prove `InP (ATSOracleTape.language T d)` for fixed table T and exponent d. The candidate already supplies the exact read theorem, bounded replay and a proof of `ATSDialogue.Checks` for a SAT oracle.
 
 ### Handoff for the next session
 
-Read the remote monitor and subsequent commits. Confirm the chain [c9a06f52](https://github.com/david-arruga/atl-lean-formalization/commit/c9a06f5246131b06515a4eebcc9a6835ec4d729d) → [88f7b749](https://github.com/david-arruga/atl-lean-formalization/commit/88f7b749bd4d00906ab6a91968fdc82458364f09) → [afd5f82c](https://github.com/david-arruga/atl-lean-formalization/commit/afd5f82c7b195be45a152c78dc0504287328139b) and final candidate tree `2a0e59589253e40375b7f24979fec2fb19a7cad1`. Inspect the nine paths. Take only the five ATSClauseIndex, ATSClauseRows, ATSClauseTransfer, ATSClauseSupport and ATSClauseBits modules in ATL/Complexity, the ATSClauseTransfer and ATSClauseBits diagnostics in checks, the five ATL.lean imports and the 28 Audit.lean additions after checking for conflicts. Preserve the current monitor and documentation. Run both diagnostics. Check the ordinal equivalences, proposal membership, validity, transfer of every predecessor query, root truth, variable compaction, exact decoding and the polynomial bit bound. Run the full suite before treating these proofs as integrated.
+Read the current remote monitor and subsequent commits. Confirm the chain [75cecff2](https://github.com/david-arruga/atl-lean-formalization/commit/75cecff27ffed1b8823a8e0f3aec65b824e8923a) → [b13614a6](https://github.com/david-arruga/atl-lean-formalization/commit/b13614a6db03ff3f40163af473ae86a3173690cd) → [9143d944](https://github.com/david-arruga/atl-lean-formalization/commit/9143d944d65b5a4760e20efa858f830705c58383) on `recovery-atl27-01-oracle-8d20de40`. The final candidate tree is `80a45e8be958a03bfc11599638251f08ecc4de93`. Compare the thirteen changed paths with current main. Preserve the current monitor and documentation. Transfer the following additions only after checking for conflicts.
 
-Then fix the source word encoding and count the time to generate `reductionWord` directly. Start with a counted first-occurrence search over the three variable identifiers per clause. Prove agreement with `slot` for each occurrence and bound bit comparisons even when variable names are large. The candidate already bounds target length in terms of clause count. Avoid enumerating the product of joint moves. Use [possible successors](docs/ats-predecessors.md#the-exact-repair) when verifying the witness. State the ATS validity convention, prove the hardness transfer from a suitable 3SAT language and keep the deterministic oracle upper bound and adaptive lower bound for full ATL separate.
+* The nine modules in ATL/Complexity are ATSMachineTransfer, ATSOracleTape, ATSOracleBoundary, ATSOracleDialogue, ATSOraclePrefix, ATSOracleBalance, ATSOracleHistory, ATSOraclePadding and ATSOracleReply.
+* The two checks in checks are ATSOracleTape and ATSOracleReply. Include nine public imports and 33 named audit requests. Run both diagnostics and verify globally before relying on the candidate.
+
+Start with [ATSOracleReply](https://github.com/david-arruga/atl-lean-formalization/blob/9143d944d65b5a4760e20efa858f830705c58383/ATL/Complexity/ATSOracleReply.lean). The verifier consumes `ATSSequential.input`, reconstructs the current question from earlier supplied answers, and uses one witness of length $(N+2)^d$. A query uses only the first bits up to its own length. The previous answers may be arbitrary. The candidate already proves the semantic reduction for every canonical history. No assumption of true prior answers is needed.
+
+For the machine proof, give a finite representation of a work configuration with a bounded left and right segment and a reversed query buffer. Prove a one-step simulation of ordinary instructions, query submission with either supplied bit, and termination. Next prove an invariant for the clocked replay on every prefix. Bound the raw decoder and replay on every binary word, including malformed masks and timeouts. Show that the resulting ordinary machine decides the same language as `verify T d` within a polynomial. Use the fixed machine and exponent, with a first-halt proof. The canonical decoding equation alone cannot discharge this total time claim.
+
+The writer premise is separate. Realize the fixed maps in [ATSMachineTransfer](https://github.com/david-arruga/atl-lean-formalization/blob/9143d944d65b5a4760e20efa858f830705c58383/ATL/Complexity/ATSMachineTransfer.lean) by physical transducers giving first halt, exact binary output and a polynomial clock. An indexed estimate by itself only bounds the stated algorithm. For membership, implement the listed decision procedure and SAT certificate reader in the chosen machine model. Keep the promised predecessor separate from checking validity. Record the role of the six-tag syntax and the typed Release operation. See [scientific status](docs/atl27-01.md#scientific-status).
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
