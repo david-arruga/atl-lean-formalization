@@ -209,7 +209,165 @@
       "note": "dc328b6b passed all commands, but replay also visited 15 development modules. Isolated the build products. Integrated those exact 18 paths from 4c5b47ac. BlockChecks passed in 0.972 s. Reverify all 3045 tracked modules with exact set comparison.",
       "source_tree": "e3205dce2733a12e61f1404baa8d5ca74085e340",
       "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7"
+    },
+    {
+      "at": "2026-12-27T17:45:41+00:00",
+      "elapsed_s": 1563,
+      "gap_s": 13,
+      "note": "Checking ed002cee | SAT-022 and SAT-023, exact integrated sources",
+      "source_tree": "d77991a871ae736b9effca43758de4b5a1c30884",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:45:44+00:00",
+      "elapsed_s": 1566,
+      "gap_s": 3,
+      "note": "build passed (3.337 s)",
+      "source_tree": "d77991a871ae736b9effca43758de4b5a1c30884",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.337,
+        "exit": 0,
+        "log_sha256": "fab36ddd6dc0c694ec7ef6c79775d009a43b6837d5996dc7b41b049c2d182d49",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:46:38+00:00",
+      "elapsed_s": 1620,
+      "gap_s": 54,
+      "note": "dependencies passed (53.895 s)",
+      "source_tree": "d77991a871ae736b9effca43758de4b5a1c30884",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 53.895,
+        "exit": 0,
+        "log_sha256": "ecbaf65d9d603836ff24ee976be251292b9bfdbb606fa96a0a34ead0dc774d5a",
+        "ok": true,
+        "roots": 85830,
+        "visited": 92444,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:52:19+00:00",
+      "elapsed_s": 1961,
+      "gap_s": 341,
+      "note": "audit passed (340.646 s)",
+      "source_tree": "d77991a871ae736b9effca43758de4b5a1c30884",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 340.646,
+        "exit": 0,
+        "log_sha256": "907fc2b8d0334755dde65a184b6c01893c4695f44c0bd307a6d2870bcaaa1d48",
+        "ok": true,
+        "reports": 13447,
+        "requested": 13447,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:57:21+00:00",
+      "elapsed_s": 2263,
+      "gap_s": 302,
+      "note": "replay passed (302.68 s)",
+      "source_tree": "d77991a871ae736b9effca43758de4b5a1c30884",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 302.68,
+        "exit": 0,
+        "log_sha256": "8a1463ac8b989567003ed8be2d5f50aca6d82303b48ebf6dc9557323c2491563",
+        "ok": true,
+        "modules": 3045
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T17:57:40+00:00",
+      "elapsed_s": 2282,
+      "gap_s": 19,
+      "note": "SAT-023 | total primitive writer on arbitrary words passed",
+      "source_tree": "bb4c3f00c7ef1c64643710f4d23ce7ff80d5a1f6",
+      "inputs": "0554be2728e7f79f8cf10789d885b17e7b0ae734ddd08e85e8701d434dcabfff",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.BlockPrimitiveReduction"
+        ],
+        "seconds": 9.946,
+        "exit": 0,
+        "log_sha256": "18bd891a413376b1d6ccf9faa57bd7bba3e186611ecbeacaf0c6e86bfa1573df",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:57:41+00:00",
+      "elapsed_s": 2283,
+      "gap_s": 1,
+      "note": "One-variable endpoints | all concurrent carriers, exact output, support and bit bounds passed",
+      "source_tree": "bb4c3f00c7ef1c64643710f4d23ce7ff80d5a1f6",
+      "inputs": "0554be2728e7f79f8cf10789d885b17e7b0ae734ddd08e85e8701d434dcabfff",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.BlockEndpoint"
+        ],
+        "seconds": 1.17,
+        "exit": 0,
+        "log_sha256": "5f37e157810e28e5f7bf3089fe17f2d1578465771c320c58ed58ac51676d55f9",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:58:02+00:00",
+      "elapsed_s": 2304,
+      "gap_s": 21,
+      "note": "ed002cee passed all four stages, including an exact match of 3045 replayed modules. Added the primitive syntax, arbitrary names and explicit bit bounds. All seven diagnostics pass, 45 examples, 18 guards and ten named regression theorems. Next check the final 3057-module set.",
+      "source_tree": "bb4c3f00c7ef1c64643710f4d23ce7ff80d5a1f6",
+      "inputs": "0554be2728e7f79f8cf10789d885b17e7b0ae734ddd08e85e8701d434dcabfff"
     }
   ],
-  "max_gap_s": 330
+  "max_gap_s": 341
 }

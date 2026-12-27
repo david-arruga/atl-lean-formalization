@@ -2861,3 +2861,15 @@ import ATL.Complexity.BlockChunk
 import ATL.Complexity.BlockScan
 import ATL.Complexity.BlockEmit
 import ATL.Complexity.BlockReduction
+import ATL.Satisfiability.BlockNames
+import ATL.Satisfiability.BlockPaper
+import ATL.Satisfiability.BlockPaperMap
+import ATL.Satisfiability.BlockPrimitive
+import ATL.Satisfiability.BlockPrimitiveRead
+import ATL.Complexity.BlockLength
+import ATL.Complexity.BlockPrimitiveText
+import ATL.Complexity.BlockPrimitiveWriter
+import ATL.Complexity.BlockPrimitiveMap
+import ATL.Complexity.BlockPrimitiveSyntax
+import ATL.Complexity.BlockPrimitiveReduction
+import ATL.Complexity.BlockEndpoint
