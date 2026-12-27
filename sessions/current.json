@@ -1,7 +1,7 @@
 {
   "id": "20261227T132340-48b82c50",
   "start": "2026-12-27T13:23:40+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "828eea2972ff4381175610f441a852cfab8311b7",
   "base_tree": "ac3e3988eafcb91803ff8b4d49176745250cbc79",
   "goal": "ATL27-06 | SAT-026 | Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership.",
@@ -378,6 +378,122 @@
       "note": "Final proof inputs | c27a90ee read back. SAT-026 and SAT-021 complete, SAT-027 timed marker reduction, SAT-022 membership and three timed stages. Marker.Single.SourcePort remains open. Next verify all inputs and close directly on success.",
       "source_tree": "86efc15bf2d87c9f5e879d680d5a3af3237d000a",
       "inputs": "4603c29b667c478528c462e9873b5827ecd6c5e7e89e8fc3bf0c67ec2b33e116"
+    },
+    {
+      "at": "2026-12-27T14:10:06+00:00",
+      "elapsed_s": 2786,
+      "gap_s": 41,
+      "note": "Checking 6dd00100 | SAT-026, SAT-021, SAT-027, SAT-022 stages and full inherited kernel",
+      "source_tree": "0b1dcb5812e2f7af1a7b2b5ac95d5f275f538676",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T14:10:08+00:00",
+      "elapsed_s": 2788,
+      "gap_s": 2,
+      "note": "build passed (2.725 s)",
+      "source_tree": "0b1dcb5812e2f7af1a7b2b5ac95d5f275f538676",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 2.725,
+        "exit": 0,
+        "log_sha256": "1238db086168733639eaf6f035e0713410d16fd293eec2009ab1b45f7f2ead04",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T14:10:49+00:00",
+      "elapsed_s": 2829,
+      "gap_s": 41,
+      "note": "dependencies passed (40.116 s)",
+      "source_tree": "0b1dcb5812e2f7af1a7b2b5ac95d5f275f538676",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 40.116,
+        "exit": 0,
+        "log_sha256": "afebd5d042c9b53730fd1fb1733076a707368aed0437cb8141e4791c0afc4a7d",
+        "ok": true,
+        "roots": 85371,
+        "visited": 91981,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T14:15:25+00:00",
+      "elapsed_s": 3105,
+      "gap_s": 276,
+      "note": "audit passed (276.411 s)",
+      "source_tree": "0b1dcb5812e2f7af1a7b2b5ac95d5f275f538676",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 276.411,
+        "exit": 0,
+        "log_sha256": "8f09612336be552cae06ef12fd86e621caa6715aef73bcc767f0d1aa1234f0ab",
+        "ok": true,
+        "reports": 13342,
+        "requested": 13342,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T14:20:49+00:00",
+      "elapsed_s": 3429,
+      "gap_s": 324,
+      "note": "replay passed (323.361 s)",
+      "source_tree": "0b1dcb5812e2f7af1a7b2b5ac95d5f275f538676",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 323.361,
+        "exit": 0,
+        "log_sha256": "6ce175b2d38fdd8469c20c123f5c45460d5c0a84c4a2786e67910307b300bbdf",
+        "ok": true,
+        "modules": 3023
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T14:20:49+00:00",
+      "elapsed_s": 3429,
+      "gap_s": 0,
+      "note": "ATL27-06 | SAT-026, SAT-021 and SAT-027 proved. SAT-022 partial. Next prove Marker.Single.SourcePort or supply Joined directly, then use complete_of_joined. No pending MC-010 integration.",
+      "source_tree": "0b1dcb5812e2f7af1a7b2b5ac95d5f275f538676",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e"
     }
   ],
   "max_gap_s": 361

@@ -4,6 +4,14 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-06 · Which choices must be shared?
+
+In [flat satisfiability](atl27-06.md#what-a-universal-word-requests), the root labels and the truth of every strategic occurrence must be fixed before any profile is selected. Voting by occurrence address keeps disjoint positive requirements simultaneous. A challenge can test a proper coalition by choosing high votes outside it. There is no outside vote against the grand coalition, so every path must refute each of its negative requirements. A failed until also needs a witness to preserve failure under time compression. The first goal or guard violation handles both polarities, with goal taking precedence at a tie.
+
+[One-letter markers](atl27-06.md#one-letter-serial-markers) can share the same chain because each source letter is identified by its distance to a unique true vertex. The inverse reads labels before removing marker edges. A closed complement prevents a path from returning through a discarded vertex. This is a serial graph argument. It does not resolve the intermediate-coalition problem of SAT-023.
+
+[Three stages](../ATL/Complexity/MarkerStages.lean) show that the words and time bounds fit together. The catalogue requires a single timed transducer. [SourcePort](../ATL/Complexity/MarkerSourcePort.lean) suffices because the existing direct scan already emits the destination in its final signature.
+
 ## ATL27-05 · What can one challenge verify?
 
 The [guard reader](atl27-05.md#from-arbitrary-bits-to-a-destination) separates bounded movement from validation. A synthetic bit can keep a total stack run moving. Requiring a real token at every live boundary makes it impossible to complete a truncated field that way. Once there are no pending operands, the rest belongs to the caller. This is why a guard reader can be used inside a row and still preserve arbitrary suffixes.

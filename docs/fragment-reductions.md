@@ -2,7 +2,7 @@
 
 [Catalogue SAT-021–027](../THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) · [Signature conventions](../SCOPE.md#agent-conventions-for-satisfiability)
 
-**Status.** [ATL27-05](atl27-05.md#sat-026-on-tight-flat-x) proves the semantic reduction for flat X, exact player support and a node count. The binary complexity bounds and the later reductions in this note remain paper arguments. A flat formula restricts strategic nesting. A single-variable formula restricts the propositional alphabet.
+**Status.** [ATL27-06](atl27-06.md) proves SAT-021, SAT-026 and SAT-027 on words. SAT-022 has a membership proof and a chain of three polynomial reductions with a common clock bound. The [single writer](../ATL/Complexity/MarkerJoin.lean) still requires implementation. SAT-023 below remains a separate paper argument.
 
 ## Flat formulas already using only X
 
@@ -59,6 +59,8 @@ $$
 **Backward.** Retain just the reachable H states and the edges between them. The first global implication gives seriality. By the second, once a path leaves H it can never return. Thus the retained states reachable from a real state are exactly the real states reachable from it in the target. Define each source atom by the target truth of $EX\,D_i$ before removing any vertices. Induction now works for guarded AX and AG, even under negation. An arbitrary satisfying target need not have the canonical chains. The argument uses only the truth of their tests.
 
 After dense renaming of occurring atoms, n is at most the formula length. Each test has linear length in its index and the other clauses copy each translated operand once. Tree length is at most quadratic. Implementing EX by Boolean duality keeps the output in the AX, AG fragment. Applying [SAT-025](reduction-sources.md#one-translation-for-four-signature-conventions) uses only the empty coalition apart from optional support padding, which reuses b. Hence the same paper lower-bound route works for fixed, supplied, tight and general signatures. Membership must be inherited separately for each convention.
+
+[Marker.correct](../ATL/Complexity/MarkerCorrect.lean) shares one countdown across all original vertices. The graph has q+p+2 vertices for q original states and p declared atoms. The false sink is index zero, the terminal true state is index one and the zero-based source atom i starts at index i+2. The [polynomial writer](../ATL/Complexity/MarkerTimed.lean) sends malformed and off-fragment words to a fixed malformed output. [Single.transferOne](../ATL/Complexity/MarkerTransferOne.lean) establishes the next reduction for each fixed positive player count. The other signature conventions in the preceding paragraph are outside this one-letter result.
 
 ## A separate test for full ATL
 

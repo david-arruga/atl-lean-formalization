@@ -2,6 +2,16 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-06 · Flat satisfiability and one-letter markers
+
+27 December 2026 · [Results](docs/atl27-06.md) · [Verification](sessions/20261227T132340-48b82c50.md) · 118 IDs, 5 definitions, 105 proved, 4 partial and 4 open. [Handoff](ESTADO.md#next-block)
+
+**SAT-026 and SAT-021 proved.** One timed writer handles the three-block source. The upper bounds check a common root record, a universal profile and an existential response. A decisive instant per temporal objective suffices. A finite path table realizes the consistent records. The two temporal grammars preserve the original G semantics and the inclusive endpoint for R.
+
+**SAT-027 proved and SAT-022 partial.** The one-letter reduction uses a shared countdown, a closed complement of the real states and a physical scan of every occurrence. The fixed-player decision procedure checks both headers. The three timed reductions have a common polynomial total. Producing the final answer by one transducer still requires a proof.
+
+[6dd00100](https://github.com/david-arruga/atl-lean-formalization/commit/6dd00100ced94f9f45130e7c02a759ebef66a41a) · Lean 4.33.1 · 85,371 roots · 91,981 declarations visited · 13,342 matched axiom reports · 3,023 replayed modules. All new modules and diagnostics are included in the verification record.
+
 ## ATL27-05 · Ordered guards and tight flat X
 
 27 December 2026 · [Results](docs/atl27-05.md) · [Verification](sessions/20261227T122158-2838efa6.md) · 118 IDs, 5 definitions, 102 proved, 4 partial and 7 open. [Handoff](ESTADO.md#next-block)
