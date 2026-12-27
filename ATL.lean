@@ -2653,3 +2653,6 @@ import ATL.Complexity.ImplicitPrint
 import ATL.Complexity.ImplicitEmit
 import ATL.Complexity.ImplicitTimed
 import ATL.Complexity.ImplicitClass
+import ATL.Complexity.ImplicitPadding
+import ATL.Complexity.ImplicitCriterion
+import ATL.Complexity.ImplicitPorts

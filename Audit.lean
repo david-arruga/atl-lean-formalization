@@ -15090,3 +15090,11 @@ end PrefixRegression
 #print axioms ATL.Complexity.Implicit.Projection.characterization
 #print axioms ATL.Complexity.Implicit.Projection.physical
 #print axioms ATL.Complexity.Implicit.Projection.preHard
+#print axioms ATL.Complexity.Implicit.menu_size
+#print axioms ATL.Complexity.Implicit.row_size
+#print axioms ATL.Complexity.Implicit.fits
+#print axioms ATL.Complexity.Implicit.padded
+#print axioms ATL.Complexity.Implicit.Upper.iff_pre
+#print axioms ATL.Complexity.Implicit.Upper.ports
+#print axioms ATL.Complexity.Implicit.Upper.sufficient
+#print axioms ATL.Complexity.Implicit.Upper.complete_of_matrix
