@@ -262,6 +262,122 @@
       "note": "Integrated Pre completeness and recovery line passed all checks with five threads. Both adaptive upper bounds compile in development. Check the two physical controllers globally. Next replay arbitrary Sigma2P oracles against hypothetical histories.",
       "source_tree": "111dd574ee3ed0307c9f92b9d2132a2a1796a7e0",
       "inputs": "122c2b44008a0ba98e8af8c1dddd8d8e873ed775aad2e2e364a2f473c38122d7"
+    },
+    {
+      "at": "2026-12-27T12:50:59+00:00",
+      "elapsed_s": 1741,
+      "gap_s": 29,
+      "note": "Checking 218d55eb | Both adaptive upper bounds, full guarded language with and without Release",
+      "source_tree": "de0100bf0556886d5977b8b4404914b4a38976b5",
+      "inputs": "5c6353cee0426c0d0896bc04137a74f49daccddb1cf29a92d6b0677bca279c32",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:51:00+00:00",
+      "elapsed_s": 1742,
+      "gap_s": 1,
+      "note": "build passed (1.73 s)",
+      "source_tree": "de0100bf0556886d5977b8b4404914b4a38976b5",
+      "inputs": "5c6353cee0426c0d0896bc04137a74f49daccddb1cf29a92d6b0677bca279c32",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.73,
+        "exit": 0,
+        "log_sha256": "d271464ba3459e2801c26b704bf23ca808217133fb449ad7a5f048ddc6758cf5",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:51:36+00:00",
+      "elapsed_s": 1778,
+      "gap_s": 36,
+      "note": "dependencies passed (36.148 s)",
+      "source_tree": "de0100bf0556886d5977b8b4404914b4a38976b5",
+      "inputs": "5c6353cee0426c0d0896bc04137a74f49daccddb1cf29a92d6b0677bca279c32",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 36.148,
+        "exit": 0,
+        "log_sha256": "5da1eb7a1ac8fee694a56c482600408037169508c44ebdba8aaaf454bbfd18ea",
+        "ok": true,
+        "roots": 83823,
+        "visited": 90303,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:56:10+00:00",
+      "elapsed_s": 2052,
+      "gap_s": 274,
+      "note": "audit passed (273.439 s)",
+      "source_tree": "de0100bf0556886d5977b8b4404914b4a38976b5",
+      "inputs": "5c6353cee0426c0d0896bc04137a74f49daccddb1cf29a92d6b0677bca279c32",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 273.439,
+        "exit": 0,
+        "log_sha256": "4103d5817bc305a1ed83c3de0d7e0ed64c8c79087ede10e04fb36e9f77f466ec",
+        "ok": true,
+        "reports": 12942,
+        "requested": 12942,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T13:01:11+00:00",
+      "elapsed_s": 2353,
+      "gap_s": 301,
+      "note": "replay passed (300.576 s)",
+      "source_tree": "de0100bf0556886d5977b8b4404914b4a38976b5",
+      "inputs": "5c6353cee0426c0d0896bc04137a74f49daccddb1cf29a92d6b0677bca279c32",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 300.576,
+        "exit": 0,
+        "log_sha256": "264b7d6853205fc7e3ae628ed8d7227a35bdaf53f3f13c24f9094a3b5043653a",
+        "ok": true,
+        "modules": 2893
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T13:01:28+00:00",
+      "elapsed_s": 2370,
+      "gap_s": 17,
+      "note": "218d55eb complete verification passed. Next checkpoint covers arbitrary adaptive two-block histories, signed challenge reduction for both readings and physical emission through programs. Remaining task is a physical whole-word writer.",
+      "source_tree": "de0100bf0556886d5977b8b4404914b4a38976b5",
+      "inputs": "5c6353cee0426c0d0896bc04137a74f49daccddb1cf29a92d6b0677bca279c32"
     }
   ],
   "max_gap_s": 629
