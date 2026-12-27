@@ -1,0 +1,20 @@
+{
+  "id": "20261227T003918-6fd76fbe",
+  "start": "2026-12-27T00:39:18+00:00",
+  "state": "open",
+  "base": "fcdd6ee7d4b3238ff9452c47309b063657411eaf",
+  "base_tree": "f03805ba03fef753c32322c7b7f39e23abecb870",
+  "goal": "ATL27-02 | MC-011 | Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories.",
+  "owner_hash": "18beb9ebb69d1e0577dcef525df51368d99bddb1654bb4efeba97b813411d5c4",
+  "events": [
+    {
+      "at": "2026-12-27T00:39:18+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "f03805ba03fef753c32322c7b7f39e23abecb870",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67"
+    }
+  ],
+  "max_gap_s": 0
+}
