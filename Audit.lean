@@ -13712,3 +13712,14 @@ end PrefixRegression
 #print axioms ATL.Complexity.ATSOracleTape.drops
 #print axioms ATL.Complexity.ATSOracleTape.reserve
 #print axioms ATL.Complexity.ATSOracleTape.bounded
+#print axioms ATL.Complexity.ATSOracleTape.seek_balance
+#print axioms ATL.Complexity.ATSOracleTape.balance
+#print axioms ATL.Complexity.ATSOracleTape.query_length
+#print axioms ATL.Complexity.ATSOracleTape.padded
+#print axioms ATL.Complexity.ATSOracleTape.terminal_reply
+#print axioms ATL.Complexity.ATSOracleTape.first_absent
+#print axioms ATL.Complexity.ATSOracleTape.mask_ofFn
+#print axioms ATL.Complexity.ATSOracleTape.decode_input
+#print axioms ATL.Complexity.ATSOracleTape.verify_input
+#print axioms ATL.Complexity.ATSOracleTape.checks
+#print axioms ATL.Complexity.ATSOracleTape.reduction_via_replay
