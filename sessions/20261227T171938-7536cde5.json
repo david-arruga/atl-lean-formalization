@@ -1,0 +1,20 @@
+{
+  "id": "20261227T171938-7536cde5",
+  "start": "2026-12-27T17:19:38+00:00",
+  "state": "open",
+  "base": "4ab43ba9bcc07286f47e56757e91577475764d8c",
+  "base_tree": "f429f989b840b5f263a1385dbaaa6046ffa004e8",
+  "goal": "ATL27-07 | SAT-022 | Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature.",
+  "owner_hash": "b5f0b0e65c96d92152509aad555bdd6bcb70473e61e2c23800e5e73de99251a7",
+  "events": [
+    {
+      "at": "2026-12-27T17:19:38+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "f429f989b840b5f263a1385dbaaa6046ffa004e8",
+      "inputs": "f44ec0b3a3eacbf2eba5e1673fd39afd1fd5bba22b9314d5e2247d663b81be5e"
+    }
+  ],
+  "max_gap_s": 0
+}

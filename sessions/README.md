@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-27T17:19:38+00:00 | open | 0.0 | 0.0 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
 | 2026-12-27T14:20:49+00:00 | checks-passed | 57.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
@@ -31,30 +32,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-27T13:23:40+00:00 | 0.0 | Started |
-| 2026-12-27T13:29:41+00:00 | 6.0 | The three-block accepting tableau, FlatSAT.correct, timed writer and hardness compile in development. Next audit the complete input and derive a one-step response criterion for tight X. |
-| 2026-12-27T13:30:15+00:00 | 6.6 | Checking 600fe0c8 / SAT-026 physical hardness and all inherited proofs |
-| 2026-12-27T13:30:17+00:00 | 6.6 | build passed (2.483 s) |
-| 2026-12-27T13:30:56+00:00 | 7.3 | dependencies passed (39.042 s) |
-| 2026-12-27T13:35:32+00:00 | 11.9 | audit passed (275.814 s) |
-| 2026-12-27T13:40:47+00:00 | 17.1 | replay passed (314.944 s) |
-| 2026-12-27T13:40:51+00:00 | 17.2 | 600fe0c8 passed the full suite. FlatSAT.every_eq, checked_eq, named_eq, acceptTest and respond compile in development. Next realize the bounded universal challenge by a finite table and prove the converse. |
-| 2026-12-27T13:41:29+00:00 | 17.8 | Checking 43d650b9 / SAT-026 physical tests and one-step responses |
-| 2026-12-27T13:41:31+00:00 | 17.9 | build passed (1.521 s) |
-| 2026-12-27T13:42:11+00:00 | 18.5 | dependencies passed (39.876 s) |
-| 2026-12-27T13:46:53+00:00 | 23.2 | audit passed (282.2 s) |
-| 2026-12-27T13:52:12+00:00 | 28.5 | replay passed (319.308 s) |
-| 2026-12-27T13:52:16+00:00 | 28.6 | 43d650b9 passed all four checks. FlatSAT.complete for tight X and Temporal.forward for both temporal grammars compile. Next prove the chain truth lemma, compile physical path tests and transfer hardness on exact words. |
-| 2026-12-27T13:53:04+00:00 | 29.4 | Checking 6e6c8dff / SAT-026 tight X completeness and the two bounded-path implications |
-| 2026-12-27T13:53:05+00:00 | 29.4 | build passed (1.522 s) |
-| 2026-12-27T13:53:44+00:00 | 30.1 | dependencies passed (38.052 s) |
-| 2026-12-27T13:58:21+00:00 | 34.7 | audit passed (277.495 s) |
-| 2026-12-27T14:03:37+00:00 | 40.0 | replay passed (315.429 s) |
-| 2026-12-27T14:03:45+00:00 | 40.1 | 6e6c8dff verified. Temporal.originalComplete, paperComplete, canonical, translate_eq and finiteWitness compile. SAT-027 serial marker equisatisfiability and chunkEmit also compile in isolation. Next connect validation to the physical writer. |
-| 2026-12-27T14:09:25+00:00 | 45.8 | Final proof inputs / c27a90ee read back. SAT-026 and SAT-021 complete, SAT-027 timed marker reduction, SAT-022 membership and three timed stages. Marker.Single.SourcePort remains open. Next verify all inputs and close directly on success. |
-| 2026-12-27T14:10:06+00:00 | 46.4 | Checking 6dd00100 / SAT-026, SAT-021, SAT-027, SAT-022 stages and full inherited kernel |
-| 2026-12-27T14:10:08+00:00 | 46.5 | build passed (2.725 s) |
-| 2026-12-27T14:10:49+00:00 | 47.1 | dependencies passed (40.116 s) |
-| 2026-12-27T14:15:25+00:00 | 51.8 | audit passed (276.411 s) |
-| 2026-12-27T14:20:49+00:00 | 57.1 | replay passed (323.361 s) |
-| 2026-12-27T14:20:49+00:00 | 57.1 | ATL27-06 / SAT-026, SAT-021 and SAT-027 proved. SAT-022 partial. Next prove Marker.Single.SourcePort or supply Joined directly, then use complete_of_joined. No pending MC-010 integration. |
+| 2026-12-27T17:19:38+00:00 | 0.0 | Started |
