@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-07 · Which observations determine a continuation?
+
+The [source port](atl27-07.md#sat-022) simulates one live tick per instruction. The input flag distinguishes both markers even on the empty word. Work tracks distinguish an absent left neighbour from a stored blank. Output reversal is a paid pass. This construction keeps the reduction relation unchanged.
+
+For [arbitrary ATL](atl27-07.md#sat-023), an outsider may choose a branch before a coalition acts again. Its members need a plan indexed by observed successor states. A predetermined action sequence fails on the [copying example](../checks/BlockObservation.lean). A single boundary test on every translated subtree keeps the physical printer local and rules out hitting the goal of U too early. The [primitive grammar](../ATL/Complexity/BlockPrimitiveReduction.lean) reserves one slot for falsity. That extra slot belongs to the source serialization only.
+
 ## ATL27-06 · Which choices must be shared?
 
 In [flat satisfiability](atl27-06.md#what-a-universal-word-requests), the root labels and the truth of every strategic occurrence must be fixed before any profile is selected. Voting by occurrence address keeps disjoint positive requirements simultaneous. A challenge can test a proper coalition by choosing high votes outside it. There is no outside vote against the grand coalition, so every path must refute each of its negative requirements. A failed until also needs a witness to preserve failure under time compression. The first goal or guard violation handles both polarities, with goal taking precedence at a tie.

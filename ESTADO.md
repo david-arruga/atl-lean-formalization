@@ -2,6 +2,18 @@
 
 ## Start here · 27 December 2026
 
+**Phase I · ATL27-07 closed.** [Results](docs/atl27-07.md) · [Verification](sessions/20261227T171938-7536cde5.md) · 118 IDs, 5 definitions, 107 proved, 3 partial and 3 open. [Monitor](sessions/README.md) · [Next block](#next-block)
+
+**Verified inputs.** [0da5c197](https://github.com/david-arruga/atl-lean-formalization/commit/0da5c197d10c0639a6ad748b01f35a5289af828b) · Lean 4.33.1 · 86,118 roots · 92,733 declarations visited · 13,499 matched axiom reports · 3,057 replayed modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred. [Command records](sessions/20261227T171938-7536cde5.json). All 18 candidate paths from 4c5b47ac are on main. No pending recovery.
+
+**SAT-022 · Proved.** [Single.complete](ATL/Complexity/MarkerComplete.lean) gives EXPTIME-completeness on binary words with exactly one declared letter for every fixed positive signature. [StackPort.target](ATL/Complexity/PortTarget.lean) provides the missing physical input. One timed transducer supplies the output and both headers in Single.singleRun. [decodedRun](ATL/Complexity/BlockEndpoint.lean) recovers a tree with empty player support even on no-instances.
+
+**SAT-023 · Proved.** [BlockWriter.embedding](ATL/Complexity/BlockEndpoint.lean) handles arbitrary original ATL, retaining the player signature and support. [Plan menus](ATL/Satisfiability/BlockMenus.lean), [fixed-point transfer](ATL/Satisfiability/BlockWindow.lean) and [both directions](ATL/Satisfiability/BlockEquivalence.lean) justify the model change. [Primitive input](ATL/Complexity/BlockPrimitiveReduction.lean) includes falsity and implication, even with no source variables.
+
+**Scope.** Classical ATL only. The three qualified comparisons and three reserve routes retain their admission criteria. No change to the player convention or the cost model.
+
+### Previous baseline · ATL27-06
+
 **Phase I · ATL27-06 closed.** [Results](docs/atl27-06.md) · [Verification](sessions/20261227T132340-48b82c50.md) · [Monitor](sessions/README.md) · [Next block](#next-block)
 
 **Verified inputs.** [6dd00100](https://github.com/david-arruga/atl-lean-formalization/commit/6dd00100ced94f9f45130e7c02a759ebef66a41a) · Lean 4.33.1 · 85,371 roots · 91,981 declarations visited · 13,342 matched axiom reports · 3,023 replayed modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred. [Command records](sessions/20261227T132340-48b82c50.json). All proof inputs are on main. The last publication after this revision only updates records and documentation.
@@ -1380,13 +1392,15 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-**SAT-022 first.** Compare current main against the verified inputs above and inspect all subsequent changes. Check the latest session record before opening the monitor. No recovery or MC-010 work is pending. The [technical note](docs/atl27-06.md#the-single-writer-obligation-for-sat-022) identifies the exact gap.
+**ATL27-08 · Evidence review.** Compare current main to the verified revision above. Inspect all subsequent changes and the last session record. Recover interrupted work first. No additional proof is required for the stated SAT-022 or SAT-023 endpoints on this revision.
 
 ### Handoff for the next session
 
-1. **First acceptance criterion.** Prove [Marker.Single.SourcePort](ATL/Complexity/MarkerSourcePort.lean). For every machine M and exponent d, produce some i,j,l and `ATSRetained.Family.Emit (source i j l) (HardWriter.target M d)`. The source is already [timed](ATL/Complexity/HardFullWriter.lean). An existential timed transducer does not itself provide a stack port.
-2. **Suggested first lemma.** Simulate one live [Transducer.tick](ATL/Complexity/Transducer.lean) by a bounded path of a Boolean stack program. Keep two input halves with clamped endmarkers, two work halves with blank extension and a reversed output stack. A fixed alphabet can use parallel Boolean tracks. State the invariant against `run` and `output` before advancing to the next tick. Include the empty word, left and right clamps, silent steps, both emitted bits and an initially halted machine. Use `FirstHalt` for the live prefix and prove the final output in forward order. [Bank.pass](ATL/Complexity/ATSFlagFamily.lean) accepts a polynomial bound in the input stack size. Instantiating this bridge on [HardFullWriter.timed](ATL/Complexity/HardFullWriter.lean) is sufficient.
-3. **Endpoint.** Apply [join_of_port](ATL/Complexity/MarkerSourcePort.lean) and [complete_of_joined](ATL/Complexity/MarkerJoin.lean) for every fixed positive k. A direct proof of `Joined k` also suffices. Preserve the one-letter header and full masks. The [three-stage theorem](ATL/Complexity/MarkerStages.lean) supplies a correctness and cost cross-check. It leaves the single-transducer requirement open. After SAT-022 continue [SAT-023](docs/fragment-reductions.md#fixed-length-blocks), which concerns arbitrary ATL inputs and intermediate coalitions.
+1. Review [SAT-022](docs/atl27-07.md#sat-022) against RS19 Remark 4.1 and Theorem 5.2. Trace the quantifiers in [Single.singleRun](ATL/Complexity/MarkerComplete.lean) through [StackPort.target](ATL/Complexity/PortTarget.lean), [join_of_port](ATL/Complexity/MarkerSourcePort.lean) and [complete_of_joined](ATL/Complexity/MarkerJoin.lean). Check the exact singleton word language and the positive fixed signature. Separate the existing membership result from the physical reduction.
+2. Review [SAT-023](docs/atl27-07.md#sat-023) against RS19 Theorem 5.6. Inspect [compose_pre](ATL/Satisfiability/BlockPlans.lean), [Sample.until](ATL/Satisfiability/BlockWindow.lean), [BlockWriter.embedding](ATL/Complexity/BlockEndpoint.lean) and [Primitive.embedding](ATL/Complexity/BlockPrimitiveMap.lean). Distinguish the timed word maps from the semantic numbering of arbitrary proposition names. Check the [observation](checks/BlockObservation.lean) and [temporal](checks/BlockTiming.lean) regressions.
+3. Identify any missing implication with an exact Lean statement before changing scope. A concrete first independent check is the following characterization for every k > 0 and word w. The singleton language holds iff w encodes some tree of type `InputFormula k 1` whose decoded formula is satisfiable on a concurrent frame with positive finite menus. Compare [singleton_eq and decodedRun](ATL/Complexity/BlockEndpoint.lean) with the actual reduction codomain. This review target adds no open catalogue claim.
+
+Preserve the [Phase I restrictions](docs/phase-one-priorities.md#inventory-by-next-decision). No reserve route is activated by completion of the one-letter results.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 
@@ -1395,7 +1409,7 @@ Preserve [source determinacy](docs/coalition-refinement.md#source-determinacy) f
 ### What remains after encoding
 
 - **Indexed implementation follow-up.** The [product theorem](docs/ahk52.md) settles MC-005 in the indexed model. Keep the previous concrete stack proposal available as an independent refinement. Pop the parent before installing children right then left, use [the sharp bound](docs/compiler-stack.md), and check both binary skews and mask copies. A physical implementation must also account for reserving banks and binding handles. For benchmarks use the [terminal-state match](docs/label-addressing.md#native-access-experiment).
-- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 now includes the indexed clock. MC-009 uses a single row. The next comparison continues SAT-022.
+- **Beyond the core.** Follow the [remaining inventory](ROADMAP.md#core-checkpoint). SAT-025 transfers arbitrary finite serial AX/AG instances in polynomial time. SAT-029 now matches the recurrence to a counted execution. SAT-030 now includes the indexed clock. MC-009 uses a single row. The two one-letter comparisons now have timed writers.
 - **Shared and independent work.** The [machine plan](docs/machine-choice.md) uses the verified local rule in MC-007. SAT-011 uses it in both semantic directions. Keep the [other comparisons, routes and tests](ROADMAP.md#dependency-map) visible. The license decision and access to the original FOCS text and cited Coq archive are still outstanding.
 
 ### Handoff procedure

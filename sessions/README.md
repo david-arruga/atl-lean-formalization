@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T18:03:23+00:00 | open | 43.8 | 5.7 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
+| 2026-12-27T18:15:55+00:00 | checks-passed | 56.3 | 5.9 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
 | 2026-12-27T14:20:49+00:00 | checks-passed | 57.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
 | 2026-12-27T05:00:43+00:00 | checks-passed | 59.2 | 7.1 | ATL27-04 / MC-011 / Setup 04:01:24 UTC. Verify 88db8995 with all main records. Prove a total physical reader for arbitrary proposal fields including malformed words. | [record](20261227T040133-40c48f2b.json) |
@@ -54,3 +54,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T17:58:02+00:00 | 38.4 | ed002cee passed all four stages, including an exact match of 3045 replayed modules. Added the primitive syntax, arbitrary names and explicit bit bounds. All seven diagnostics pass, 45 examples, 18 guards and ten named regression theorems. Next check the final 3057-module set. |
 | 2026-12-27T18:01:04+00:00 | 41.4 | SAT-022 / strengthen the image theorem for all words, with exact decoding and empty support even on rejected inputs passed |
 | 2026-12-27T18:03:23+00:00 | 43.8 | Final inputs 0da5c197 / SAT-022 and SAT-023. All 34 public modules imported. All 157 new theorem names matched against Audit.lean. Seven final diagnostics passed and 3057 tracked and compiled module names agree. Next run the full suite and check exact replay membership before finish. |
+| 2026-12-27T18:03:34+00:00 | 43.9 | Checking 0da5c197 / SAT-022 and SAT-023 including decoding, primitive syntax and all endpoint checks |
+| 2026-12-27T18:03:37+00:00 | 44.0 | build passed (3.276 s) |
+| 2026-12-27T18:04:34+00:00 | 44.9 | dependencies passed (57.013 s) |
+| 2026-12-27T18:10:27+00:00 | 50.8 | audit passed (352.597 s) |
+| 2026-12-27T18:15:44+00:00 | 56.1 | replay passed (317.241 s) |
+| 2026-12-27T18:15:55+00:00 | 56.3 | ATL27-07 / SAT-022 and SAT-023 proved. Next ATL27-08 review singleton_eq, Single.singleRun, decodedRun, BlockWriter.embedding and Primitive.embedding against RS19. No pending recovery or reserve activation. |

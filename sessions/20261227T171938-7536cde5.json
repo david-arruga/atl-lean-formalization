@@ -1,7 +1,7 @@
 {
   "id": "20261227T171938-7536cde5",
   "start": "2026-12-27T17:19:38+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "4ab43ba9bcc07286f47e56757e91577475764d8c",
   "base_tree": "f429f989b840b5f263a1385dbaaa6046ffa004e8",
   "goal": "ATL27-07 | SAT-022 | Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature.",
@@ -396,7 +396,123 @@
       "note": "Final inputs 0da5c197 | SAT-022 and SAT-023. All 34 public modules imported. All 157 new theorem names matched against Audit.lean. Seven final diagnostics passed and 3057 tracked and compiled module names agree. Next run the full suite and check exact replay membership before finish.",
       "source_tree": "4baa844b78a2f875923c78b86a1bfb908929e58a",
       "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c"
+    },
+    {
+      "at": "2026-12-27T18:03:34+00:00",
+      "elapsed_s": 2636,
+      "gap_s": 11,
+      "note": "Checking 0da5c197 | SAT-022 and SAT-023 including decoding, primitive syntax and all endpoint checks",
+      "source_tree": "dc6d8910a455d286a3e196a7d6be758ae96d152e",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:03:37+00:00",
+      "elapsed_s": 2639,
+      "gap_s": 3,
+      "note": "build passed (3.276 s)",
+      "source_tree": "dc6d8910a455d286a3e196a7d6be758ae96d152e",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 3.276,
+        "exit": 0,
+        "log_sha256": "99c8363d444b8fecf4f948c178b08d9f431de090c4ea63c227b242bc5c9e2d54",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:04:34+00:00",
+      "elapsed_s": 2696,
+      "gap_s": 57,
+      "note": "dependencies passed (57.013 s)",
+      "source_tree": "dc6d8910a455d286a3e196a7d6be758ae96d152e",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 57.013,
+        "exit": 0,
+        "log_sha256": "8ba12dcf658153255d3a0fdd9237b57772176adbee2225c9adc8609e824e8b11",
+        "ok": true,
+        "roots": 86118,
+        "visited": 92733,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:10:27+00:00",
+      "elapsed_s": 3049,
+      "gap_s": 353,
+      "note": "audit passed (352.597 s)",
+      "source_tree": "dc6d8910a455d286a3e196a7d6be758ae96d152e",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 352.597,
+        "exit": 0,
+        "log_sha256": "0eaf52ca39716076000d1ceb23d6570dd04dcd42db6f36680331a9f90bf5d0a4",
+        "ok": true,
+        "reports": 13499,
+        "requested": 13499,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:15:44+00:00",
+      "elapsed_s": 3366,
+      "gap_s": 317,
+      "note": "replay passed (317.241 s)",
+      "source_tree": "dc6d8910a455d286a3e196a7d6be758ae96d152e",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 317.241,
+        "exit": 0,
+        "log_sha256": "61adb0c9f7d3ec4c0f4ba7ba6157caf59baad4a5c85e6eb94d796000eff53afe",
+        "ok": true,
+        "modules": 3057
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T18:15:55+00:00",
+      "elapsed_s": 3377,
+      "gap_s": 11,
+      "note": "ATL27-07 | SAT-022 and SAT-023 proved. Next ATL27-08 review singleton_eq, Single.singleRun, decodedRun, BlockWriter.embedding and Primitive.embedding against RS19. No pending recovery or reserve activation.",
+      "source_tree": "dc6d8910a455d286a3e196a7d6be758ae96d152e",
+      "inputs": "00ce6a762d210ec9e68143a39233af49e8b538221d5b83d16ecfc1750fe6448c"
     }
   ],
-  "max_gap_s": 341
+  "max_gap_s": 353
 }

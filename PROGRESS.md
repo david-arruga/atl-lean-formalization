@@ -2,6 +2,16 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-07 · Single-variable ATL
+
+27 December 2026 · [Results](docs/atl27-07.md) · [Verification](sessions/20261227T171938-7536cde5.md) · 118 IDs, 5 definitions, 107 proved, 3 partial and 3 open. [Handoff](ESTADO.md#next-block)
+
+**SAT-022 · Proved.** [Single.complete](ATL/Complexity/MarkerComplete.lean) gives EXPTIME-completeness on binary words with exactly one declared letter for every fixed positive signature. [StackPort.target](ATL/Complexity/PortTarget.lean) provides the missing physical input. One timed transducer supplies the output and both headers in Single.singleRun. [decodedRun](ATL/Complexity/BlockEndpoint.lean) recovers a tree with empty player support even on no-instances.
+
+**SAT-023 · Proved.** [BlockWriter.embedding](ATL/Complexity/BlockEndpoint.lean) handles arbitrary original ATL, retaining the player signature and support. [Plan menus](ATL/Satisfiability/BlockMenus.lean), [fixed-point transfer](ATL/Satisfiability/BlockWindow.lean) and [both directions](ATL/Satisfiability/BlockEquivalence.lean) justify the model change. [Primitive input](ATL/Complexity/BlockPrimitiveReduction.lean) includes falsity and implication, even with no source variables.
+
+[0da5c197](https://github.com/david-arruga/atl-lean-formalization/commit/0da5c197d10c0639a6ad748b01f35a5289af828b) · Lean 4.33.1 · 86,118 roots · 92,733 declarations visited · 13,499 matched axiom reports · 3,057 replayed modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred. [Command records](sessions/20261227T171938-7536cde5.json).
+
 ## ATL27-06 · Flat satisfiability and one-letter markers
 
 27 December 2026 · [Results](docs/atl27-06.md) · [Verification](sessions/20261227T132340-48b82c50.md) · 118 IDs, 5 definitions, 105 proved, 4 partial and 4 open. [Handoff](ESTADO.md#next-block)

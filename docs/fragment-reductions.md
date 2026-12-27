@@ -2,7 +2,7 @@
 
 [Catalogue SAT-021–027](../THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) · [Signature conventions](../SCOPE.md#agent-conventions-for-satisfiability)
 
-**Status.** [ATL27-06](atl27-06.md) proves SAT-021, SAT-026 and SAT-027 on words. SAT-022 has a membership proof and a chain of three polynomial reductions with a common clock bound. The [single writer](../ATL/Complexity/MarkerJoin.lean) still requires implementation. SAT-023 below remains a separate paper argument.
+**Status.** [ATL27-06](atl27-06.md) proves SAT-021, SAT-026 and SAT-027. [ATL27-07](atl27-07.md) proves SAT-022 and SAT-023 with single polynomial writers.
 
 ## Flat formulas already using only X
 
@@ -69,9 +69,11 @@ The attachment argument of [RS19 §5](https://arxiv.org/pdf/1810.09142#page=15) 
 1. In a deterministic CGS a complete profile has exactly one successor. A gadget with several graph successors needs a legal distribution of profiles over those successors. Several different gadgets at the same state cannot all be reached by one identical extra profile.
 2. If a translation requires every outcome of the empty coalition to stay marked, any newly reachable unmarked branch violates that requirement. In particular at the root of a game with such a branch, the unguarded original objective ⟨⟨∅⟩⟩G ⊤ holds, whereas requiring G of the marker along every path fails. The graph restriction above cannot simply discard parts of a simultaneous action table.
 
-These are checks on a possible reconstruction of the preprint. They do not refute the theorem or ascribe the same proof to the journal article. To isolate SAT-023 from those issues, the following alternative uses time positions to encode atoms. It is a proposed proof for classical ATL on finite CGSs, independent of the graph construction.
+These are checks on a possible reconstruction of the preprint. They do not refute the theorem or ascribe the same proof to the journal article. To isolate SAT-023 from those issues, the following alternative uses time positions to encode atoms. The [Lean proof](atl27-07.md#sat-023) implements this alternative independently of the graph construction.
 
 ### Fixed-length blocks
+
+The argument below gives the initial mathematical design. See the [implemented form](atl27-07.md#boundaries-and-labels) for the exact syntax, size bounds and two binary interfaces.
 
 With n occurring atoms set $d=2n+3$. Use one letter b again and a fresh definition $H=b\land AX\,b$. A canonical block has b true at offsets 0 and 1, false at every positive even offset, and the value of $p_i$ at offset $2i+1$ for $1\le i\le n$. The last offset is false. In a forward witness expand each state into such a block with forced intermediate transitions. The last state has the original action table and leads to the first position of the next block. Precisely the first positions satisfy H.
 
@@ -108,4 +110,4 @@ $$
 
 for every region Y in the reachable game. Iterate from the full region for G or the empty region for U. On finite states the iterations stabilize, so sampling every d steps gives exactly the decoded extremal fixed point. Together with the X calculation this proves the structural induction on formulas. For the canonical forward expansion, decoding recovers the original labels and moves up to forced components. For the reverse direction, the decoded model itself witnesses satisfiability.
 
-The potentially large plan sets are semantic witnesses. The formula transformer need never enumerate them. To extend this finite argument to arbitrary state spaces, first justify the [finite-model transfer](../ATL/Completeness/FiniteModel.lean#L43) for the indexed signature and atom convention on each side. The [finite diagnostics](review-checks.md) test selected cases only. The block predecessor lemma, fixed-point transfer and encoded cost all await Lean proofs.
+The potentially large plan sets are semantic witnesses. The formula transformer need never enumerate them. To extend this finite argument to arbitrary state spaces, first justify the [finite-model transfer](../ATL/Completeness/FiniteModel.lean#L43) for the indexed signature and atom convention on each side. The [finite diagnostics](review-checks.md) test selected cases only. The [plan predecessor](../ATL/Satisfiability/BlockPlans.lean), [fixed-point transfer](../ATL/Satisfiability/BlockWindow.lean) and [physical writer](../ATL/Complexity/BlockEndpoint.lean) are proved. The implementation nests the frame checks, guards every recursive output by H and keeps the full state carrier in the inverse. Only frame states enter the transfer relation. This yields the same boundary conditions with a linear frame and contiguous prefix fragments.

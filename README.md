@@ -26,6 +26,8 @@ All five binary languages below are EXPTIME-complete under polynomial-time many-
 | General SAT | All named players and possibly others. An empty namespace is allowed | [GeneralComplete.complete](ATL/Complexity/GeneralComplete.lean) | [Fresh player](docs/machine-choice.md#general-satisfiability) |
 | Fixed validity | Every finite model with the fixed positive player count | [ValidComplete.complete](ATL/Complexity/ValidComplete.lean) | [Guarded complement](docs/machine-choice.md#finite-validity) |
 
+With **one propositional variable**, [satisfiability remains EXPTIME-complete](ATL/Complexity/MarkerComplete.lean) for every fixed positive number of players. The [full ATL translation](ATL/Complexity/BlockEndpoint.lean) preserves satisfiability in both directions, including for intermediate coalitions. The [proof guide](docs/atl27-07.md) explains the separate polynomial writers and their exact binary outputs.
+
 For **tight flat satisfiability**, [X alone](ATL/Complexity/FlatComplete.lean), [flat original ATL and flat X,U,R](ATL/Complexity/FlatFragments.lean) are Σ₃ᴾ-complete with variable positive player counts. The [proof guide](docs/atl27-06.md) explains the finite witnesses and the separate one-letter CTL reduction.
 
 The [supplied decision machine](ATL/Complexity/SATFullDecision.lean) halts within $2^{364(B+2)^2}$ transitions on $B$ bits. The [finite serial CTL lower bound](ATL/Complexity/SerialHardness.lean) uses Booleans, AX and AG. The finite CGS classifications and comparisons with other representations have distinct scopes.
