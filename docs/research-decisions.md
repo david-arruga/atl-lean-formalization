@@ -4,6 +4,12 @@
 
 This record explains the mathematical purpose of the implementation choices. The catalogue tracks the status of the statements. The verification history records which checks ran. Revisit an entry when an assumption changes or a proved implication makes a second route unnecessary.
 
+## ATL27-08 · What does one variable cost?
+
+The countable vocabulary has no supplied unary maximum. A direct conversion of a distant name to a unary alphabet could destroy the time bound. [First occurrence](../ATL/Complexity/SparseRank.lean) uses positions of whole records, including repeated names. The [decoder](../ATL/Complexity/SparseDecoder.lean) independently checks the word language. These choices separate a proved polynomial translation from a semantic renaming. A common action set also permits infinite menus. The [menu argument](../ATL/Satisfiability/SingleMenus.lean) may change the model, which suffices for satisfiability.
+
+The [global guard test](atl27-08.md#a-limit-of-the-attachment-argument) explains why granting an extra joint action is insufficient for one possible direct adaptation. The block proof uses its marker only at boundaries. [Checked dependencies](../checks/SingleDependencies.lean) distinguish the auxiliary enumeration of finite plans from the recovery argument actually used.
+
 ## ATL27-07 · Which observations determine a continuation?
 
 The [source port](atl27-07.md#sat-022) simulates one live tick per instruction. The input flag distinguishes both markers even on the empty word. Work tracks distinguish an absent left neighbour from a stored blank. Output reversal is a paid pass. This construction keeps the reduction relation unchanged.

@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-27T19:02:01+00:00 | open | 43.1 | 9.2 | ATL27-08 / Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages. | [record](20261227T181856-1649774a.json) |
+| 2026-12-27T19:14:35+00:00 | checks-passed | 55.6 | 9.2 | ATL27-08 / Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages. | [record](20261227T181856-1649774a.json) |
 | 2026-12-27T18:15:55+00:00 | checks-passed | 56.3 | 5.9 | ATL27-07 / SAT-022 / Setup 17:18:12 UTC. Prove a polynomial stack output for HardWriter.target, then a single timed writer and completeness for each fixed positive signature. | [record](20261227T171938-7536cde5.json) |
 | 2026-12-27T14:20:49+00:00 | checks-passed | 57.1 | 6.0 | ATL27-06 / SAT-026 / Setup 13:23:22 UTC. Derive a three-block polynomial source and an accepting tableau with the first two blocks fixed. Continue to the tight flat X writer and membership. | [record](20261227T132340-48b82c50.json) |
 | 2026-12-27T13:18:19+00:00 | checks-passed | 56.4 | 10.5 | ATL27-05 / MC-010 / Setup 12:20:26 UTC. Integrate 8007cf67 and prove a physical guard reader with exact suffix and polynomial total success test. | [record](20261227T122158-2838efa6.json) |
@@ -49,3 +49,9 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-27T18:55:47+00:00 | 36.9 | Sparse.singleComplete and selfEmbedding focused. Reader.reduction and hardness verify the exact printed trees independently. Masks.exact preserves intermediate groups. Guard.contrast excludes an always-marked adaptation. Next run the final diagnostics and full suite. |
 | 2026-12-27T18:57:55+00:00 | 39.0 | Dependency diagnostic passed. The core hardness path reaches the live stack step without Block.equivalent. Reader.reduction reaches recover and the finite model theorem. finite_plans is separate. All 14 diagnostics clean. Next freeze inputs and run the complete suite. |
 | 2026-12-27T19:02:01+00:00 | 43.1 | Final inputs 1eb723fa. Exact recursive main manifest matched the isolated checkout. 42 modules and 222 new audit requests. Fourteen separate checks passed. Next run the final build, dependency walk, Audit.lean and complete replay, then finish without further proof changes. |
+| 2026-12-27T19:02:14+00:00 | 43.3 | Checking 1eb723fa / SAT-022 and SAT-023 literal and binary names, arbitrary action menus, exact executable decoder, guard and dependency checks |
+| 2026-12-27T19:02:20+00:00 | 43.4 | build passed (5.898 s) |
+| 2026-12-27T19:03:08+00:00 | 44.2 | dependencies passed (47.692 s) |
+| 2026-12-27T19:08:55+00:00 | 50.0 | audit passed (346.757 s) |
+| 2026-12-27T19:14:35+00:00 | 55.6 | replay passed (339.849 s) |
+| 2026-12-27T19:14:35+00:00 | 55.6 | ATL27-08 / SAT-022 and SAT-023 confirmed for fixed positive signatures, including sparse names and arbitrary action menus. No pending candidate. Keep the six conditional or reserve entries unchanged. Next decide Phase I disposition before independent review of Reader.domain and Block.compose_pre. |

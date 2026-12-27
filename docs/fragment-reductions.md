@@ -2,7 +2,7 @@
 
 [Catalogue SAT-021–027](../THEOREM_CATALOGUE.md#satisfiability-validity-and-reductions) · [Signature conventions](../SCOPE.md#agent-conventions-for-satisfiability)
 
-**Status.** [ATL27-06](atl27-06.md) proves SAT-021, SAT-026 and SAT-027. [ATL27-07](atl27-07.md) proves SAT-022 and SAT-023 with single polynomial writers.
+**Status.** [ATL27-06](atl27-06.md) proves SAT-021, SAT-026 and SAT-027. [ATL27-07](atl27-07.md) proves SAT-022 and SAT-023 with single polynomial writers. [ATL27-08](atl27-08.md) checks both claims with arbitrary menus and binary variable names, including a [same-format writer](../ATL/Complexity/SparseRuns.lean).
 
 ## Flat formulas already using only X
 
@@ -70,6 +70,8 @@ The attachment argument of [RS19 §5](https://arxiv.org/pdf/1810.09142#page=15) 
 2. If a translation requires every outcome of the empty coalition to stay marked, any newly reachable unmarked branch violates that requirement. In particular at the root of a game with such a branch, the unguarded original objective ⟨⟨∅⟩⟩G ⊤ holds, whereas requiring G of the marker along every path fails. The graph restriction above cannot simply discard parts of a simultaneous action table.
 
 These are checks on a possible reconstruction of the preprint. They do not refute the theorem or ascribe the same proof to the journal article. To isolate SAT-023 from those issues, the following alternative uses time positions to encode atoms. The [Lean proof](atl27-07.md#sat-023) implements this alternative independently of the graph construction.
+
+[Guard.contrast](../ATL/Satisfiability/SingleGuard.lean) now proves a stronger obstruction for the specific classical ATL test in item 2. If a marker requires a successor satisfying p and allowing a further step into permanent ¬p, then the empty coalition cannot force that marker globally. This holds regardless of how many distinct action profiles are supplied. See [the scope of the test](atl27-08.md#a-limit-of-the-attachment-argument).
 
 ### Fixed-length blocks
 

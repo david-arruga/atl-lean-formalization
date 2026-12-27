@@ -2,6 +2,14 @@
 
 27 December 2026 · [Mission](MISSION.md) · [Scope](SCOPE.md) · [Theorem catalogue](THEOREM_CATALOGUE.md) · [Bibliography](BIBLIOGRAPHY.md) · [Architecture](ARCHITECTURE.md)
 
+## ATL27-08 · Fidelity of the one-letter results
+
+27 December 2026 · [Results](docs/atl27-08.md) · [Verification](sessions/20261227T181856-1649774a.md) · 118 IDs, 5 definitions, 107 proved, 3 partial and 3 open. [Decision point](ESTADO.md#next-block)
+
+**Verified inputs.** [1eb723fa](https://github.com/david-arruga/atl-lean-formalization/commit/1eb723fa3e977c233f3d66565d66285eacb4b414) · Lean 4.33.1 · 86,925 roots · 93,583 declarations visited · 13,721 matched axiom reports · 3,099 replayed modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred. [Command records](sessions/20261227T181856-1649774a.json). No pending recovery.
+
+The review adds typed and all-word comparisons, a sparse self-map, literal output and an executable reader. The physical reductions and arbitrary-menu semantics are checked in Lean. The [guard test](ATL/Satisfiability/SingleGuard.lean) identifies a problem for a direct adaptation of the attachment argument. The full translation uses fixed-length blocks. Fourteen separate diagnostics include the actual dependency paths and exact coalition masks. The catalogue counts are unchanged.
+
 ## ATL27-07 · Single-variable ATL
 
 27 December 2026 · [Results](docs/atl27-07.md) · [Verification](sessions/20261227T171938-7536cde5.md) · 118 IDs, 5 definitions, 107 proved, 3 partial and 3 open. [Handoff](ESTADO.md#next-block)

@@ -1,15 +1,15 @@
 # Phase I · Independent work after the REP-004 review
 
-27 December 2026 · [ATL27-07](atl27-07.md) · [ATL27-06](atl27-06.md) · [ATL27-05](atl27-05.md) · [ATL27-04](atl27-04.md) · [ATL27-03](atl27-03.md) · [ATL27-02](atl27-02.md) · [ATL27-01](atl27-01.md) · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
+27 December 2026 · [ATL27-08](atl27-08.md) · [ATL27-07](atl27-07.md) · [ATL27-06](atl27-06.md) · [ATL27-05](atl27-05.md) · [ATL27-04](atl27-04.md) · [ATL27-03](atl27-03.md) · [ATL27-02](atl27-02.md) · [ATL27-01](atl27-01.md) · [ATL26-03](atl26-03.md) · [ATS predecessors](ats-predecessors.md) · [ATL26-02](atl26-02.md) · [ATL26-01](atl26-01.md) · [ATL25-02](atl25-02.md) · [ATL25-01](atl25-01.md) · [Catalogue](../THEOREM_CATALOGUE.md) · [Dependency map](../ROADMAP.md#dependency-map) · [R24-01 inventory](../sessions/20261224T124700-ad1eb15d.md#pending-dependency-review) · [R24-02 checks](../sessions/20261224T134310-585dad4c.md)
 
-**Next task · Evidence review.** See the [handoff](../ESTADO.md#next-block) for the two [one-letter theorems](atl27-07.md). Six IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
+**Decision after the evidence review.** The [source comparison](atl27-08.md) confirms the two [one-letter theorems](atl27-07.md). See the [handoff](../ESTADO.md#next-block) before activating any further work. Six IDs remain partial or open. The R24-02 conditions for reopening REP-004 are unchanged.
 
 ## Completed comparisons
 
 | Target | Main result | Boundary |
 |---|---|---|
-| SAT-022 | [Single.complete](../ATL/Complexity/MarkerComplete.lean) | One variable, each fixed positive signature, one polynomial transducer. |
-| SAT-023 | [Full ATL](../ATL/Complexity/BlockEndpoint.lean) and [primitive syntax](../ATL/Complexity/BlockPrimitiveMap.lean) | Equisatisfiability, all coalitions, finite plans and unchanged support in the original grammar. |
+| SAT-022 | [Single.complete](../ATL/Complexity/MarkerComplete.lean) | One variable, each fixed positive signature, one polynomial transducer. [Binary names](../ATL/Complexity/SparseComplete.lean). |
+| SAT-023 | [Full ATL](../ATL/Complexity/BlockEndpoint.lean) and [primitive syntax](../ATL/Complexity/BlockPrimitiveMap.lean) | Equisatisfiability for all coalitions. [Same-format reduction](../ATL/Complexity/SparseRuns.lean) on the literal grammar. |
 | SAT-026 | [Tight flat X](../ATL/Complexity/FlatComplete.lean) and [flat original ATL](../ATL/Complexity/FlatFragments.lean) | Σ₃ᴾ-complete with variable positive signatures and exact support. |
 | SAT-021 | [Paper ATL₁](../ATL/Complexity/FlatPaper.lean) and [binary completeness](../ATL/Complexity/FlatFragments.lean) | Boolean operands of X, U and inclusive R. |
 | SAT-027 | [One-letter serial reduction](../ATL/Complexity/MarkerTimed.lean) | Finite serial AX, AG and Booleans. A shared chain costs p+2 extra vertices. |

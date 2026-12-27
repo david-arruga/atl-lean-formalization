@@ -2,6 +2,18 @@
 
 ## Start here · 27 December 2026
 
+**Phase I · ATL27-08 closed.** 27 December 2026 · [Results](docs/atl27-08.md) · [Verification](sessions/20261227T181856-1649774a.md) · 118 IDs, 5 definitions, 107 proved, 3 partial and 3 open. [Monitor](sessions/README.md) · [Next block](#next-block)
+
+**Verified inputs.** [1eb723fa](https://github.com/david-arruga/atl-lean-formalization/commit/1eb723fa3e977c233f3d66565d66285eacb4b414) · Lean 4.33.1 · 86,925 roots · 93,583 declarations visited · 13,721 matched axiom reports · 3,099 replayed modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred. [Command records](sessions/20261227T181856-1649774a.json). No pending recovery.
+
+**SAT-022 · Proved.** [The original writer](ATL/Complexity/MarkerComplete.lean) is a single polynomial reduction. [Literal syntax](ATL/Complexity/LiteralComplete.lean) and [binary variable names](ATL/Complexity/SparseComplete.lean) give EXPTIME-completeness with at most one or exactly one distinct variable for every fixed positive signature. [The menu comparison](ATL/Satisfiability/SingleMenus.lean) permits arbitrary common action sets and nonempty menus.
+
+**SAT-023 · Proved.** [One table](ATL/Complexity/SparseRuns.lean) translates arbitrary original formulas in the same sparse representation. It preserves satisfiability in both directions and the [ordered nonempty coalitions](ATL/Complexity/SparseMasks.lean) with the X repetitions required by the block width. Its semantic witnesses may change. The [guard obstruction](ATL/Satisfiability/SingleGuard.lean) concerns a different construction.
+
+**Scope.** The review retains classical ATL, the fixed nonempty signature and the existing cost model. No reserve route was activated. The three partial comparisons retain their qualifications.
+
+### Previous baseline · ATL27-07
+
 **Phase I · ATL27-07 closed.** [Results](docs/atl27-07.md) · [Verification](sessions/20261227T171938-7536cde5.md) · 118 IDs, 5 definitions, 107 proved, 3 partial and 3 open. [Monitor](sessions/README.md) · [Next block](#next-block)
 
 **Verified inputs.** [0da5c197](https://github.com/david-arruga/atl-lean-formalization/commit/0da5c197d10c0639a6ad748b01f35a5289af828b) · Lean 4.33.1 · 86,118 roots · 92,733 declarations visited · 13,499 matched axiom reports · 3,057 replayed modules. Only `propext`, `Classical.choice` and `Quot.sound` occurred. [Command records](sessions/20261227T171938-7536cde5.json). All 18 candidate paths from 4c5b47ac are on main. No pending recovery.
@@ -1392,15 +1404,15 @@ Lean 4.33.1 completed 1,635 jobs with 13 pre-existing warnings. Kernel replay ma
 
 ### Next block
 
-**ATL27-08 · Evidence review.** Compare current main to the verified revision above. Inspect all subsequent changes and the last session record. Recover interrupted work first. No additional proof is required for the stated SAT-022 or SAT-023 endpoints on this revision.
+**Phase I · Decision after ATL27-08.** First compare remote main with the verified inputs above and inspect the [latest record](sessions/20261227T181856-1649774a.md). Recover any later interrupted work before proceeding. No proof input or unverified candidate is outstanding at this closure. The one-variable review is complete. There is no missing lemma for SAT-022 or SAT-023 under the stated conventions.
 
 ### Handoff for the next session
 
-1. Review [SAT-022](docs/atl27-07.md#sat-022) against RS19 Remark 4.1 and Theorem 5.2. Trace the quantifiers in [Single.singleRun](ATL/Complexity/MarkerComplete.lean) through [StackPort.target](ATL/Complexity/PortTarget.lean), [join_of_port](ATL/Complexity/MarkerSourcePort.lean) and [complete_of_joined](ATL/Complexity/MarkerJoin.lean). Check the exact singleton word language and the positive fixed signature. Separate the existing membership result from the physical reduction.
-2. Review [SAT-023](docs/atl27-07.md#sat-023) against RS19 Theorem 5.6. Inspect [compose_pre](ATL/Satisfiability/BlockPlans.lean), [Sample.until](ATL/Satisfiability/BlockWindow.lean), [BlockWriter.embedding](ATL/Complexity/BlockEndpoint.lean) and [Primitive.embedding](ATL/Complexity/BlockPrimitiveMap.lean). Distinguish the timed word maps from the semantic numbering of arbitrary proposition names. Check the [observation](checks/BlockObservation.lean) and [temporal](checks/BlockTiming.lean) regressions.
-3. Identify any missing implication with an exact Lean statement before changing scope. A concrete first independent check is the following characterization for every k > 0 and word w. The singleton language holds iff w encodes some tree of type `InputFormula k 1` whose decoded formula is satisfiable on a concurrent frame with positive finite menus. Compare [singleton_eq and decodedRun](ATL/Complexity/BlockEndpoint.lean) with the actual reduction codomain. This review target adds no open catalogue claim.
+1. Keep the [six remaining entries](docs/phase-one-priorities.md#inventory-by-next-decision) conditional. REP-004, REP-005 and SAT-020 await evidence for a specific source reading. MC-012, MC-013 and SAT-031 are alternative routes needing a reason to activate. Do not count them as six missing core theorems.
+2. Before another proof series, decide whether to retain those qualifications and authorize independent review under Phase II, or nominate new evidence for a particular Phase I gap. This record leaves the phase unchanged.
+3. If independent review is authorized, a concrete first check is [Sparse.Reader.domain](ATL/Complexity/SparseRuns.lean). For every positive k and word w, reading the translated word must equal mapping Sparse.target over the original parse, even on malformed input. Check [Sparse.Reader.hardness](ATL/Complexity/SparseRuns.lean) for a single table before all words and [Block.compose_pre](ATL/Satisfiability/BlockPlans.lean) for observations of states alone. These are existing proof obligations to challenge, not new open theorems.
 
-Preserve the [Phase I restrictions](docs/phase-one-priorities.md#inventory-by-next-decision). No reserve route is activated by completion of the one-letter results.
+The [guard counterexample](docs/atl27-08.md#a-limit-of-the-attachment-argument) is specific to a direct adaptation. It does not change the attribution policy for the journal version. Keep both thesis projects and the deferred EQ-006 investigation separate.
 
 **REP-004.** The [matrix](docs/rep004-acceptance.md) and [cost tests](docs/rep004-cost-tests.md) settle the conditional statements. Reopen for a specific hypothesis or evidence about prices, preprocessing and required output. The stronger estimate for the particular construction on p. 20 is independent of the two existence claims. A failure of a fixed schedule alone gives no universal lower bound.
 

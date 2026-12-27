@@ -1,7 +1,7 @@
 {
   "id": "20261227T181856-1649774a",
   "start": "2026-12-27T18:18:56+00:00",
-  "state": "open",
+  "state": "checks-passed",
   "base": "eee46f6f1c81013cfd8a22f8c5465c7cdbf78dae",
   "base_tree": "bc04dd9f30b592af770051b8469a0ad1d7da4597",
   "goal": "ATL27-08 | Setup 18:18:24 UTC. Review SAT-022 and SAT-023 against RS19. Check singleton semantics and physical timing. Establish any missing interface for the literal source syntax without changing the existing languages.",
@@ -253,6 +253,122 @@
       "gap_s": 246,
       "note": "Final inputs 1eb723fa. Exact recursive main manifest matched the isolated checkout. 42 modules and 222 new audit requests. Fourteen separate checks passed. Next run the final build, dependency walk, Audit.lean and complete replay, then finish without further proof changes.",
       "source_tree": "588734b01c4275a779cfbd72b28df9a0b6a79d4a",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a"
+    },
+    {
+      "at": "2026-12-27T19:02:14+00:00",
+      "elapsed_s": 2598,
+      "gap_s": 13,
+      "note": "Checking 1eb723fa | SAT-022 and SAT-023 literal and binary names, arbitrary action menus, exact executable decoder, guard and dependency checks",
+      "source_tree": "27648620b2b182af3679e6758df8c2777e0b98b9",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T19:02:20+00:00",
+      "elapsed_s": 2604,
+      "gap_s": 6,
+      "note": "build passed (5.898 s)",
+      "source_tree": "27648620b2b182af3679e6758df8c2777e0b98b9",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 5.898,
+        "exit": 0,
+        "log_sha256": "0c4b81f343b58989a72b16201ba0bb20497f10f8cf5e722f738f756a19aeecf9",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T19:03:08+00:00",
+      "elapsed_s": 2652,
+      "gap_s": 48,
+      "note": "dependencies passed (47.692 s)",
+      "source_tree": "27648620b2b182af3679e6758df8c2777e0b98b9",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 47.692,
+        "exit": 0,
+        "log_sha256": "fa1b3559d636fdc64e8a4501a71240db23d5141b8fe7ae2a40d4d83264b30fb0",
+        "ok": true,
+        "roots": 86925,
+        "visited": 93583,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T19:08:55+00:00",
+      "elapsed_s": 2999,
+      "gap_s": 347,
+      "note": "audit passed (346.757 s)",
+      "source_tree": "27648620b2b182af3679e6758df8c2777e0b98b9",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 346.757,
+        "exit": 0,
+        "log_sha256": "da481a68940c12afa44e209db5d1568ae0d8aabfec301b23d2273feec5d9bfe2",
+        "ok": true,
+        "reports": 13721,
+        "requested": 13721,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T19:14:35+00:00",
+      "elapsed_s": 3339,
+      "gap_s": 340,
+      "note": "replay passed (339.849 s)",
+      "source_tree": "27648620b2b182af3679e6758df8c2777e0b98b9",
+      "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 339.849,
+        "exit": 0,
+        "log_sha256": "2223e951ec345bf13a4fa35375555b43efe8900930e25183b808cdad72ee7eac",
+        "ok": true,
+        "modules": 3099
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T19:14:35+00:00",
+      "elapsed_s": 3339,
+      "gap_s": 0,
+      "note": "ATL27-08 | SAT-022 and SAT-023 confirmed for fixed positive signatures, including sparse names and arbitrary action menus. No pending candidate. Keep the six conditional or reserve entries unchanged. Next decide Phase I disposition before independent review of Reader.domain and Block.compose_pre.",
+      "source_tree": "27648620b2b182af3679e6758df8c2777e0b98b9",
       "inputs": "fd2f4446583562d26333cd59b5e0a682e8ba06e669b4ade93a70acc4c6999a6a"
     }
   ],
