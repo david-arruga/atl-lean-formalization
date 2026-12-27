@@ -156,6 +156,59 @@
         "complete": true
       },
       "verified": false
+    },
+    {
+      "at": "2026-12-27T17:44:59+00:00",
+      "elapsed_s": 1521,
+      "gap_s": 274,
+      "note": "replay passed (273.952 s)",
+      "source_tree": "026a12174b0abbc85c1a5072ba4c08564bd24ca0",
+      "inputs": "80d5abba51c1e2c4a5fb070b4b8410564e8c3c23c2a72fdd6a4e7165a18ce2e2",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 273.952,
+        "exit": 0,
+        "log_sha256": "8a1463ac8b989567003ed8be2d5f50aca6d82303b48ebf6dc9557323c2491563",
+        "ok": true,
+        "modules": 3045
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T17:45:22+00:00",
+      "elapsed_s": 1544,
+      "gap_s": 23,
+      "note": "SAT-023 | exact 18 paths from 4c5b47ac, including the reduction and finite plans passed",
+      "source_tree": "e3205dce2733a12e61f1404baa8d5ca74085e340",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.BlockReduction"
+        ],
+        "seconds": 9.949,
+        "exit": 0,
+        "log_sha256": "17e75d8e0266d22ce4e155704fd4a121f94ec464dd83e52af9fd50945d51b0b1",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T17:45:28+00:00",
+      "elapsed_s": 1550,
+      "gap_s": 6,
+      "note": "dc328b6b passed all commands, but replay also visited 15 development modules. Isolated the build products. Integrated those exact 18 paths from 4c5b47ac. BlockChecks passed in 0.972 s. Reverify all 3045 tracked modules with exact set comparison.",
+      "source_tree": "e3205dce2733a12e61f1404baa8d5ca74085e340",
+      "inputs": "a95846c4918dbbce081e5f6f8d537535bdb4ab30fd0d75d282d136d1ec35f3a7"
     }
   ],
   "max_gap_s": 330
