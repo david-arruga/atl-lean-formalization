@@ -30,6 +30,122 @@
       "note": "Integrated build and all three recovered diagnostics passed. Focused Lean checks on guard, rules, rows and syntaxTest passed, including 14 guard checks and two examples. Verify combined inputs including the recovery line. Next construct the value bit.",
       "source_tree": "208c3977df2cc7a48bbf21d6541b1a92b3b33d8c",
       "inputs": "ee21b92f3007ea382bd9e2a8db9d46bcfff9b2c240920cb8e3495b9dc730edab"
+    },
+    {
+      "at": "2026-12-27T12:33:33+00:00",
+      "elapsed_s": 695,
+      "gap_s": 30,
+      "note": "Checking f5fffad5 | Integrated two-block reduction and physical syntax including all rows and atomic end",
+      "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
+      "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:33:35+00:00",
+      "elapsed_s": 697,
+      "gap_s": 2,
+      "note": "build passed (1.372 s)",
+      "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
+      "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 1.372,
+        "exit": 0,
+        "log_sha256": "edfac747665a7007259b52fc9c4db3272e8a85ab1be5b70a83d49e3478047812",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:34:05+00:00",
+      "elapsed_s": 727,
+      "gap_s": 30,
+      "note": "dependencies passed (30.482 s)",
+      "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
+      "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 30.482,
+        "exit": 0,
+        "log_sha256": "88c68810a45a20221ecd59edc68d3debab7be744f12b843e25a70d173886e5f2",
+        "ok": true,
+        "roots": 83465,
+        "visited": 89945,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:38:39+00:00",
+      "elapsed_s": 1001,
+      "gap_s": 274,
+      "note": "audit passed (273.942 s)",
+      "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
+      "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 273.942,
+        "exit": 0,
+        "log_sha256": "ca74b9463b2d3f6f4ac246322f8dc12109dfecb12fc0daafd1e71971d35007ab",
+        "ok": true,
+        "reports": 12838,
+        "requested": 12838,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:38:56+00:00",
+      "elapsed_s": 1018,
+      "gap_s": 17,
+      "note": "replay failed (16.914 s)",
+      "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
+      "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 16.914,
+        "exit": 137,
+        "log_sha256": "00e9de05c79ed2d4165471c514f010f5170e065a79a7cb60c939f7ea3d6cdbf3",
+        "ok": false,
+        "modules": 103
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T12:40:05+00:00",
+      "elapsed_s": 1087,
+      "gap_s": 69,
+      "note": "f5fffad5 passed build, dependencies and 12838 audit reports. Replay exited 137 after 103 logged modules. Moved Lean off tmpfs, freed 3.4 GiB and will limit parallelism. Focused answerBit, verifier and Upper.complete passed. Repeat all checks on combined inputs.",
+      "source_tree": "5fe8a5655cb9c26793daf8967962d66f59e52fb6",
+      "inputs": "9e1ee50e9bf074cf06eac317f5b3652a5e74dd8c98aee01bf2cacb6a47e827d9"
     }
   ],
   "max_gap_s": 629

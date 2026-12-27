@@ -2679,3 +2679,15 @@ import ATL.Complexity.ImplicitValidateRule
 import ATL.Complexity.ImplicitValidateRow
 import ATL.Complexity.ImplicitValidateFrame
 import ATL.Complexity.ImplicitValid
+import ATL.Complexity.ImplicitEvalTable
+import ATL.Complexity.ImplicitEvalRun
+import ATL.Complexity.ImplicitEvalPiece
+import ATL.Complexity.ImplicitEvalTrace
+import ATL.Complexity.ImplicitEvalPrepared
+import ATL.Complexity.ImplicitEvalPhysical
+import ATL.Complexity.ImplicitDirectory
+import ATL.Complexity.ImplicitColumns
+import ATL.Complexity.ImplicitActionArray
+import ATL.Complexity.ImplicitRuleAccess
+import ATL.Complexity.ImplicitValue
+import ATL.Complexity.ImplicitComplete
