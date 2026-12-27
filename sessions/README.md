@@ -6,6 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
+| 2026-12-27T02:57:37+00:00 | open | 0.0 | 0.0 | ATL27-03 / MC-011 / Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions. | [record](20261227T025737-18a05482.json) |
 | 2026-12-27T01:37:38+00:00 | checks-passed | 58.3 | 8.3 | ATL27-02 / MC-011 / Setup 00:38:03 UTC. Verify 9143d944. Prove finite work tape simulation for the ordinary bounded oracle replay verifier, including hypothetical histories. | [record](20261227T003918-6fd76fbe.json) |
 | 2026-12-27T00:13:36+00:00 | checks-passed | 58.3 | 6.6 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
@@ -27,28 +28,4 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | UTC | Elapsed (min) | Event |
 |---|---:|---|
-| 2026-12-27T00:39:18+00:00 | 0.0 | Started |
-| 2026-12-27T00:39:53+00:00 | 0.6 | Checking Two oracle tape commits through 9143d944. Nine modules, 33 queries. Cold build on 4.33.1. |
-| 2026-12-27T00:48:11+00:00 | 8.9 | build passed (498.246 s) |
-| 2026-12-27T00:48:49+00:00 | 9.5 | dependencies passed (37.484 s) |
-| 2026-12-27T00:54:18+00:00 | 15.0 | audit passed (328.916 s) |
-| 2026-12-27T00:58:43+00:00 | 19.4 | replay passed (265.679 s) |
-| 2026-12-27T00:59:03+00:00 | 19.8 | Integrated 9143d944. 2515 modules, 11391 reports and both diagnostics passed. Physical quartic prefix verifier, stack compiler, printer and setup passed 230 focused reports and 65 replays separately. Next run full verification on these additions. |
-| 2026-12-27T00:59:35+00:00 | 20.3 | Checking Physical SAT replay verifier, stack-to-tape compiler, stack output compiler and exact common setup. Independent tests passed on 58 modules and 7 checks. |
-| 2026-12-27T00:59:51+00:00 | 20.6 | build passed (15.392 s) |
-| 2026-12-27T01:00:35+00:00 | 21.3 | dependencies passed (43.938 s) |
-| 2026-12-27T01:05:31+00:00 | 26.2 | audit passed (295.869 s) |
-| 2026-12-27T01:10:11+00:00 | 30.9 | replay passed (280.928 s) |
-| 2026-12-27T01:10:57+00:00 | 31.6 | Physical replay verifier quartic, 2573 modules and 11621 reports passed. Next integrate the machine equivalence between InDelta2P and ATSSequential.Verifiable, the physical oracle compiler and the address writer after separate focused checks. |
-| 2026-12-27T01:11:07+00:00 | 31.8 | Checking Adaptive machine class in both directions. 64 modules and eight diagnostics passed separate checks before integration. |
-| 2026-12-27T01:11:20+00:00 | 32.0 | build passed (12.986 s) |
-| 2026-12-27T01:12:04+00:00 | 32.8 | dependencies passed (43.404 s) |
-| 2026-12-27T01:17:04+00:00 | 37.8 | audit passed (300.47 s) |
-| 2026-12-27T01:21:40+00:00 | 42.4 | replay passed (276.018 s) |
-| 2026-12-27T01:21:41+00:00 | 42.4 | Verified the physical characterization InDelta2P.iff_sequential, 2637 modules and 11873 reports. Next integrate the retained stream printer with physical dimension recovery and the comparison diagnostics. |
-| 2026-12-27T01:21:49+00:00 | 42.5 | Checking Physical stream printer and dimension recovery. 41 modules, 189 axiom checks and 9 short diagnostics plus independent end-to-end replay comparison passed locally. |
-| 2026-12-27T01:22:04+00:00 | 42.8 | build passed (15.037 s) |
-| 2026-12-27T01:22:43+00:00 | 43.4 | dependencies passed (39.323 s) |
-| 2026-12-27T01:27:33+00:00 | 48.2 | audit passed (289.379 s) |
-| 2026-12-27T01:33:14+00:00 | 53.9 | replay passed (340.668 s) |
-| 2026-12-27T01:37:38+00:00 | 58.3 | MC-011 partial / Physical replay, both oracle-class directions and both conditional printers verified. Integrate c791daa7 on recovery-atl27-02-flags-6fd76fbe, reverify, then emit the 16n+3 tagged bits of the bounded root challenger by a charged stack path. |
+| 2026-12-27T02:57:37+00:00 | 0.0 | Started |

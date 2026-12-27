@@ -1,0 +1,20 @@
+{
+  "id": "20261227T025737-18a05482",
+  "start": "2026-12-27T02:57:37+00:00",
+  "state": "open",
+  "base": "682669fb74faf96e053c793b858206410edb29dc",
+  "base_tree": "0a1f7192eedef9c62f7120656bef60970bf2fd12",
+  "goal": "ATL27-03 | MC-011 | Setup 02:56:47 UTC. Integrate and replay c791daa7. Generate the bounded root challenger flags on finite stacks and prove the cost from source dimensions.",
+  "owner_hash": "44f4e3326964bf74ed16f98b327cfdaa08939b58247a5b5fa5b018c8c1e325ff",
+  "events": [
+    {
+      "at": "2026-12-27T02:57:37+00:00",
+      "elapsed_s": 0,
+      "gap_s": 0,
+      "note": "Started",
+      "source_tree": "0a1f7192eedef9c62f7120656bef60970bf2fd12",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89"
+    }
+  ],
+  "max_gap_s": 0
+}
