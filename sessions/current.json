@@ -72,6 +72,143 @@
       "note": "LiteralWriter passed, including nested negations, disjunction and intermediate masks. Verify the numbered endpoints now. Then check whether input naming needs dense renumbering for a bound in the length of sparse identifiers.",
       "source_tree": "b0667446c4c25d32fb0192f5c951d209602b05e7",
       "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82"
+    },
+    {
+      "at": "2026-12-27T18:33:00+00:00",
+      "elapsed_s": 844,
+      "gap_s": 17,
+      "note": "Checking 6483fca7 | SAT-022 and SAT-023 on literal numbered words and unrestricted action menus",
+      "source_tree": "5c1536677ce0b531c53141bfc2f71b59e5f010d3",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:33:05+00:00",
+      "elapsed_s": 849,
+      "gap_s": 5,
+      "note": "build passed (4.594 s)",
+      "source_tree": "5c1536677ce0b531c53141bfc2f71b59e5f010d3",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 4.594,
+        "exit": 0,
+        "log_sha256": "a00d2cfde2de3203196986abebd179be82f63296bc4733286aa991bb7b0d48d5",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:33:58+00:00",
+      "elapsed_s": 902,
+      "gap_s": 53,
+      "note": "dependencies passed (53.61 s)",
+      "source_tree": "5c1536677ce0b531c53141bfc2f71b59e5f010d3",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 53.61,
+        "exit": 0,
+        "log_sha256": "7759f335e09ee22b1156b368c1f23a41b59db2846b705d8379135052a8c94a20",
+        "ok": true,
+        "roots": 86445,
+        "visited": 93060,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:39:46+00:00",
+      "elapsed_s": 1250,
+      "gap_s": 348,
+      "note": "audit passed (347.131 s)",
+      "source_tree": "5c1536677ce0b531c53141bfc2f71b59e5f010d3",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 347.131,
+        "exit": 0,
+        "log_sha256": "d6a2c1dc952afc3cf4bfc81577f4422d43c3b58f5599e0c93ac8840a433916f0",
+        "ok": true,
+        "reports": 13584,
+        "requested": 13584,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:45:57+00:00",
+      "elapsed_s": 1621,
+      "gap_s": 371,
+      "note": "replay passed (370.715 s)",
+      "source_tree": "5c1536677ce0b531c53141bfc2f71b59e5f010d3",
+      "inputs": "a0be631661572d4ba81f5ec3e70cce18adfa2131f8bfc9268fe90fb89099bb82",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 370.715,
+        "exit": 0,
+        "log_sha256": "9a114cfc1a3577bf3cbdaf0b1ba7684cb23bf43b31c328caeacbaf7ec6a2bef9",
+        "ok": true,
+        "modules": 3074
+      },
+      "verified": true
+    },
+    {
+      "at": "2026-12-27T18:46:19+00:00",
+      "elapsed_s": 1643,
+      "gap_s": 22,
+      "note": "Sparse all-word translation, input injectivity and bit cost passed",
+      "source_tree": "5a9ba883489e88c7d8546cc28358e43b7265e3d5",
+      "inputs": "eedaeb98ffb9d6587cad2ad7883c28ab7d1f23cd6bc67aea40159cb98c9aed89",
+      "result": {
+        "check": "focus",
+        "command": [
+          "lake",
+          "build",
+          "ATL.Complexity.SparseLength"
+        ],
+        "seconds": 17.897,
+        "exit": 0,
+        "log_sha256": "70cae635742e39484bb82eda46c2cecec2811670e59c3d0f090fbd525f893d3c",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T18:46:22+00:00",
+      "elapsed_s": 1646,
+      "gap_s": 3,
+      "note": "6483fca7 passed the four checks. Sparse.embedding, reduction and length now focused. Rank full name packets and regenerate the sparse input to reject malformed data. Next close the one-name language in the same binary representation.",
+      "source_tree": "5a9ba883489e88c7d8546cc28358e43b7265e3d5",
+      "inputs": "eedaeb98ffb9d6587cad2ad7883c28ab7d1f23cd6bc67aea40159cb98c9aed89"
     }
   ],
   "max_gap_s": 484

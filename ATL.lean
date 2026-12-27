@@ -2890,3 +2890,13 @@ import ATL.Complexity.LiteralWriter
 import ATL.Complexity.LiteralReduction
 import ATL.Complexity.LiteralImage
 import ATL.Complexity.LiteralComplete
+import ATL.Complexity.SparsePackets
+import ATL.Complexity.SparseRank
+import ATL.Complexity.SparseNames
+import ATL.Complexity.SparseTokens
+import ATL.Complexity.SparseCompact
+import ATL.Complexity.SparseEmbedding
+import ATL.Complexity.SparseRecovery
+import ATL.Complexity.SparseReadback
+import ATL.Complexity.SparseTotal
+import ATL.Complexity.SparseLength
