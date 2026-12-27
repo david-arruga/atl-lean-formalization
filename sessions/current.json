@@ -362,6 +362,15 @@
       "note": "Verified the physical characterization InDelta2P.iff_sequential, 2637 modules and 11873 reports. Next integrate the retained stream printer with physical dimension recovery and the comparison diagnostics.",
       "source_tree": "9320584a18e34ce8b893ba0848a39a9687e8a67a",
       "inputs": "ed608be575da90a89a72e651d19bca9f2df807b03f22c96b003af0079efe1739"
+    },
+    {
+      "at": "2026-12-27T01:21:49+00:00",
+      "elapsed_s": 2551,
+      "gap_s": 8,
+      "note": "Checking Physical stream printer and dimension recovery. 41 modules, 189 axiom checks and 9 short diagnostics plus independent end-to-end replay comparison passed locally.",
+      "source_tree": "404f5c599df695458999f9253c54a3965b92aa8d",
+      "inputs": "4a1ec3afae289823877b13835fd2af6488d954fbc7914b260c53bca5f8b0eb89",
+      "verified": false
     }
   ],
   "max_gap_s": 498
