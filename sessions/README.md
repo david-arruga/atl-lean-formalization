@@ -6,7 +6,7 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 
 | Last event | State | Minutes | Longest gap (min) | Goal | Evidence |
 |---|---|---:|---:|---|---|
-| 2026-12-26T23:57:15+00:00 | open | 42.0 | 6.1 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
+| 2026-12-27T00:06:58+00:00 | open | 51.7 | 6.1 | ATL27-01 / MC-011 / Setup 26 Dec 23:14:43 UTC. Integrate and verify the numbered clause candidate afd5f82c. Count first-occurrence lookup in bits, then cost the direct reduction writer. | [record](20261226T231518-8d20de40.json) |
 | 2026-12-26T22:53:52+00:00 | checks-passed | 58.6 | 6.5 | ATL26-03 / REP-005 / Setup 21:54:35 UTC. Check and integrate the exact packed candidate 3b9f98f2, then prove a counted sparse lookup with success and absence, including the cost of the move lists. | [record](20261226T215514-5ea62b46.json) |
 | 2026-12-26T21:30:53+00:00 | checks-passed | 58.0 | 8.8 | ATL26-02 / SAT-030 / Setup 20:31:35 UTC. Prove agreement and traversal costs of subset generation with a shared recursive tail. Then products, cell codes and domain. | [record](20261226T203250-a838ebbe.json) |
 | 2026-12-26T20:11:52+00:00 | checks-passed | 56.4 | 5.8 | ATL26-01 / SAT-020 / Setup 19:14 UTC. Verify 1a64f70a with current inputs. Derive Board.Realized from terminal E3 marks including the grand negative case. | [record](20261226T191529-fefa539d.json) |
@@ -51,3 +51,8 @@ See the [protocol](../SESSION_PROTOCOL.md) and [scientific handoff](../ESTADO.md
 | 2026-12-26T23:51:04+00:00 | 35.8 | MC-011 / Verify the binary ATS decision with access to SAT on its actual query sequence passed |
 | 2026-12-26T23:57:08+00:00 | 41.8 | MC-011 / Compile sequential verifier histories, preserve compiler outcomes and prove exact numbered output passed |
 | 2026-12-26T23:57:15+00:00 | 42.0 | MC-011 / Exact 2442-module replay confirmed. New 64 modules and 309 reports. All 17 diagnostics (232 guards and 48 proof examples) and 81 independent replays passed. Binary ATS decision, sequential verifier and adaptive controller transfer under prefix checks, exact numbered bits. Next verify globally, identify required machine bridges. |
+| 2026-12-26T23:57:15+00:00 | 42.0 | Checking MC-011 / Binary ATS decisions, exact output and adaptive reductions |
+| 2026-12-26T23:57:21+00:00 | 42.0 | build passed (6.123 s) |
+| 2026-12-26T23:58:00+00:00 | 42.7 | dependencies passed (39.173 s) |
+| 2026-12-27T00:02:54+00:00 | 47.6 | audit passed (294.002 s) |
+| 2026-12-27T00:06:58+00:00 | 51.7 | replay passed (243.567 s) |

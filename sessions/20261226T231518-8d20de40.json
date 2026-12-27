@@ -475,6 +475,114 @@
       "note": "MC-011 | Exact 2442-module replay confirmed. New 64 modules and 309 reports. All 17 diagnostics (232 guards and 48 proof examples) and 81 independent replays passed. Binary ATS decision, sequential verifier and adaptive controller transfer under prefix checks, exact numbered bits. Next verify globally, identify required machine bridges.",
       "source_tree": "58f4c064e194da65754956c7720e7b2c6051775b",
       "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67"
+    },
+    {
+      "at": "2026-12-26T23:57:15+00:00",
+      "elapsed_s": 2517,
+      "gap_s": 0,
+      "note": "Checking MC-011 | Binary ATS decisions, exact output and adaptive reductions",
+      "source_tree": "cc08bac53b21a16c3c27d1148fea4d4605aca31b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67",
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:57:21+00:00",
+      "elapsed_s": 2523,
+      "gap_s": 6,
+      "note": "build passed (6.123 s)",
+      "source_tree": "cc08bac53b21a16c3c27d1148fea4d4605aca31b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 6.123,
+        "exit": 0,
+        "log_sha256": "baa51be6711e296afa5b8dbaa82838158d77d4bac016846a35ae906b61b82e67",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-26T23:58:00+00:00",
+      "elapsed_s": 2562,
+      "gap_s": 39,
+      "note": "dependencies passed (39.173 s)",
+      "source_tree": "cc08bac53b21a16c3c27d1148fea4d4605aca31b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 39.173,
+        "exit": 0,
+        "log_sha256": "d9f7192c248a5400473caf1e28f158f92f35d724c95e22544f2a3c29bb12fe20",
+        "ok": true,
+        "roots": 73722,
+        "visited": 80138,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T00:02:54+00:00",
+      "elapsed_s": 2856,
+      "gap_s": 294,
+      "note": "audit passed (294.002 s)",
+      "source_tree": "cc08bac53b21a16c3c27d1148fea4d4605aca31b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 294.002,
+        "exit": 0,
+        "log_sha256": "7e4ced2cd7f7417f3b7fbc4a5488f4161cf285409ed11cb88e40341ceb3f28a2",
+        "ok": true,
+        "reports": 11358,
+        "requested": 11358,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T00:06:58+00:00",
+      "elapsed_s": 3100,
+      "gap_s": 244,
+      "note": "replay passed (243.567 s)",
+      "source_tree": "cc08bac53b21a16c3c27d1148fea4d4605aca31b",
+      "inputs": "f2effaec4ce3cf2d6024f10aa7cc498f45c87379e3a458b8447fb67534eace67",
+      "result": {
+        "check": "replay",
+        "command": [
+          "lake",
+          "env",
+          "leanchecker",
+          "-v",
+          "ATL"
+        ],
+        "seconds": 243.567,
+        "exit": 0,
+        "log_sha256": "8c522bf96c865669719bdc2f3cd895de4052a2c1efc28c9c09885bb3af80cc17",
+        "ok": true,
+        "modules": 2506
+      },
+      "verified": true
     }
   ],
   "max_gap_s": 364
