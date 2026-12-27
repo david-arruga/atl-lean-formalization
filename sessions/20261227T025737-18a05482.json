@@ -378,6 +378,90 @@
       "note": "c8c87976 in main. Physical promise deadline, pair extension and header fields passed 27 reports and nine focused replays. Next verify both unconditional hardness results and the first upper-bound routines.",
       "source_tree": "42962eac2fa622d94c19132bf0d8e55f7dbab6ad",
       "inputs": "421f591be0592d44d5d36e837d40e71f7230f8e9b473249f9038d05011db961c"
+    },
+    {
+      "at": "2026-12-27T03:37:52+00:00",
+      "elapsed_s": 2415,
+      "gap_s": 14,
+      "note": "Checking Both physical hardness reductions, deadline bridge and listed prefix. All focused checks passed.",
+      "source_tree": "d8c2659f866c7b3985034e8ba17d14a916dcb36a",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:38:14+00:00",
+      "elapsed_s": 2437,
+      "gap_s": 22,
+      "note": "build passed (22.193 s)",
+      "source_tree": "d8c2659f866c7b3985034e8ba17d14a916dcb36a",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "result": {
+        "check": "build",
+        "command": [
+          "lake",
+          "build"
+        ],
+        "seconds": 22.193,
+        "exit": 0,
+        "log_sha256": "93ea854374891e731f31a2ed9d726400f0ed9f22c7601b4bf0cc17e7b09c5c6f",
+        "ok": true
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:38:57+00:00",
+      "elapsed_s": 2480,
+      "gap_s": 43,
+      "note": "dependencies passed (42.835 s)",
+      "source_tree": "d8c2659f866c7b3985034e8ba17d14a916dcb36a",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "result": {
+        "check": "dependencies",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "checks/KernelDependencies.lean"
+        ],
+        "seconds": 42.835,
+        "exit": 0,
+        "log_sha256": "0f24f4909507553aa197619079f05524d50805fb76e623f0ebed8c410e97fe57",
+        "ok": true,
+        "roots": 81277,
+        "visited": 87722,
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "verified": false
+    },
+    {
+      "at": "2026-12-27T03:43:41+00:00",
+      "elapsed_s": 2764,
+      "gap_s": 284,
+      "note": "audit passed (284.09 s)",
+      "source_tree": "d8c2659f866c7b3985034e8ba17d14a916dcb36a",
+      "inputs": "f67b4f68dd70a40168d894e7bfba21039fa89f4e2394a655bd39450a7b693b46",
+      "result": {
+        "check": "audit",
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "Audit.lean"
+        ],
+        "seconds": 284.09,
+        "exit": 0,
+        "log_sha256": "654985e2c9449a6cc30cf6e529b1487a748e9914a553fb707932ff6653c9589f",
+        "ok": true,
+        "reports": 12401,
+        "requested": 12401,
+        "unexpected": [],
+        "complete": true
+      },
+      "verified": false
     }
   ],
   "max_gap_s": 486
